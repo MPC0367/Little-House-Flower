@@ -1,0 +1,90 @@
+# Keeps the website's texts ready for SPINE. After a push to main that changes a page, this reads the pages again and,
+# when any words changed, writes cms/registry.json and a new revision in content/, so SPINE's Website > Texts always
+# shows the words that are really on the website.
+# It changes a page in one case only: somebody put a line into a list by hand, so a text SPINE had changed has a new place.
+# Then SPINE's words go with their sentence, and the pages are made again. Words whose text was changed by hand since are
+# forgotten, with a warning on this run's page.
+# The list is written and pushed first; the website's own checks judge the words after that. A red run at "Check" therefore
+# means: SPINE is up to date, and something on the website needs a look (for example pages that were not made again).
+# Pushes made by GitHub Actions do not start it again. If main moves on while it runs, it reads the newest main and tries
+# again (three times); a run that still cannot push fails loudly, and can be started again by hand.
+# For a website GitHub Pages serves straight from main, with no build of its own (no pages.yml).
+name: Website texts (list for SPINE)
+
+on:
+  push:
+    branches: [main]
+    paths: ['index.html', 'storefront.js', 'cms/**']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+# its own group: never shared with the publish workflow, so neither can replace the other's waiting run
+concurrency:
+  group: cms-refresh
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 1
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+
+      - name: Read the pages, and write a revision if words changed
+        run: node cms/extract.mjs --write
+
+      # everything the step above wrote, and nothing else: the copy of the website was fresh
+      - name: Commit, if anything changed
+        id: commit
+        env:
+          BY: ${{ github.event_name }}
+          ATTEMPT: ${{ github.run_attempt }}
+        run: |
+          # started by hand, or again: the run before may have written the list and stopped, so Pages is asked all the same
+          if [ -z "$(git status --porcelain)" ]; then
+            echo "nothing changed"
+            if [ "$BY" = "workflow_dispatch" ] || [ "$ATTEMPT" != "1" ]; then echo "pushed=yes" >> "$GITHUB_OUTPUT"; fi
+            exit 0
+          fi
+          git config user.name "Website texts (SPINE)"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for i in 1 2 3; do
+            git add -A
+            git commit -q -m "Website texts: the list for SPINE after a change to the pages"
+            if git push -q origin HEAD:main; then echo "pushed=yes" >> "$GITHUB_OUTPUT"; exit 0; fi
+            echo "main moved on, or GitHub did not answer (attempt $i): reading the newest main again"
+            sleep "${WAIT:-5}"
+            if ! git fetch -q --depth 1 origin main; then echo "::error::GitHub does not answer. SPINE's list is not up to date: run this workflow again"; exit 1; fi
+            git reset -q --hard origin/main
+            node cms/extract.mjs --write
+            if [ -z "$(git status --porcelain)" ]; then echo "the newest main is read already"; echo "pushed=yes" >> "$GITHUB_OUTPUT"; exit 0; fi
+          done
+          echo "::error::could not push after 3 attempts; run this workflow again by hand (Actions > Website texts > Run workflow)"
+          exit 1
+
+      # a push made with this workflow's own key does not make GitHub Pages publish, so it is asked here
+      - name: Publish the website
+        if: steps.commit.outputs.pushed == 'yes'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          for i in 1 2 3; do
+            if gh api -X POST "repos/$REPO/pages/builds" > /dev/null; then exit 0; fi
+            echo "GitHub Pages did not take it (attempt $i)"; sleep "${WAIT:-10}"
+          done
+          echo "::error::the list is on main, but GitHub Pages did not start: run this workflow again"
+          exit 1
+
+      - name: Check
+        run: node cms/test.mjs

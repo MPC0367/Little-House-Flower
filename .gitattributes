@@ -1,2 +1,4 @@
 # Auto detect text files and perform LF normalization
 * text=auto
+# The website texts kit (cms/) compares files byte for byte: the same line endings on every computer
+* text=auto eol=lf
