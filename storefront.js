@@ -4747,7 +4747,9 @@ void main(){
 }`;
 const FLY_F=HEAD+`in vec2 uv;in vec3 lit;in float span;out vec4 o;uniform sampler2D art;uniform float colour,kind,flat_,near,fade;uniform vec3 paper;
 void main(){
- vec4 a=texture(art,uv);float ink=a.r,fill=a.g,edge=a.b;
+ // a wing seen almost side-on: keep its picture sharp, or a blurred copy smears a line past its edge, and let the last sliver go
+ vec2 gx=dFdx(uv),gy=dFdy(uv);float thin=kind<.5?abs(gx.x*gy.y-gx.y*gy.x)/max(max(dot(gx,gx),dot(gy,gy)),1e-12):1.,keep=min(1.,4.5*thin);
+ vec4 a=textureGrad(art,uv,gx*keep,gy*keep)*smoothstep(.04,.16,thin);float ink=a.r,fill=a.g,edge=a.b;
  if(flat_>.5){o=vec4(0.,0.,0.,max(fill,ink));return;}
  vec3 brown=vec3(.169,.082,.055),c;
  if(kind<.5){
