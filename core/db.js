@@ -37,6 +37,7 @@ LHF.db = (function () {
   const receiptVersion = value => Number.isSafeInteger(value)&&value>=0 ? value : receiptId(value);
   function designReceipt(c) {
     if(!c)return null;
+    if(!c.config)return {style:receiptId(c.style),look:receiptId(c.look),fromProduct:receiptId(c.fromProduct),occasion:receiptId(c.occasion),budgetTier:receiptId(c.budgetTier),budgetCustom:Number(c.budgetCustom)||null,flowers:(Array.isArray(c.flowers)?c.flowers:[]).map(receiptId).filter(Boolean).slice(0,6)};
     const config = c.config && typeof c.config==='object' ? Object.fromEntries(
       ['style','container','finish','palette','ribbon','size','sourceProduct','recipe','version','promptVersion','modelVersion'].flatMap(key=>{const value=c.config[key],safe=/Version$|^version$/.test(key)?receiptVersion(value):receiptId(value);return safe!==null?[[key,safe]]:[]})
     ) : null;

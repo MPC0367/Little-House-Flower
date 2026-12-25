@@ -3,7 +3,6 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "preview": "node scripts/serve-github-pages.mjs",
-    "test:intro": "node tests/homepage-intro-reload.mjs"
+    "preview": "node scripts/serve-github-pages.mjs"
   }
 }

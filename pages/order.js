@@ -33,13 +33,12 @@ LHF.pages.order = function (params, query) {
   if (query.step && query.step !== step) { try { history.replaceState(null, '', R.href('/order', { step })); } catch (e) { /* the address just stays */ } }
   let loadMap = {};
   let sending = false;
-  let outcomeUnknown = false;   // the last send got no answer: it may have reached the shop
   let flash = '';   // a message for the top of the next step shown
   let errSeq = 0;
   const page = h('div.page.page-enter', h('div.wrap.section-tight'));
   const wrap = page.firstChild;
   const sheet = h('div.book');
-  wrap.appendChild(ui.head({ eyebrow: t('nav.reserve'), title: t('book.title'), level: 'h1', titleClass: 'h1' }));
+  wrap.appendChild(h('h1.book-title', t('book.title')));
   wrap.appendChild(sheet);
 
   /* restore banner when a fresh draft exists and we arrived cold */
@@ -62,7 +61,21 @@ LHF.pages.order = function (params, query) {
   };
   document.addEventListener('visibilitychange', recheck);
   window.addEventListener('pageshow', recheck);
-  R.onLeave(() => { document.removeEventListener('visibilitychange', recheck); window.removeEventListener('pageshow', recheck); });
+  /* the bag can be changed from the drawer while this page is open: take the change in, or the
+     order would be sent with the old quantity. This page's own saves arrive here unchanged. */
+  const bagOf = (x) => JSON.stringify([x.type || 'product', x.items || [], x.custom || null]);
+  const offBag = LHF.store.subscribe('draft', (v) => {
+    if (sending || !v || !document.querySelector('.sheet-overlay.is-drawer') || bagOf(v) === bagOf(d)) return;
+    d = Object.assign({}, v);
+    if (!(d.items || []).length && !E.hasBrief(d)) step = 'what';
+    else if (d.date && !E.dateStatus(d.date, E.ctx(settings), null, { type: d.type, leadDays: E.leadFor(d, settings) }).ok) {
+      flash = t('book.what.dateDropped', { n: E.leadFor(d, settings) });
+      save({ date: null, windowId: null, windowLabel: null });
+      if (STEPS.indexOf(step) > STEPS.indexOf('when')) step = 'when';
+    }
+    render(true);
+  });
+  R.onLeave(() => { offBag(); document.removeEventListener('visibilitychange', recheck); window.removeEventListener('pageshow', recheck); });
   render();
   return page;
 
@@ -92,7 +105,7 @@ LHF.pages.order = function (params, query) {
     const i = STEPS.indexOf(step);
     return h('div.book-nav', i > 0 ? ui.btn(t('book.back'), { onClick: () => go(STEPS[i - 1]), icon: 'back' }) : h('span'), h('span.spacer'), opts.next !== false ? ui.btn(opts.label || t('book.next'), { className: 'btn-primary btn-lg', iconRight: 'arrow', onClick: opts.onNext, type: opts.submit ? 'submit' : 'button' }) : null);
   }
-  function render() {
+  function render(quiet) {
     U.empty(body);
     body.appendChild(progress());
     const s = { what: stepWhat, when: stepWhen, how: stepHow, who: stepWho, card: stepCard, review: stepReview }[step]();
@@ -101,7 +114,7 @@ LHF.pages.order = function (params, query) {
     ui.reveal(body);
     /* the control that was focused has just been removed — move focus to the new step */
     const head = body.querySelector('.book-sheet > h2');
-    if (head) { head.setAttribute('tabindex', '-1'); head.focus({ preventScroll: true }); }
+    if (head && !quiet) { head.setAttribute('tabindex', '-1'); head.focus({ preventScroll: true }); }
   }
   /* an error sits in the field it is about, is tied to the control, and marks it invalid */
   function fieldErr(el, msg) {
@@ -112,6 +125,8 @@ LHF.pages.order = function (params, query) {
       if (!e) { e = h('div.error', { id: 'order-err-' + (++errSeq) }); f.appendChild(e); }
       e.textContent = msg;
       el.setAttribute('aria-invalid', 'true'); el.setAttribute('aria-describedby', e.id);
+      /* the message goes as soon as the field is touched; Next checks again */
+      ['input', 'change'].forEach((ev) => el.addEventListener(ev, () => fieldErr(el, ''), { once: true }));
     } else {
       if (e) e.remove();
       el.removeAttribute('aria-invalid'); el.removeAttribute('aria-describedby');
@@ -126,43 +141,30 @@ LHF.pages.order = function (params, query) {
   }
   /* prices as the order may state them: exact, "from", or on request */
   function unitLabel(i) { return i.kind === 'quote' ? t('price.quote') : i.kind === 'from' ? t('price.from', { price: LHF.i18n.fmtPrice(i.unit) }) : LHF.i18n.fmtPrice(i.unit); }
-  function briefLine(cu, noBudget) {
-    const p = cu.fromProduct ? C.byId(cu.fromProduct) : null;
-    const fmt = LHF.i18n.fmtPrice, tr = (settings.budgetTiers || LHF.data.bookingDefaults.budgetTiers).find((x) => x.id === cu.budgetTier);
-    const budget = Number(cu.budgetCustom) > 0 ? fmt(cu.budgetCustom) : tr ? (tr.max ? fmt(tr.min) + ' – ' + fmt(tr.max) : fmt(tr.min) + '+') : '';
-    return [p ? pick(p.name) : '', t('custom.style.' + (cu.style || 'bouquet')), pick(C.occasion(cu.occasion) || {}), noBudget ? '' : budget].filter(Boolean).join(' · ');
-  }
+  function briefLine(cu, noBudget) { return LHF.sink.briefRows(cu).slice(0, 1).map((r) => r[1]).concat(noBudget ? '' : LHF.sink.budgetLabel(cu)).filter(Boolean).join(' · '); }
 
-  /* ---------------- 1. what ---------------- */
+  /* ---------------- 1. the bag ---------------- */
   function stepWhat() {
-    const list = h('div.book-items');
     const leadNote = h('div.notice.rose', { hidden: true, role: 'status' });
+    const sum = h('div');
     /* a longer-lead bouquet can make the chosen day impossible: say so now and ask
        for the day again, instead of carrying a forbidden date to the last step */
-    function afterChange() {
+    const changed = () => {
+      d = Object.assign({}, LHF.store.draft());
+      if (!(d.items || []).length && !E.hasBrief(d)) { render(); return; }
+      U.empty(sum).appendChild(LHF.bag.totals());
       if (!d.date) return;
       const lead = E.leadFor(d, settings);
       if (E.dateStatus(d.date, E.ctx(settings), null, { type: d.type, leadDays: lead }).ok) return;
       save({ date: null, windowId: null, windowLabel: null });
       leadNote.hidden = false; leadNote.textContent = t('book.what.dateDropped', { n: lead });
-    }
-    function renderItems() {
-      U.empty(list);
-      if (E.hasBrief(d)) list.appendChild(h('div.book-item', h('span.thumb-empty', ui.heartTag('sm flat')), h('div', h('div.n', t('custom.summary')), h('div.m', briefLine(d.custom))), h('div.item-acts', h('a.remove', { href: R.href('/custom') }, t('book.edit')), h('button.remove', { type: 'button', 'aria-label': t('book.remove') + ' ' + t('custom.summary'), onClick: () => { save({ type: 'product', custom: null }); renderItems(); afterChange(); } }, t('book.remove')))));
-      E.priceSummary(d).items.forEach((it) => { const p = it.product; list.appendChild(h('div.book-item', p.image ? LHF.img.el(p.image, { alt: '' }) : h('span.thumb-empty'), h('div', h('div.n', pick(p.name)), h('div.m', (it.qty > 1 ? it.qty + ' × ' : '') + unitLabel(it) + (p.size ? ' · ' + ui.sizeLabel(p) : ''))), h('button.remove', { type: 'button', 'aria-label': t('book.remove') + ' ' + pick(p.name), onClick: () => { save({ items: d.items.filter((x) => x.productId !== p.id) }); renderItems(); refreshGrid(); afterChange(); LHF.heart.refresh(); } }, t('book.remove')))); });
-      if (!list.children.length) list.appendChild(h('div.empty', t('heart.empty')));
-    }
-    const grid = h('div.mini-grid');
-    function refreshGrid() { grid.querySelectorAll('.mini-card').forEach((c) => { const on = (d.items || []).some((x) => x.productId === c.dataset.id); c.classList.toggle('is-on', on); c.setAttribute('aria-pressed', on ? 'true' : 'false'); }); }
-    C.products.filter((p) => p.availability === 'available' && p.image).forEach((p) => {
-      /* adding a bouquet keeps a written brief: the order then carries both */
-      grid.appendChild(h('button.mini-card', { type: 'button', 'data-id': p.id, 'aria-pressed': (d.items || []).some((x) => x.productId === p.id), onClick: () => { const has = (d.items || []).some((x) => x.productId === p.id); if (has) save({ items: d.items.filter((x) => x.productId !== p.id) }); else save({ type: E.hasBrief(d) ? 'custom' : 'product', items: (d.items || []).concat([{ productId: p.id, qty: 1, options: {} }]) }); renderItems(); refreshGrid(); afterChange(); LHF.heart.refresh(true); } }, LHF.img.pic(p.image), ui.heartTag('sm'), h('span.n', pick(p.name)), h('span.p', ui.priceLabel(p) + (p.size ? ' · ' + ui.sizeLabel(p) : ''))));
-    });
-    renderItems(); refreshGrid();
+    };
+    if (!(d.items || []).length && !E.hasBrief(d)) return h('div.book-sheet', h('h2.h2', t('book.what.title')), LHF.bag.empty());
+    sum.appendChild(LHF.bag.totals());
     const colour = h('textarea.textarea', { rows: 2, maxlength: 300, placeholder: t('book.what.colourPh'), onInput: (e) => save({ colourNote: e.target.value }) });
     colour.value = d.colourNote || '';
-    const err = h('div.notice.rose', { hidden: true, role: 'alert' }, t('book.err.items'));
-    return h('div.book-sheet', h('h2.h2', t('book.what.title')), h('p.lede', t('book.what.sub')), err, leadNote, list, h('div.book-choose', h('h3.h4', t('home.today.title')), grid, h('div', ui.btn(t('book.what.custom'), { href: R.href('/custom'), icon: 'plus' }))), h('label.field', h('span.label', t('book.what.colour')), colour), nav({ onNext: () => { if (!((d.items || []).length || E.hasBrief(d))) { err.hidden = false; return; } go('when'); } }));
+    return h('div.book-sheet', h('h2.h2', t('book.what.title')), h('p.small.muted', t('book.what.sub')), leadNote, LHF.bag.lines(changed), (d.items || []).length ? h('label.field', h('span.label', t('book.what.colour')), colour) : null, sum,
+      h('div.book-nav', ui.btn(t('nav.flowers'), { href: R.href('/flowers'), icon: 'plus' }), h('span.spacer'), ui.btn(t('book.next'), { className: 'btn-primary btn-lg', iconRight: 'arrow', onClick: () => go('when') })));
   }
 
   /* ---------------- 2. when ---------------- */
@@ -313,7 +315,6 @@ LHF.pages.order = function (params, query) {
   function stepReview() {
     const sum = E.priceSummary(d);
     const brief = E.hasBrief(d);
-    let acknowledgedPrice = null;
     /* consent is asked for every order: never ticked in advance, never stored */
     const consentIn = h('input', { type: 'checkbox' });
     const consent = h('div.stack', { style: { display: 'grid', gap: '6px' } }, h('label.check', consentIn, h('span.box', ui.icon('check')), h('span', t('book.review.consent'))), h('p.tiny', h('a.link', { href: R.href('/privacy') }, t('book.privacyLink'))));
@@ -322,7 +323,6 @@ LHF.pages.order = function (params, query) {
     const hp = h('input', { type: 'text', name: 'website', tabindex: -1, autocomplete: 'off' });
     const trap = h('div.sr-only', { 'aria-hidden': 'true' }, hp);
     const err = h('div.notice.rose', { hidden: true, role: 'alert' });
-    const fail = h('div.send-fail', { hidden: true, role: 'alert', tabindex: -1 });
     const submitLabel = h('span', t('book.review.submit'));
     const submitBtn = h('button.btn.btn-primary.btn-lg', { type: 'button', onClick: submit }, submitLabel, ui.icon('arrow', 18));
     const editLink = (s) => h('a.edit', { href: R.href('/order', { step: s }), onClick: (e) => { e.preventDefault(); go(s); } }, t('book.edit'));
@@ -340,15 +340,15 @@ LHF.pages.order = function (params, query) {
       brief ? h('div.row', h('span.k', t('custom.step.budget')), h('span', d.custom.budgetCustom ? fmt(d.custom.budgetCustom) : (function () { const tr = (settings.budgetTiers || []).find((x) => x.id === d.custom.budgetTier); return tr ? (tr.max ? fmt(tr.min) + ' – ' + fmt(tr.max) : fmt(tr.min) + '+') : ''; })())) : null,
       sum.subtotal > 0 ? h('div.row', h('span.k', t('book.review.subtotal')), h('span.price.price-sm', sum.items.every((i) => i.kind === 'firm') ? fmt(sum.subtotal) : t('book.review.fromTotal', { price: fmt(sum.subtotal) }))) : null,
       h('div.row', h('span.k', t('book.review.delivery')), h('span.small', d.fulfil === 'delivery' ? t('book.review.deliveryNote') : t('book.review.pickupNote'))),
-      sum.hasQuote ? h('div.row', h('span.k', t('book.review.total')), h('span.small', t('book.review.quoteNote'))) : h('div.row.total', h('span.k', t('book.review.total')), h('span.price.price-md', (sum.priceFrom ? t('book.review.fromTotal', { price: fmt(sum.subtotal) }) : fmt(sum.subtotal)) + delivery)),
+      sum.hasQuote ? h('div.row', h('span.k', t('book.review.total')), h('span', { style: { textAlign: 'right' } }, LHF.sink.totalLabel({ hasQuote: true, subtotal: sum.subtotal }))) : h('div.row.total', h('span.k', t('book.review.total')), h('span.price.price-md', (sum.priceFrom ? t('book.review.fromTotal', { price: fmt(sum.subtotal) }) : fmt(sum.subtotal)) + delivery)),
       sum.priceFrom ? h('div.row', h('span.k', ''), h('span.small', t('book.review.fromNote'))) : null);
     const cardPrev = h('div.card-paper.review-receipt', ui.heartTag('sm'), h('div.tiny', t('done.card')), h('div.hand', (d.card && d.card.message) || '—'), h('div.tiny', t('book.card.sub')));
     const notes = h('div.stack', { style: { display: 'grid', gap: '10px' } },
-      brief && d.custom.reference ? h('div.notice', ui.icon('line', 18), h('span', t('book.review.photo'))) : null,
+      brief && d.custom.hasReference ? h('div.notice', ui.icon('line', 18), h('span', t('book.review.photo'))) : null,
       h('p.small.muted', t('book.review.policy')),
       /* the shop's review promo, mentioned, not a line that changes this order's total */
       h('p.tiny', t('book.review.review5')));
-    return h('div.book-sheet', { 'aria-busy': 'false' }, h('h2.h2', t('book.review.title')), h('p.lede', t('book.review.sub')), err, fail, h('div.review-grid', rows, cardPrev), LHF.designSnapshot && E.hasBrief(d) ? LHF.designSnapshot(d.custom) : null, notes, consent, trap, h('div.book-nav', ui.btn(t('book.back'), { onClick: () => go('card'), icon: 'back' }), h('span.spacer'), submitBtn));
+    return h('div.book-sheet', { 'aria-busy': 'false' }, h('h2.h2', t('book.review.title')), h('p.lede', t('book.review.sub')), err, h('div.review-grid', rows, cardPrev), brief ? LHF.designSnapshot(d.custom) : null, notes, consent, trap, h('div.book-nav', ui.btn(t('book.back'), { onClick: () => go('card'), icon: 'back' }), h('span.spacer'), submitBtn));
 
     function setBusy(on) {
       submitBtn.disabled = on;
@@ -356,32 +356,13 @@ LHF.pages.order = function (params, query) {
       submitLabel.textContent = t(on ? 'book.review.sending' : 'book.review.submit');
       const s = submitBtn.closest('.book-sheet'); if (s) s.setAttribute('aria-busy', on ? 'true' : 'false');
     }
-    /* Honest failure: the order has not reached the shop. Everything typed stays;
-       the customer can send again (same reference), send the whole order on LINE
-       as a written message, or call. */
-    function showFailure(booking, unknown) {
-      U.empty(fail);
-      /* unknown: the shop's system did not answer, so the booking may have arrived. Checking again
-         looks it up by its own id first and never sends it twice */
-      fail.append(
-        h('h3.h4', t(unknown ? 'book.unknown.title' : 'book.fail.title')),
-        h('p.small', t(unknown ? 'book.unknown.body' : 'book.fail.body')),
-        h('div.send-fail-acts',
-          ui.btn(t(unknown ? 'book.unknown.retry' : 'book.fail.retry'), { className: 'btn-primary', onClick: submit }),
-          ui.btn(t('book.fail.line'), { href: LHF.sink.lineUrl(LHF.sink.summary(booking)), target: '_blank', icon: 'line' }),
-          ui.btn(t('book.fail.call', { phone: LHF.data.shop.phoneDisplay }), { href: 'tel:' + LHF.data.shop.phoneTel, icon: 'phone' })));
-      fail.hidden = false;
-      fail.focus({ preventScroll: true });
-      fail.scrollIntoView({ block: 'center', behavior: U.reducedMotion() ? 'auto' : 'smooth' });
-    }
-
     async function submit() {
       if (sending) return;
       err.hidden = true;
-      if (!consentIn.checked) { fail.hidden = true; err.hidden = false; err.textContent = t('book.err.consent'); consentIn.focus(); return; }
+      if (hp.value) return;
+      if (!consentIn.checked) { err.hidden = false; err.textContent = t('book.err.consent'); consentIn.focus(); return; }
       const v = E.validate(Object.assign({}, d, { consent: true }));
       if (Object.keys(v).length) {
-        fail.hidden = true;
         err.hidden = false;
         const LABELS = { type: t('book.step.what'), items: t('book.step.what'), budget: t('custom.step.budget'), date: t('book.step.when'), fulfil: t('book.step.how'), windowId: t('book.when.window'), customerName: t('book.who.name'), customerPhone: t('book.who.phone'), recipientName: t('book.who.rName'), recipientPhone: t('book.who.rPhone'), addressLine: t('book.how.address'), district: t('book.how.district'), province: t('book.how.province'), cardMessage: t('book.step.card') };
         const names = Array.from(new Set(Object.keys(v).map((k) => LABELS[k]).filter(Boolean)));
@@ -402,62 +383,20 @@ LHF.pages.order = function (params, query) {
       }
       sending = true; setBusy(true);
       const booking = buildBooking();
+      /* the prices are worked out again now: a page left open past the last day of a price must not keep it */
+      const now = E.priceSummary(d), shown = JSON.stringify(sum.items.map((i) => [i.product.id, i.qty, i.unit, i.kind]));
+      if (shown !== JSON.stringify(now.items.map((i) => [i.product.id, i.qty, i.unit, i.kind]))) { sending = false; flash = t('book.err.price'); render(); return; }
       let saved = null;
-      try {
-        // Verify current prices immediately before any durable submission. Image
-        // availability does not affect this independent price check.
-        await LHF.localSession;
-        const checked=await LHF.localAPI('/Little-House-Flower/api/price-check',booking,{signal:AbortSignal.timeout(12000)});
-        const cost=e=>e?{kind:e.kind,low:e.low,high:e.high,currency:e.currency||'THB',rulesVersion:e.rulesVersion||null}:null;
-        const previous={subtotal:booking.subtotal,hasQuote:booking.hasQuote,priceFrom:booking.priceFrom,quoteOnly:booking.quoteOnly,items:booking.items.map(({productId,qty,unit,line,kind})=>({productId,qty,unit,line,kind})),estimate:cost(booking.custom?.estimate)};
-        const current={subtotal:checked.subtotal,hasQuote:checked.hasQuote,priceFrom:checked.priceFrom,quoteOnly:checked.quoteOnly,items:checked.items,estimate:cost(checked.estimate)};
-        if(JSON.stringify(previous)!==JSON.stringify(current)&&acknowledgedPrice!==checked.signature){
-          acknowledgedPrice=checked.signature;sending=false;setBusy(false);fail.hidden=true;err.hidden=false;
-          const th=LHF.i18n.lang==='th',designPrice=checked.estimate?.low!=null?fmt(checked.estimate.low/100)+(checked.estimate.high!==checked.estimate.low?'–'+fmt(checked.estimate.high/100):''):null,amount=designPrice?(th?'ราคาแบบที่เลือก ':'Design estimate ')+designPrice+(checked.subtotal>0?(th?' + สินค้าอื่น ':' + additional products ')+fmt(checked.subtotal):''):checked.hasQuote?(th?'ร้านต้องยืนยันราคา':'Florist price confirmation required'):fmt(checked.subtotal);
-          err.textContent=(th?'ข้อมูลราคามีการอัปเดต: ':'Price information has changed: ')+amount+(th?' ไม่รวมค่าจัดส่ง โปรดตรวจสอบแล้วกดยืนยันอีกครั้ง':' · delivery separate. Review this update, then confirm again.');
-          submitLabel.textContent=th?'ยอมรับข้อมูลใหม่และส่งคำขอ':'Accept update and send request';err.tabIndex=-1;err.focus({preventScroll:true});return;
-        }
-        booking.priceCheck=checked.signature;
-        if(booking.custom)booking.custom.estimate=checked.estimate;
-        await LHF.db.ready;
-        if (LHF.db.backend === 'artifact') {
-          /* inside the artifact its shared database is the record, and capacity is real there */
-          saved = await LHF.db.createBooking(booking, (load) => {
-            const c2 = E.ctx(settings);
-            const st2 = E.dateStatus(d.date, c2, load, { type: booking.type, leadDays: E.leadFor(d, settings) });
-            if (!st2.ok) return st2.reason;
-            const w2 = E.windowsFor(d.date, d.fulfil, c2, load).find((x) => x.id === d.windowId);
-            if (!w2 || !w2.ok) return w2 && w2.full ? 'full' : 'stale';
-            return null;
-          });
-          try { LHF.sink.send(saved); } catch (e) { console.error(e); }
-        } else {
-          /* sent first; confirmed only when the shop's script answers ok */
-          const res = await LHF.sink.deliver(booking, { hp: hp.value });
-          /* still unknown if the earlier try was unknown and this check could not reach the shop either */
-          if (!res.ok) { sending = false; setBusy(false); outcomeUnknown = !!res.unknown || (!!res.offline && outcomeUnknown); showFailure(booking, outcomeUnknown); return; }
-          outcomeUnknown = false;
-          /* the receipt copy on this phone is a convenience: the order has reached
-             the shop, so a browser that refuses storage changes nothing */
-          try { saved = await LHF.db.createBooking(booking, null); } catch (e) { saved = booking; }
-        }
-      } catch (e) {
-        sending = false; setBusy(false);
-        const code = e && e.code;
-        if (code === 'full') { err.hidden = false; err.textContent = t('book.err.slot'); }
-        else if (code === 'slot_busy') { err.hidden = false; err.textContent = t('book.err.busy'); }
-        else if (['past', 'today', 'leadtime', 'cutoff', 'horizon', 'closed', 'stale'].includes(code)) { save({ windowId: null, windowLabel: null }); flash = t('book.err.stale'); go('how'); return; }
-        else showFailure(booking);
-        if (!err.hidden) err.scrollIntoView({ block: 'center', behavior: U.reducedMotion() ? 'auto' : 'smooth' });
-        console.error(e);
-        return;
-      }
+      /* kept on this device; it reaches the shop as the LINE message on the next page */
+      try { saved = await LHF.db.createBooking(booking, null); } catch (e) { saved = booking; }
+      const id = saved.id || booking.id;
+      LHF.orders.keepMessage(id, LHF.sink.summary(booking));
       /* the confirmation renders from memory, whatever the browser let us store */
-      LHF.store.set('lastOrder', Object.assign({}, booking, { id: saved.id || booking.id }));
+      LHF.store.set('lastOrder', Object.assign({}, booking, { id }));
       LHF.store.clearDraft();
       LHF.heart.refresh();
       /* replace, not push: Back from the confirmation leaves the finished flow */
-      R.navigate('/order/done/' + (saved.id || booking.id), { ref: booking.ref }, { replace: true });
+      R.navigate('/order/done/' + id, { ref: booking.ref }, { replace: true });
     }
   }
 
@@ -474,7 +413,7 @@ LHF.pages.order = function (params, query) {
       type: brief ? 'custom' : 'product', date: d.date, windowId: d.windowId, windowLabel: d.windowLabel, fulfil: d.fulfil,
       items: sum.items.map((i) => ({ productId: i.product.id, name: pick(i.product.name), nameTh: (i.product.name && i.product.name.th) || pick(i.product.name), qty: i.qty, unit: i.unit, line: i.line, kind: i.kind })),
       /* the photo itself never leaves this phone: only the fact that there is one */
-      custom: brief ? Object.assign({}, d.custom, { reference: null, referenceName: '', hasReference: !!(d.custom.reference || d.custom.referenceAssetId) }) : null,
+      custom: brief ? Object.assign({}, d.custom, { reference: null, referenceName: '', hasReference: !!d.custom.hasReference }) : null,
       colourNote: String(d.colourNote || '').trim(),
       customer: { name: String(cust.name || '').trim(), phone: E.normPhone(cust.phone), line: String(cust.line || '').trim() },
       recipient: { name: String(rec.name || cust.name || '').trim(), phone: E.normPhone(rec.phone || cust.phone) },

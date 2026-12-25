@@ -1,118 +1,103 @@
 /* ---- components/nav.js ---- */
 /* =====================================================================
-   nav — top strip, header, mobile menu sheet, doorstep bar
+   nav — four ways in (shop, build, occasions, track), the bag, the
+   language switch; everything else sits in the menu and the footer.
    ===================================================================== */
 LHF.nav = (function () {
   const U = LHF.util, h = U.h, t = (k, p) => LHF.i18n.t(k, p), ui = LHF.ui, R = LHF.router, S = LHF.data.shop;
-
   const LINKS = [
-    { key: 'nav.flowers', path: '/flowers', en: 'Flowers' },
-    { key: 'nav.occasions', path: '/occasions', en: 'Occasions' },
-    { key: 'nav.meanings', path: '/meanings', en: 'Meanings' },
-    { key: 'nav.custom', path: '/custom', en: 'Design yours' },
-    { key: 'nav.instagram', path: '/instagram', en: 'Held' },
-    { key: 'nav.story', path: '/story', en: 'Our little house' },
-    { key: 'nav.visit', path: '/contact', en: 'Contact' },
+    { key: 'nav.flowers', path: '/flowers', icon: 'flower' },
+    { key: 'nav.custom', path: '/custom', icon: 'compose' },
+    { key: 'nav.occasions', path: '/occasions', icon: 'heart' },
+    { key: 'nav.track', path: '/track', icon: 'track' },
   ];
-
-  function topstrip() {
-    const el = h('div.wrap',
-      h('div.items', h('span', t('strip.hours')), h('span', h('i.sep'), t('strip.zone')), h('span', h('i.sep'), h('a', { href: S.lineUrl, target: '_blank', rel: 'noopener' }, t('strip.line')))),
-      ui.openBadge());
-    return el;
-  }
+  const MORE = [
+    { key: 'nav.meanings', path: '/meanings' }, { key: 'nav.instagram', path: '/instagram' }, { key: 'nav.story', path: '/story' }, { key: 'nav.visit', path: '/contact' }, { key: 'privacy.link', path: '/privacy' },
+  ];
+  const section = () => '/' + (((R.current && R.current.path) || '/').split('/')[1] || '');
+  const mark = (l) => (section() === l.path ? 'page' : null);
 
   function langSwitch() {
-    const mk = (lang) => h('button', { type: 'button', 'aria-pressed': LHF.i18n.lang === lang, lang, onClick: () => LHF.i18n.setLang(lang) }, t('lang.' + lang));
+    const mk = (lang) => h('button', { type: 'button', 'aria-pressed': LHF.i18n.lang === lang, lang, onClick: () => { if (LHF.i18n.lang !== lang) LHF.i18n.setLang(lang); } }, t('lang.' + lang));
     return h('div.lang-switch', { role: 'group', 'aria-label': t('lang.switch') }, mk('th'), mk('en'));
   }
+  const logo = (onClick) => h('a.logo', { href: R.href('/'), 'aria-label': t('nav.home'), onClick }, h('img', { src: '/Little-House-Flower/img/logo-mark-192.webp', alt: '', width: 228, height: 192, draggable: 'false' }), h('span.word', { lang: 'en' }, 'Little House Flower'));
 
   function header() {
-    const cur = (R.current && R.current.path) || '/';
-    const nav = h('nav.nav-main', { 'aria-label': t('nav.main') }, LINKS.map((l) => h('a', { href: R.href(l.path), class: cur.startsWith(l.path) ? 'is-active' : '', 'aria-current': cur.startsWith(l.path) ? 'page' : null }, t(l.key))));
-    const el = h('div.wrap', h('div.header-in',
-      h('a.logo', { href: R.href('/'), 'aria-label': t('nav.home') }, LHF.img.el('logo_sm', { alt: '', eager: true }), h('span.word', 'Little House', h('small', 'Flower', h('span.where', ' · Nonthaburi')))),
-      nav,
-      h('div.header-right',
-        h('button.icon-btn.only-desktop', { type: 'button', 'aria-label': t('nav.writeCard'), title: t('nav.writeCard'), onClick: () => LHF.heart.cardSheet() }, ui.icon('mail')),
-        langSwitch(),
-        LHF.heart.badge(),
-        ui.btn(t('nav.reserve'), { href: R.href('/order'), className: 'btn-primary header-cta' }),
-        h('button.menu-word', { type: 'button', 'aria-label': t('nav.menu'), 'aria-expanded': 'false', onClick: openMenu }, t('nav.menu')))));
-    return el;
+    return h('div.wrap', h('div.header-in', logo(),
+      h('nav.nav-main', { 'aria-label': t('nav.main') }, LINKS.map((l) => h('a', { href: R.href(l.path), 'aria-current': mark(l) }, t(l.key)))),
+      h('div.header-right', langSwitch(), LHF.bag.button(),
+        h('button.menu-btn', { type: 'button', 'aria-label': t('nav.menu'), 'aria-expanded': 'false', onClick: openMenu }, ui.icon('menu', 22)))));
   }
 
-  /* the other language's label, so the menu reads bilingually */
-  const other = (key) => { const e = LHF.data.strings[key] || {}; return LHF.i18n.lang === 'th' ? e.en : e.th; };
   let menu = null;
   function menuContent() {
+    const row = (l) => h('a', { href: R.href(l.path), 'aria-current': mark(l), onClick: () => closeMenu() }, l.icon ? ui.icon(l.icon, 24) : null, h('span', t(l.key)));
     return [
-      h('div.top', h('a.logo', { href: R.href('/'), 'aria-label': t('nav.home'), onClick: closeMenu }, LHF.img.el('logo_sm', { alt: '' }), h('span.word', 'Little House', h('small', 'Flower'))), h('div.center', langSwitch(), h('button.close-x', { type: 'button', 'aria-label': t('nav.close'), onClick: closeMenu }, ui.icon('close')))),
-      h('nav', { 'aria-label': t('nav.main') }, LINKS.map((l) => h('a', { href: R.href(l.path), 'aria-current': R.current?.path.startsWith(l.path) ? 'page' : null, onClick: closeMenu }, t(l.key), h('small', { lang: LHF.i18n.lang === 'th' ? 'en' : 'th' }, other(l.key)))), h('a', { href: R.href('/order'), onClick: closeMenu }, t('nav.reserve'), h('small', { lang: LHF.i18n.lang === 'th' ? 'en' : 'th' }, other('nav.reserve')))),
-      h('div.facts', h('div', ui.openBadge(), ' · ', t('strip.hours')), h('div', t('strip.zone')), h('div', 'LINE ', S.lineId, ' · ', S.phoneDisplay)),
-      h('div.socials', social('ig'), social('fb'), social('line'))];
+      h('div.top', logo(() => closeMenu()), h('div.center', langSwitch(), h('button.close-x', { type: 'button', 'aria-label': t('nav.close'), onClick: () => closeMenu() }, ui.icon('close')))),
+      h('nav.menu-main', { 'aria-label': t('nav.main') }, LINKS.map(row)),
+      h('nav.menu-more', { 'aria-label': t('more') }, MORE.map(row)),
+      h('div.menu-foot', h('div', ui.openBadge(), h('span.muted', ' · ' + t('strip.hours'))),
+        h('div.row-acts', ui.btn('LINE ' + S.lineId, { href: S.lineUrl, target: '_blank', icon: 'line', className: 'btn-primary' }), ui.btn(S.phoneDisplay, { href: 'tel:' + S.phoneTel, icon: 'phone' })),
+        h('div.socials', social('ig'), social('fb')))];
   }
   function openMenu(event) {
     if (menu) return closeMenu();
-    const prev = event?.currentTarget || document.activeElement;
-    const background=[...document.body.children].map(node=>[node,node.inert]);
-    const previousOverflow=document.body.style.overflow;
-    background.forEach(([node])=>node.inert=true);
+    const prev = event && event.currentTarget || document.activeElement;
+    const background = [...document.body.children].map((node) => [node, node.inert]), overflow = document.body.style.overflow;
+    background.forEach(([node]) => (node.inert = true));
     menu = h('div.menu-sheet', { role: 'dialog', 'aria-modal': 'true', 'aria-label': t('nav.menu') }, menuContent());
-    document.body.appendChild(menu);
-    document.body.style.overflow = 'hidden';
-    const mw = U.qs('.menu-word'); if (mw) mw.setAttribute('aria-expanded', 'true');
+    document.body.appendChild(menu); document.body.style.overflow = 'hidden';
+    U.qsa('.menu-btn').forEach((b) => b.setAttribute('aria-expanded', 'true'));
     const onKey = (e) => { if (e.key === 'Escape') closeMenu(); };
     document.addEventListener('keydown', onKey);
-    menu._background=background;menu._previousOverflow=previousOverflow;
-    menu._untrap = U.trapFocus(menu); menu._onKey = onKey; menu._prev = prev;
+    Object.assign(menu, { _background: background, _overflow: overflow, _untrap: U.trapFocus(menu), _onKey: onKey, _prev: prev });
     requestAnimationFrame(() => { const x = menu && menu.querySelector('.close-x'); if (x) x.focus(); });
   }
-  /* switching language inside the open menu redraws the menu in place, in the
-     new language, with focus back on the language switch */
+  /* switching language inside the open menu redraws it in place, focus back on the switch */
   LHF.i18n.onChange(() => {
     if (!menu) return;
-    U.append(U.empty(menu), menuContent());
-    menu.setAttribute('aria-label', t('nav.menu'));
+    U.append(U.empty(menu), menuContent()); menu.setAttribute('aria-label', t('nav.menu'));
     const on = menu.querySelector('.lang-switch [aria-pressed="true"]'); if (on) on.focus();
   });
   function closeMenu() {
     if (!menu) return;
-    document.removeEventListener('keydown', menu._onKey); menu._untrap(); menu.remove(); document.body.style.overflow = menu._previousOverflow;menu._background.forEach(([node,inert])=>node.inert=inert);
-    const mw = U.qs('.menu-word'); if (mw) mw.setAttribute('aria-expanded', 'false');
-    if (menu._prev && menu._prev.focus) menu._prev.focus({preventScroll:true});
-    menu = null;
+    document.removeEventListener('keydown', menu._onKey); menu._untrap(); menu.remove();
+    document.body.style.overflow = menu._overflow; menu._background.forEach(([node, inert]) => (node.inert = inert));
+    U.qsa('.menu-btn').forEach((b) => b.setAttribute('aria-expanded', 'false'));
+    const p = menu._prev; menu = null;
+    if (p && p.isConnected && p.focus) p.focus({ preventScroll: true });
   }
 
   function social(kind) {
-    const map = { ig: [S.instagram, 'Instagram', 'ig'], fb: [S.facebook, 'Facebook', 'fb'], line: [S.lineUrl, 'LINE ' + S.lineId, 'line'] };
-    const [href, label, ic] = map[kind];
+    const [href, label, ic] = { ig: [S.instagram, 'Instagram', 'ig'], fb: [S.facebook, 'Facebook', 'fb'], line: [S.lineUrl, 'LINE ' + S.lineId, 'line'] }[kind];
     return h('a', { href, target: '_blank', rel: 'noopener', 'aria-label': label, title: label }, ui.icon(ic));
   }
 
+  /* phones: the same three places plus the shop's LINE, under the thumb */
   function doorstep() {
-    return h('div.wrap-x', { style: { display: 'contents' } },
-      h('a', { href: S.lineUrl, target: '_blank', rel: 'noopener' }, ui.icon('line', 18), t('door.line')),
-      h('a', { href: 'tel:' + S.phoneTel }, ui.icon('phone', 18), h('span.num', S.phoneDisplay)),
-      h('a', { href: R.href('/order') }, ui.icon('heart', 18), t('nav.reserve')));
+    const item = (href, ic, label, cur, out) => h('a', { href, 'aria-current': cur, target: out ? '_blank' : null, rel: out ? 'noopener' : null }, ui.icon(ic, 22), h('span', label));
+    const l = (i, th, en) => item(R.href(LINKS[i].path), LINKS[i].icon, LHF.i18n.lang === 'th' ? th : en, mark(LINKS[i]));
+    return h('div.door-in', l(0, 'ดอกไม้', 'Shop'), l(1, 'ออกแบบเอง', 'Build'), l(3, 'ติดตาม', 'Track'), item(S.lineUrl, 'line', 'LINE', null, true));
   }
 
+  function current() { U.qsa('.nav-main a, .door-in a').forEach((a) => { const on = (a.getAttribute('href') || '').replace('#', '') === section() && section() !== '/'; if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); }); }
+
   function mountAll() {
-    const top = U.qs('#topstrip'), head = U.qs('#header'), door = U.qs('#doorstep');
-    /* a language switch rebuilds the header: keep focus on the switch that was used */
-    const a = document.activeElement, keepLang = a && a.closest && a.closest('#header .lang-switch') ? a.getAttribute('lang') : null;
-    U.empty(top).appendChild(topstrip());
-    U.empty(head).appendChild(header());
-    U.empty(door).appendChild(doorstep());
-    LHF.heart.refresh();
-    /* landmark names follow the language; the strip sits outside <header>, so
-       it is a landmark of its own */
-    door.setAttribute('aria-label', t('door.label'));
-    top.setAttribute('role', 'complementary'); top.setAttribute('aria-label', t('strip.label'));
-    /* the skip link points at the content, not at the home route */
+    const head = U.qs('#header'), door = U.qs('#doorstep'), a = document.activeElement;
+    const keepLang = a && a.closest && a.closest('#header .lang-switch') ? a.getAttribute('lang') : null;
+    U.empty(head).append(header(), h('div.scroll-line', { 'aria-hidden': 'true' }));
+    U.empty(door).appendChild(doorstep()); door.setAttribute('aria-label', t('door.label'));
     const skip = U.qs('#skiplink'); if (skip) skip.setAttribute('href', '#main');
-    if (menu) { const mw = U.qs('.menu-word'); if (mw) mw.setAttribute('aria-expanded', 'true'); }
+    if (menu) U.qsa('.menu-btn').forEach((b) => b.setAttribute('aria-expanded', 'true'));
     if (keepLang) { const b = U.qs('#header .lang-switch [lang="' + keepLang + '"]'); if (b) b.focus(); }
   }
-  return { mountAll, LINKS, social, closeMenu };
+  R.after(current);
+
+  /* the header is clear at the top of a page and turns to glass once the page moves under it;
+     a soft light follows the pointer across it, and nowhere else */
+  const onScroll = () => { const y = window.scrollY, max = document.documentElement.scrollHeight - innerHeight, head = U.qs('#header'); if (!head) return; head.classList.toggle('is-glass', y > 8); head.style.setProperty('--read', max > 40 ? U.clamp(y / max, 0, 1).toFixed(4) : 0); };
+  window.addEventListener('scroll', onScroll, { passive: true }); window.addEventListener('resize', onScroll, { passive: true }); R.after(() => requestAnimationFrame(onScroll));
+  document.addEventListener('pointermove', (e) => { if (e.pointerType === 'touch') return; const g = e.target.closest && e.target.closest('.glass, #header'); if (!g) return; const r = g.getBoundingClientRect(); g.style.setProperty('--mx', (e.clientX - r.left).toFixed(0) + 'px'); g.style.setProperty('--my', (e.clientY - r.top).toFixed(0) + 'px'); }, { passive: true });
+  return { mountAll, LINKS, MORE, social, closeMenu };
 })();

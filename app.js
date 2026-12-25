@@ -18,6 +18,7 @@
   R.add('/story', () => LHF.pages.story(), { name: 'story', title: () => t('seo.story') });
   R.add('/contact', () => LHF.pages.visit(), { name: 'contact', title: () => t('seo.contact') });
   R.add('/order', (p, q) => LHF.pages.order(p, q), { name: 'order', title: () => t('seo.order'), keepScroll: false });
+  R.add('/track', (p, q) => LHF.pages.track(p, q), { name: 'track', title: () => t('seo.track') });
   /* "sent" only for the booking this browser just sent; any other link gets a neutral title,
      since the page may have to say it cannot find the booking */
   R.add('/order/done/:id', (p) => LHF.pages.confirm(p), { name: 'done', title: (p) => { const b = LHF.store.get('lastOrder'); return b && b.id === p.id ? t('seo.done') : t('seo.booking'); } });
@@ -25,7 +26,7 @@
   R.add('/privacy', () => LHF.pages.privacy(), { name: 'privacy', title: () => t('seo.privacy') });
   R.add('/404', () => LHF.pages.notfound(), { name: 'notfound', title: () => t('seo.notfound') });
 
-  /* page transition: a brief opacity dip (the paper ribbon is reserved for language switches) */
+  /* page transition: a brief opacity dip between pages */
   LHF.transition = {
     async run(fn) {
       const main = U.qs('#main');
@@ -42,14 +43,12 @@
 
   R.after((cur) => {
     LHF.ui.reveal(U.qs('#main'));
-    document.body.classList.toggle('no-doorstep', /^\/order/.test(cur.path));
-    U.qsa('.nav-main a').forEach((a) => a.classList.toggle('is-active', a.getAttribute('href') !== '#/' && (a.getAttribute('href') || '').replace('#', '') === cur.path.split('/').slice(0, 2).join('/')));
+    document.body.classList.toggle('no-doorstep', /^\/(order|flowers\/.)/.test(cur.path));
   });
 
-  /* language switch: keep route + draft, re-render with a ribbon pass */
+  /* language switch: keep route + draft, re-render in place */
   LHF.i18n.onChange(() => {
-    if (!U.reducedMotion()) { const pass = U.h('div.ribbon-pass', U.h('div.band')); document.body.appendChild(pass); setTimeout(() => pass.remove(), 700); }
-    setTimeout(() => { LHF.nav.mountAll(); LHF.footer.mount(); R.render(); const m = U.qs('#main'); m.classList.remove('lang-fade'); void m.offsetWidth; m.classList.add('lang-fade'); }, U.reducedMotion() ? 0 : 260);
+    setTimeout(() => { LHF.nav.mountAll(); LHF.footer.mount(); R.render(); const m = U.qs('#main'); m.classList.remove('lang-fade'); void m.offsetWidth; m.classList.add('lang-fade'); }, 0);
   });
 
   /* the skip link must move focus, not navigate the hash router */

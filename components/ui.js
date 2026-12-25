@@ -25,6 +25,14 @@ LHF.ui = (function () {
     calendar: '<rect x="3" y="5" width="18" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M3 10h18M8 3v4M16 3v4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>',
     copy: '<rect x="8" y="8" width="12" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2" fill="none" stroke="currentColor" stroke-width="1.6"/>',
     external: '<path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>',
+    bag: '<path d="M5.5 8.5h13l1 11.2a1.2 1.2 0 0 1-1.2 1.3H5.7a1.2 1.2 0 0 1-1.2-1.3zM8.5 11V7a3.5 3.5 0 0 1 7 0v4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>',
+    flower: '<path d="M12 12.2c-2.6-1.4-3.2-4-1.8-6.2.5-.8 1.1-1.4 1.8-1.8.7.4 1.3 1 1.8 1.8 1.4 2.2.8 4.8-1.8 6.2zM12 12.2C9.200 13 6.900 11.900 6 9.500c-.3-.9-.4-1.700-.2-2.500 1.500-.2 2.900.2 3.900 1M12 12.200c2.800.8 5.100-.3 6-2.700.3-.9.4-1.700.2-2.500-1.500-.2-2.900.2-3.900 1M12 12.200V21M12 18c-1.200-1.700-2.900-2.500-5-2.400M12 16c1.200-1.500 2.700-2.100 4.600-2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>',
+    compose: '<path d="M4 20l1-4L15.500 5.500a2.100 2.100 0 0 1 3 3L8 19zM13.500 7.500l3 3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>',
+    track: '<circle cx="6" cy="18" r="2.200" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="18" cy="6" r="2.200" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M8.200 18H15a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h6.800" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>',
+    filter: '<path d="M4 7h16M7 12h10M10 17h4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>',
+    menu: '<path d="M4 8h16M4 16h16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>',
+    down: '<path d="M6 9.500l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>',
+    trash: '<path d="M5 7h14M9.500 7V4.500h5V7M7 7l.8 12.500h8.400L17 7M10.500 10.500v5.500M13.500 10.500v5.500" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>',
     pause: '<path d="M8 5h3v14H8zM13 5h3v14h-3z" fill="currentColor"/>',
   };
   function icon(name, size) {
@@ -123,11 +131,11 @@ LHF.ui = (function () {
   /* ---- toast ---- */
   function toast(msg, opts) {
     opts = opts || {};
-    const el = h('div.toast', { role: 'status' }, opts.heart ? heartTag('sm flat') : null, h('span', msg), opts.href ? h('a', { href: opts.href, onClick: () => el.remove() }, opts.label || t('more')) : null);
+    const el = h('div.toast', { role: 'status' }, opts.heart ? heartTag('sm flat') : null, h('span', msg), opts.href ? h('a', { href: opts.href, onClick: () => el.remove() }, opts.label || t('more')) : opts.onClick ? h('button', { type: 'button', onClick: () => { el.remove(); opts.onClick(); } }, opts.label || t('more')) : null);
     U.qs('#toasts').appendChild(el);
     /* a toast with a link stays long enough to reach it by keyboard, and never
        leaves while the pointer or focus is on it */
-    const life = opts.ms || (opts.href ? 8000 : 3200);
+    const life = opts.ms || (opts.href || opts.onClick ? 7000 : 3200);
     let timer;
     const arm = () => { clearTimeout(timer); timer = setTimeout(() => { el.classList.add('is-out'); setTimeout(() => el.remove(), 220); }, life); };
     const hold = () => clearTimeout(timer);

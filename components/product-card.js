@@ -1,63 +1,33 @@
 /* ---- components/product-card.js ---- */
 /* =====================================================================
-   product card + ledger row. Card aspect ratio follows the posted W×H.
+   product card — one shape for every flower, so rows line up. The price
+   line says at once whether it can be bought now or needs a quote.
    ===================================================================== */
 LHF.cards = (function () {
-  const U = LHF.util, h = U.h, t = (k, p) => LHF.i18n.t(k, p), ui = LHF.ui, R = LHF.router, pick = (o) => LHF.i18n.pick(o);
-
-  function ratioFor(p) {
-    if (p.size && p.size.w && p.size.h) { const r = p.size.w / p.size.h; return U.clamp(r, 0.68, 1.05); }
-    if (p.image) return U.clamp(LHF.img.ratio(p.image), 0.62, 1);
-    return 0.8;
+  const U = LHF.util, h = U.h, t = (k, p) => LHF.i18n.t(k, p), tr = (th, en) => (LHF.i18n.lang === 'th' ? th : en), ui = LHF.ui, R = LHF.router, pick = (o) => LHF.i18n.pick(o), E = LHF.engine;
+  const CROP = { white_rose: '58% 62%', lily_lisianthus: '42% 48%', kitty: '52% 45%', box_congrats: '58% 58%', basket_boxset: '46% 50%', wreath: '50% 42%', mothers_blue: '50% 60%', single_rose: '46% 55%' };
+  /* 'buy': a price today and it can go in the bag. 'quote': the florist prices it. 'season': shown out of season */
+  const mode = (p) => (p.availability === 'seasonal' ? 'season' : E.priceKind(p) === 'quote' || p.availability !== 'available' ? 'quote' : 'buy');
+  const pictureOf = (p) => { if (p.image) return p.image; const l = LHF.looks.forProduct(p.id); return l ? l.image : null; };
+  const isIllustration = (p) => !p.image && !!LHF.looks.forProduct(p.id);
+  const OCC = { wedding: 'look_bridal', congratulations: 'white_rose', love: 'red_crown', graduation: 'single_rose', mothers: 'look_garland', valentine: 'red_black' };
+  const occasionPic = (o) => OCC[o.id] || o.image;
+  const crop = (key) => CROP[key] || '50% 45%';
+  function flowersLine(p) { return (p.flowers || []).slice(0, 3).map((f) => pick(LHF.catalog.flower(f) || {})).filter(Boolean).join(' · '); }
+  function price(p) {
+    const m = mode(p);
+    if (m === 'buy') return h('span.fc-price', p.pricing === 'tiers' ? [LHF.i18n.fmtPrice(p.price), h('small', tr(' ต่อช่อ · ซื้อเยอะถูกลง', ' each · less for more'))] : LHF.i18n.fmtPrice(p.price));
+    return h('span.fc-price.is-quote', m === 'season' ? tr('พรีออเดอร์ตามเทศกาล', 'Seasonal pre-order') : t('price.quote'));
   }
-  function availabilityTag(p) {
-    if (p.availability === 'seasonal') return h('span.pcard-badge', t('price.seasonal'));
-    if (p.availability === 'quote') return h('span.pcard-badge', t('avail.quote'));
-    if (p.leadNote) return h('span.pcard-badge', t('lead.handmade'));
-    return null;
-  }
-  function meaningLine(p) {
-    if (p.meaning) return pick(p.meaning);
-    const fl = (p.flowers || []).map((f) => LHF.catalog.flower(f)).filter(Boolean);
-    return fl.map((f) => pick(f)).join(' · ');
-  }
-
   function card(p, opts) {
     opts = opts || {};
-    const href = R.href('/flowers/' + p.slug);
-    const media = p.image
-      ? h('div.pcard-media', { style: { '--ar': ratioFor(p), '--pos': p.portrait ? '50% 30%' : '50% 35%' } }, ui.heartTag('sm'), availabilityTag(p), ui.mediaStatus(LHF.img.pic(p.image, { eager: opts.eager }),{nestedControl:true}),
-          p.size && !opts.noRuler ? h('div.pcard-ruler', { 'aria-hidden': 'true' }, h('span', 'H' + p.size.h)) : null)
-      : h('div.pcard-media.pcard-noimg', { style: { '--ar': 0.9 } }, p.thumb ? LHF.img.el(p.thumb, { alt: '' }) : ui.heartTag('lg'), h('span.small', t('product.noPhoto')));
-    const el = h('article.pcard', { 'data-id': p.id },
-      media,
-      h('div.pcard-body',
-        h('h3.pcard-name', pick(p.name)),
-        h('p.pcard-meaning', meaningLine(p)),
-        h('div.pcard-foot', h('span.pcard-size', p.size ? ui.sizeLabel(p) : ''), h('span.pcard-price.price.price-md', ui.priceLabel(p))),
-        opts.micro !== false && LHF.catalog.customisable(p) ? h('div.pcard-micro', p.pricing === 'tiers' ? pick(p.notes) : t('product.customise')) : null),
-      h('a.cover', { href, 'aria-label': pick(p.name) }));
-    return el;
+    const key = pictureOf(p), name = pick(p.name);
+    const media = h('div.fc-media', key ? ui.mediaStatus(LHF.img.pic(key, { eager: opts.eager, pos: crop(key) }), { nestedControl: true }) : null, isIllustration(p) ? h('span.fc-note', tr('ภาพตัวอย่าง', 'Illustration')) : null);
+    return h('article.fc', { 'data-id': p.id }, media,
+      mode(p) === 'buy' ? h('button.fc-add', { type: 'button', 'aria-label': t('product.reserve') + ': ' + name, title: t('product.reserve'), onClick: () => LHF.bag.add(p.id, 1, { from: media }) }, ui.icon('plus', 20)) : null,
+      h('div.fc-body', h('h3.fc-name', name), h('p.fc-meta', [p.size ? ui.sizeLabel(p) : '', flowersLine(p)].filter(Boolean).join(' · ')), price(p)),
+      h('a.cover', { href: R.href('/flowers/' + p.slug), 'aria-label': name }));
   }
-
-  function ledgerRow(p) {
-    const href = R.href('/flowers/' + p.slug);
-    return h('a.ledger-row', { href },
-      p.image ? LHF.img.el(p.image, { alt: '' }) : h('span.thumb-empty', ui.heartTag('sm')),
-      h('div', h('div.ledger-name', pick(p.name)), h('div.ledger-meta', (p.flowers || []).slice(0, 4).map((f) => pick(LHF.catalog.flower(f) || {})).join(' · '))),
-      h('div.ledger-meta.only-desktop', p.size ? ui.sizeLabel(p) : (p.availability === 'seasonal' ? t('avail.seasonal') : ''), p.leadNote ? h('span', ' · ', t('lead.handmade')) : null),
-      h('div.ledger-price', h('span.price.price-md', ui.priceLabel(p)), p.pricing === 'tiers' && LHF.engine.priceKind(p)!=='quote' ? h('span.sub', tierLine(p)) : (p.pricing === 'range' ? h('span.sub', t('avail.seasonal')) : null)));
-  }
-  /* the quantity breaks after the first tier, read from the catalogue so the
-     price list and the product page can never disagree */
-  function tierLine(p) {
-    const tiers = p.tiers || [];
-    return tiers.slice(1).map((tr, i) => { const next = tiers[i + 2]; return (next ? tr.min + '–' + (next.min - 1) : tr.min + '+') + ': ' + LHF.i18n.fmtPrice(tr.price); }).join(' · ');
-  }
-
-  function grid(products, opts) {
-    const g = h('div.pgrid', { 'data-reveal-group': true }, products.map((p, i) => card(p, Object.assign({ eager: i < 2 }, opts))));
-    return g;
-  }
-  return { card, ledgerRow, grid, ratioFor, meaningLine };
+  const grid = (products, opts) => h('div.fc-grid', { 'data-reveal-group': true }, products.map((p, i) => card(p, Object.assign({ eager: i < 2 }, opts))));
+  return { card, grid, mode, pictureOf, isIllustration, crop, flowersLine, price, occasionPic };
 })();

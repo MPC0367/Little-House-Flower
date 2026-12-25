@@ -20,7 +20,7 @@ LHF.pages.visit = function () {
           row(t('visit.delivery'), t('visit.deliveryVal')),
           row(t('visit.social'), h('div.socials', LHF.nav.social('ig'), LHF.nav.social('fb'), LHF.nav.social('line')))),
         h('div.notice.rose', ui.icon('phone', 18), h('span', t('visit.urgent'))),
-        h('div.contact-actions', ui.btn('LINE ' + S.lineId, { className: 'btn-primary', href: S.lineUrl, target: '_blank', icon: 'line' }), ui.btn(phone, { href: 'tel:' + S.phoneTel, icon: 'phone' }), ui.btn(t('nav.reserve'), { href: R.href('/order'), icon: 'heart' }), ui.btn(t('visit.map'), { href: S.mapsUrl, target: '_blank', icon: 'map' })),
+        h('div.contact-actions', ui.btn('LINE ' + S.lineId, { className: 'btn-primary', href: S.lineUrl, target: '_blank', icon: 'line' }), ui.btn(phone, { href: 'tel:' + S.phoneTel, icon: 'phone' }), ui.btn(t('nav.reserve'), { href: R.href('/order'), icon: 'flower' }), ui.btn(t('visit.map'), { href: S.mapsUrl, target: '_blank', icon: 'map' })),
         h('section', ui.head({ title: t('terms.title'), sub: t('terms.sub'), titleClass: 'h3' }),
           h('dl.contact-list', row(t('terms.pay'), t('terms.payVal')), row(t('terms.fee'), t('terms.feeVal')), row(t('terms.change'), t('terms.changeVal')), row(t('terms.season'), t('terms.seasonVal'))))),
       mapFigure())));

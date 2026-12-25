@@ -1,71 +1,58 @@
 /* ---- pages/flowers.js ---- */
 /* =====================================================================
-   FLOWERS — photos or ledger, filters by type / occasion / colour
+   SHOP — every design, narrowed by the same questions as the home page.
+   The address keeps the choices, so Back and a shared link both work.
    ===================================================================== */
 LHF.pages.flowers = function (params, query) {
-  const U = LHF.util, h = U.h, t = (k, p) => LHF.i18n.t(k, p), ui = LHF.ui, R = LHF.router, pick = (o) => LHF.i18n.pick(o), C = LHF.catalog;
-  /* the URL is the filter state; a value that is not in the catalogue falls
-     back to "all", never to an empty grid */
-  const known = (list, v) => (v && list.some((o) => o.id === v) ? v : '');
-  const VIEWS = ['cards', 'ledger'];
-  const state = { search: query.search || '', sort: ['featured','price-asc','price-desc'].includes(query.sort) ? query.sort : 'featured', view: VIEWS.includes(query.view) ? query.view : (VIEWS.includes(LHF.store.get('ui').flowersView) ? LHF.store.get('ui').flowersView : 'cards'), category: known(C.categories, query.category), occasion: known(C.occasions, query.occasion), color: known(C.colors, query.color) };
-  const page = h('div.page.page-enter', h('div.wrap'));
-  const wrap = page.firstChild;
-  wrap.appendChild(h('div.section-tight', ui.head({ eyebrow: t('home.today.eyebrow'), title: t('flowers.title'), sub: t('flowers.sub'), level: 'h1', titleClass: 'h1' })));
+  const U = LHF.util, h = U.h, t = (k, p) => LHF.i18n.t(k, p), tr = (th, en) => (LHF.i18n.lang === 'th' ? th : en), ui = LHF.ui, R = LHF.router, C = LHF.catalog, F = LHF.finder, pick = (o) => LHF.i18n.pick(o);
+  const KEYS = ['type', 'occasion', 'budget', 'colour', 'date', 'q', 'sort'];
+  const s = {}; KEYS.forEach((k) => { s[k] = query[k] || ''; });
+  /* links from before the redesign */
+  s.type = s.type || query.category || ''; s.colour = s.colour || query.color || '';
+  if (!C.category(s.type)) s.type = ''; if (!C.occasion(s.occasion)) s.occasion = ''; if (!C.color(s.colour)) s.colour = ''; if (!F.BUDGETS.some((b) => b.id === s.budget)) s.budget = ''; if (!/^\d{4}-\d{2}-\d{2}$/.test(s.date) || s.date < LHF.time.today()) s.date = '';
 
-  const sel = (name, list, label) => {
-    const s = h('select.select', { 'aria-label': label, onChange: (e) => { state[name] = e.target.value; sync(); } }, h('option', { value: '' }, label + ': ' + t('filter.all')), list.map((o) => h('option', { value: o.id, selected: state[name] === o.id }, pick(o))));
-    return s;
-  };
-  const seg = h('div.seg', { role: 'group', 'aria-label': t('flowers.viewLabel') },
-    h('button', { type: 'button', 'aria-pressed': state.view === 'cards', onClick: () => { state.view = 'cards'; sync(); } }, t('flowers.view.cards')),
-    h('button', { type: 'button', 'aria-pressed': state.view === 'ledger', onClick: () => { state.view = 'ledger'; sync(); } }, t('flowers.view.ledger')));
-  const resetFilters = () => { state.category = state.occasion = state.color = state.search = ''; state.sort = 'featured'; searchInput.value = ''; sortInput.value = 'featured'; sync(); };
-  const toolbar = h('div.toolbar', h('div.filters', sel('category', C.categories, t('filter.category')), sel('occasion', C.occasions, t('filter.occasion')), sel('color', C.colors, t('filter.color')), h('button.btn.btn-ghost.btn-sm', { type: 'button', onClick: resetFilters }, t('filter.clear'))), seg);
-  const searchInput=h('input.input',{type:'search',value:state.search,placeholder:LHF.i18n.lang==='th'?'ชื่อช่อหรือดอกไม้':'Name or flower',onInput:e=>{state.search=e.target.value;sync();}});
-  const sortInput=h('select.select',{onChange:e=>{state.sort=e.target.value;sync();}},[['featured','แนะนำ','Featured'],['price-asc','ราคาน้อยไปมาก','Price: low to high'],['price-desc','ราคามากไปน้อย','Price: high to low']].map(([id,th,en])=>h('option',{value:id,selected:state.sort===id},LHF.i18n.lang==='th'?th:en)));
-  wrap.appendChild(h('div.filter-search',h('label',LHF.i18n.lang==='th'?'ค้นหาดอกไม้':'Search flowers',searchInput),h('label',LHF.i18n.lang==='th'?'เรียงตาม':'Sort by',sortInput)));
-  wrap.appendChild(toolbar);
-  const activeFilters = h('div.active-filters', { 'aria-label': LHF.i18n.lang === 'th' ? 'ตัวกรองที่เลือก' : 'Selected filters' });
-  wrap.appendChild(activeFilters);
-  const countLine = h('div.count-line', { 'aria-live': 'polite' });
-  const body = h('div');
-  /* the card names are h3: give them the h2 the outline expects */
-  wrap.appendChild(h('h2.sr-only', t('flowers.listTitle')));
-  wrap.appendChild(countLine); wrap.appendChild(body);
+  const types = h('div.types', { role: 'group', 'aria-label': tr('ประเภท', 'Type') }), bar = h('div.filters'), results = h('div'), count = h('p.count', { role: 'status' });
+  /* one button for the life of the page, so focus has somewhere to come back to when the sheet closes */
+  const more = h('b.num'), filterBtn = h('button.btn.filter-btn', { type: 'button', onClick: () => openSheet(filterBtn) }, ui.icon('filter', 18), tr('ตัวกรอง', 'Filters'), more);
+  const page = h('div.page.page-enter', h('div.wrap.shop', h('div.shop-head', h('h1.sh-t', tr('เลือกดอกไม้', 'Shop flowers'))), types, bar, results));
+  const set = (patch) => { Object.assign(s, patch); try { history.replaceState(history.state, '', R.href('/flowers', s)); } catch (e) { /* the page still filters */ } draw(); };
+  const chosen = () => ['occasion', 'budget', 'colour', 'date', 'q'].filter((k) => s[k]).length;
+  const reset = () => set({ type: '', occasion: '', budget: '', colour: '', date: '', q: '' });
+  const asks = (fn) => [F.askOccasion(s.occasion, (v) => fn({ occasion: v })), F.askDate(s.date, (v) => fn({ date: v })), F.askBudget(s.budget, (v) => fn({ budget: v })), F.askColour(s.colour, (v) => fn({ colour: v }))];
+  const nOf = (n) => tr(n + ' แบบ', n + (n === 1 ? ' design' : ' designs'));
 
-  function list() {
-    const list=C.filter({ category: state.category, occasion: state.occasion, color: state.color, includeSeasonal: true }).filter(p=>!state.search||[p.name.th,p.name.en,...(p.flowers||[]).map(f=>[C.flowers[f]?.th || '', C.flowers[f]?.en || ''].join(' '))].join(' ').toLowerCase().includes(state.search.trim().toLocaleLowerCase()));
-    if(state.sort!=='featured')list.sort((a,b)=>{const aq=LHF.engine.priceKind(a)==='quote',bq=LHF.engine.priceKind(b)==='quote';if(aq!==bq)return aq?1:-1;return aq?0:(state.sort==='price-desc'?-1:1)*(a.price-b.price);});return list;
+  function openSheet(trigger) {
+    const box = h('div.asks.is-stacked'), done = h('button.btn.btn-primary.btn-lg.btn-block', { type: 'button', onClick: () => ui.closeSheet() });
+    const redraw = (focusAt) => { U.empty(box).append(...asks((p) => { const i = Array.from(box.children).findIndex((x) => x.contains(document.activeElement)); set(p); if ('date' in p) { openSheet(trigger); return; } redraw(i); })); done.textContent = tr('ดู ', 'Show ') + nOf(F.search(s).length); if (focusAt > -1 && box.children[focusAt]) (box.children[focusAt].querySelector('select') || box.children[focusAt]).focus(); };
+    redraw(-1);
+    ui.sheet({ title: tr('ตัวกรอง', 'Filters'), trigger, content: h('div.stack', box, h('div.sheet-acts', ui.btn(tr('ล้างทั้งหมด', 'Clear all'), { onClick: () => { reset(); redraw(0); } }), done)) });
   }
-  function sync() {
-    LHF.store.update('ui', { flowersView: state.view });
-    seg.querySelectorAll('button').forEach((b, i) => b.setAttribute('aria-pressed', (i === 0) === (state.view === 'cards')));
-    toolbar.querySelectorAll('select').forEach((s) => { const n = ['category', 'occasion', 'color'][Array.from(toolbar.querySelectorAll('select')).indexOf(s)]; s.value = state[n]; });
-    U.empty(activeFilters);
-    const labels = {category:t('filter.category'),occasion:t('filter.occasion'),color:t('filter.color'),search:LHF.i18n.lang==='th'?'ค้นหา':'Search'};
-    const optionLists = {category:C.categories,occasion:C.occasions,color:C.colors};
-    ['category','occasion','color','search'].forEach(key => {
-      if (!state[key]) return;
-      const label = labels[key]+': '+(key==='search' ? state[key] : pick(optionLists[key].find(o=>o.id===state[key])));
-      activeFilters.appendChild(h('button.chip.filter-chip', {type:'button', 'aria-label':(LHF.i18n.lang==='th'?'ลบ ':'Remove ')+label, onClick:()=>{state[key]='';if(key==='search')searchInput.value='';sync();searchInput.focus({preventScroll:true});}},label,h('span',{'aria-hidden':'true'},' ×')));
-    });
-    activeFilters.hidden = !activeFilters.childElementCount;
-    const items = list();
-    countLine.textContent = items.length + ' · ' + (state.view === 'cards' ? t('flowers.view.cards') : t('flowers.view.ledger'));
-    /* every filter change reaches the URL, an empty result included; the
-       router's entry id in history.state is kept so Back restores the scroll */
-    try { history.replaceState(history.state, '', R.href('/flowers', { view: state.view, category: state.category, occasion: state.occasion, color: state.color, search:state.search, sort:state.sort })); } catch (e) {}
-    U.empty(body);
-    if (!items.length) { body.appendChild(h('div.empty', t('flowers.empty'), h('div.empty-actions', ui.btn(LHF.i18n.lang==='th'?'ล้างทั้งหมด':'Clear all filters', { onClick:()=>{resetFilters();searchInput.focus({preventScroll:true});} })), h('div', { style: { marginTop: '12px' } }, ui.btn(t('nav.custom'), { className: 'btn-primary', href: R.href('/custom') })))); return; }
-    const draw = (some) => state.view === 'cards' ? LHF.cards.grid(some) : h('div.ledger', some.map(LHF.cards.ledgerRow));
-    /* sorted by price: the flowers without a published price are their own group, never ranked as if they had one */
-    const quoted = items.filter((p) => LHF.engine.priceKind(p) === 'quote'), priced = items.filter((p) => LHF.engine.priceKind(p) !== 'quote');
-    if (state.sort !== 'featured' && quoted.length && priced.length) body.append(draw(priced), h('h2.h4.sort-group', t('price.quote') + ' · ' + quoted.length), draw(quoted));
-    else body.appendChild(draw(items));
-    ui.reveal(body);
+
+  function draw() {
+    const items = F.search(s), had = document.activeElement && bar.contains(document.activeElement) ? Array.from(bar.querySelectorAll('select,button,input')).indexOf(document.activeElement) : -1;
+    U.empty(types).append(...[{ id: '', th: 'ทั้งหมด', en: 'All' }].concat(C.categories.filter((c) => c.id !== 'garland' || s.occasion === 'mothers' || s.type === 'garland')).map((c) => h('button.type', { type: 'button', 'aria-pressed': s.type === c.id, onClick: () => set({ type: c.id }) }, pick(c))));
+    const n = chosen();
+    U.empty(bar).append(h('div.asks.only-wide', asks(set)), filterBtn, count, n || s.type ? h('button.tlink.clear', { type: 'button', onClick: reset }, tr('ล้างตัวกรอง', 'Clear')) : '');
+    more.textContent = n || ''; more.hidden = !n;
+    if (had > -1) { const f = bar.querySelectorAll('select,button,input')[had]; if (f) f.focus({ preventScroll: true }); }
+    count.textContent = nOf(items.length);
+    U.empty(results);
+    const buy = items.filter((p) => LHF.cards.mode(p) === 'buy').sort((a, b) => a.order - b.order), ask = items.filter((p) => LHF.cards.mode(p) !== 'buy').sort((a, b) => a.order - b.order);
+    if (buy.length) results.appendChild(group('buy', tr('พร้อมสั่ง', 'Ready to order'), tr('มีราคาแล้ว ใส่ตะกร้าได้เลย', 'Priced. Add straight to your bag.'), buy, true));
+    if (ask.length) results.appendChild(group('ask', tr('ขอราคา', 'Request a quote'), s.budget ? tr('บอกงบที่เลือกไว้ แล้วร้านจัดและคิดราคาให้', 'Tell us the budget you chose and we will design to it.') : tr('ราคาขึ้นกับแบบและดอกไม้ ร้านแจ้งให้ทาง LINE', 'The price depends on the design. We reply on LINE.'), ask, !buy.length));
+    if (!items.length) results.appendChild(none());
+    ui.reveal(results);
   }
-  sync();
-  wrap.appendChild(h('div.section-tight', h('div.notice', ui.heartTag('sm flat'), h('span', t('queue.3'), ' ', h('a.tlink', { href: R.href('/custom') }, t('nav.custom'), ui.icon('arrow', 14))))));
+  function group(id, title, sub, items, eager) {
+    const g = LHF.cards.grid(items, eager ? {} : { eager: false });
+    return h('section.shop-group', { 'aria-labelledby': 'g-' + id }, h('div.shop-group-h', h('h2', { id: 'g-' + id }, title), h('p', sub)), g);
+  }
+  /* nothing matches: say which choice to loosen, and offer to make it */
+  function none() {
+    const tries = ['date', 'budget', 'colour', 'occasion'].filter((k) => s[k]).map((k) => ({ k, n: F.search(Object.assign({}, s, { [k]: '' })).length })).filter((x) => x.n).slice(0, 2);
+    const NAME = { date: tr('ไม่ระบุวัน', 'any day'), budget: tr('ทุกราคา', 'any price'), colour: tr('ทุกสี', 'any colour'), occasion: tr('ทุกโอกาส', 'any occasion') };
+    return h('div.none', h('h2.sh-t', tr('ยังไม่มีแบบที่ตรงทุกข้อ', 'Nothing matches all of that')), h('p.sh-s', tr('ลองผ่อนสักข้อ หรือให้ร้านจัดให้ตามงบ', 'Loosen one choice, or let us make it to your budget.')), h('div.row-acts', tries.map((x) => ui.btn(NAME[x.k] + ' · ' + nOf(x.n), { onClick: () => set({ [x.k]: '' }) })), ui.btn(t('nav.custom'), { href: R.href('/custom', { occasion: s.occasion }), className: 'btn-primary' })));
+  }
+  draw();
   return page;
 };

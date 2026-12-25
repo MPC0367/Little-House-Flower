@@ -13,7 +13,7 @@ LHF.pages.instagram = function (params, query) {
   const wrap = page.firstChild;
   wrap.appendChild(h('div.ig-head', ui.head({ eyebrow: t('home.held.eyebrow'), title: t('ig.title'), sub: t('ig.sub'), level: 'h1', titleClass: 'h1' }),
     h('div.ig-profile', LHF.img.el('logo_sm', { alt: '' }), h('div.meta', h('b', S.name), ' · @littlehouseflower', h('br'), h('a.link', { href: S.instagram, target: '_blank', rel: 'noopener' }, 'Instagram'), ' · ', h('a.link', { href: S.facebook, target: '_blank', rel: 'noopener' }, 'Facebook')), ui.btn('@littlehouseflower', { href: S.instagram, target: '_blank', icon: 'ig', className: 'btn-sm' })),
-    h('div', h('div.tiny', { style: { marginBottom: '8px' } }, t('ig.highlights')), h('div.avatar-row', P.highlights.map((hl) => h('a', { href: hl.url, target: '_blank', rel: 'noopener' }, LHF.img.el(hl.image, { alt: hl.label }), h('span', hl.label)))))));
+    h('div', h('div.tiny', { style: { marginBottom: '8px' } }, t('ig.highlights')), h('div.avatar-row', P.highlights.map((hl) => h('a', { href: hl.url, target: '_blank', rel: 'noopener' }, LHF.img.el(hl.image, { alt: '' }), h('span', hl.label)))))));
 
   const status = h('p.sr-only', { role: 'status' });
   const chips = h('div.chips', P.filters.map((f) => h('button.chip', { type: 'button', 'aria-pressed': filter === f.id, 'data-filter':f.id, onClick: () => {

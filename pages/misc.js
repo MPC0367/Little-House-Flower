@@ -51,7 +51,7 @@ LHF.pages.privacy = function () {
       sec('who', para('privacy.who.p')),
       sec('what', h('ol.dotlist', [1, 2, 3, 4].map((n) => h('li', h('span.n', '0' + n), h('span', t('privacy.what.' + n))))), para('privacy.what.photo')),
       sec('why', para('privacy.why.p')),
-      sec('where', para('privacy.where.p'), para('privacy.where.fonts'), para('privacy.where.map')),
+      sec('where', para('privacy.where.p'), para('privacy.where.map')),
       sec('device', para('privacy.device.p')),
       sec('keep', para('privacy.keep.p')),
       sec('rights', para('privacy.rights.p'), h('div.hero-ctas', ui.btn('LINE ' + S.lineId, { className: 'btn-primary', href: S.lineUrl, target: '_blank', icon: 'line' }), ui.btn(fill.phone, { href: 'tel:' + S.phoneTel, icon: 'phone' }))))));

@@ -13,19 +13,15 @@ LHF.footer = (function () {
      and none repeats the first link under it. The street address is the one the shop
      publishes on its Google Business Profile. */
   function render() {
-    const phone = LHF.i18n.lang === 'en' ? S.phoneIntl : S.phoneDisplay;
+    const phone = LHF.i18n.lang === 'en' ? S.phoneIntl : S.phoneDisplay, pick = LHF.i18n.pick;
+    const li = (href, label, out) => h('li', h('a', { href, target: out ? '_blank' : null, rel: out ? 'noopener' : null }, label));
     return h('div.wrap',
       h('div.footer-in',
-        h('div.footer-brand', LHF.img.el('logo_sm', { alt: S.name }), h('div.tag-line', t('footer.tag')), h('p.small.muted', t('footer.hours'), h('br'), t('footer.area')), h('div.socials', LHF.nav.social('ig'), LHF.nav.social('fb'), LHF.nav.social('line'))),
-        h('div', h('h2.footer-h', t('visit.title')), h('ul',
-          h('li', h('a', { href: S.lineUrl, target: '_blank', rel: 'noopener' }, 'LINE ', S.lineId)),
-          h('li', h('a', { href: 'tel:' + S.phoneTel }, t('visit.phone'), ' ', h('span.num', phone))),
-          h('li', h('a', { href: 'mailto:' + S.email }, S.email)),
-          h('li.small.muted', LHF.i18n.pick(S.address)),
-          h('li', h('a', { href: S.mapsUrl, target: '_blank', rel: 'noopener' }, t('home.dist.map'))))),
-        h('div', h('h2.footer-h', t('footer.shop')), h('ul', LHF.catalog.categories.slice(0, 6).map((c) => h('li', h('a', { href: R.href('/flowers', { category: c.id }) }, LHF.i18n.pick(c)))))),
-        h('div', h('h2.footer-h', t('nav.occasions')), h('ul', LHF.catalog.occasions.slice(0, 7).map((o) => h('li', h('a', { href: R.href('/occasions/' + o.id) }, LHF.i18n.pick(o))))), h('h2.footer-h', { style: { marginTop: '18px' } }, t('nav.story')), h('ul', h('li', h('a', { href: R.href('/story') }, t('footer.story'))), h('li', h('a', { href: R.href('/instagram') }, t('nav.instagram'))), h('li', h('a', { href: R.href('/privacy') }, t('privacy.link')))))),
-      h('div.footer-bottom', h('span', '© ' + LHF.i18n.shopNow().iso.slice(0, 4) + ' ' + S.name + ' · ' + t('footer.place')), credit()));
+        h('div.footer-brand', h('img', { src: '/Little-House-Flower/img/logo-560.webp', alt: S.name, width: 784, height: 560, loading: 'lazy' }), h('div.socials', LHF.nav.social('line'), LHF.nav.social('ig'), LHF.nav.social('fb'))),
+        h('div', h('h2.footer-h', t('nav.flowers')), h('ul', LHF.catalog.categories.map((c) => li(R.href('/flowers', { type: c.id }), pick(c))), li(R.href('/custom'), t('nav.custom')))),
+        h('div', h('h2.footer-h', LHF.i18n.lang === 'th' ? 'ช่วยเหลือ' : 'Help'), h('ul', li(R.href('/track'), t('nav.track')), li(R.href('/occasions'), t('nav.occasions')), li(R.href('/meanings'), t('nav.meanings')), li(R.href('/instagram'), t('nav.instagram')), li(R.href('/story'), t('nav.story')), li(R.href('/privacy'), t('privacy.link')))),
+        h('div', h('h2.footer-h', t('nav.visit')), h('ul', li(S.lineUrl, 'LINE ' + S.lineId, true), li('tel:' + S.phoneTel, phone), li('mailto:' + S.email, S.email), li(S.mapsUrl, pick(S.address), true), h('li.muted', t('strip.hours'))))),
+      h('div.footer-bottom', h('span', '© ' + LHF.i18n.shopNow().iso.slice(0, 4) + ' ' + S.name), credit()));
   }
   function mount() { const f = U.qs('#footer'); U.empty(f).appendChild(render()); }
   return { mount, render };

@@ -11,30 +11,26 @@ The **Studio** (the staff app) and the **back-end source** live in their own rep
 
 The old Studio address, `/Little-House-Flower/studio/`, forwards to the new one (`studio/index.html`).
 
-This is a client demonstration. Orders, payments and customer details are synthetic. No real order, notification, payment or Google Sheet update is sent. The website opens without a password, and its `/api/` requests go through `pages-sw.js` to the hosted demo back end. Do not use it for real customer data.
+This is a client demonstration and is kept out of search engines. Since the December 2026 redesign the website talks to no back end: see "Where an order goes".
 
 ## What is here
 
 - The deployable website files at the root: `index.html`, `storefront.js`, the stylesheets, `img/`, `media/` and `shared/`.
-- `pages-access.js` and `pages-sw.js`: the hand-kept loader and the API bridge. They are not generated.
-- `tests/homepage-intro-reload.mjs`: checks that the opening film plays on every homepage load.
+- `pages-access.js`: the hand-kept loader. It also removes the old service worker from returning visitors' browsers. `pages-sw.js` is that old worker; the website no longer uses it. Neither is generated.
 
 The website files are **generated** from the back-end repo (`hosted-backend/public/`) by its `scripts/build-github-pages.mjs`, which writes into this folder when the two repos sit side by side. Do not edit generated files here by hand. Change them in the back-end repo and rebuild.
 
-## The opening film
+## The opening
 
-The opening is the supplied film, `media/little-house-flower-loading-v5-1080p.mp4` (4.4 s, the same file as `little-house-flower-loading-v5-1080p.mp4` in the owner's handover folder). It plays on every homepage load and on the first page of a browser session, and the Studio opens with it too. The rules are in `shared/opening-film.js` (built from the back-end repo):
+A butterfly flies in and brings the shop's own logo to life (`opening.js`, with its pictures in `media/opening/`). It plays in full on the first visit to the home page and in short on later ones, never on other pages, and never with "reduce motion" set. Skip, any key, a tap or a scroll leaves it at once. If its pictures are late, or the device cannot keep up, the page simply opens. The earlier film is kept in `media/` for the Studio.
 
-- It plays once, from its first frame, at its own speed. It is never held, slowed, sped up or looped, and it is never on screen longer than the film: the cover fades over the film's last, still 100% frame and is gone when the film ends.
-- It is never replaced by a still picture. The page starts downloading the film before anything else loads, so it normally starts the moment the cover appears. Until it moves, the cover is plain paper in the film's own colour.
-- If the film cannot start within 2 s (a slow network, a missing file) or stops moving, the cover closes and the page shows without an opening. A device that refuses to play video by itself (for example an iPhone in Low Power Mode) gets the page at once.
-- With "reduce motion" set on the device, there is no opening and the film is not downloaded.
+## Where an order goes
 
-`npm run test:intro` holds these rules here; the back-end repo's `tests/opening-film.mjs` checks them in four browsers, for the Studio too.
+Nowhere by itself. The bag and the order stay on the customer's device, and the last step opens LINE with the whole order already typed in. The website sends nothing to a server. When SPINE has a place for orders, the contract for it is `O2/_share/lhf-spine/CONTRACT.md`.
 
 ## Checks
 
-`npm run preview` serves this folder at `http://127.0.0.1:5590/Little-House-Flower/`. Its service worker expects a local back end on port 5580; without one the pages still draw, but their data does not load. `npm run test:intro` needs `LHF_PLAYWRIGHT_MODULE` pointing to an installed Playwright.
+`npm run preview` serves this folder at `http://127.0.0.1:5590/Little-House-Flower/`. It needs no back end. The checks live in the back-end repo: `tests/shop.mjs`, `tests/order.mjs`, `tests/pages.mjs` and `tests/opening.mjs`.
 
 ## Publishing
 

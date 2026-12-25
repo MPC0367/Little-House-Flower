@@ -1,118 +1,77 @@
 /* ---- pages/home.js ---- */
 /* =====================================================================
-   HOME — hero · ribbon · today's bouquets · meanings · occasions ·
-   queue receipt · brief · held · distance · final CTA
+   HOME — one photograph, three questions, then flowers.
    ===================================================================== */
 LHF.pages = LHF.pages || {};
 LHF.pages.home = function () {
-  const U = LHF.util, h = U.h, t = (k, p) => LHF.i18n.t(k, p), ui = LHF.ui, R = LHF.router, pick = (o) => LHF.i18n.pick(o), S = LHF.data.shop;
-  const page = h('div.page.page-enter');
+  const U = LHF.util, h = U.h, t = (k, p) => LHF.i18n.t(k, p), tr = (th, en) => (LHF.i18n.lang === 'th' ? th : en), ui = LHF.ui, R = LHF.router, C = LHF.catalog, F = LHF.finder, S = LHF.data.shop, pick = (o) => LHF.i18n.pick(o);
+  const head = (title, sub, link) => h('div.sh', { 'data-reveal': true }, h('div', h('h2.sh-t', ui.phrases ? ui.phrases(title) : title), sub ? h('p.sh-s', sub) : null), link || null);
 
-  /* ---- hero ---- */
-  const hero = h('section.hero', { 'aria-labelledby': 'hero-title' },
-    h('div.hero-in',
-      h('div.hero-copy',
-        h('div.eyebrow', { 'data-reveal': true }, t('hero.eyebrow')),
-        h('h1.display#hero-title', { 'data-reveal': true }, ui.phrases(t('hero.title'))),
-        h('p.lede', { 'data-reveal': true }, t('hero.sub')),
-        h('div.hero-ctas', { 'data-reveal': true },
-          ui.btn(t('hero.cta'), { className: 'btn-primary btn-lg', href: R.href('/order') }),
-          ui.btn(t('hero.cta2'), { href: S.lineUrl, target: '_blank', icon: 'line' })),
-        h('a.tlink.hero-skip', { href: R.href('/flowers'), 'data-reveal': true }, t('hero.skip'), ui.icon('arrow', 16))),
-      h('div.hero-media',
-        h('div.hero-scale', { style: { position: 'absolute', inset: 0 } }, LHF.img.pic('box_congrats', { eager: true })),
-        h('div.hero-tag', ui.heartTag('lg')),
-        h('div.hero-caption', t('hero.caption', { price: ui.priceLabel(LHF.catalog.byId('box-congratulations')) })))));
-  page.appendChild(hero);
+  /* ---- the first screen ---- */
+  const lead = C.byId('red-black'), q = { occasion: '', date: '', budget: '' };
+  const go = h('a.btn.btn-primary.btn-lg', { href: '#/flowers' });
+  const asks = h('div.asks');
+  function drawFinder() {
+    const n = F.search(q).length;
+    U.empty(asks).append(F.askOccasion(q.occasion, (v) => { q.occasion = v; drawFinder(); }), F.askDate(q.date, (v) => { q.date = v; drawFinder(); }), F.askBudget(q.budget, (v) => { q.budget = v; drawFinder(); }));
+    go.href = R.href('/flowers', { occasion: q.occasion, date: q.date, budget: q.budget });
+    U.empty(go).append(n ? tr('ดูดอกไม้ ' + n + ' แบบ', 'See ' + n + (n === 1 ? ' design' : ' designs')) : tr('ดูตัวเลือกอื่น', 'See other options'), ui.icon('arrow', 18));
+  }
+  drawFinder();
+  const heroPic = LHF.img.pic('red_black', { eager: true, pos: '50% 42%' });
+  const hero = h('section.hero2',
+    h('div.hero2-text',
+      h('h1.hero2-t', { 'data-autofocus': null }, tr([h('span.phrase', 'ดอกไม้สดจัดมือ'), ' ', h('span.phrase', 'ส่งถึงคนที่คุณนึกถึง')], ['Fresh flowers, made by hand', ' ', h('em', 'for someone you’re thinking of')])),
+      h('p.hero2-s', tr('ร้านดอกไม้ย่านรัตนาธิเบศร์ นนทบุรี ส่งในนนทบุรีและกรุงเทพฯ หรือแวะมารับที่ร้าน เขียนการ์ดให้ฟรี', 'A florist in Rattanathibet, Nonthaburi. We deliver in Nonthaburi and Bangkok, or you can collect. The message card is free.')),
+      h('div.row-acts', ui.btn(t('nav.flowers'), { href: R.href('/flowers'), className: 'btn-primary btn-lg' }), ui.btn(t('nav.custom'), { href: R.href('/custom'), className: 'btn-lg' }))),
+    h('div.hero2-pic', heroPic, h('a.hero2-tag.glass', { href: R.href('/flowers/' + lead.slug) }, h('span', pick(lead.name)), LHF.cards.price(lead), ui.icon('arrow', 18))),
+    h('div.finder', { role: 'group', 'aria-label': tr('หาดอกไม้', 'Find flowers') }, asks, go));
+  const soonest = h('p.hero2-soon', ui.icon('calendar', 18), h('span', tr('สั่งตอนนี้ รับได้เร็วสุด ', 'Order now for '), h('b', LHF.i18n.fmtDate(F.earliest(), 'weekday')), tr(' ร้านยืนยันคิวอีกครั้งทาง LINE', ' at the earliest. We confirm the day on LINE.')));
 
-  /* ---- ribbon with the order facts ---- */
-  page.appendChild(ribbon());
+  /* ---- flowers that can be ordered now ---- */
+  const ready = C.products.filter((p) => LHF.cards.mode(p) === 'buy').sort((a, b) => a.order - b.order);
+  const shown = ready.length ? ready : C.featured();
+  const rest = C.filter({}).length - ready.length;
+  const products = LHF.cards.grid(shown);
+  if (ready.length && rest > 0) products.appendChild(h('a.fc-more', { href: R.href('/flowers') }, h('b', '+' + rest), h('span', tr('แบบที่ร้านคิดราคาให้ เช่น กระเช้า พวงหรีด ช่อเจ้าสาว', 'more designs priced for you: baskets, wreaths, bridal bouquets')), h('span.tlink', tr('ดูทั้งหมด', 'See them all'), ui.icon('arrow', 16))));
 
-  /* ---- today's bouquets ---- */
-  const featured = LHF.catalog.featured().filter((p) => p.image);
-  page.appendChild(h('section.section', { 'aria-labelledby': 'today-title' }, h('div.wrap',
-    h('div.sec-head-row', ui.head({ eyebrow: t('home.today.eyebrow'), title: t('home.today.title'), sub: t('home.today.note'), id: 'today-title' }), h('div.only-desktop', ui.link(R.href('/flowers'), t('home.today.all')))),
-    h('div.rail.rail-bleed', { 'data-reveal-group': true }, featured.map((p, i) => LHF.cards.card(p, { eager: i < 2 }))),
-    h('div.only-mobile', { style: { marginTop: '12px' } }, ui.link(R.href('/flowers'), t('home.today.all'))))));
+  /* ---- occasions: the name you point at brings its photograph ---- */
+  const occ = F.search ? C.occasions.filter((o) => !['valentine', 'mothers'].includes(o.id)) : [];
+  const stage = h('div.occ-stage', { 'aria-hidden': 'true' }, occ.map((o, i) => { const key = LHF.cards.occasionPic(o); const p = LHF.img.pic(key, { decorative: true, pos: LHF.cards.crop(key) }); p.classList.toggle('is-on', i === 0); return p; }));
+  const list = h('ul.occ-names', occ.map((o, i) => { const key = LHF.cards.occasionPic(o); const show = () => { Array.from(stage.children).forEach((x, k) => x.classList.toggle('is-on', k === i)); Array.from(list.children).forEach((x, k) => x.classList.toggle('is-on', k === i)); }; return h('li', { class: i === 0 ? 'is-on' : '' }, h('a', { href: R.href('/occasions/' + o.id), onPointerenter: show, onFocus: show }, h('span.occ-thumb', LHF.img.pic(key, { decorative: true, pos: LHF.cards.crop(key) })), h('span.occ-n', pick(o)), ui.icon('arrow', 22))); }));
 
-  /* ---- meanings ---- */
-  const entries = LHF.heart.allEntries().slice(0, 4);
-  page.appendChild(h('section.section.meaning-band', { 'aria-labelledby': 'mean-title' }, h('div.wrap',
-    ui.head({ eyebrow: t('home.meaning.eyebrow'), title: t('home.meaning.title'), sub: t('home.meaning.sub'), id: 'mean-title' }),
-    h('div.entries', { 'data-reveal-group': true }, entries.map(entryCard)),
-    h('div', { style: { marginTop: '22px', display: 'flex', gap: '16px', flexWrap: 'wrap' } }, ui.link(R.href('/meanings'), t('home.meaning.all')), h('button.tlink', { type: 'button', onClick: () => LHF.heart.cardSheet() }, t('nav.writeCard'), ui.icon('mail', 16))))));
+  /* ---- build your own: a tone brings a finished bouquet ---- */
+  const TONES = ['pink', 'white-rose', 'box-blue', 'pastel', 'box-sun', 'red-cream'].map(LHF.looks.byId);
+  let tone = TONES[0];
+  const tonePic = h('div.tone-pic'), toneCap = h('p.tone-cap', { 'aria-live': 'polite' }), toneGo = ui.btn(tr('ออกแบบต่อจากภาพนี้', 'Start from this one'), { href: '#/custom', className: 'btn-primary btn-lg', iconRight: 'arrow' });
+  const toneRow = h('div.tones', { role: 'group', 'aria-label': tr('เลือกโทนสี', 'Choose a tone') }, TONES.map((l) => h('button.tone', { type: 'button', 'aria-pressed': l === tone, 'data-id': l.id, onClick: () => showTone(l) }, h('i', { style: { background: 'linear-gradient(135deg,' + l.swatch[0] + ' 0 50%,' + l.swatch[1] + ' 50%)' } }), h('span', pick(l)))));
+  function showTone(l) {
+    tone = l; const next = LHF.img.pic(l.image, { pos: LHF.cards.crop(l.image), eager: tonePic.children.length > 0 }), old = Array.from(tonePic.children);
+    tonePic.appendChild(next); if (old.length) next.classList.add('pic-in'); setTimeout(() => old.forEach((x) => x.remove()), 520);
+    U.qsa('.tone', toneRow).forEach((b) => b.setAttribute('aria-pressed', b.dataset.id === l.id));
+    toneCap.textContent = l.real ? tr('ผลงานจริงของร้าน', 'A real bouquet from the shop') : tr('ภาพตัวอย่าง ร้านยืนยันดอกไม้จริงให้ก่อนจัด', 'Illustration. We confirm the real flowers before arranging.');
+    toneGo.href = R.href('/custom', { look: l.id });
+  }
+  showTone(tone);
 
-  /* ---- occasions ---- */
-  page.appendChild(h('section.section', { 'aria-labelledby': 'occ-title' }, h('div.wrap',
-    ui.head({ eyebrow: t('home.occ.eyebrow'), title: t('home.occ.title'), id: 'occ-title' }),
-    h('div.occ-list', { 'data-reveal-group': true }, LHF.catalog.occasions.slice(0, 6).map(occCard)),
-    h('div', { style: { marginTop: '18px' } }, ui.link(R.href('/occasions'), t('occ.title'))))));
-
-  page.appendChild(h('div.pleat'));
-
-  /* ---- queue receipt + brief ---- */
-  page.appendChild(h('section.section', h('div.wrap.queue-wrap',
-    h('div', ui.head({ eyebrow: t('home.queue.eyebrow'), title: t('home.queue.title') }), h('div.receipt', { 'data-reveal': true }, h('div.receipt-head', S.name + ' · ' + t('home.queue.eyebrow')), h('ol.dotlist', [1, 2, 3, 4, 5, 6].filter((n) => n !== 6 || LHF.data.policies.reviewDiscountPct).map((n) => h('li', { class: n === 2 ? 'rose' : '' }, h('span.n', String(n).padStart(2, '0')), h('span', t('queue.' + n, { pct: LHF.data.policies.reviewDiscountPct }))))))),
-    h('div.brief-col',
-      ui.head({ eyebrow: t('home.custom.eyebrow'), title: t('custom.title') }),
-      h('blockquote.quote', { 'data-reveal': true }, t('home.custom.quote'), h('cite', '@littlehouseflower · ' + LHF.i18n.fmtDate('2025-08-19', 'short'))),
-      h('div.card-paper.spec-card', { 'data-reveal': true }, h('div.line', h('span', t('brief.budget')), h('span.hand', LHF.i18n.fmtPrice(1500))), h('div.line', h('span', t('brief.brief')), h('span.hand', t('brief.sample'))), h('div.line', h('span', t('brief.ref')), h('span.hand', t('brief.refVal'))), h('div.line', h('span', t('brief.date')), h('span.hand', LHF.i18n.fmtDate(U.addDays(LHF.i18n.shopNow().iso, 2), 'short')))),
-      h('div', ui.btn(t('home.custom.cta'), { className: 'btn-primary', href: R.href('/custom') }))))));
-
-  /* ---- held (Instagram preview) ---- */
-  const heldPosts = LHF.posts.posts.filter((p) => p.type !== 'reel').slice(0, 6);
-  const quotes = LHF.posts.posts.filter((p) => p.type === 'reel' && /[ก-๙]/.test(p.caption.split('\n')[0]) && !p.caption.startsWith('#')).slice(0, 2);
-  const tiles = [];
-  heldPosts.forEach((p, i) => { tiles.push(heldTile(p, i)); if (i === 2 && quotes[0]) tiles.push(quoteTile(quotes[0])); if (i === 5 && quotes[1]) tiles.push(quoteTile(quotes[1])); });
-  page.appendChild(h('section.section', { 'aria-labelledby': 'held-title' }, h('div.wrap',
-    h('div.sec-head-row', ui.head({ eyebrow: t('home.held.eyebrow'), title: t('home.held.title'), sub: t('home.held.sub'), id: 'held-title' }), h('div.only-desktop', ui.link(R.href('/instagram'), t('home.held.all')))),
-    h('div.held-grid', { 'data-reveal-group': true }, tiles.slice(0, 8)),
-    h('div.only-mobile', { style: { marginTop: '12px' } }, ui.link(R.href('/instagram'), t('home.held.all'))))));
-
-  /* ---- distance ---- */
-  const districts = [
-    { th: 'รัตนาธิเบศร์', en: 'Rattanathibet' }, { th: 'ราชพฤกษ์', en: 'Ratchaphruek' }, { th: 'งามวงศ์วาน', en: 'Ngamwongwan' },
-    { th: 'เมืองทองธานี', en: 'Muang Thong Thani', tag: 'เมืองทอง' }, { th: 'สนามบินน้ำ', en: 'Sanambin Nam' }, { th: 'ปากเกร็ด', en: 'Pak Kret' },
+  /* ---- how an order goes ---- */
+  const steps = [
+    [tr('เลือกดอกไม้และวันที่', 'Choose flowers and a day'), tr('แก้ตะกร้าได้จนกว่าจะพอใจ แล้วค่อยกรอกชื่อผู้รับ', 'Change the bag as much as you like before filling anything in.')],
+    [tr('ส่งออเดอร์ทาง LINE', 'Send it on LINE'), tr('ระบบพิมพ์รายละเอียดไว้ให้ครบ คุณแค่กดส่ง', 'The message is written for you. Tap send.')],
+    [tr('ร้านยืนยันคิวและยอดรวม', 'We confirm the day and the total'), tr('รวมค่าส่งตามระยะทาง แล้วค่อยชำระเงิน', 'Including delivery by distance. You pay after that.')],
+    [tr('จัดเสร็จ ส่งถึงมือหรือมารับ', 'Made, then delivered or collected'), tr('เปิดหมายเลขออเดอร์ดูขั้นตอนได้ในหน้าติดตาม', 'Look up your order number any time on the tracking page.')],
   ];
-  page.appendChild(h('section.section.wrap-dark', { style: { background: 'var(--wrap)', color: 'var(--paper)' } }, h('div.wrap.dist',
-    h('div', ui.head({ eyebrow: '@littlehouseflower · reel', title: t('home.dist.title'), sub: t('home.dist.sub'), titleClass: 'h1' }), h('p.small', { style: { color: '#D9D3C8', maxWidth: '44ch' } }, t('home.dist.fee')), h('p.small', { style: { color: '#D9D3C8' } }, t('home.dist.pickup')), h('div.center', { style: { flexWrap: 'wrap', gap: '10px' } }, ui.btn(t('home.dist.map'), { href: S.mapsUrl, target: '_blank', icon: 'map' }), ui.btn(t('nav.reserve'), { className: 'btn-primary', href: R.href('/order') }))),
-    h('ol.route', { 'data-reveal': true }, h('li.home', S.name, h('span.sub', t('strip.zone'))), districts.map((d) => h('li', pick(d), h('span.sub', { lang: 'th' }, '#ร้านดอกไม้' + (d.tag || d.th)))), h('li.end', t('home.dist.bangkok'), h('span.sub', 'Lalamove'))))));
 
-  /* ---- final CTA ---- */
-  page.appendChild(h('section.final', h('div.wrap', h('div.stack', h('h2.h1', { 'data-reveal': true }, ui.thaiWrap(t('home.final.title'))), h('p.lede', { style: { margin: '0 auto' }, 'data-reveal': true }, t('home.final.sub')), h('div.hero-ctas', { style: { justifyContent: 'center' }, 'data-reveal': true }, ui.btn(t('nav.reserve'), { className: 'btn-primary btn-lg', href: R.href('/order') }), ui.btn('LINE ' + S.lineId, { href: S.lineUrl, target: '_blank', icon: 'line' }))))));
-
+  /* the shop's own reels, opened in the same viewer as the work page */
+  const reels = LHF.posts.posts.filter((p) => p.type === 'reel'), work = ['reel_couple', 'reel_10k', 'reel_51k', 'reel_grad', 'reel_safe', 'reel_3k'].map((k) => reels.find((p) => p.images[0] === k)).filter(Boolean);
+  const page = h('div.home',
+    h('div.wrap.hero2-wrap', hero, soonest),
+    h('section.wrap.band', head(ready.length ? tr('พร้อมสั่ง ราคาชัดเจน', 'Ready to order, price included') : tr('แบบของร้าน', 'Our designs'), ready.length ? tr('ราคานี้ถึง ', 'Prices valid until ') + LHF.i18n.fmtDate(LHF.data.policies.priceValidUntil) + tr(' ยังไม่รวมค่าส่ง', ', delivery not included') : tr('บอกงบกับวันที่ แล้วร้านคิดราคาให้', 'Tell us your budget and day, and we will price it.')), products),
+    h('section.wrap.band', head(tr('ให้ในโอกาสไหน', 'What is the occasion?')), h('div.occ-pick', list, stage)),
+    h('section.band.build', h('div.wrap.build-in', h('div.build-text', h('h2.sh-t', tr([h('span.phrase', 'มีโทนในใจ'), ' ', h('span.phrase', 'ให้ร้านจัดให้')], 'Have a tone in mind? We’ll make it.')), h('p.sh-s', tr('เลือกภาพที่ใกล้เคียง บอกงบ แล้วร้านเสนอราคากลับทาง LINE เปลี่ยนสีกระดาษและริบบิ้นได้', 'Pick the picture closest to it and tell us your budget. We reply with a price on LINE. Paper and ribbon colours can change.')), toneRow, h('div.row-acts', toneGo)), h('div.build-pic', tonePic, toneCap))),
+    h('section.wrap.band', head(tr('สั่งแล้วเป็นยังไงต่อ', 'What happens after you order')), h('ol.how', { 'data-reveal-group': true }, steps.map(([a, b]) => h('li', h('h3', a), h('p', b))))),
+    h('section.band', h('div.wrap', head(tr('จากมือร้านถึงมือผู้รับ', 'Made here, held there'), null, ui.link(R.href('/instagram'), tr('ดูผลงานทั้งหมด', 'See all our work')))), h('div.work', { role: 'group', 'aria-label': tr('คลิปผลงานของร้าน', 'Clips of our work') }, work.map((p, i) => h('button.work-i', { type: 'button', 'aria-label': tr('ดูคลิป: ', 'Watch: ') + pick(p.label), onClick: (e) => LHF.viewer.open(work, i, e.currentTarget) }, LHF.img.pic(p.images[0], { ratio: '3/4', decorative: true }))))),
+    h('section.wrap.band', h('div.visit', h('div', h('h2.sh-t', tr('แวะมาที่ร้าน', 'Come by the shop')), h('p.sh-s', pick(S.address)), h('p.visit-open', ui.openBadge(), h('span', t('strip.hours'))), h('div.row-acts', ui.btn(tr('เปิดแผนที่', 'Open the map'), { href: S.mapsUrl, target: '_blank', icon: 'map', className: 'btn-primary' }), ui.btn(tr('ทัก LINE', 'Message on LINE'), { href: S.lineUrl, target: '_blank', icon: 'line' }))),
+      h('dl.visit-facts', h('div', h('dt', tr('มารับเอง', 'Collect')), h('dd', tr('ไม่มีค่าส่ง เลือกช่วงเวลาได้ตอนสั่ง', 'No fee. Choose a time when you order.'))), h('div', h('dt', tr('ให้ร้านส่ง', 'Delivery')), h('dd', tr('นนทบุรีและกรุงเทพฯ ด้วย Lalamove คิดตามระยะทาง', 'Nonthaburi and Bangkok by Lalamove, charged by distance.'))), h('div', h('dt', tr('ด่วนวันนี้', 'Needed today')), h('dd', tr('ทัก LINE หรือโทรถามคิวก่อน ใช้เวลา 3–4 ชั่วโมง', 'Ask on LINE or call first. Allow 3–4 hours.')))))));
   return page;
-
-  function ribbon() {
-    const items = [0, 1, 2, 3, 4, 5, 6, 7].map((i) => h('span.ribbon-item', i === 0 ? h('span.serif', t('ribbon.0')) : t('ribbon.' + i), h('i.dot')));
-    const copy = items.map((n) => { const c = n.cloneNode(true); c.setAttribute('aria-hidden', 'true'); return c; });
-    const track = h('div.ribbon-track', items, copy);
-    /* moving text has to be stoppable by touch and keyboard, not only by hover */
-    const box = h('div.ribbon', { role: 'region', 'aria-label': t('ribbon.label') }, track);
-    const toggle = h('button.ribbon-toggle', { type: 'button', 'aria-label': t('ribbon.pause'), 'aria-pressed': 'false', onClick: () => {
-      const paused = !box.classList.contains('is-paused');
-      box.classList.toggle('is-paused', paused);
-      toggle.setAttribute('aria-pressed', String(paused));
-      U.empty(toggle).appendChild(ui.icon(paused ? 'play' : 'pause', 16));
-    } }, ui.icon('pause', 16));
-    box.appendChild(toggle);
-    return box;
-  }
-  function entryCard(e) {
-    const p = e.products[0];
-    return h('article.entry', { class: e.id === 'black_wrap' ? 'dark' : '' },
-      h('div.entry-head', h('span.headword', e.flower.en, h('span.n', 'n.')), h('span.entry-th', e.flower.th)),
-      h('p.entry-def', pick(e.flower.meaning)),
-      h('div.entry-foot', h('div.thumbs', e.products.slice(0, 3).map((q) => h('a', { href: R.href('/flowers/' + q.slug), 'aria-label': pick(q.name) }, LHF.img.el(q.image, { alt: '' })))), p ? h('a.tlink', { href: R.href('/flowers/' + p.slug) }, ui.priceLabel(p), ui.icon('arrow', 14)) : null));
-  }
-  function occCard(o) {
-    const n = LHF.catalog.filter({ occasion: o.id, includeSeasonal: true }).length;
-    return h('article.occ-card', LHF.img.pic(o.image, { decorative: true }), h('div', h('h3.t', pick(o)), h('div.tag-line', o.tag), h('div.d', pick(o.blurb)), h('div.tiny', { style: { marginTop: '6px' } }, n ? t(n === 1 ? 'occ.count1' : 'occ.count', { n }) : t('occ.noneYet'))), h('a.cover', { href: R.href('/occasions/' + o.id), 'aria-label': pick(o) }));
-  }
-  function heldTile(p, i) {
-    return h('a.tile', { href: R.href('/instagram', { post: p.id }), 'aria-label': pick(p.label) }, LHF.img.el(p.images[0], { alt: '' }), h('span.lab', pick(p.label)));
-  }
-  function quoteTile(p) {
-    return h('a.tile.quote-tile', { href: p.url, target: '_blank', rel: 'noopener' }, h('span', p.caption.split('\n')[0]), h('small', '@littlehouseflower · ' + t('ig.reel') + (p.views ? ' · ' + t('ig.views', { n: U.fmtNumber(p.views) }) : '')));
-  }
 };

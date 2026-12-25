@@ -1,0 +1,43 @@
+/* ---- components/finder.js ---- */
+/* =====================================================================
+   finder — occasion, day, budget. The same three questions sit under the
+   first photograph on the home page and at the top of the shop.
+   ===================================================================== */
+LHF.finder = (function () {
+  const U = LHF.util, h = U.h, t = (k, p) => LHF.i18n.t(k, p), tr = (th, en) => (LHF.i18n.lang === 'th' ? th : en), pick = (o) => LHF.i18n.pick(o), ui = LHF.ui, E = LHF.engine, C = LHF.catalog;
+  const settings = () => LHF.store.get('settings') || LHF.data.bookingDefaults;
+  const BUDGETS = [{ id: 'u1000', min: 0, max: 1000 }, { id: 'u1500', min: 1000, max: 1500 }, { id: 'u2500', min: 1500, max: 2500 }, { id: 'o2500', min: 2500, max: Infinity }];
+  const budgetLabel = (b) => { const f = LHF.i18n.fmtPrice; return b.min === 0 ? tr('ไม่เกิน ', 'Up to ') + f(b.max) : b.max === Infinity ? f(b.min) + tr(' ขึ้นไป', ' and over') : f(b.min).replace(/\.-$/, '') + '–' + f(b.max).replace(/^฿/, ''); };
+  /* seasonal occasions show only while they can be ordered for, unless one is already chosen */
+  const occasions = (keep) => C.occasions.filter((o) => o.id === keep || !(o.seasonal || o.id === 'valentine') || C.filter({ occasion: o.id }).some((p) => p.availability !== 'seasonal'));
+  const earliest = (lead) => E.earliestDate(E.ctx(settings()), { leadDays: lead || 1 });
+  const okOn = (p, date) => !date || E.dateStatus(date, E.ctx(settings()), null, { leadDays: p.leadDays || 1 }).ok;
+  const inBudget = (p, b) => { if (!b || LHF.cards.mode(p) !== 'buy') return true; const lo = p.tiers ? Math.min.apply(null, p.tiers.map((x) => x.price)) : p.price; return p.price > b.min && p.price <= b.max || (p.tiers && lo > b.min && lo <= b.max); };
+  const range = (x) => (x.max ? LHF.i18n.fmtPrice(x.min).replace(/\.-$/, '') + '–' + LHF.i18n.fmtPrice(x.max).replace(/^฿/, '') : LHF.i18n.fmtPrice(x.min) + tr(' ขึ้นไป', '+'));
+  function search(q) {
+    const b = BUDGETS.find((x) => x.id === q.budget), words = String(q.q || '').trim().toLowerCase().split(/\s+/).filter(Boolean);
+    return C.filter({ occasion: q.occasion || '', category: q.type || '', color: q.colour || '' }).filter((p) => (p.availability !== 'seasonal' || q.occasion === p.season) && okOn(p, q.date) && inBudget(p, b) && words.every((w) => hay(p).includes(w)));
+  }
+  const hays = new Map();
+  function hay(p) { if (!hays.has(p.id)) hays.set(p.id, [p.name.th, p.name.en, ...(p.flowers || []).flatMap((f) => { const x = C.flower(f) || {}; return [x.th, x.en]; }), ...(p.colors || []).flatMap((c) => { const x = C.color(c) || {}; return [x.th, x.en]; })].join(' ').toLowerCase()); return hays.get(p.id); }
+
+  /* a labelled select that looks like one of the three questions */
+  function ask(label, value, options, onPick) {
+    const sel = h('select', { onChange: (e) => onPick(e.target.value) }, options.map(([v, text]) => h('option', { value: v, selected: v === value }, text)));
+    return h('label.ask', { class: value ? 'is-set' : '' }, h('span.ask-k', label), h('span.ask-v', sel, ui.icon('down', 18)));
+  }
+  function askDate(value, onPick) {
+    const btn = h('button.ask', { type: 'button', class: value ? 'is-set' : '', onClick: () => pickDate(value, onPick, btn) }, h('span.ask-k', tr('ต้องการวันที่', 'Needed on')), h('span.ask-v', h('span', value ? LHF.i18n.fmtDate(value, 'weekday') : tr('วันไหนก็ได้', 'Any day')), ui.icon('calendar', 18)));
+    return btn;
+  }
+  function pickDate(value, onPick, trigger, lead) {
+    const note = h('p.small.muted', { 'aria-live': 'polite' }, tr('รับได้เร็วสุด ', 'Earliest day: ') + LHF.i18n.fmtDate(earliest(lead), 'weekday') + tr(' ร้านยืนยันคิวอีกครั้งทาง LINE', '. We confirm the day on LINE.'));
+    const cal = LHF.calendar.create({ settings: settings(), loadMap: {}, value: value || null, type: 'product', leadDays: lead || 1, showLoad: false, onSelect: (iso) => { ui.closeSheet(); onPick(iso); }, onBlocked: (iso, st) => { note.textContent = st.reason === 'today' ? t('book.when.today') : st.reason === 'past' ? t('cal.past') : st.reason === 'horizon' ? t('cal.horizon') : tr('วันนั้นเตรียมไม่ทัน เร็วสุดคือ ', 'Too soon to prepare. The earliest is ') + LHF.i18n.fmtDate(earliest(lead), 'weekday'); } });
+    ui.sheet({ title: tr('ต้องการดอกไม้วันไหน', 'When do you need them?'), trigger, content: h('div.stack', cal.el, note, value ? ui.btn(tr('ไม่ระบุวัน', 'Any day'), { onClick: () => { ui.closeSheet(); onPick(''); } }) : null) });
+  }
+  const askOccasion = (v, fn) => ask(tr('โอกาส', 'Occasion'), v || '', [['', tr('ทุกโอกาส', 'Any occasion')]].concat(occasions(v).map((o) => [o.id, pick(o)])), fn);
+  const askBudget = (v, fn) => ask(tr('งบ', 'Budget'), v || '', [['', tr('ทุกราคา', 'Any price')]].concat(BUDGETS.map((b) => [b.id, budgetLabel(b)])), fn);
+  const askType = (v, fn) => ask(tr('ประเภท', 'Type'), v || '', [['', tr('ทุกประเภท', 'Any type')]].concat(C.categories.map((c) => [c.id, pick(c)])), fn);
+  const askColour = (v, fn) => ask(tr('โทนสี', 'Colour'), v || '', [['', tr('ทุกสี', 'Any colour')]].concat(C.colors.map((c) => [c.id, pick(c)])), fn);
+  return { BUDGETS, budgetLabel, range, search, earliest, ask, askDate, askOccasion, askBudget, askType, askColour, pickDate };
+})();

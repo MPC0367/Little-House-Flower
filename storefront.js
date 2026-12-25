@@ -483,6 +483,7 @@ LHF.db = (function () {
   const receiptVersion = value => Number.isSafeInteger(value)&&value>=0 ? value : receiptId(value);
   function designReceipt(c) {
     if(!c)return null;
+    if(!c.config)return {style:receiptId(c.style),look:receiptId(c.look),fromProduct:receiptId(c.fromProduct),occasion:receiptId(c.occasion),budgetTier:receiptId(c.budgetTier),budgetCustom:Number(c.budgetCustom)||null,flowers:(Array.isArray(c.flowers)?c.flowers:[]).map(receiptId).filter(Boolean).slice(0,6)};
     const config = c.config && typeof c.config==='object' ? Object.fromEntries(
       ['style','container','finish','palette','ribbon','size','sourceProduct','recipe','version','promptVersion','modelVersion'].flatMap(key=>{const value=c.config[key],safe=/Version$|^version$/.test(key)?receiptVersion(value):receiptId(value);return safe!==null?[[key,safe]]:[]})
     ) : null;
@@ -1901,6 +1902,145 @@ LHF.catalog = (function () {
 
 ;
 
+/* Source: /data/looks.js */
+/* ---- data/looks.js ---- */
+/* =====================================================================
+   LOOKS — the finished pictures behind "Build your own".
+   Each entry is one whole picture of one finished arrangement: either a
+   photograph of the shop's own work (real: true) or an illustration
+   (real: false, always labelled on the page). Nothing is assembled from
+   parts, and a shape or tone is offered only where a picture exists.
+   To add a look: put the picture in img/, name it in images.js (or in the
+   list below) and add one line here.
+   ===================================================================== */
+(function () {
+  const pic = (name, w, h, th, en) => ({ w, h, alt_th: th, alt_en: en, src: '/Little-House-Flower/img/' + name + '-1200.webp', srcset: '/Little-House-Flower/img/' + name + '-640.webp 640w, img/' + name + '-1200.webp 1200w' });
+  Object.assign(window.__LHF_IMAGES, {
+    look_red_cream: pic('concept-red-roses-cream', 1200, 1200, 'ภาพตัวอย่าง: ช่อกุหลาบแดงในกระดาษครีม', 'Illustration: red roses in cream paper'),
+    look_pink: pic('concepts/florist-bouquet', 1200, 1200, 'ภาพตัวอย่าง: ช่อกุหลาบชมพูและไลเซนทัสขาว', 'Illustration: pink roses and white lisianthus'),
+    look_blue_box: pic('concepts/blue-white-box', 1200, 1200, 'ภาพตัวอย่าง: กล่องไฮเดรนเยียฟ้าและกุหลาบขาว', 'Illustration: blue hydrangea and white roses in a round box'),
+    look_bridal: pic('concepts/bridal-white', 1200, 1200, 'ภาพตัวอย่าง: ช่อเจ้าสาวโทนขาว', 'Illustration: white bridal bouquet'),
+    look_garland: pic('concepts/jasmine-garland', 1200, 1200, 'ภาพตัวอย่าง: พวงมาลัยมะลิ', 'Illustration: jasmine garland'),
+    look_money: pic('concepts/money-rose', 1200, 1200, 'ภาพตัวอย่าง: ช่อธนบัตรกับกุหลาบแดง', 'Illustration: red roses with folded paper fans for banknotes'),
+    look_wreath: pic('concepts/pastel-wreath', 1200, 1200, 'ภาพตัวอย่าง: พวงหรีดโทนชมพูขาว', 'Illustration: pink and white wreath'),
+    look_basket: pic('concepts/white-green-basket', 1200, 1200, 'ภาพตัวอย่าง: กระเช้ากุหลาบขาว', 'Illustration: white roses in a wicker basket'),
+  });
+
+  const shapes = [
+    { id: 'bouquet', th: 'ช่อดอกไม้', en: 'Bouquet' },
+    { id: 'box', th: 'กล่องดอกไม้', en: 'Flower box' },
+    { id: 'basket', th: 'กระเช้า', en: 'Basket' },
+    { id: 'money', th: 'ช่อธนบัตร', en: 'Money bouquet' },
+    { id: 'wedding', th: 'ช่อเจ้าสาว', en: 'Bridal bouquet' },
+    { id: 'garland', th: 'พวงมาลัย', en: 'Garland' },
+    { id: 'wreath', th: 'พวงหรีด', en: 'Wreath' },
+  ];
+  /* swatch: the colours seen in the picture. product: the shop's own design it shows. */
+  const looks = [
+    { id: 'red-black', shape: 'bouquet', image: 'red_black', real: true, product: 'red-black', th: 'แดงห่อดำ', en: 'Red in black', swatch: ['#9F1027', '#1F1B1C'], tone: 'red' },
+    { id: 'red-cream', shape: 'bouquet', image: 'look_red_cream', real: false, th: 'แดงห่อครีม', en: 'Red in cream', swatch: ['#B3122B', '#EFE3D2'], tone: 'red' },
+    { id: 'red-crown', shape: 'bouquet', image: 'red_crown', real: true, product: 'red-crown', th: 'แดงช่อใหญ่', en: 'Red, extra full', swatch: ['#B3122B', '#1F1B1C'], tone: 'red' },
+    { id: 'white-rose', shape: 'bouquet', image: 'white_rose', real: true, product: 'white-rose', th: 'กุหลาบขาว', en: 'White roses', swatch: ['#F8F7F2', '#7C8C74'], tone: 'white' },
+    { id: 'white-lily', shape: 'bouquet', image: 'lily_lisianthus', real: true, product: 'lily-lisianthus', th: 'ลิลลี่ขาว', en: 'White lilies', swatch: ['#FBFAF4', '#A9B88B'], tone: 'white' },
+    { id: 'pink', shape: 'bouquet', image: 'look_pink', real: false, th: 'ชมพูขาว', en: 'Pink and white', swatch: ['#E9A3AE', '#FBF6F0'], tone: 'pink' },
+    { id: 'pastel', shape: 'bouquet', image: 'promo_bouquets', real: true, product: 'bouquet-890', th: 'พาสเทลรวม', en: 'Mixed pastels', swatch: ['#F3B7C2', '#C9B6E4'], tone: 'pastel' },
+    { id: 'kitty', shape: 'bouquet', image: 'kitty', real: true, product: 'kitty', th: 'ช่อตัวการ์ตูน', en: 'Character bouquet', swatch: ['#F6C6D0', '#D81E6A'], tone: 'pink' },
+    { id: 'box-blue', shape: 'box', image: 'box_congrats', real: true, product: 'box-congratulations', th: 'ฟ้าขาว', en: 'Blue and white', swatch: ['#8FB4DB', '#FBFAF6'], tone: 'blue' },
+    { id: 'box-sun', shape: 'box', image: 'basket_boxset', real: true, product: 'basket-boxset', th: 'ทานตะวัน', en: 'Sunflowers', swatch: ['#F0B21C', '#FBFAF6'], tone: 'yellow' },
+    { id: 'box-hydrangea', shape: 'box', image: 'look_blue_box', real: false, th: 'ไฮเดรนเยียฟ้า', en: 'Blue hydrangea', swatch: ['#86A5DC', '#C7D8EC'], tone: 'blue' },
+    { id: 'basket-green', shape: 'basket', image: 'flowers_basket', real: true, product: 'flowers-basket', th: 'ขาวเขียว', en: 'White and green', swatch: ['#FBFAF4', '#B7CE63'], tone: 'white' },
+    { id: 'basket-white', shape: 'basket', image: 'look_basket', real: false, th: 'ขาวล้วน', en: 'All white', swatch: ['#FCFAF6', '#EDE4D6'], tone: 'white' },
+    { id: 'money-red', shape: 'money', image: 'look_money', real: false, product: 'money-bouquet', th: 'กุหลาบแดง', en: 'Red roses', swatch: ['#B3122B', '#EFE3D2'], tone: 'red' },
+    { id: 'bridal-white', shape: 'wedding', image: 'look_bridal', real: false, product: 'wedding-bouquet', th: 'ขาวครีม', en: 'White and cream', swatch: ['#FCFAF6', '#EDE4D6'], tone: 'white' },
+    { id: 'garland-white', shape: 'garland', image: 'look_garland', real: false, th: 'มะลิขาว', en: 'White jasmine', swatch: ['#FBF8EC', '#DCE3C4'], tone: 'white' },
+    { id: 'wreath-soft', shape: 'wreath', image: 'wreath', real: true, product: 'wreath', th: 'ชมพูพีชม่วง', en: 'Pink, peach and lilac', swatch: ['#EBA9A9', '#C9B0D2'], tone: 'pastel' },
+    { id: 'wreath-pink', shape: 'wreath', image: 'look_wreath', real: false, th: 'ชมพูขาว', en: 'Pink and white', swatch: ['#EE9FAF', '#FCFAF6'], tone: 'pink' },
+  ];
+  const byId = (id) => looks.find((l) => l.id === id) || null;
+  const forShape = (s) => looks.filter((l) => l.shape === s);
+  const forProduct = (pid) => looks.find((l) => l.product === pid) || null;
+  const shape = (id) => shapes.find((s) => s.id === id) || null;
+  LHF.looks = { shapes, looks, byId, forShape, forProduct, shape };
+})();
+
+;
+
+/* Source: /data/strings-shop.js */
+/* ---- data/strings-shop.js ---- */
+/* The shop's words since the December 2026 redesign: one name for one thing.
+   bag = ตะกร้า, order = ออเดอร์, request a quote = ขอราคา, track = ติดตามออเดอร์.
+   These replace the older booking and queue wording in strings.js. */
+Object.assign(LHF.data.strings, {
+  'nav.flowers': { th: 'เลือกดอกไม้', en: 'Shop flowers' },
+  'nav.custom': { th: 'ออกแบบเอง', en: 'Build your own' },
+  'nav.occasions': { th: 'โอกาส', en: 'Occasions' },
+  'nav.track': { th: 'ติดตามออเดอร์', en: 'Track order' },
+  'nav.meanings': { th: 'ความหมายดอกไม้', en: 'Flower meanings' },
+  'nav.instagram': { th: 'ผลงานและโพสต์', en: 'Our work' },
+  'nav.story': { th: 'เรื่องของร้าน', en: 'Our story' },
+  'nav.visit': { th: 'ที่ตั้งและติดต่อ', en: 'Visit and contact' },
+  'nav.reserve': { th: 'เลือกดอกไม้', en: 'Shop flowers' },
+  'nav.bag': { th: 'ตะกร้า', en: 'Bag' },
+  'door.label': { th: 'เมนูลัด', en: 'Shortcuts' },
+  'book.progress': { th: 'ขั้นตอนการสั่ง', en: 'Order steps' },
+  'book.err.price': { th: 'ราคาในออเดอร์เปลี่ยนตั้งแต่เปิดหน้านี้ ตรวจยอดใหม่แล้วกดส่งอีกครั้งนะคะ', en: 'A price changed while this page was open. Check the new total, then send again.' },
+  'privacy.what.2': { th: 'ชื่อ เบอร์โทร และที่อยู่ของผู้รับ พร้อมจุดสังเกตสำหรับคนส่ง (เฉพาะออเดอร์ที่ให้ร้านส่ง)', en: 'The recipient’s name, phone number and address, with any note for the rider (delivery orders only)' },
+  'privacy.why.p': { th: 'เพื่อจัดเตรียมและส่งดอกไม้ตามออเดอร์ของคุณ และเพื่อติดต่อคุณและผู้รับเกี่ยวกับออเดอร์นั้นเท่านั้นค่ะ', en: 'Only to prepare and deliver your order, and to contact you and the recipient about it.' },
+  'seo.custom': { th: 'ออกแบบช่อดอกไม้เอง', en: 'Build your own' },
+  'seo.order': { th: 'สั่งดอกไม้', en: 'Your order' },
+  'seo.done': { th: 'ออเดอร์ของคุณ', en: 'Your order' },
+  'seo.booking': { th: 'ออเดอร์ของคุณ', en: 'Your order' },
+  'seo.track': { th: 'ติดตามออเดอร์', en: 'Track order' },
+  'strip.hours': { th: 'เปิดทุกวัน 08.00–20.00 น.', en: 'Open every day, 08.00–20.00' },
+
+  'heart.reserved': { th: 'ตะกร้าของคุณ', en: 'Your bag' },
+  'heart.empty': { th: 'ยังไม่มีดอกไม้ในตะกร้าค่ะ', en: 'Your bag is empty.' },
+  'heart.added': { th: 'ใส่ตะกร้าแล้วค่ะ', en: 'Added to your bag' },
+  'heart.go': { th: 'ดูตะกร้า', en: 'View bag' },
+  'card.sheet.use': { th: 'ใช้การ์ดนี้กับออเดอร์', en: 'Use this card' },
+  'product.reserve': { th: 'ใส่ตะกร้า', en: 'Add to bag' },
+  'product.request': { th: 'ขอราคาแบบนี้', en: 'Request a quote' },
+  'product.similar': { th: 'ขอราคาแบบคล้ายกัน', en: 'Request something similar' },
+  'product.back': { th: 'ดอกไม้ทั้งหมด', en: 'All flowers' },
+  'ig.order': { th: 'ดูดอกไม้ช่อนี้', en: 'See this bouquet' },
+  'custom.summary': { th: 'แบบที่คุณออกแบบ', en: 'Your design' },
+
+  'book.title': { th: 'สั่งดอกไม้', en: 'Your order' },
+  'book.step.what': { th: 'ตะกร้า', en: 'Bag' },
+  'book.step.when': { th: 'วันที่', en: 'Date' },
+  'book.step.how': { th: 'รับ / ส่ง', en: 'Collect / deliver' },
+  'book.step.who': { th: 'ผู้รับ', en: 'Recipient' },
+  'book.step.card': { th: 'การ์ด', en: 'Card' },
+  'book.step.review': { th: 'ตรวจสอบ', en: 'Review' },
+  'book.what.title': { th: 'ตะกร้าของคุณ', en: 'Your bag' },
+  'book.what.sub': { th: 'แก้จำนวนหรือเอาออกได้ตรงนี้ ยังไม่ต้องกรอกข้อมูลอะไรค่ะ', en: 'Change the quantity or remove anything here. No details needed yet.' },
+  'book.what.custom': { th: 'ออกแบบช่อเองตามงบ', en: 'Build your own to a budget' },
+  'book.what.dateDropped': { th: 'ออเดอร์นี้ต้องสั่งล่วงหน้า {n} วัน วันที่เลือกไว้จึงไม่ทันแล้ว รบกวนเลือกวันใหม่นะคะ', en: 'This order needs {n} days’ notice, so the date you picked no longer works. Please choose a new one.' },
+  'book.restore': { th: 'มีออเดอร์ที่ทำค้างไว้ ทำต่อเลยไหมคะ', en: 'You have an unfinished order. Carry on where you left off?' },
+  'book.review.title': { th: 'ตรวจสอบก่อนส่ง', en: 'Check your order' },
+  'book.review.sub': { th: 'หน้าถัดไปจะได้หมายเลขออเดอร์ พร้อมข้อความที่พิมพ์ไว้ให้ กดส่งให้ร้านทาง LINE อีกครั้งเดียวค่ะ', en: 'Next you get an order number and a ready-written message. One tap sends it to the shop on LINE.' },
+  'book.review.submit': { th: 'รับหมายเลขออเดอร์', en: 'Get my order number' },
+  'book.review.consent': { th: 'ยินยอมให้ร้านใช้ชื่อ เบอร์โทร และที่อยู่ที่กรอกไว้ เพื่อจัดและส่งออเดอร์นี้ และติดต่อคุณกับผู้รับเรื่องออเดอร์นี้ค่ะ', en: 'I agree that the shop may use the names, phone numbers and address above to prepare and deliver this order, and to contact me and the recipient about it.' },
+  'book.review.photo': { th: 'รูปตัวอย่างของคุณส่งได้ในแชต LINE พร้อมหมายเลขออเดอร์ค่ะ', en: 'Send your reference photo in the LINE chat with your order number.' },
+  'book.who.privacy': { th: 'ข้อมูลนี้เก็บในเครื่องของคุณ และจะถึงร้านเมื่อคุณกดส่งทาง LINE เท่านั้นค่ะ', en: 'These details stay on your device and reach the shop only when you send them on LINE.' },
+  'cal.horizon': { th: 'ยังไม่เปิดรับออเดอร์', en: 'Not open for orders yet' },
+  'done.ref': { th: 'หมายเลขออเดอร์', en: 'Order number' },
+  'done.again': { th: 'เลือกดอกไม้เพิ่ม', en: 'Shop more flowers' },
+  'done.photo': { th: 'ส่งรูปตัวอย่างต่อในแชต LINE ได้เลยค่ะ', en: 'Send your reference photo in the same LINE chat.' },
+  'done.photo.line': { th: 'มีรูปตัวอย่าง จะส่งต่อในแชตนี้', en: 'Reference photo to follow in this chat' },
+  'done.elsewhere.title': { th: 'ไม่พบออเดอร์นี้ในเครื่องนี้', en: 'This order isn’t on this device' },
+  'done.elsewhere.sub': { th: 'รายละเอียดออเดอร์เก็บไว้ในเครื่องที่ใช้สั่ง ลองเปิดจากเครื่องนั้น หรือส่งหมายเลขออเดอร์ให้ร้านทาง LINE ได้เลยค่ะ', en: 'Order details stay on the device that placed the order. Open it there, or send your order number to the shop on LINE.' },
+  'visit.pickupVal': { th: 'เลือกเวลาตอนสั่ง ร้านส่งพิกัดให้ทาง LINE', en: 'Choose a time when you order; we send the pin on LINE' },
+
+  'privacy.what.photo': { th: 'เว็บไซต์นี้ไม่รับอัปโหลดรูป ถ้ามีรูปตัวอย่าง ส่งให้ร้านในแชต LINE ได้เลยค่ะ', en: 'This website does not take photo uploads. If you have a reference photo, send it to us in the LINE chat.' },
+  'privacy.where.p': { th: 'รายละเอียดออเดอร์เก็บในเบราว์เซอร์ของคุณ และจะถึงร้านเมื่อคุณกดส่งข้อความทาง LINE สำหรับออเดอร์ที่ให้ร้านส่ง ร้านจะให้ชื่อ เบอร์โทร และที่อยู่ของผู้รับแก่ผู้ให้บริการขนส่ง เช่น Lalamove เพื่อนำดอกไม้ไปส่งค่ะ', en: 'Your order details are kept in your browser and reach the shop when you send the message on LINE. For deliveries, the shop gives the recipient’s name, phone number and address to the courier, such as Lalamove.' },
+  'privacy.device.p': { th: 'ระหว่างสั่ง เบราว์เซอร์จะเก็บสิ่งที่คุณพิมพ์ไว้ในเครื่องนี้เพื่อไม่ให้ข้อมูลหาย ถ้าทำค้างไว้โดยไม่ได้ส่ง ชื่อ เบอร์โทร ที่อยู่ และข้อความการ์ดจะถูกลบเองหลัง 36 ชั่วโมง ส่วนใบสรุปออเดอร์เก็บไว้ 30 วันเพื่อให้คุณกลับมาดูได้ค่ะ', en: 'While you order, your browser keeps what you type on this device so nothing is lost. If you leave an order unfinished, names, phone numbers, the address and the card message are removed after 36 hours. Order summaries stay for 30 days so you can look them up.' },
+  'privacy.keep.p': { th: 'ข้อมูลในเบราว์เซอร์ลบเองตามเวลาข้างต้น หรือคุณล้างข้อมูลเว็บไซต์เองได้ทุกเมื่อ ส่วนข้อความที่ส่งทาง LINE อยู่ในแชตกับร้าน ถ้าต้องการให้ร้านลบ ทักมาได้เลยค่ะ', en: 'Data in your browser is removed on the schedule above, or whenever you clear this site’s data. Messages you send stay in your LINE chat with the shop; ask us there if you want them deleted.' },
+});
+LHF.data.privacy.updated = '2026-12-24';
+
+;
+
 /* Source: /data/posts.js */
 /* ---- data/posts.js ---- */
 /* =====================================================================
@@ -2136,6 +2276,14 @@ LHF.ui = (function () {
     calendar: '<rect x="3" y="5" width="18" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M3 10h18M8 3v4M16 3v4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>',
     copy: '<rect x="8" y="8" width="12" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2" fill="none" stroke="currentColor" stroke-width="1.6"/>',
     external: '<path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>',
+    bag: '<path d="M5.5 8.5h13l1 11.2a1.2 1.2 0 0 1-1.2 1.3H5.7a1.2 1.2 0 0 1-1.2-1.3zM8.5 11V7a3.5 3.5 0 0 1 7 0v4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>',
+    flower: '<path d="M12 12.2c-2.6-1.4-3.2-4-1.8-6.2.5-.8 1.1-1.4 1.8-1.8.7.4 1.3 1 1.8 1.8 1.4 2.2.8 4.8-1.8 6.2zM12 12.2C9.200 13 6.900 11.900 6 9.500c-.3-.9-.4-1.700-.2-2.500 1.500-.2 2.900.2 3.900 1M12 12.200c2.800.8 5.100-.3 6-2.700.3-.9.4-1.700.2-2.500-1.500-.2-2.900.2-3.900 1M12 12.200V21M12 18c-1.200-1.700-2.900-2.500-5-2.400M12 16c1.200-1.500 2.700-2.100 4.600-2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>',
+    compose: '<path d="M4 20l1-4L15.500 5.500a2.100 2.100 0 0 1 3 3L8 19zM13.500 7.500l3 3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>',
+    track: '<circle cx="6" cy="18" r="2.200" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="18" cy="6" r="2.200" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M8.200 18H15a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h6.800" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>',
+    filter: '<path d="M4 7h16M7 12h10M10 17h4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>',
+    menu: '<path d="M4 8h16M4 16h16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>',
+    down: '<path d="M6 9.500l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>',
+    trash: '<path d="M5 7h14M9.500 7V4.500h5V7M7 7l.8 12.500h8.400L17 7M10.500 10.500v5.500M13.500 10.500v5.500" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>',
     pause: '<path d="M8 5h3v14H8zM13 5h3v14h-3z" fill="currentColor"/>',
   };
   function icon(name, size) {
@@ -2234,11 +2382,11 @@ LHF.ui = (function () {
   /* ---- toast ---- */
   function toast(msg, opts) {
     opts = opts || {};
-    const el = h('div.toast', { role: 'status' }, opts.heart ? heartTag('sm flat') : null, h('span', msg), opts.href ? h('a', { href: opts.href, onClick: () => el.remove() }, opts.label || t('more')) : null);
+    const el = h('div.toast', { role: 'status' }, opts.heart ? heartTag('sm flat') : null, h('span', msg), opts.href ? h('a', { href: opts.href, onClick: () => el.remove() }, opts.label || t('more')) : opts.onClick ? h('button', { type: 'button', onClick: () => { el.remove(); opts.onClick(); } }, opts.label || t('more')) : null);
     U.qs('#toasts').appendChild(el);
     /* a toast with a link stays long enough to reach it by keyboard, and never
        leaves while the pointer or focus is on it */
-    const life = opts.ms || (opts.href ? 8000 : 3200);
+    const life = opts.ms || (opts.href || opts.onClick ? 7000 : 3200);
     let timer;
     const arm = () => { clearTimeout(timer); timer = setTimeout(() => { el.classList.add('is-out'); setTimeout(() => el.remove(), 220); }, life); };
     const hold = () => clearTimeout(timer);
@@ -2486,124 +2634,399 @@ LHF.heart = (function () {
 
 ;
 
+/* Source: /core/orders.js */
+/* ---- core/orders.js ---- */
+/* =====================================================================
+   orders — where an order goes, and the private words for where it is.
+   mode 'device' (now): the order is kept in this browser and reaches the
+   shop when the customer sends the prepared message on LINE. The page
+   never says the shop has seen it. When the shop's system (SPINE) offers
+   an address for orders, a second mode sends there and reads statuses
+   back; the pages below only use this file, so nothing else changes.
+   ===================================================================== */
+LHF.orders = (function () {
+  const U = LHF.util, KEY = 'lhf.orders.v1';
+  const L = (th, en) => ({ th, en });
+  const STATUS = {
+    placed: [L('ส่งออเดอร์แล้ว', 'Order placed'), L('ข้อความออเดอร์อยู่ในแชต LINE กับร้านแล้ว', 'Your order message is in the LINE chat with the shop.')],
+    seen: [L('ร้านเห็นออเดอร์แล้ว', 'Seen by the florist'), L('ร้านกำลังเช็กคิวและดอกไม้ให้', 'We are checking the day and the flowers.')],
+    confirmed: [L('ยืนยันออเดอร์แล้ว', 'Order confirmed'), L('วัน ยอดรวม และค่าส่งตกลงกันเรียบร้อย', 'The day, total and delivery fee are agreed.')],
+    arranging: [L('กำลังจัดดอกไม้', 'Being arranged'), L('ช่างดอกไม้กำลังจัดให้', 'Your flowers are being arranged by hand.')],
+    dispatch: [L('พร้อมส่ง', 'Ready for dispatch'), L('จัดเสร็จแล้ว รอคนขับมารับ', 'Finished and waiting for the rider.')],
+    out: [L('กำลังไปส่ง', 'Out for delivery'), L('คนขับกำลังเดินทางไปหาผู้รับ', 'The rider is on the way to the recipient.')],
+    delivered: [L('ส่งถึงแล้ว', 'Delivered'), L('ถึงมือผู้รับเรียบร้อย', 'Handed to the recipient.')],
+    ready: [L('พร้อมให้มารับ', 'Ready for pickup'), L('มารับได้ตามเวลาที่เลือกไว้', 'Come by in the time you chose.')],
+    collected: [L('รับดอกไม้แล้ว', 'Collected'), L('ขอบคุณที่แวะมานะคะ', 'Thank you for coming by.')],
+    requested: [L('ส่งคำขอราคาแล้ว', 'Request sent'), L('รายละเอียดอยู่ในแชต LINE กับร้านแล้ว', 'Your request is in the LINE chat with the shop.')],
+    quoted: [L('ร้านส่งราคาให้แล้ว', 'Quote ready'), L('ดูราคาและตอบกลับในแชต', 'See the price and reply in the chat.')],
+    accepted: [L('ตกลงราคาแล้ว', 'Accepted'), L('ร้านเริ่มเตรียมออเดอร์ให้', 'We start preparing your order.')],
+    expired: [L('ราคาหมดอายุ', 'Expired'), L('ขอราคาใหม่ได้ทุกเมื่อ', 'Ask for a new quote any time.')],
+  };
+  const FLOW = {
+    delivery: ['placed', 'seen', 'confirmed', 'arranging', 'dispatch', 'out', 'delivered'],
+    pickup: ['placed', 'seen', 'confirmed', 'arranging', 'ready', 'collected'],
+    quote: ['requested', 'quoted', 'accepted'],
+  };
+  const marks = () => U.storage.get(KEY, {}) || {};
+  const mark = (id) => marks()[id] || {};
+  function setMark(id, patch) { const all = marks(); all[id] = Object.assign({}, all[id], patch); U.storage.set(KEY, all); }
+  /* the whole message, names and address included, waits on this device until it is sent (at most 36 hours) */
+  const keepMessage = (id, text) => setMark(id, { text, at: Date.now() });
+  const message = (b) => mark(b.id).text || LHF.sink.summary(b);
+  function prune() { const all = marks(); let n = 0; Object.values(all).forEach((m) => { if (m.text && Date.now() - (m.at || 0) > 36 * 36e5) { delete m.text; n++; } }); if (n) U.storage.set(KEY, all); }
+  const markSent = (id) => { if (!mark(id).sentAt) setMark(id, { sentAt: new Date().toISOString() }); };
+  const kind = (b) => (b.hasQuote ? 'quote' : b.fulfil === 'pickup' ? 'pickup' : 'delivery');
+  const label = (s) => LHF.i18n.pick(STATUS[s][0]);
+  const about = (s) => LHF.i18n.pick(STATUS[s][1]);
+  /* where this order is, as far as this device can honestly tell */
+  const stage = (b) => (b.status && STATUS[b.status] ? b.status : mark(b.id).sentAt ? FLOW[kind(b)][0] : null);
+  async function list() {
+    const now = Date.now(), rows = await LHF.db.listBookings(20);
+    const keep = new Set(rows.map((b) => b.id)), all = marks();
+    let tidy = false;
+    Object.keys(all).forEach((id) => { if (!keep.has(id) && now - (all[id].at || 0) > 31 * 864e5) { delete all[id]; tidy = true; } });
+    if (tidy) U.storage.set(KEY, all);
+    return rows;
+  }
+  const normRef = (s) => String(s || '').toUpperCase().replace(/[^A-Z0-9]/g, '').replace(/^(LH\d{6})([A-Z0-9]{4})$/, '$1-$2');
+  async function find(ref) { const want = normRef(ref); return (await list()).find((b) => normRef(b.ref) === want) || null; }
+  return { mode: 'device', FLOW, label, about, kind, stage, mark, markSent, keepMessage, message, prune, list, find, normRef };
+})();
+
+;
+
+/* Source: /components/bag.js */
+/* ---- components/bag.js ---- */
+/* =====================================================================
+   bag — the header button, the drawer, and the butterfly that carries a
+   flower to it. The butterfly is the one in the shop's logo: the same
+   traced wings the opening uses, folded in 3D by two mirrored pictures.
+   ===================================================================== */
+LHF.butterfly = (function () {
+  const U = LHF.util, h = U.h, rad = Math.PI / 180;
+  function make(size) {
+    const wing = (side) => h('span.bf-w', { class: side }, h('img', { src: '/Little-House-Flower/img/butterfly-wing.webp', alt: '', width: 238, height: 323, draggable: 'false' }));
+    return h('span.bf', { 'aria-hidden': 'true', style: { '--bf': (size || 56) + 'px' } }, h('span.bf-in', wing('is-l'), wing('is-r'), h('img.bf-b', { src: '/Little-House-Flower/img/butterfly-body.webp', alt: '', width: 136, height: 323, draggable: 'false' })));
+  }
+  /* fly from one element to another along a wandering curve; resolves on landing */
+  function fly(from, to, opts) {
+    opts = opts || {};
+    if (U.reducedMotion() || !from || !to || !from.getBoundingClientRect) return Promise.resolve(false);
+    const a = from.getBoundingClientRect(), b = to.getBoundingClientRect();
+    if (!b.width) return Promise.resolve(false);
+    const size = opts.size || 74, el = make(size), wings = el.querySelectorAll('.bf-w'), body = el.firstChild;
+    const p0 = [a.left + a.width / 2, a.top + Math.min(a.height / 2, innerHeight * .4)], p3 = [b.left + b.width / 2, b.top + b.height / 2];
+    const dist = Math.hypot(p3[0] - p0[0], p3[1] - p0[1]), side = p3[0] >= p0[0] ? 1 : -1;
+    const p1 = [p0[0] - side * Math.min(120, dist * .22), p0[1] - Math.min(190, dist * .34)], p2 = [p3[0] - side * Math.min(200, dist * .4), p3[1] + Math.min(150, dist * .26)];
+    const ms = U.clamp(820 + dist * .5, 950, 1550);
+    if (opts.carry) el.prepend(h('span.bf-load', { style: { backgroundImage: 'url("' + opts.carry + '")' } }));
+    el.classList.add('is-flying'); document.body.appendChild(el);
+    return new Promise((done) => {
+      const t0 = performance.now(); let phase = .4, last = t0, px = p0[0], py = p0[1], turn = 0;
+      const step = (now) => {
+        const t = Math.min(1, (now - t0) / ms), e = t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2, q = 1 - e, dt = Math.min(.05, (now - last) / 1000); last = now;
+        const at = (i) => q * q * q * p0[i] + 3 * q * q * e * p1[i] + 3 * q * e * e * p2[i] + e * e * e * p3[i];
+        /* each wing stroke lifts the body a little, so the path bobs with the beat */
+        const beat = 9 + 5 * Math.sin(t * 9), fade = Math.sin(Math.PI * Math.min(1, t * 1.08));
+        phase += dt * beat * 6.283 * .5;
+        const x = at(0) + Math.sin(t * 7.5) * 7 * fade, y = at(1) - Math.sin(phase) * 5 * fade;
+        const want = Math.atan2(x - px, -(y - py)) / rad; let d = ((want - turn + 540) % 360) - 180; turn += U.clamp(d, -260 * dt, 260 * dt); px = x; py = y;
+        const open = Math.sin(phase) * 36 + 30, scale = (.5 + .5 * Math.min(1, t * 6)) * (1 - .52 * Math.max(0, (t - .62) / .38));
+        el.style.transform = 'translate3d(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px,0) scale(' + scale.toFixed(3) + ')';
+        el.style.opacity = t > .93 ? ((1 - t) / .07).toFixed(2) : 1;
+        body.style.transform = 'rotateZ(' + (turn * .75).toFixed(1) + 'deg) rotateX(28deg)';
+        wings[0].style.transform = 'scaleX(-1) rotateY(' + (-open).toFixed(1) + 'deg)'; wings[1].style.transform = 'rotateY(' + (-open).toFixed(1) + 'deg)';
+        if (t < 1 && el.isConnected) requestAnimationFrame(step); else { el.remove(); done(true); }
+      };
+      requestAnimationFrame(step);
+    });
+  }
+  return { make, fly };
+})();
+
+LHF.bag = (function () {
+  const U = LHF.util, h = U.h, t = (k, p) => LHF.i18n.t(k, p), pick = (o) => LHF.i18n.pick(o), tr = (th, en) => (LHF.i18n.lang === 'th' ? th : en), ui = LHF.ui, E = LHF.engine, H = LHF.heart;
+  const buttons = new Set();
+  const settings = () => LHF.store.get('settings') || LHF.data.bookingDefaults;
+  const count = () => { const d = LHF.store.draft(); return (d.items || []).reduce((a, i) => a + (Number(i.qty) || 1), 0) + (E.hasBrief(d) ? 1 : 0); };
+
+  function button() {
+    const el = h('button.bag-btn', { type: 'button', onClick: () => open(el) }, ui.icon('bag', 22), h('span.bag-word', t('nav.bag')), h('span.bag-n', { 'aria-hidden': 'true' }));
+    buttons.forEach((b) => { if (!b.isConnected) buttons.delete(b); });
+    buttons.add(el); paint(el);
+    return el;
+  }
+  function paint(el) { const n = count(); el.querySelector('.bag-n').textContent = n || ''; el.classList.toggle('has-items', n > 0); el.setAttribute('aria-label', t('heart.reserved') + (n ? ' (' + n + ')' : '')); }
+  const refresh = () => buttons.forEach(paint);
+  LHF.store.subscribe('draft', refresh);
+
+  function setQty(productId, qty) {
+    const p = LHF.catalog.byId(productId), items = (LHF.store.draft().items || []).slice(), i = items.findIndex((x) => x.productId === productId);
+    if (qty < 1) { if (i > -1) items.splice(i, 1); }
+    else if (i > -1) items[i] = Object.assign({}, items[i], { qty: U.clamp(qty, 1, (p && p.maxQty) || 20) });
+    LHF.store.setDraft({ items });
+  }
+  function dropBrief() { LHF.store.setDraft({ type: 'product', custom: null }); }
+
+  /* put a product in the bag; the butterfly carries it there, then the drawer opens */
+  function add(productId, qty, opts) {
+    opts = opts || {};
+    const d = LHF.store.draft(), items = (d.items || []).slice(), i = items.findIndex((x) => x.productId === productId), p = LHF.catalog.byId(productId), max = p.maxQty || 20;
+    if (i > -1) items[i] = Object.assign({}, items[i], { qty: Math.min(max, (Number(items[i].qty) || 1) + (qty || 1)) });
+    else items.push({ productId, qty: Math.min(max, qty || 1), options: {} });
+    LHF.store.setDraft({ type: E.hasBrief(d) ? 'custom' : 'product', items });
+    const target = Array.from(buttons).find((b) => b.isConnected && b.offsetParent !== null), m = p.image && LHF.img.meta(p.image);
+    const finish = () => { if (target) { target.classList.remove('is-hit'); void target.offsetWidth; target.classList.add('is-hit'); } };
+    LHF.butterfly.fly(opts.from, target, { carry: m ? (m.srcset ? m.srcset.split(' ')[0] : m.src) : '' }).then(finish);
+    ui.toast(t('heart.added'), { onClick: () => open(target), label: t('heart.go') });
+  }
+
+  /* one line of the bag, shared by the drawer and the first step of the order */
+  function lines(onChange) {
+    const box = h('ul.bag-lines');
+    function draw(focus) {
+      U.empty(box);
+      const d = LHF.store.draft(), sum = E.priceSummary(d);
+      if (E.hasBrief(d)) {
+        const c = d.custom, look = c.look && LHF.looks.byId(c.look), p = c.fromProduct && LHF.catalog.byId(c.fromProduct), key = (look && look.image) || (p && p.image);
+        box.appendChild(h('li.bag-line', key ? LHF.img.el(key, { alt: '' }) : h('span.thumb-empty'), h('div.bag-line-main', h('div.bag-line-name', t('custom.summary')), h('div.bag-line-meta', LHF.sink.briefRows(c).slice(0, 1).map((r) => r[1]).concat(LHF.sink.budgetLabel(c)).filter(Boolean).join(' · ')), h('div.bag-line-foot', h('a.tlink', { href: LHF.router.href('/custom'), onClick: () => ui.closeSheet() }, t('book.edit')), h('span.bag-line-price.is-quote', t('price.quote')))),
+          h('button.bag-x', { type: 'button', 'aria-label': t('book.remove') + ' ' + t('custom.summary'), onClick: () => { dropBrief(); draw(true); onChange && onChange(); } }, ui.icon('trash', 18))));
+      }
+      sum.items.forEach((it) => {
+        const p = it.product, name = pick(p.name), max = p.maxQty || 20;
+        const step = (n) => { setQty(p.id, n); draw(false); const b = box.querySelector('[data-q="' + p.id + (n >= it.qty ? '+' : '-') + '"]'); if (b) b.focus({ preventScroll: true }); onChange && onChange(); };
+        box.appendChild(h('li.bag-line', p.image ? LHF.img.el(p.image, { alt: '' }) : h('span.thumb-empty'),
+          h('div.bag-line-main', h('a.bag-line-name', { href: LHF.router.href('/flowers/' + p.slug), onClick: () => ui.closeSheet() }, name), h('div.bag-line-meta', [p.size ? ui.sizeLabel(p) : '', it.qty > 1 && it.kind !== 'quote' ? tr('ช่อละ ', '') + LHF.i18n.fmtPrice(it.unit) + tr('', ' each') : ''].filter(Boolean).join(' · ')),
+            h('div.bag-line-foot', h('div.stepper', { role: 'group', 'aria-label': t('product.qty') + ' ' + name }, h('button', { type: 'button', 'data-q': p.id + '-', 'aria-label': t('product.qtyDown'), disabled: it.qty <= 1, onClick: () => step(it.qty - 1) }, ui.icon('minus', 16)), h('span', { 'aria-live': 'polite' }, String(it.qty)), h('button', { type: 'button', 'data-q': p.id + '+', 'aria-label': t('product.qtyUp'), disabled: it.qty >= max, onClick: () => step(it.qty + 1) }, ui.icon('plus', 16))),
+              h('span.bag-line-price', { class: it.kind === 'quote' ? 'is-quote' : '' }, it.kind === 'quote' ? t('price.quote') : LHF.i18n.fmtPrice(it.line)))),
+          h('button.bag-x', { type: 'button', 'aria-label': t('book.remove') + ' ' + name, onClick: () => { setQty(p.id, 0); draw(true); onChange && onChange(); } }, ui.icon('trash', 18))));
+      });
+      if (focus) { const n = box.querySelector('.bag-x'); if (n) n.focus({ preventScroll: true }); }
+      box.hidden = !box.children.length;
+    }
+    draw();
+    return box;
+  }
+  /* subtotal, what is not in it yet, and the earliest day for everything in the bag */
+  function totals() {
+    const d = LHF.store.draft(), s = E.priceSummary(d), lead = E.leadFor(d, settings()), day = E.earliestDate(E.ctx(settings()), { leadDays: lead });
+    return h('dl.bag-sum',
+      s.subtotal > 0 ? h('div', h('dt', t('book.review.subtotal')), h('dd.num', LHF.i18n.fmtPrice(s.subtotal))) : null,
+      s.hasQuote ? h('div', h('dt', s.subtotal > 0 ? tr('รายการที่ขอราคา', 'Items to quote') : t('book.review.total')), h('dd', tr('ร้านแจ้งราคาทาง LINE', 'Priced for you on LINE'))) : null,
+      h('div', h('dt', t('book.review.delivery')), h('dd', tr('ตามระยะทาง หรือมารับเองฟรี', 'By distance, or collect for free'))),
+      h('div', h('dt', tr('รับได้เร็วสุด', 'Earliest day')), h('dd', LHF.i18n.fmtDate(day, 'weekday'))));
+  }
+  const empty = () => h('div.bag-empty', LHF.butterfly.make(84), h('p', t('heart.empty')), h('div.row-acts', ui.btn(t('nav.flowers'), { href: LHF.router.href('/flowers'), className: 'btn-primary', onClick: () => ui.closeSheet() }), ui.btn(t('nav.custom'), { href: LHF.router.href('/custom'), onClick: () => ui.closeSheet() })));
+
+  function open(trigger) {
+    U.empty(document.getElementById('toasts'));   // “Added” has said its piece, and would cover the button
+    const body = h('div.bag-body');
+    const draw = () => {
+      const had = body.contains(document.activeElement);
+      U.empty(body);
+      if (!count()) { body.appendChild(empty()); if (had) body.querySelector('a').focus({ preventScroll: true }); return; }
+      const sum = h('div', totals());
+      body.append(lines(() => { if (!count()) return draw(); U.empty(sum).appendChild(totals()); }), h('div.bag-foot', sum, h('p.tiny', tr('ร้านยืนยันคิวและยอดรวมกับคุณทาง LINE ก่อนชำระเงิน', 'We confirm the day and the total with you on LINE before you pay.')), ui.btn(tr('เลือกวันที่และสั่ง', 'Choose a day and order'), { href: LHF.router.href('/order', { step: 'when' }), className: 'btn-primary btn-lg btn-block', onClick: () => ui.closeSheet() })));
+    };
+    draw();
+    const s = ui.sheet({ title: t('heart.reserved'), content: body, trigger });
+    s.overlay.classList.add('is-drawer');
+  }
+
+  /* older callers ask the heart */
+  Object.assign(H, { add, count, refresh, badge: button, fly: (from) => LHF.butterfly.fly(from, Array.from(buttons).find((b) => b.isConnected)), remove: (id) => setQty(id, 0) });
+  return { button, refresh, add, setQty, dropBrief, open, lines, totals, empty, count };
+})();
+
+;
+
+/* Source: /components/product-card.js */
+/* ---- components/product-card.js ---- */
+/* =====================================================================
+   product card — one shape for every flower, so rows line up. The price
+   line says at once whether it can be bought now or needs a quote.
+   ===================================================================== */
+LHF.cards = (function () {
+  const U = LHF.util, h = U.h, t = (k, p) => LHF.i18n.t(k, p), tr = (th, en) => (LHF.i18n.lang === 'th' ? th : en), ui = LHF.ui, R = LHF.router, pick = (o) => LHF.i18n.pick(o), E = LHF.engine;
+  const CROP = { white_rose: '58% 62%', lily_lisianthus: '42% 48%', kitty: '52% 45%', box_congrats: '58% 58%', basket_boxset: '46% 50%', wreath: '50% 42%', mothers_blue: '50% 60%', single_rose: '46% 55%' };
+  /* 'buy': a price today and it can go in the bag. 'quote': the florist prices it. 'season': shown out of season */
+  const mode = (p) => (p.availability === 'seasonal' ? 'season' : E.priceKind(p) === 'quote' || p.availability !== 'available' ? 'quote' : 'buy');
+  const pictureOf = (p) => { if (p.image) return p.image; const l = LHF.looks.forProduct(p.id); return l ? l.image : null; };
+  const isIllustration = (p) => !p.image && !!LHF.looks.forProduct(p.id);
+  const OCC = { wedding: 'look_bridal', congratulations: 'white_rose', love: 'red_crown', graduation: 'single_rose', mothers: 'look_garland', valentine: 'red_black' };
+  const occasionPic = (o) => OCC[o.id] || o.image;
+  const crop = (key) => CROP[key] || '50% 45%';
+  function flowersLine(p) { return (p.flowers || []).slice(0, 3).map((f) => pick(LHF.catalog.flower(f) || {})).filter(Boolean).join(' · '); }
+  function price(p) {
+    const m = mode(p);
+    if (m === 'buy') return h('span.fc-price', p.pricing === 'tiers' ? [LHF.i18n.fmtPrice(p.price), h('small', tr(' ต่อช่อ · ซื้อเยอะถูกลง', ' each · less for more'))] : LHF.i18n.fmtPrice(p.price));
+    return h('span.fc-price.is-quote', m === 'season' ? tr('พรีออเดอร์ตามเทศกาล', 'Seasonal pre-order') : t('price.quote'));
+  }
+  function card(p, opts) {
+    opts = opts || {};
+    const key = pictureOf(p), name = pick(p.name);
+    const media = h('div.fc-media', key ? ui.mediaStatus(LHF.img.pic(key, { eager: opts.eager, pos: crop(key) }), { nestedControl: true }) : null, isIllustration(p) ? h('span.fc-note', tr('ภาพตัวอย่าง', 'Illustration')) : null);
+    return h('article.fc', { 'data-id': p.id }, media,
+      mode(p) === 'buy' ? h('button.fc-add', { type: 'button', 'aria-label': t('product.reserve') + ': ' + name, title: t('product.reserve'), onClick: () => LHF.bag.add(p.id, 1, { from: media }) }, ui.icon('plus', 20)) : null,
+      h('div.fc-body', h('h3.fc-name', name), h('p.fc-meta', [p.size ? ui.sizeLabel(p) : '', flowersLine(p)].filter(Boolean).join(' · ')), price(p)),
+      h('a.cover', { href: R.href('/flowers/' + p.slug), 'aria-label': name }));
+  }
+  const grid = (products, opts) => h('div.fc-grid', { 'data-reveal-group': true }, products.map((p, i) => card(p, Object.assign({ eager: i < 2 }, opts))));
+  return { card, grid, mode, pictureOf, isIllustration, crop, flowersLine, price, occasionPic };
+})();
+
+;
+
+/* Source: /components/finder.js */
+/* ---- components/finder.js ---- */
+/* =====================================================================
+   finder — occasion, day, budget. The same three questions sit under the
+   first photograph on the home page and at the top of the shop.
+   ===================================================================== */
+LHF.finder = (function () {
+  const U = LHF.util, h = U.h, t = (k, p) => LHF.i18n.t(k, p), tr = (th, en) => (LHF.i18n.lang === 'th' ? th : en), pick = (o) => LHF.i18n.pick(o), ui = LHF.ui, E = LHF.engine, C = LHF.catalog;
+  const settings = () => LHF.store.get('settings') || LHF.data.bookingDefaults;
+  const BUDGETS = [{ id: 'u1000', min: 0, max: 1000 }, { id: 'u1500', min: 1000, max: 1500 }, { id: 'u2500', min: 1500, max: 2500 }, { id: 'o2500', min: 2500, max: Infinity }];
+  const budgetLabel = (b) => { const f = LHF.i18n.fmtPrice; return b.min === 0 ? tr('ไม่เกิน ', 'Up to ') + f(b.max) : b.max === Infinity ? f(b.min) + tr(' ขึ้นไป', ' and over') : f(b.min).replace(/\.-$/, '') + '–' + f(b.max).replace(/^฿/, ''); };
+  /* seasonal occasions show only while they can be ordered for, unless one is already chosen */
+  const occasions = (keep) => C.occasions.filter((o) => o.id === keep || !(o.seasonal || o.id === 'valentine') || C.filter({ occasion: o.id }).some((p) => p.availability !== 'seasonal'));
+  const earliest = (lead) => E.earliestDate(E.ctx(settings()), { leadDays: lead || 1 });
+  const okOn = (p, date) => !date || E.dateStatus(date, E.ctx(settings()), null, { leadDays: p.leadDays || 1 }).ok;
+  const inBudget = (p, b) => { if (!b || LHF.cards.mode(p) !== 'buy') return true; const lo = p.tiers ? Math.min.apply(null, p.tiers.map((x) => x.price)) : p.price; return p.price > b.min && p.price <= b.max || (p.tiers && lo > b.min && lo <= b.max); };
+  const range = (x) => (x.max ? LHF.i18n.fmtPrice(x.min).replace(/\.-$/, '') + '–' + LHF.i18n.fmtPrice(x.max).replace(/^฿/, '') : LHF.i18n.fmtPrice(x.min) + tr(' ขึ้นไป', '+'));
+  function search(q) {
+    const b = BUDGETS.find((x) => x.id === q.budget), words = String(q.q || '').trim().toLowerCase().split(/\s+/).filter(Boolean);
+    return C.filter({ occasion: q.occasion || '', category: q.type || '', color: q.colour || '' }).filter((p) => (p.availability !== 'seasonal' || q.occasion === p.season) && okOn(p, q.date) && inBudget(p, b) && words.every((w) => hay(p).includes(w)));
+  }
+  const hays = new Map();
+  function hay(p) { if (!hays.has(p.id)) hays.set(p.id, [p.name.th, p.name.en, ...(p.flowers || []).flatMap((f) => { const x = C.flower(f) || {}; return [x.th, x.en]; }), ...(p.colors || []).flatMap((c) => { const x = C.color(c) || {}; return [x.th, x.en]; })].join(' ').toLowerCase()); return hays.get(p.id); }
+
+  /* a labelled select that looks like one of the three questions */
+  function ask(label, value, options, onPick) {
+    const sel = h('select', { onChange: (e) => onPick(e.target.value) }, options.map(([v, text]) => h('option', { value: v, selected: v === value }, text)));
+    return h('label.ask', { class: value ? 'is-set' : '' }, h('span.ask-k', label), h('span.ask-v', sel, ui.icon('down', 18)));
+  }
+  function askDate(value, onPick) {
+    const btn = h('button.ask', { type: 'button', class: value ? 'is-set' : '', onClick: () => pickDate(value, onPick, btn) }, h('span.ask-k', tr('ต้องการวันที่', 'Needed on')), h('span.ask-v', h('span', value ? LHF.i18n.fmtDate(value, 'weekday') : tr('วันไหนก็ได้', 'Any day')), ui.icon('calendar', 18)));
+    return btn;
+  }
+  function pickDate(value, onPick, trigger, lead) {
+    const note = h('p.small.muted', { 'aria-live': 'polite' }, tr('รับได้เร็วสุด ', 'Earliest day: ') + LHF.i18n.fmtDate(earliest(lead), 'weekday') + tr(' ร้านยืนยันคิวอีกครั้งทาง LINE', '. We confirm the day on LINE.'));
+    const cal = LHF.calendar.create({ settings: settings(), loadMap: {}, value: value || null, type: 'product', leadDays: lead || 1, showLoad: false, onSelect: (iso) => { ui.closeSheet(); onPick(iso); }, onBlocked: (iso, st) => { note.textContent = st.reason === 'today' ? t('book.when.today') : st.reason === 'past' ? t('cal.past') : st.reason === 'horizon' ? t('cal.horizon') : tr('วันนั้นเตรียมไม่ทัน เร็วสุดคือ ', 'Too soon to prepare. The earliest is ') + LHF.i18n.fmtDate(earliest(lead), 'weekday'); } });
+    ui.sheet({ title: tr('ต้องการดอกไม้วันไหน', 'When do you need them?'), trigger, content: h('div.stack', cal.el, note, value ? ui.btn(tr('ไม่ระบุวัน', 'Any day'), { onClick: () => { ui.closeSheet(); onPick(''); } }) : null) });
+  }
+  const askOccasion = (v, fn) => ask(tr('โอกาส', 'Occasion'), v || '', [['', tr('ทุกโอกาส', 'Any occasion')]].concat(occasions(v).map((o) => [o.id, pick(o)])), fn);
+  const askBudget = (v, fn) => ask(tr('งบ', 'Budget'), v || '', [['', tr('ทุกราคา', 'Any price')]].concat(BUDGETS.map((b) => [b.id, budgetLabel(b)])), fn);
+  const askType = (v, fn) => ask(tr('ประเภท', 'Type'), v || '', [['', tr('ทุกประเภท', 'Any type')]].concat(C.categories.map((c) => [c.id, pick(c)])), fn);
+  const askColour = (v, fn) => ask(tr('โทนสี', 'Colour'), v || '', [['', tr('ทุกสี', 'Any colour')]].concat(C.colors.map((c) => [c.id, pick(c)])), fn);
+  return { BUDGETS, budgetLabel, range, search, earliest, ask, askDate, askOccasion, askBudget, askType, askColour, pickDate };
+})();
+
+;
+
 /* Source: /components/nav.js */
 /* ---- components/nav.js ---- */
 /* =====================================================================
-   nav — top strip, header, mobile menu sheet, doorstep bar
+   nav — four ways in (shop, build, occasions, track), the bag, the
+   language switch; everything else sits in the menu and the footer.
    ===================================================================== */
 LHF.nav = (function () {
   const U = LHF.util, h = U.h, t = (k, p) => LHF.i18n.t(k, p), ui = LHF.ui, R = LHF.router, S = LHF.data.shop;
-
   const LINKS = [
-    { key: 'nav.flowers', path: '/flowers', en: 'Flowers' },
-    { key: 'nav.occasions', path: '/occasions', en: 'Occasions' },
-    { key: 'nav.meanings', path: '/meanings', en: 'Meanings' },
-    { key: 'nav.custom', path: '/custom', en: 'Design yours' },
-    { key: 'nav.instagram', path: '/instagram', en: 'Held' },
-    { key: 'nav.story', path: '/story', en: 'Our little house' },
-    { key: 'nav.visit', path: '/contact', en: 'Contact' },
+    { key: 'nav.flowers', path: '/flowers', icon: 'flower' },
+    { key: 'nav.custom', path: '/custom', icon: 'compose' },
+    { key: 'nav.occasions', path: '/occasions', icon: 'heart' },
+    { key: 'nav.track', path: '/track', icon: 'track' },
   ];
-
-  function topstrip() {
-    const el = h('div.wrap',
-      h('div.items', h('span', t('strip.hours')), h('span', h('i.sep'), t('strip.zone')), h('span', h('i.sep'), h('a', { href: S.lineUrl, target: '_blank', rel: 'noopener' }, t('strip.line')))),
-      ui.openBadge());
-    return el;
-  }
+  const MORE = [
+    { key: 'nav.meanings', path: '/meanings' }, { key: 'nav.instagram', path: '/instagram' }, { key: 'nav.story', path: '/story' }, { key: 'nav.visit', path: '/contact' }, { key: 'privacy.link', path: '/privacy' },
+  ];
+  const section = () => '/' + (((R.current && R.current.path) || '/').split('/')[1] || '');
+  const mark = (l) => (section() === l.path ? 'page' : null);
 
   function langSwitch() {
-    const mk = (lang) => h('button', { type: 'button', 'aria-pressed': LHF.i18n.lang === lang, lang, onClick: () => LHF.i18n.setLang(lang) }, t('lang.' + lang));
+    const mk = (lang) => h('button', { type: 'button', 'aria-pressed': LHF.i18n.lang === lang, lang, onClick: () => { if (LHF.i18n.lang !== lang) LHF.i18n.setLang(lang); } }, t('lang.' + lang));
     return h('div.lang-switch', { role: 'group', 'aria-label': t('lang.switch') }, mk('th'), mk('en'));
   }
+  const logo = (onClick) => h('a.logo', { href: R.href('/'), 'aria-label': t('nav.home'), onClick }, h('img', { src: '/Little-House-Flower/img/logo-mark-192.webp', alt: '', width: 228, height: 192, draggable: 'false' }), h('span.word', { lang: 'en' }, 'Little House Flower'));
 
   function header() {
-    const cur = (R.current && R.current.path) || '/';
-    const nav = h('nav.nav-main', { 'aria-label': t('nav.main') }, LINKS.map((l) => h('a', { href: R.href(l.path), class: cur.startsWith(l.path) ? 'is-active' : '', 'aria-current': cur.startsWith(l.path) ? 'page' : null }, t(l.key))));
-    const el = h('div.wrap', h('div.header-in',
-      h('a.logo', { href: R.href('/'), 'aria-label': t('nav.home') }, LHF.img.el('logo_sm', { alt: '', eager: true }), h('span.word', 'Little House', h('small', 'Flower', h('span.where', ' · Nonthaburi')))),
-      nav,
-      h('div.header-right',
-        h('button.icon-btn.only-desktop', { type: 'button', 'aria-label': t('nav.writeCard'), title: t('nav.writeCard'), onClick: () => LHF.heart.cardSheet() }, ui.icon('mail')),
-        langSwitch(),
-        LHF.heart.badge(),
-        ui.btn(t('nav.reserve'), { href: R.href('/order'), className: 'btn-primary header-cta' }),
-        h('button.menu-word', { type: 'button', 'aria-label': t('nav.menu'), 'aria-expanded': 'false', onClick: openMenu }, t('nav.menu')))));
-    return el;
+    return h('div.wrap', h('div.header-in', logo(),
+      h('nav.nav-main', { 'aria-label': t('nav.main') }, LINKS.map((l) => h('a', { href: R.href(l.path), 'aria-current': mark(l) }, t(l.key)))),
+      h('div.header-right', langSwitch(), LHF.bag.button(),
+        h('button.menu-btn', { type: 'button', 'aria-label': t('nav.menu'), 'aria-expanded': 'false', onClick: openMenu }, ui.icon('menu', 22)))));
   }
 
-  /* the other language's label, so the menu reads bilingually */
-  const other = (key) => { const e = LHF.data.strings[key] || {}; return LHF.i18n.lang === 'th' ? e.en : e.th; };
   let menu = null;
   function menuContent() {
+    const row = (l) => h('a', { href: R.href(l.path), 'aria-current': mark(l), onClick: () => closeMenu() }, l.icon ? ui.icon(l.icon, 24) : null, h('span', t(l.key)));
     return [
-      h('div.top', h('a.logo', { href: R.href('/'), 'aria-label': t('nav.home'), onClick: closeMenu }, LHF.img.el('logo_sm', { alt: '' }), h('span.word', 'Little House', h('small', 'Flower'))), h('div.center', langSwitch(), h('button.close-x', { type: 'button', 'aria-label': t('nav.close'), onClick: closeMenu }, ui.icon('close')))),
-      h('nav', { 'aria-label': t('nav.main') }, LINKS.map((l) => h('a', { href: R.href(l.path), 'aria-current': R.current?.path.startsWith(l.path) ? 'page' : null, onClick: closeMenu }, t(l.key), h('small', { lang: LHF.i18n.lang === 'th' ? 'en' : 'th' }, other(l.key)))), h('a', { href: R.href('/order'), onClick: closeMenu }, t('nav.reserve'), h('small', { lang: LHF.i18n.lang === 'th' ? 'en' : 'th' }, other('nav.reserve')))),
-      h('div.facts', h('div', ui.openBadge(), ' · ', t('strip.hours')), h('div', t('strip.zone')), h('div', 'LINE ', S.lineId, ' · ', S.phoneDisplay)),
-      h('div.socials', social('ig'), social('fb'), social('line'))];
+      h('div.top', logo(() => closeMenu()), h('div.center', langSwitch(), h('button.close-x', { type: 'button', 'aria-label': t('nav.close'), onClick: () => closeMenu() }, ui.icon('close')))),
+      h('nav.menu-main', { 'aria-label': t('nav.main') }, LINKS.map(row)),
+      h('nav.menu-more', { 'aria-label': t('more') }, MORE.map(row)),
+      h('div.menu-foot', h('div', ui.openBadge(), h('span.muted', ' · ' + t('strip.hours'))),
+        h('div.row-acts', ui.btn('LINE ' + S.lineId, { href: S.lineUrl, target: '_blank', icon: 'line', className: 'btn-primary' }), ui.btn(S.phoneDisplay, { href: 'tel:' + S.phoneTel, icon: 'phone' })),
+        h('div.socials', social('ig'), social('fb')))];
   }
   function openMenu(event) {
     if (menu) return closeMenu();
-    const prev = event?.currentTarget || document.activeElement;
-    const background=[...document.body.children].map(node=>[node,node.inert]);
-    const previousOverflow=document.body.style.overflow;
-    background.forEach(([node])=>node.inert=true);
+    const prev = event && event.currentTarget || document.activeElement;
+    const background = [...document.body.children].map((node) => [node, node.inert]), overflow = document.body.style.overflow;
+    background.forEach(([node]) => (node.inert = true));
     menu = h('div.menu-sheet', { role: 'dialog', 'aria-modal': 'true', 'aria-label': t('nav.menu') }, menuContent());
-    document.body.appendChild(menu);
-    document.body.style.overflow = 'hidden';
-    const mw = U.qs('.menu-word'); if (mw) mw.setAttribute('aria-expanded', 'true');
+    document.body.appendChild(menu); document.body.style.overflow = 'hidden';
+    U.qsa('.menu-btn').forEach((b) => b.setAttribute('aria-expanded', 'true'));
     const onKey = (e) => { if (e.key === 'Escape') closeMenu(); };
     document.addEventListener('keydown', onKey);
-    menu._background=background;menu._previousOverflow=previousOverflow;
-    menu._untrap = U.trapFocus(menu); menu._onKey = onKey; menu._prev = prev;
+    Object.assign(menu, { _background: background, _overflow: overflow, _untrap: U.trapFocus(menu), _onKey: onKey, _prev: prev });
     requestAnimationFrame(() => { const x = menu && menu.querySelector('.close-x'); if (x) x.focus(); });
   }
-  /* switching language inside the open menu redraws the menu in place, in the
-     new language, with focus back on the language switch */
+  /* switching language inside the open menu redraws it in place, focus back on the switch */
   LHF.i18n.onChange(() => {
     if (!menu) return;
-    U.append(U.empty(menu), menuContent());
-    menu.setAttribute('aria-label', t('nav.menu'));
+    U.append(U.empty(menu), menuContent()); menu.setAttribute('aria-label', t('nav.menu'));
     const on = menu.querySelector('.lang-switch [aria-pressed="true"]'); if (on) on.focus();
   });
   function closeMenu() {
     if (!menu) return;
-    document.removeEventListener('keydown', menu._onKey); menu._untrap(); menu.remove(); document.body.style.overflow = menu._previousOverflow;menu._background.forEach(([node,inert])=>node.inert=inert);
-    const mw = U.qs('.menu-word'); if (mw) mw.setAttribute('aria-expanded', 'false');
-    if (menu._prev && menu._prev.focus) menu._prev.focus({preventScroll:true});
-    menu = null;
+    document.removeEventListener('keydown', menu._onKey); menu._untrap(); menu.remove();
+    document.body.style.overflow = menu._overflow; menu._background.forEach(([node, inert]) => (node.inert = inert));
+    U.qsa('.menu-btn').forEach((b) => b.setAttribute('aria-expanded', 'false'));
+    const p = menu._prev; menu = null;
+    if (p && p.isConnected && p.focus) p.focus({ preventScroll: true });
   }
 
   function social(kind) {
-    const map = { ig: [S.instagram, 'Instagram', 'ig'], fb: [S.facebook, 'Facebook', 'fb'], line: [S.lineUrl, 'LINE ' + S.lineId, 'line'] };
-    const [href, label, ic] = map[kind];
+    const [href, label, ic] = { ig: [S.instagram, 'Instagram', 'ig'], fb: [S.facebook, 'Facebook', 'fb'], line: [S.lineUrl, 'LINE ' + S.lineId, 'line'] }[kind];
     return h('a', { href, target: '_blank', rel: 'noopener', 'aria-label': label, title: label }, ui.icon(ic));
   }
 
+  /* phones: the same three places plus the shop's LINE, under the thumb */
   function doorstep() {
-    return h('div.wrap-x', { style: { display: 'contents' } },
-      h('a', { href: S.lineUrl, target: '_blank', rel: 'noopener' }, ui.icon('line', 18), t('door.line')),
-      h('a', { href: 'tel:' + S.phoneTel }, ui.icon('phone', 18), h('span.num', S.phoneDisplay)),
-      h('a', { href: R.href('/order') }, ui.icon('heart', 18), t('nav.reserve')));
+    const item = (href, ic, label, cur, out) => h('a', { href, 'aria-current': cur, target: out ? '_blank' : null, rel: out ? 'noopener' : null }, ui.icon(ic, 22), h('span', label));
+    const l = (i, th, en) => item(R.href(LINKS[i].path), LINKS[i].icon, LHF.i18n.lang === 'th' ? th : en, mark(LINKS[i]));
+    return h('div.door-in', l(0, 'ดอกไม้', 'Shop'), l(1, 'ออกแบบเอง', 'Build'), l(3, 'ติดตาม', 'Track'), item(S.lineUrl, 'line', 'LINE', null, true));
   }
 
+  function current() { U.qsa('.nav-main a, .door-in a').forEach((a) => { const on = (a.getAttribute('href') || '').replace('#', '') === section() && section() !== '/'; if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); }); }
+
   function mountAll() {
-    const top = U.qs('#topstrip'), head = U.qs('#header'), door = U.qs('#doorstep');
-    /* a language switch rebuilds the header: keep focus on the switch that was used */
-    const a = document.activeElement, keepLang = a && a.closest && a.closest('#header .lang-switch') ? a.getAttribute('lang') : null;
-    U.empty(top).appendChild(topstrip());
-    U.empty(head).appendChild(header());
-    U.empty(door).appendChild(doorstep());
-    LHF.heart.refresh();
-    /* landmark names follow the language; the strip sits outside <header>, so
-       it is a landmark of its own */
-    door.setAttribute('aria-label', t('door.label'));
-    top.setAttribute('role', 'complementary'); top.setAttribute('aria-label', t('strip.label'));
-    /* the skip link points at the content, not at the home route */
+    const head = U.qs('#header'), door = U.qs('#doorstep'), a = document.activeElement;
+    const keepLang = a && a.closest && a.closest('#header .lang-switch') ? a.getAttribute('lang') : null;
+    U.empty(head).append(header(), h('div.scroll-line', { 'aria-hidden': 'true' }));
+    U.empty(door).appendChild(doorstep()); door.setAttribute('aria-label', t('door.label'));
     const skip = U.qs('#skiplink'); if (skip) skip.setAttribute('href', '#main');
-    if (menu) { const mw = U.qs('.menu-word'); if (mw) mw.setAttribute('aria-expanded', 'true'); }
+    if (menu) U.qsa('.menu-btn').forEach((b) => b.setAttribute('aria-expanded', 'true'));
     if (keepLang) { const b = U.qs('#header .lang-switch [lang="' + keepLang + '"]'); if (b) b.focus(); }
   }
-  return { mountAll, LINKS, social, closeMenu };
+  R.after(current);
+
+  /* the header is clear at the top of a page and turns to glass once the page moves under it;
+     a soft light follows the pointer across it, and nowhere else */
+  const onScroll = () => { const y = window.scrollY, max = document.documentElement.scrollHeight - innerHeight, head = U.qs('#header'); if (!head) return; head.classList.toggle('is-glass', y > 8); head.style.setProperty('--read', max > 40 ? U.clamp(y / max, 0, 1).toFixed(4) : 0); };
+  window.addEventListener('scroll', onScroll, { passive: true }); window.addEventListener('resize', onScroll, { passive: true }); R.after(() => requestAnimationFrame(onScroll));
+  document.addEventListener('pointermove', (e) => { if (e.pointerType === 'touch') return; const g = e.target.closest && e.target.closest('.glass, #header'); if (!g) return; const r = g.getBoundingClientRect(); g.style.setProperty('--mx', (e.clientX - r.left).toFixed(0) + 'px'); g.style.setProperty('--my', (e.clientY - r.top).toFixed(0) + 'px'); }, { passive: true });
+  return { mountAll, LINKS, MORE, social, closeMenu };
 })();
 
 ;
@@ -2624,89 +3047,18 @@ LHF.footer = (function () {
      and none repeats the first link under it. The street address is the one the shop
      publishes on its Google Business Profile. */
   function render() {
-    const phone = LHF.i18n.lang === 'en' ? S.phoneIntl : S.phoneDisplay;
+    const phone = LHF.i18n.lang === 'en' ? S.phoneIntl : S.phoneDisplay, pick = LHF.i18n.pick;
+    const li = (href, label, out) => h('li', h('a', { href, target: out ? '_blank' : null, rel: out ? 'noopener' : null }, label));
     return h('div.wrap',
       h('div.footer-in',
-        h('div.footer-brand', LHF.img.el('logo_sm', { alt: S.name }), h('div.tag-line', t('footer.tag')), h('p.small.muted', t('footer.hours'), h('br'), t('footer.area')), h('div.socials', LHF.nav.social('ig'), LHF.nav.social('fb'), LHF.nav.social('line'))),
-        h('div', h('h2.footer-h', t('visit.title')), h('ul',
-          h('li', h('a', { href: S.lineUrl, target: '_blank', rel: 'noopener' }, 'LINE ', S.lineId)),
-          h('li', h('a', { href: 'tel:' + S.phoneTel }, t('visit.phone'), ' ', h('span.num', phone))),
-          h('li', h('a', { href: 'mailto:' + S.email }, S.email)),
-          h('li.small.muted', LHF.i18n.pick(S.address)),
-          h('li', h('a', { href: S.mapsUrl, target: '_blank', rel: 'noopener' }, t('home.dist.map'))))),
-        h('div', h('h2.footer-h', t('footer.shop')), h('ul', LHF.catalog.categories.slice(0, 6).map((c) => h('li', h('a', { href: R.href('/flowers', { category: c.id }) }, LHF.i18n.pick(c)))))),
-        h('div', h('h2.footer-h', t('nav.occasions')), h('ul', LHF.catalog.occasions.slice(0, 7).map((o) => h('li', h('a', { href: R.href('/occasions/' + o.id) }, LHF.i18n.pick(o))))), h('h2.footer-h', { style: { marginTop: '18px' } }, t('nav.story')), h('ul', h('li', h('a', { href: R.href('/story') }, t('footer.story'))), h('li', h('a', { href: R.href('/instagram') }, t('nav.instagram'))), h('li', h('a', { href: R.href('/privacy') }, t('privacy.link')))))),
-      h('div.footer-bottom', h('span', '© ' + LHF.i18n.shopNow().iso.slice(0, 4) + ' ' + S.name + ' · ' + t('footer.place')), credit()));
+        h('div.footer-brand', h('img', { src: '/Little-House-Flower/img/logo-560.webp', alt: S.name, width: 784, height: 560, loading: 'lazy' }), h('div.socials', LHF.nav.social('line'), LHF.nav.social('ig'), LHF.nav.social('fb'))),
+        h('div', h('h2.footer-h', t('nav.flowers')), h('ul', LHF.catalog.categories.map((c) => li(R.href('/flowers', { type: c.id }), pick(c))), li(R.href('/custom'), t('nav.custom')))),
+        h('div', h('h2.footer-h', LHF.i18n.lang === 'th' ? 'ช่วยเหลือ' : 'Help'), h('ul', li(R.href('/track'), t('nav.track')), li(R.href('/occasions'), t('nav.occasions')), li(R.href('/meanings'), t('nav.meanings')), li(R.href('/instagram'), t('nav.instagram')), li(R.href('/story'), t('nav.story')), li(R.href('/privacy'), t('privacy.link')))),
+        h('div', h('h2.footer-h', t('nav.visit')), h('ul', li(S.lineUrl, 'LINE ' + S.lineId, true), li('tel:' + S.phoneTel, phone), li('mailto:' + S.email, S.email), li(S.mapsUrl, pick(S.address), true), h('li.muted', t('strip.hours'))))),
+      h('div.footer-bottom', h('span', '© ' + LHF.i18n.shopNow().iso.slice(0, 4) + ' ' + S.name), credit()));
   }
   function mount() { const f = U.qs('#footer'); U.empty(f).appendChild(render()); }
   return { mount, render };
-})();
-
-;
-
-/* Source: /components/product-card.js */
-/* ---- components/product-card.js ---- */
-/* =====================================================================
-   product card + ledger row. Card aspect ratio follows the posted W×H.
-   ===================================================================== */
-LHF.cards = (function () {
-  const U = LHF.util, h = U.h, t = (k, p) => LHF.i18n.t(k, p), ui = LHF.ui, R = LHF.router, pick = (o) => LHF.i18n.pick(o);
-
-  function ratioFor(p) {
-    if (p.size && p.size.w && p.size.h) { const r = p.size.w / p.size.h; return U.clamp(r, 0.68, 1.05); }
-    if (p.image) return U.clamp(LHF.img.ratio(p.image), 0.62, 1);
-    return 0.8;
-  }
-  function availabilityTag(p) {
-    if (p.availability === 'seasonal') return h('span.pcard-badge', t('price.seasonal'));
-    if (p.availability === 'quote') return h('span.pcard-badge', t('avail.quote'));
-    if (p.leadNote) return h('span.pcard-badge', t('lead.handmade'));
-    return null;
-  }
-  function meaningLine(p) {
-    if (p.meaning) return pick(p.meaning);
-    const fl = (p.flowers || []).map((f) => LHF.catalog.flower(f)).filter(Boolean);
-    return fl.map((f) => pick(f)).join(' · ');
-  }
-
-  function card(p, opts) {
-    opts = opts || {};
-    const href = R.href('/flowers/' + p.slug);
-    const media = p.image
-      ? h('div.pcard-media', { style: { '--ar': ratioFor(p), '--pos': p.portrait ? '50% 30%' : '50% 35%' } }, ui.heartTag('sm'), availabilityTag(p), ui.mediaStatus(LHF.img.pic(p.image, { eager: opts.eager }),{nestedControl:true}),
-          p.size && !opts.noRuler ? h('div.pcard-ruler', { 'aria-hidden': 'true' }, h('span', 'H' + p.size.h)) : null)
-      : h('div.pcard-media.pcard-noimg', { style: { '--ar': 0.9 } }, p.thumb ? LHF.img.el(p.thumb, { alt: '' }) : ui.heartTag('lg'), h('span.small', t('product.noPhoto')));
-    const el = h('article.pcard', { 'data-id': p.id },
-      media,
-      h('div.pcard-body',
-        h('h3.pcard-name', pick(p.name)),
-        h('p.pcard-meaning', meaningLine(p)),
-        h('div.pcard-foot', h('span.pcard-size', p.size ? ui.sizeLabel(p) : ''), h('span.pcard-price.price.price-md', ui.priceLabel(p))),
-        opts.micro !== false && LHF.catalog.customisable(p) ? h('div.pcard-micro', p.pricing === 'tiers' ? pick(p.notes) : t('product.customise')) : null),
-      h('a.cover', { href, 'aria-label': pick(p.name) }));
-    return el;
-  }
-
-  function ledgerRow(p) {
-    const href = R.href('/flowers/' + p.slug);
-    return h('a.ledger-row', { href },
-      p.image ? LHF.img.el(p.image, { alt: '' }) : h('span.thumb-empty', ui.heartTag('sm')),
-      h('div', h('div.ledger-name', pick(p.name)), h('div.ledger-meta', (p.flowers || []).slice(0, 4).map((f) => pick(LHF.catalog.flower(f) || {})).join(' · '))),
-      h('div.ledger-meta.only-desktop', p.size ? ui.sizeLabel(p) : (p.availability === 'seasonal' ? t('avail.seasonal') : ''), p.leadNote ? h('span', ' · ', t('lead.handmade')) : null),
-      h('div.ledger-price', h('span.price.price-md', ui.priceLabel(p)), p.pricing === 'tiers' && LHF.engine.priceKind(p)!=='quote' ? h('span.sub', tierLine(p)) : (p.pricing === 'range' ? h('span.sub', t('avail.seasonal')) : null)));
-  }
-  /* the quantity breaks after the first tier, read from the catalogue so the
-     price list and the product page can never disagree */
-  function tierLine(p) {
-    const tiers = p.tiers || [];
-    return tiers.slice(1).map((tr, i) => { const next = tiers[i + 2]; return (next ? tr.min + '–' + (next.min - 1) : tr.min + '+') + ': ' + LHF.i18n.fmtPrice(tr.price); }).join(' · ');
-  }
-
-  function grid(products, opts) {
-    const g = h('div.pgrid', { 'data-reveal-group': true }, products.map((p, i) => card(p, Object.assign({ eager: i < 2 }, opts))));
-    return g;
-  }
-  return { card, ledgerRow, grid, ratioFor, meaningLine };
 })();
 
 ;
@@ -2935,121 +3287,80 @@ LHF.viewer = (function () {
 /* Source: /pages/home.js */
 /* ---- pages/home.js ---- */
 /* =====================================================================
-   HOME — hero · ribbon · today's bouquets · meanings · occasions ·
-   queue receipt · brief · held · distance · final CTA
+   HOME — one photograph, three questions, then flowers.
    ===================================================================== */
 LHF.pages = LHF.pages || {};
 LHF.pages.home = function () {
-  const U = LHF.util, h = U.h, t = (k, p) => LHF.i18n.t(k, p), ui = LHF.ui, R = LHF.router, pick = (o) => LHF.i18n.pick(o), S = LHF.data.shop;
-  const page = h('div.page.page-enter');
+  const U = LHF.util, h = U.h, t = (k, p) => LHF.i18n.t(k, p), tr = (th, en) => (LHF.i18n.lang === 'th' ? th : en), ui = LHF.ui, R = LHF.router, C = LHF.catalog, F = LHF.finder, S = LHF.data.shop, pick = (o) => LHF.i18n.pick(o);
+  const head = (title, sub, link) => h('div.sh', { 'data-reveal': true }, h('div', h('h2.sh-t', ui.phrases ? ui.phrases(title) : title), sub ? h('p.sh-s', sub) : null), link || null);
 
-  /* ---- hero ---- */
-  const hero = h('section.hero', { 'aria-labelledby': 'hero-title' },
-    h('div.hero-in',
-      h('div.hero-copy',
-        h('div.eyebrow', { 'data-reveal': true }, t('hero.eyebrow')),
-        h('h1.display#hero-title', { 'data-reveal': true }, ui.phrases(t('hero.title'))),
-        h('p.lede', { 'data-reveal': true }, t('hero.sub')),
-        h('div.hero-ctas', { 'data-reveal': true },
-          ui.btn(t('hero.cta'), { className: 'btn-primary btn-lg', href: R.href('/order') }),
-          ui.btn(t('hero.cta2'), { href: S.lineUrl, target: '_blank', icon: 'line' })),
-        h('a.tlink.hero-skip', { href: R.href('/flowers'), 'data-reveal': true }, t('hero.skip'), ui.icon('arrow', 16))),
-      h('div.hero-media',
-        h('div.hero-scale', { style: { position: 'absolute', inset: 0 } }, LHF.img.pic('box_congrats', { eager: true })),
-        h('div.hero-tag', ui.heartTag('lg')),
-        h('div.hero-caption', t('hero.caption', { price: ui.priceLabel(LHF.catalog.byId('box-congratulations')) })))));
-  page.appendChild(hero);
+  /* ---- the first screen ---- */
+  const lead = C.byId('red-black'), q = { occasion: '', date: '', budget: '' };
+  const go = h('a.btn.btn-primary.btn-lg', { href: '#/flowers' });
+  const asks = h('div.asks');
+  function drawFinder() {
+    const n = F.search(q).length;
+    U.empty(asks).append(F.askOccasion(q.occasion, (v) => { q.occasion = v; drawFinder(); }), F.askDate(q.date, (v) => { q.date = v; drawFinder(); }), F.askBudget(q.budget, (v) => { q.budget = v; drawFinder(); }));
+    go.href = R.href('/flowers', { occasion: q.occasion, date: q.date, budget: q.budget });
+    U.empty(go).append(n ? tr('ดูดอกไม้ ' + n + ' แบบ', 'See ' + n + (n === 1 ? ' design' : ' designs')) : tr('ดูตัวเลือกอื่น', 'See other options'), ui.icon('arrow', 18));
+  }
+  drawFinder();
+  const heroPic = LHF.img.pic('red_black', { eager: true, pos: '50% 42%' });
+  const hero = h('section.hero2',
+    h('div.hero2-text',
+      h('h1.hero2-t', { 'data-autofocus': null }, tr([h('span.phrase', 'ดอกไม้สดจัดมือ'), ' ', h('span.phrase', 'ส่งถึงคนที่คุณนึกถึง')], ['Fresh flowers, made by hand', ' ', h('em', 'for someone you’re thinking of')])),
+      h('p.hero2-s', tr('ร้านดอกไม้ย่านรัตนาธิเบศร์ นนทบุรี ส่งในนนทบุรีและกรุงเทพฯ หรือแวะมารับที่ร้าน เขียนการ์ดให้ฟรี', 'A florist in Rattanathibet, Nonthaburi. We deliver in Nonthaburi and Bangkok, or you can collect. The message card is free.')),
+      h('div.row-acts', ui.btn(t('nav.flowers'), { href: R.href('/flowers'), className: 'btn-primary btn-lg' }), ui.btn(t('nav.custom'), { href: R.href('/custom'), className: 'btn-lg' }))),
+    h('div.hero2-pic', heroPic, h('a.hero2-tag.glass', { href: R.href('/flowers/' + lead.slug) }, h('span', pick(lead.name)), LHF.cards.price(lead), ui.icon('arrow', 18))),
+    h('div.finder', { role: 'group', 'aria-label': tr('หาดอกไม้', 'Find flowers') }, asks, go));
+  const soonest = h('p.hero2-soon', ui.icon('calendar', 18), h('span', tr('สั่งตอนนี้ รับได้เร็วสุด ', 'Order now for '), h('b', LHF.i18n.fmtDate(F.earliest(), 'weekday')), tr(' ร้านยืนยันคิวอีกครั้งทาง LINE', ' at the earliest. We confirm the day on LINE.')));
 
-  /* ---- ribbon with the order facts ---- */
-  page.appendChild(ribbon());
+  /* ---- flowers that can be ordered now ---- */
+  const ready = C.products.filter((p) => LHF.cards.mode(p) === 'buy').sort((a, b) => a.order - b.order);
+  const shown = ready.length ? ready : C.featured();
+  const rest = C.filter({}).length - ready.length;
+  const products = LHF.cards.grid(shown);
+  if (ready.length && rest > 0) products.appendChild(h('a.fc-more', { href: R.href('/flowers') }, h('b', '+' + rest), h('span', tr('แบบที่ร้านคิดราคาให้ เช่น กระเช้า พวงหรีด ช่อเจ้าสาว', 'more designs priced for you: baskets, wreaths, bridal bouquets')), h('span.tlink', tr('ดูทั้งหมด', 'See them all'), ui.icon('arrow', 16))));
 
-  /* ---- today's bouquets ---- */
-  const featured = LHF.catalog.featured().filter((p) => p.image);
-  page.appendChild(h('section.section', { 'aria-labelledby': 'today-title' }, h('div.wrap',
-    h('div.sec-head-row', ui.head({ eyebrow: t('home.today.eyebrow'), title: t('home.today.title'), sub: t('home.today.note'), id: 'today-title' }), h('div.only-desktop', ui.link(R.href('/flowers'), t('home.today.all')))),
-    h('div.rail.rail-bleed', { 'data-reveal-group': true }, featured.map((p, i) => LHF.cards.card(p, { eager: i < 2 }))),
-    h('div.only-mobile', { style: { marginTop: '12px' } }, ui.link(R.href('/flowers'), t('home.today.all'))))));
+  /* ---- occasions: the name you point at brings its photograph ---- */
+  const occ = F.search ? C.occasions.filter((o) => !['valentine', 'mothers'].includes(o.id)) : [];
+  const stage = h('div.occ-stage', { 'aria-hidden': 'true' }, occ.map((o, i) => { const key = LHF.cards.occasionPic(o); const p = LHF.img.pic(key, { decorative: true, pos: LHF.cards.crop(key) }); p.classList.toggle('is-on', i === 0); return p; }));
+  const list = h('ul.occ-names', occ.map((o, i) => { const key = LHF.cards.occasionPic(o); const show = () => { Array.from(stage.children).forEach((x, k) => x.classList.toggle('is-on', k === i)); Array.from(list.children).forEach((x, k) => x.classList.toggle('is-on', k === i)); }; return h('li', { class: i === 0 ? 'is-on' : '' }, h('a', { href: R.href('/occasions/' + o.id), onPointerenter: show, onFocus: show }, h('span.occ-thumb', LHF.img.pic(key, { decorative: true, pos: LHF.cards.crop(key) })), h('span.occ-n', pick(o)), ui.icon('arrow', 22))); }));
 
-  /* ---- meanings ---- */
-  const entries = LHF.heart.allEntries().slice(0, 4);
-  page.appendChild(h('section.section.meaning-band', { 'aria-labelledby': 'mean-title' }, h('div.wrap',
-    ui.head({ eyebrow: t('home.meaning.eyebrow'), title: t('home.meaning.title'), sub: t('home.meaning.sub'), id: 'mean-title' }),
-    h('div.entries', { 'data-reveal-group': true }, entries.map(entryCard)),
-    h('div', { style: { marginTop: '22px', display: 'flex', gap: '16px', flexWrap: 'wrap' } }, ui.link(R.href('/meanings'), t('home.meaning.all')), h('button.tlink', { type: 'button', onClick: () => LHF.heart.cardSheet() }, t('nav.writeCard'), ui.icon('mail', 16))))));
+  /* ---- build your own: a tone brings a finished bouquet ---- */
+  const TONES = ['pink', 'white-rose', 'box-blue', 'pastel', 'box-sun', 'red-cream'].map(LHF.looks.byId);
+  let tone = TONES[0];
+  const tonePic = h('div.tone-pic'), toneCap = h('p.tone-cap', { 'aria-live': 'polite' }), toneGo = ui.btn(tr('ออกแบบต่อจากภาพนี้', 'Start from this one'), { href: '#/custom', className: 'btn-primary btn-lg', iconRight: 'arrow' });
+  const toneRow = h('div.tones', { role: 'group', 'aria-label': tr('เลือกโทนสี', 'Choose a tone') }, TONES.map((l) => h('button.tone', { type: 'button', 'aria-pressed': l === tone, 'data-id': l.id, onClick: () => showTone(l) }, h('i', { style: { background: 'linear-gradient(135deg,' + l.swatch[0] + ' 0 50%,' + l.swatch[1] + ' 50%)' } }), h('span', pick(l)))));
+  function showTone(l) {
+    tone = l; const next = LHF.img.pic(l.image, { pos: LHF.cards.crop(l.image), eager: tonePic.children.length > 0 }), old = Array.from(tonePic.children);
+    tonePic.appendChild(next); if (old.length) next.classList.add('pic-in'); setTimeout(() => old.forEach((x) => x.remove()), 520);
+    U.qsa('.tone', toneRow).forEach((b) => b.setAttribute('aria-pressed', b.dataset.id === l.id));
+    toneCap.textContent = l.real ? tr('ผลงานจริงของร้าน', 'A real bouquet from the shop') : tr('ภาพตัวอย่าง ร้านยืนยันดอกไม้จริงให้ก่อนจัด', 'Illustration. We confirm the real flowers before arranging.');
+    toneGo.href = R.href('/custom', { look: l.id });
+  }
+  showTone(tone);
 
-  /* ---- occasions ---- */
-  page.appendChild(h('section.section', { 'aria-labelledby': 'occ-title' }, h('div.wrap',
-    ui.head({ eyebrow: t('home.occ.eyebrow'), title: t('home.occ.title'), id: 'occ-title' }),
-    h('div.occ-list', { 'data-reveal-group': true }, LHF.catalog.occasions.slice(0, 6).map(occCard)),
-    h('div', { style: { marginTop: '18px' } }, ui.link(R.href('/occasions'), t('occ.title'))))));
-
-  page.appendChild(h('div.pleat'));
-
-  /* ---- queue receipt + brief ---- */
-  page.appendChild(h('section.section', h('div.wrap.queue-wrap',
-    h('div', ui.head({ eyebrow: t('home.queue.eyebrow'), title: t('home.queue.title') }), h('div.receipt', { 'data-reveal': true }, h('div.receipt-head', S.name + ' · ' + t('home.queue.eyebrow')), h('ol.dotlist', [1, 2, 3, 4, 5, 6].filter((n) => n !== 6 || LHF.data.policies.reviewDiscountPct).map((n) => h('li', { class: n === 2 ? 'rose' : '' }, h('span.n', String(n).padStart(2, '0')), h('span', t('queue.' + n, { pct: LHF.data.policies.reviewDiscountPct }))))))),
-    h('div.brief-col',
-      ui.head({ eyebrow: t('home.custom.eyebrow'), title: t('custom.title') }),
-      h('blockquote.quote', { 'data-reveal': true }, t('home.custom.quote'), h('cite', '@littlehouseflower · ' + LHF.i18n.fmtDate('2025-08-19', 'short'))),
-      h('div.card-paper.spec-card', { 'data-reveal': true }, h('div.line', h('span', t('brief.budget')), h('span.hand', LHF.i18n.fmtPrice(1500))), h('div.line', h('span', t('brief.brief')), h('span.hand', t('brief.sample'))), h('div.line', h('span', t('brief.ref')), h('span.hand', t('brief.refVal'))), h('div.line', h('span', t('brief.date')), h('span.hand', LHF.i18n.fmtDate(U.addDays(LHF.i18n.shopNow().iso, 2), 'short')))),
-      h('div', ui.btn(t('home.custom.cta'), { className: 'btn-primary', href: R.href('/custom') }))))));
-
-  /* ---- held (Instagram preview) ---- */
-  const heldPosts = LHF.posts.posts.filter((p) => p.type !== 'reel').slice(0, 6);
-  const quotes = LHF.posts.posts.filter((p) => p.type === 'reel' && /[ก-๙]/.test(p.caption.split('\n')[0]) && !p.caption.startsWith('#')).slice(0, 2);
-  const tiles = [];
-  heldPosts.forEach((p, i) => { tiles.push(heldTile(p, i)); if (i === 2 && quotes[0]) tiles.push(quoteTile(quotes[0])); if (i === 5 && quotes[1]) tiles.push(quoteTile(quotes[1])); });
-  page.appendChild(h('section.section', { 'aria-labelledby': 'held-title' }, h('div.wrap',
-    h('div.sec-head-row', ui.head({ eyebrow: t('home.held.eyebrow'), title: t('home.held.title'), sub: t('home.held.sub'), id: 'held-title' }), h('div.only-desktop', ui.link(R.href('/instagram'), t('home.held.all')))),
-    h('div.held-grid', { 'data-reveal-group': true }, tiles.slice(0, 8)),
-    h('div.only-mobile', { style: { marginTop: '12px' } }, ui.link(R.href('/instagram'), t('home.held.all'))))));
-
-  /* ---- distance ---- */
-  const districts = [
-    { th: 'รัตนาธิเบศร์', en: 'Rattanathibet' }, { th: 'ราชพฤกษ์', en: 'Ratchaphruek' }, { th: 'งามวงศ์วาน', en: 'Ngamwongwan' },
-    { th: 'เมืองทองธานี', en: 'Muang Thong Thani', tag: 'เมืองทอง' }, { th: 'สนามบินน้ำ', en: 'Sanambin Nam' }, { th: 'ปากเกร็ด', en: 'Pak Kret' },
+  /* ---- how an order goes ---- */
+  const steps = [
+    [tr('เลือกดอกไม้และวันที่', 'Choose flowers and a day'), tr('แก้ตะกร้าได้จนกว่าจะพอใจ แล้วค่อยกรอกชื่อผู้รับ', 'Change the bag as much as you like before filling anything in.')],
+    [tr('ส่งออเดอร์ทาง LINE', 'Send it on LINE'), tr('ระบบพิมพ์รายละเอียดไว้ให้ครบ คุณแค่กดส่ง', 'The message is written for you. Tap send.')],
+    [tr('ร้านยืนยันคิวและยอดรวม', 'We confirm the day and the total'), tr('รวมค่าส่งตามระยะทาง แล้วค่อยชำระเงิน', 'Including delivery by distance. You pay after that.')],
+    [tr('จัดเสร็จ ส่งถึงมือหรือมารับ', 'Made, then delivered or collected'), tr('เปิดหมายเลขออเดอร์ดูขั้นตอนได้ในหน้าติดตาม', 'Look up your order number any time on the tracking page.')],
   ];
-  page.appendChild(h('section.section.wrap-dark', { style: { background: 'var(--wrap)', color: 'var(--paper)' } }, h('div.wrap.dist',
-    h('div', ui.head({ eyebrow: '@littlehouseflower · reel', title: t('home.dist.title'), sub: t('home.dist.sub'), titleClass: 'h1' }), h('p.small', { style: { color: '#D9D3C8', maxWidth: '44ch' } }, t('home.dist.fee')), h('p.small', { style: { color: '#D9D3C8' } }, t('home.dist.pickup')), h('div.center', { style: { flexWrap: 'wrap', gap: '10px' } }, ui.btn(t('home.dist.map'), { href: S.mapsUrl, target: '_blank', icon: 'map' }), ui.btn(t('nav.reserve'), { className: 'btn-primary', href: R.href('/order') }))),
-    h('ol.route', { 'data-reveal': true }, h('li.home', S.name, h('span.sub', t('strip.zone'))), districts.map((d) => h('li', pick(d), h('span.sub', { lang: 'th' }, '#ร้านดอกไม้' + (d.tag || d.th)))), h('li.end', t('home.dist.bangkok'), h('span.sub', 'Lalamove'))))));
 
-  /* ---- final CTA ---- */
-  page.appendChild(h('section.final', h('div.wrap', h('div.stack', h('h2.h1', { 'data-reveal': true }, ui.thaiWrap(t('home.final.title'))), h('p.lede', { style: { margin: '0 auto' }, 'data-reveal': true }, t('home.final.sub')), h('div.hero-ctas', { style: { justifyContent: 'center' }, 'data-reveal': true }, ui.btn(t('nav.reserve'), { className: 'btn-primary btn-lg', href: R.href('/order') }), ui.btn('LINE ' + S.lineId, { href: S.lineUrl, target: '_blank', icon: 'line' }))))));
-
+  /* the shop's own reels, opened in the same viewer as the work page */
+  const reels = LHF.posts.posts.filter((p) => p.type === 'reel'), work = ['reel_couple', 'reel_10k', 'reel_51k', 'reel_grad', 'reel_safe', 'reel_3k'].map((k) => reels.find((p) => p.images[0] === k)).filter(Boolean);
+  const page = h('div.home',
+    h('div.wrap.hero2-wrap', hero, soonest),
+    h('section.wrap.band', head(ready.length ? tr('พร้อมสั่ง ราคาชัดเจน', 'Ready to order, price included') : tr('แบบของร้าน', 'Our designs'), ready.length ? tr('ราคานี้ถึง ', 'Prices valid until ') + LHF.i18n.fmtDate(LHF.data.policies.priceValidUntil) + tr(' ยังไม่รวมค่าส่ง', ', delivery not included') : tr('บอกงบกับวันที่ แล้วร้านคิดราคาให้', 'Tell us your budget and day, and we will price it.')), products),
+    h('section.wrap.band', head(tr('ให้ในโอกาสไหน', 'What is the occasion?')), h('div.occ-pick', list, stage)),
+    h('section.band.build', h('div.wrap.build-in', h('div.build-text', h('h2.sh-t', tr([h('span.phrase', 'มีโทนในใจ'), ' ', h('span.phrase', 'ให้ร้านจัดให้')], 'Have a tone in mind? We’ll make it.')), h('p.sh-s', tr('เลือกภาพที่ใกล้เคียง บอกงบ แล้วร้านเสนอราคากลับทาง LINE เปลี่ยนสีกระดาษและริบบิ้นได้', 'Pick the picture closest to it and tell us your budget. We reply with a price on LINE. Paper and ribbon colours can change.')), toneRow, h('div.row-acts', toneGo)), h('div.build-pic', tonePic, toneCap))),
+    h('section.wrap.band', head(tr('สั่งแล้วเป็นยังไงต่อ', 'What happens after you order')), h('ol.how', { 'data-reveal-group': true }, steps.map(([a, b]) => h('li', h('h3', a), h('p', b))))),
+    h('section.band', h('div.wrap', head(tr('จากมือร้านถึงมือผู้รับ', 'Made here, held there'), null, ui.link(R.href('/instagram'), tr('ดูผลงานทั้งหมด', 'See all our work')))), h('div.work', { role: 'group', 'aria-label': tr('คลิปผลงานของร้าน', 'Clips of our work') }, work.map((p, i) => h('button.work-i', { type: 'button', 'aria-label': tr('ดูคลิป: ', 'Watch: ') + pick(p.label), onClick: (e) => LHF.viewer.open(work, i, e.currentTarget) }, LHF.img.pic(p.images[0], { ratio: '3/4', decorative: true }))))),
+    h('section.wrap.band', h('div.visit', h('div', h('h2.sh-t', tr('แวะมาที่ร้าน', 'Come by the shop')), h('p.sh-s', pick(S.address)), h('p.visit-open', ui.openBadge(), h('span', t('strip.hours'))), h('div.row-acts', ui.btn(tr('เปิดแผนที่', 'Open the map'), { href: S.mapsUrl, target: '_blank', icon: 'map', className: 'btn-primary' }), ui.btn(tr('ทัก LINE', 'Message on LINE'), { href: S.lineUrl, target: '_blank', icon: 'line' }))),
+      h('dl.visit-facts', h('div', h('dt', tr('มารับเอง', 'Collect')), h('dd', tr('ไม่มีค่าส่ง เลือกช่วงเวลาได้ตอนสั่ง', 'No fee. Choose a time when you order.'))), h('div', h('dt', tr('ให้ร้านส่ง', 'Delivery')), h('dd', tr('นนทบุรีและกรุงเทพฯ ด้วย Lalamove คิดตามระยะทาง', 'Nonthaburi and Bangkok by Lalamove, charged by distance.'))), h('div', h('dt', tr('ด่วนวันนี้', 'Needed today')), h('dd', tr('ทัก LINE หรือโทรถามคิวก่อน ใช้เวลา 3–4 ชั่วโมง', 'Ask on LINE or call first. Allow 3–4 hours.')))))));
   return page;
-
-  function ribbon() {
-    const items = [0, 1, 2, 3, 4, 5, 6, 7].map((i) => h('span.ribbon-item', i === 0 ? h('span.serif', t('ribbon.0')) : t('ribbon.' + i), h('i.dot')));
-    const copy = items.map((n) => { const c = n.cloneNode(true); c.setAttribute('aria-hidden', 'true'); return c; });
-    const track = h('div.ribbon-track', items, copy);
-    /* moving text has to be stoppable by touch and keyboard, not only by hover */
-    const box = h('div.ribbon', { role: 'region', 'aria-label': t('ribbon.label') }, track);
-    const toggle = h('button.ribbon-toggle', { type: 'button', 'aria-label': t('ribbon.pause'), 'aria-pressed': 'false', onClick: () => {
-      const paused = !box.classList.contains('is-paused');
-      box.classList.toggle('is-paused', paused);
-      toggle.setAttribute('aria-pressed', String(paused));
-      U.empty(toggle).appendChild(ui.icon(paused ? 'play' : 'pause', 16));
-    } }, ui.icon('pause', 16));
-    box.appendChild(toggle);
-    return box;
-  }
-  function entryCard(e) {
-    const p = e.products[0];
-    return h('article.entry', { class: e.id === 'black_wrap' ? 'dark' : '' },
-      h('div.entry-head', h('span.headword', e.flower.en, h('span.n', 'n.')), h('span.entry-th', e.flower.th)),
-      h('p.entry-def', pick(e.flower.meaning)),
-      h('div.entry-foot', h('div.thumbs', e.products.slice(0, 3).map((q) => h('a', { href: R.href('/flowers/' + q.slug), 'aria-label': pick(q.name) }, LHF.img.el(q.image, { alt: '' })))), p ? h('a.tlink', { href: R.href('/flowers/' + p.slug) }, ui.priceLabel(p), ui.icon('arrow', 14)) : null));
-  }
-  function occCard(o) {
-    const n = LHF.catalog.filter({ occasion: o.id, includeSeasonal: true }).length;
-    return h('article.occ-card', LHF.img.pic(o.image, { decorative: true }), h('div', h('h3.t', pick(o)), h('div.tag-line', o.tag), h('div.d', pick(o.blurb)), h('div.tiny', { style: { marginTop: '6px' } }, n ? t(n === 1 ? 'occ.count1' : 'occ.count', { n }) : t('occ.noneYet'))), h('a.cover', { href: R.href('/occasions/' + o.id), 'aria-label': pick(o) }));
-  }
-  function heldTile(p, i) {
-    return h('a.tile', { href: R.href('/instagram', { post: p.id }), 'aria-label': pick(p.label) }, LHF.img.el(p.images[0], { alt: '' }), h('span.lab', pick(p.label)));
-  }
-  function quoteTile(p) {
-    return h('a.tile.quote-tile', { href: p.url, target: '_blank', rel: 'noopener' }, h('span', p.caption.split('\n')[0]), h('small', '@littlehouseflower · ' + t('ig.reel') + (p.views ? ' · ' + t('ig.views', { n: U.fmtNumber(p.views) }) : '')));
-  }
 };
 
 ;
@@ -3057,73 +3368,60 @@ LHF.pages.home = function () {
 /* Source: /pages/flowers.js */
 /* ---- pages/flowers.js ---- */
 /* =====================================================================
-   FLOWERS — photos or ledger, filters by type / occasion / colour
+   SHOP — every design, narrowed by the same questions as the home page.
+   The address keeps the choices, so Back and a shared link both work.
    ===================================================================== */
 LHF.pages.flowers = function (params, query) {
-  const U = LHF.util, h = U.h, t = (k, p) => LHF.i18n.t(k, p), ui = LHF.ui, R = LHF.router, pick = (o) => LHF.i18n.pick(o), C = LHF.catalog;
-  /* the URL is the filter state; a value that is not in the catalogue falls
-     back to "all", never to an empty grid */
-  const known = (list, v) => (v && list.some((o) => o.id === v) ? v : '');
-  const VIEWS = ['cards', 'ledger'];
-  const state = { search: query.search || '', sort: ['featured','price-asc','price-desc'].includes(query.sort) ? query.sort : 'featured', view: VIEWS.includes(query.view) ? query.view : (VIEWS.includes(LHF.store.get('ui').flowersView) ? LHF.store.get('ui').flowersView : 'cards'), category: known(C.categories, query.category), occasion: known(C.occasions, query.occasion), color: known(C.colors, query.color) };
-  const page = h('div.page.page-enter', h('div.wrap'));
-  const wrap = page.firstChild;
-  wrap.appendChild(h('div.section-tight', ui.head({ eyebrow: t('home.today.eyebrow'), title: t('flowers.title'), sub: t('flowers.sub'), level: 'h1', titleClass: 'h1' })));
+  const U = LHF.util, h = U.h, t = (k, p) => LHF.i18n.t(k, p), tr = (th, en) => (LHF.i18n.lang === 'th' ? th : en), ui = LHF.ui, R = LHF.router, C = LHF.catalog, F = LHF.finder, pick = (o) => LHF.i18n.pick(o);
+  const KEYS = ['type', 'occasion', 'budget', 'colour', 'date', 'q', 'sort'];
+  const s = {}; KEYS.forEach((k) => { s[k] = query[k] || ''; });
+  /* links from before the redesign */
+  s.type = s.type || query.category || ''; s.colour = s.colour || query.color || '';
+  if (!C.category(s.type)) s.type = ''; if (!C.occasion(s.occasion)) s.occasion = ''; if (!C.color(s.colour)) s.colour = ''; if (!F.BUDGETS.some((b) => b.id === s.budget)) s.budget = ''; if (!/^\d{4}-\d{2}-\d{2}$/.test(s.date) || s.date < LHF.time.today()) s.date = '';
 
-  const sel = (name, list, label) => {
-    const s = h('select.select', { 'aria-label': label, onChange: (e) => { state[name] = e.target.value; sync(); } }, h('option', { value: '' }, label + ': ' + t('filter.all')), list.map((o) => h('option', { value: o.id, selected: state[name] === o.id }, pick(o))));
-    return s;
-  };
-  const seg = h('div.seg', { role: 'group', 'aria-label': t('flowers.viewLabel') },
-    h('button', { type: 'button', 'aria-pressed': state.view === 'cards', onClick: () => { state.view = 'cards'; sync(); } }, t('flowers.view.cards')),
-    h('button', { type: 'button', 'aria-pressed': state.view === 'ledger', onClick: () => { state.view = 'ledger'; sync(); } }, t('flowers.view.ledger')));
-  const resetFilters = () => { state.category = state.occasion = state.color = state.search = ''; state.sort = 'featured'; searchInput.value = ''; sortInput.value = 'featured'; sync(); };
-  const toolbar = h('div.toolbar', h('div.filters', sel('category', C.categories, t('filter.category')), sel('occasion', C.occasions, t('filter.occasion')), sel('color', C.colors, t('filter.color')), h('button.btn.btn-ghost.btn-sm', { type: 'button', onClick: resetFilters }, t('filter.clear'))), seg);
-  const searchInput=h('input.input',{type:'search',value:state.search,placeholder:LHF.i18n.lang==='th'?'ชื่อช่อหรือดอกไม้':'Name or flower',onInput:e=>{state.search=e.target.value;sync();}});
-  const sortInput=h('select.select',{onChange:e=>{state.sort=e.target.value;sync();}},[['featured','แนะนำ','Featured'],['price-asc','ราคาน้อยไปมาก','Price: low to high'],['price-desc','ราคามากไปน้อย','Price: high to low']].map(([id,th,en])=>h('option',{value:id,selected:state.sort===id},LHF.i18n.lang==='th'?th:en)));
-  wrap.appendChild(h('div.filter-search',h('label',LHF.i18n.lang==='th'?'ค้นหาดอกไม้':'Search flowers',searchInput),h('label',LHF.i18n.lang==='th'?'เรียงตาม':'Sort by',sortInput)));
-  wrap.appendChild(toolbar);
-  const activeFilters = h('div.active-filters', { 'aria-label': LHF.i18n.lang === 'th' ? 'ตัวกรองที่เลือก' : 'Selected filters' });
-  wrap.appendChild(activeFilters);
-  const countLine = h('div.count-line', { 'aria-live': 'polite' });
-  const body = h('div');
-  /* the card names are h3: give them the h2 the outline expects */
-  wrap.appendChild(h('h2.sr-only', t('flowers.listTitle')));
-  wrap.appendChild(countLine); wrap.appendChild(body);
+  const types = h('div.types', { role: 'group', 'aria-label': tr('ประเภท', 'Type') }), bar = h('div.filters'), results = h('div'), count = h('p.count', { role: 'status' });
+  /* one button for the life of the page, so focus has somewhere to come back to when the sheet closes */
+  const more = h('b.num'), filterBtn = h('button.btn.filter-btn', { type: 'button', onClick: () => openSheet(filterBtn) }, ui.icon('filter', 18), tr('ตัวกรอง', 'Filters'), more);
+  const page = h('div.page.page-enter', h('div.wrap.shop', h('div.shop-head', h('h1.sh-t', tr('เลือกดอกไม้', 'Shop flowers'))), types, bar, results));
+  const set = (patch) => { Object.assign(s, patch); try { history.replaceState(history.state, '', R.href('/flowers', s)); } catch (e) { /* the page still filters */ } draw(); };
+  const chosen = () => ['occasion', 'budget', 'colour', 'date', 'q'].filter((k) => s[k]).length;
+  const reset = () => set({ type: '', occasion: '', budget: '', colour: '', date: '', q: '' });
+  const asks = (fn) => [F.askOccasion(s.occasion, (v) => fn({ occasion: v })), F.askDate(s.date, (v) => fn({ date: v })), F.askBudget(s.budget, (v) => fn({ budget: v })), F.askColour(s.colour, (v) => fn({ colour: v }))];
+  const nOf = (n) => tr(n + ' แบบ', n + (n === 1 ? ' design' : ' designs'));
 
-  function list() {
-    const list=C.filter({ category: state.category, occasion: state.occasion, color: state.color, includeSeasonal: true }).filter(p=>!state.search||[p.name.th,p.name.en,...(p.flowers||[]).map(f=>[C.flowers[f]?.th || '', C.flowers[f]?.en || ''].join(' '))].join(' ').toLowerCase().includes(state.search.trim().toLocaleLowerCase()));
-    if(state.sort!=='featured')list.sort((a,b)=>{const aq=LHF.engine.priceKind(a)==='quote',bq=LHF.engine.priceKind(b)==='quote';if(aq!==bq)return aq?1:-1;return aq?0:(state.sort==='price-desc'?-1:1)*(a.price-b.price);});return list;
+  function openSheet(trigger) {
+    const box = h('div.asks.is-stacked'), done = h('button.btn.btn-primary.btn-lg.btn-block', { type: 'button', onClick: () => ui.closeSheet() });
+    const redraw = (focusAt) => { U.empty(box).append(...asks((p) => { const i = Array.from(box.children).findIndex((x) => x.contains(document.activeElement)); set(p); if ('date' in p) { openSheet(trigger); return; } redraw(i); })); done.textContent = tr('ดู ', 'Show ') + nOf(F.search(s).length); if (focusAt > -1 && box.children[focusAt]) (box.children[focusAt].querySelector('select') || box.children[focusAt]).focus(); };
+    redraw(-1);
+    ui.sheet({ title: tr('ตัวกรอง', 'Filters'), trigger, content: h('div.stack', box, h('div.sheet-acts', ui.btn(tr('ล้างทั้งหมด', 'Clear all'), { onClick: () => { reset(); redraw(0); } }), done)) });
   }
-  function sync() {
-    LHF.store.update('ui', { flowersView: state.view });
-    seg.querySelectorAll('button').forEach((b, i) => b.setAttribute('aria-pressed', (i === 0) === (state.view === 'cards')));
-    toolbar.querySelectorAll('select').forEach((s) => { const n = ['category', 'occasion', 'color'][Array.from(toolbar.querySelectorAll('select')).indexOf(s)]; s.value = state[n]; });
-    U.empty(activeFilters);
-    const labels = {category:t('filter.category'),occasion:t('filter.occasion'),color:t('filter.color'),search:LHF.i18n.lang==='th'?'ค้นหา':'Search'};
-    const optionLists = {category:C.categories,occasion:C.occasions,color:C.colors};
-    ['category','occasion','color','search'].forEach(key => {
-      if (!state[key]) return;
-      const label = labels[key]+': '+(key==='search' ? state[key] : pick(optionLists[key].find(o=>o.id===state[key])));
-      activeFilters.appendChild(h('button.chip.filter-chip', {type:'button', 'aria-label':(LHF.i18n.lang==='th'?'ลบ ':'Remove ')+label, onClick:()=>{state[key]='';if(key==='search')searchInput.value='';sync();searchInput.focus({preventScroll:true});}},label,h('span',{'aria-hidden':'true'},' ×')));
-    });
-    activeFilters.hidden = !activeFilters.childElementCount;
-    const items = list();
-    countLine.textContent = items.length + ' · ' + (state.view === 'cards' ? t('flowers.view.cards') : t('flowers.view.ledger'));
-    /* every filter change reaches the URL, an empty result included; the
-       router's entry id in history.state is kept so Back restores the scroll */
-    try { history.replaceState(history.state, '', R.href('/flowers', { view: state.view, category: state.category, occasion: state.occasion, color: state.color, search:state.search, sort:state.sort })); } catch (e) {}
-    U.empty(body);
-    if (!items.length) { body.appendChild(h('div.empty', t('flowers.empty'), h('div.empty-actions', ui.btn(LHF.i18n.lang==='th'?'ล้างทั้งหมด':'Clear all filters', { onClick:()=>{resetFilters();searchInput.focus({preventScroll:true});} })), h('div', { style: { marginTop: '12px' } }, ui.btn(t('nav.custom'), { className: 'btn-primary', href: R.href('/custom') })))); return; }
-    const draw = (some) => state.view === 'cards' ? LHF.cards.grid(some) : h('div.ledger', some.map(LHF.cards.ledgerRow));
-    /* sorted by price: the flowers without a published price are their own group, never ranked as if they had one */
-    const quoted = items.filter((p) => LHF.engine.priceKind(p) === 'quote'), priced = items.filter((p) => LHF.engine.priceKind(p) !== 'quote');
-    if (state.sort !== 'featured' && quoted.length && priced.length) body.append(draw(priced), h('h2.h4.sort-group', t('price.quote') + ' · ' + quoted.length), draw(quoted));
-    else body.appendChild(draw(items));
-    ui.reveal(body);
+
+  function draw() {
+    const items = F.search(s), had = document.activeElement && bar.contains(document.activeElement) ? Array.from(bar.querySelectorAll('select,button,input')).indexOf(document.activeElement) : -1;
+    U.empty(types).append(...[{ id: '', th: 'ทั้งหมด', en: 'All' }].concat(C.categories.filter((c) => c.id !== 'garland' || s.occasion === 'mothers' || s.type === 'garland')).map((c) => h('button.type', { type: 'button', 'aria-pressed': s.type === c.id, onClick: () => set({ type: c.id }) }, pick(c))));
+    const n = chosen();
+    U.empty(bar).append(h('div.asks.only-wide', asks(set)), filterBtn, count, n || s.type ? h('button.tlink.clear', { type: 'button', onClick: reset }, tr('ล้างตัวกรอง', 'Clear')) : '');
+    more.textContent = n || ''; more.hidden = !n;
+    if (had > -1) { const f = bar.querySelectorAll('select,button,input')[had]; if (f) f.focus({ preventScroll: true }); }
+    count.textContent = nOf(items.length);
+    U.empty(results);
+    const buy = items.filter((p) => LHF.cards.mode(p) === 'buy').sort((a, b) => a.order - b.order), ask = items.filter((p) => LHF.cards.mode(p) !== 'buy').sort((a, b) => a.order - b.order);
+    if (buy.length) results.appendChild(group('buy', tr('พร้อมสั่ง', 'Ready to order'), tr('มีราคาแล้ว ใส่ตะกร้าได้เลย', 'Priced. Add straight to your bag.'), buy, true));
+    if (ask.length) results.appendChild(group('ask', tr('ขอราคา', 'Request a quote'), s.budget ? tr('บอกงบที่เลือกไว้ แล้วร้านจัดและคิดราคาให้', 'Tell us the budget you chose and we will design to it.') : tr('ราคาขึ้นกับแบบและดอกไม้ ร้านแจ้งให้ทาง LINE', 'The price depends on the design. We reply on LINE.'), ask, !buy.length));
+    if (!items.length) results.appendChild(none());
+    ui.reveal(results);
   }
-  sync();
-  wrap.appendChild(h('div.section-tight', h('div.notice', ui.heartTag('sm flat'), h('span', t('queue.3'), ' ', h('a.tlink', { href: R.href('/custom') }, t('nav.custom'), ui.icon('arrow', 14))))));
+  function group(id, title, sub, items, eager) {
+    const g = LHF.cards.grid(items, eager ? {} : { eager: false });
+    return h('section.shop-group', { 'aria-labelledby': 'g-' + id }, h('div.shop-group-h', h('h2', { id: 'g-' + id }, title), h('p', sub)), g);
+  }
+  /* nothing matches: say which choice to loosen, and offer to make it */
+  function none() {
+    const tries = ['date', 'budget', 'colour', 'occasion'].filter((k) => s[k]).map((k) => ({ k, n: F.search(Object.assign({}, s, { [k]: '' })).length })).filter((x) => x.n).slice(0, 2);
+    const NAME = { date: tr('ไม่ระบุวัน', 'any day'), budget: tr('ทุกราคา', 'any price'), colour: tr('ทุกสี', 'any colour'), occasion: tr('ทุกโอกาส', 'any occasion') };
+    return h('div.none', h('h2.sh-t', tr('ยังไม่มีแบบที่ตรงทุกข้อ', 'Nothing matches all of that')), h('p.sh-s', tr('ลองผ่อนสักข้อ หรือให้ร้านจัดให้ตามงบ', 'Loosen one choice, or let us make it to your budget.')), h('div.row-acts', tries.map((x) => ui.btn(NAME[x.k] + ' · ' + nOf(x.n), { onClick: () => set({ [x.k]: '' }) })), ui.btn(t('nav.custom'), { href: R.href('/custom', { occasion: s.occasion }), className: 'btn-primary' })));
+  }
+  draw();
   return page;
 };
 
@@ -3132,98 +3430,111 @@ LHF.pages.flowers = function (params, query) {
 /* Source: /pages/product.js */
 /* ---- pages/product.js ---- */
 /* =====================================================================
-   PRODUCT — a dictionary entry with a photo: meaning, flowers, wrap, size
+   PRODUCT — the whole piece first, then the answer to "can I have it,
+   by when, for how much", then everything else.
    ===================================================================== */
 LHF.pages.product = function (params) {
-  const U = LHF.util, h = U.h, t = (k, p) => LHF.i18n.t(k, p), ui = LHF.ui, R = LHF.router, pick = (o) => LHF.i18n.pick(o), C = LHF.catalog;
+  const U = LHF.util, h = U.h, t = (k, p) => LHF.i18n.t(k, p), tr = (th, en) => (LHF.i18n.lang === 'th' ? th : en), ui = LHF.ui, R = LHF.router, pick = (o) => LHF.i18n.pick(o), C = LHF.catalog, E = LHF.engine, fmt = LHF.i18n.fmtPrice;
   const p = C.bySlug(params.slug);
   if (!p) return LHF.pages.notfound();
-  const page = h('div.page.page-enter', h('div.wrap.section-tight'));
-  const wrap = page.firstChild;
-  wrap.appendChild(h('div', { style: { marginBottom: '18px' } }, h('a.tlink', { href: R.href('/flowers') }, ui.icon('back', 16), t('product.back'))));
-
-  /* media */
-  let current = p.image;
-  const mediaBox = h('div.product-media');
-  const picWrap = h('div', { style: { '--ar': p.image ? LHF.img.ratio(p.image) : 0.8 } });
-  function showImg(key) { current = key; U.empty(picWrap); picWrap.appendChild(p.image ? LHF.img.pic(key, { eager: true }) : h('div.pcard-noimg', { style: { aspectRatio: '4/5' } }, p.thumb ? LHF.img.el(p.thumb) : ui.heartTag('lg'), h('span', t('product.noPhoto')), ui.btn('Instagram', { href: LHF.data.shop.instagram, target: '_blank', icon: 'ig', className: 'btn-sm' }))); mediaBox.querySelectorAll('.product-thumbs button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.key === key)); }
-  mediaBox.appendChild(ui.heartTag());
-  mediaBox.appendChild(picWrap); picWrap.classList.add('product-pic');
-  if ((p.images || []).length > 1) mediaBox.appendChild(h('div.product-thumbs', p.images.map((k, i) => h('button', { type: 'button', 'data-key': k, 'aria-pressed': k === current, 'aria-label': t('product.photo', { i: i + 1, n: p.images.length }), onClick: () => showImg(k) }, LHF.img.el(k, { alt: '' })))));
-  showImg(current);
-  const igPosts = LHF.posts.forProduct(p.id);
-
-  /* info */
+  const mode = LHF.cards.mode(p), name = pick(p.name), lookKey = LHF.cards.pictureOf(p), pics = p.image ? (p.images || [p.image]) : lookKey ? [lookKey] : [];
   let qty = 1;
-  const qtyOut = h('output', { 'aria-label': t('product.qty') }, qty);
-  /* the total changes with the quantity: announce it */
-  const priceEl = h('span.price.price-lg', { 'aria-live': p.pricing === 'tiers' ? 'polite' : null }, ui.priceLabel(p));
-  const unitLine = h('div.tiny');
-  function refreshPrice() { if (p.pricing === 'tiers') { const unit = LHF.engine.tierPrice(p, qty); priceEl.textContent = LHF.i18n.fmtPrice(unit * qty); unitLine.textContent = qty + ' × ' + LHF.i18n.fmtPrice(unit); } }
-  const counter = p.pricing === 'tiers' ? h('div.center', { style: { gap: '12px' } }, h('span.label', t('product.qty')), h('div.counter', h('button', { type: 'button', 'aria-label': t('product.qtyDown'), onClick: () => { qty = Math.max(1, qty - 1); qtyOut.value = qty; refreshPrice(); } }, ui.icon('minus')), qtyOut, h('button', { type: 'button', 'aria-label': t('product.qtyUp'), onClick: () => { qty = Math.min(p.maxQty || 20, qty + 1); qtyOut.value = qty; refreshPrice(); } }, ui.icon('plus'))), unitLine) : null;
 
-  const primaryBtn = p.availability === 'available'
-    ? ui.btn(t('product.reserve'), { className: 'btn-primary btn-lg', onClick: (e) => { LHF.heart.add(p.id, qty, { from: e.currentTarget }); setTimeout(() => R.navigate('/order'), 560); } })
-    : ui.btn(p.availability === 'seasonal' ? t('product.similar') : t('product.request'), { className: 'btn-primary btn-lg', href: R.href('/custom', { product: p.id }) });
+  /* pictures: the first is shown whole, never cropped */
+  const big = h('div.pd-big'), stage = h('div.pd-pics', big);
+  const show = (key) => { U.empty(big); if (key) { const pic = LHF.img.pic(key, { eager: true, ratio: String(LHF.img.ratio(key)) }); big.appendChild(pic); } U.qsa('.pd-thumbs button', stage).forEach((b) => b.setAttribute('aria-pressed', b.dataset.key === key)); };
+  if (pics.length > 1) stage.appendChild(h('div.pd-thumbs', pics.map((k, i) => h('button', { type: 'button', 'data-key': k, 'aria-label': t('product.photo', { i: i + 1, n: pics.length }), 'aria-pressed': i === 0, onClick: () => show(k) }, LHF.img.el(k, { alt: '' })))));
+  show(pics[0]);
+  if (mode === 'season') stage.appendChild(h('p.tone-cap', tr('โปสเตอร์ของเทศกาลปี 2569 ราคาในภาพสิ้นสุดแล้ว', 'Poster from the 2026 season. The prices in the picture have ended.')));
+  if (LHF.cards.isIllustration(p)) stage.appendChild(h('p.tone-cap', tr('ภาพตัวอย่าง ไม่ใช่ผลงานจริงของร้าน ดูงานจริงได้ใน Instagram', 'Illustration, not a photo of the shop’s work. See real ones on Instagram.')));
 
-  const info = h('div.product-info',
-    h('div.eyebrow', pick(C.category(p.category) || {}) + (p.availability === 'seasonal' ? ' · ' + t('avail.seasonal') : '')),
-    h('h1.h1.product-title', ui.thaiWrap(pick(p.name))),
-    h('div.product-price-row', h('div', priceEl, p.pricing === 'tiers' ? h('div.tiny', t('product.tiers')) : (p.priceValidUntil ? h('div.tiny', t('product.validTo', { date: LHF.i18n.fmtDate(p.priceValidUntil) })) : null)), p.size ? h('div', h('div.pcard-size', ui.sizeLabel(p)), h('div.ruler-h', { style: { width: Math.round(p.size.w * 2.2) + 'px', maxWidth: '100%' } }, h('span', 'W' + p.size.w))) : null),
-    p.pricing === 'tiers' ? h('div.tiers', p.tiers.map((tr, i) => h('div', h('b', (i < p.tiers.length - 1 ? tr.min + '–' + (p.tiers[i + 1].min - 1) : tr.min + '+')), t('price.perBouquet', { price: LHF.i18n.fmtPrice(tr.price) })))) : null,
-    counter,
-    p.meaning ? h('div.product-meaning', h('div.lbl', t('product.meaning') + ' · ' + t('product.meaningNote')), h('div.txt', pick(p.meaning))) : null,
-    h('dl.spec',
-      h('div.spec-row', h('dt', t('product.flowers')), h('dd', (p.flowers || []).map((f, i) => [i ? ' · ' : null, h('span.nowrap', pick(C.flower(f) || {}))]))),
-      p.wrap ? h('div.spec-row', h('dt', t('product.wrap')), h('dd', pick(p.wrap))) : null,
-      p.variants ? h('div.spec-row', h('dt', t('product.variants')), h('dd', pick(p.variants))) : null,
-      h('div.spec-row', h('dt', t('product.colors')), h('dd', h('div.center', { style: { gap: '8px', flexWrap: 'wrap' } }, (p.colors || []).map((c) => { const col = C.color(c); return h('span.center', { style: { gap: '6px', fontSize: '14px' } }, h('i.swatch', { style: { background: col.hex, width: '16px', height: '16px' } }), pick(col)); })))),
-      h('div.spec-row', h('dt', t('product.occasions')), h('dd', h('div.spec-links', (p.occasions || []).map((o) => h('a.link', { href: R.href('/occasions/' + o) }, pick(C.occasion(o) || {})))))),
-      h('div.spec-row', h('dt', t('lead.label')), h('dd', p.availability === 'quote' ? t('lead.ask') : (p.leadNote ? t('lead.handmade') : t('lead.days1')))),
-      p.notes ? h('div.spec-row', h('dt', t('product.notes')), h('dd', pick(p.notes))) : null),
-    C.customisable(p) ? h('div.notice', ui.heartTag('sm flat'), h('span', t('product.customise'))) : null,
-    /* Customize only where it adds something: the main button already opens the builder for quote-only and seasonal products, and some products are not customisable */
-    h('div.product-actions', h('div.row', primaryBtn, p.availability === 'available' && C.customisable(p) ? ui.btn(LHF.i18n.lang === 'th' ? 'ปรับแบบนี้เป็นของคุณ' : 'Customize this design', {href:R.href('/custom',{product:p.id})}) : null, ui.btn('LINE', { href: LHF.data.shop.lineUrl, target: '_blank', icon: 'line' })), h('div.product-source', p.source && p.source.date ? h('a.link', { href: p.source.url, target: '_blank', rel: 'noopener' }, t('product.source', { date: LHF.i18n.fmtDate(p.source.date, 'short') })) : null)),
-    igPosts.length ? h('div', h('div.eyebrow', { style: { marginBottom: '8px' } }, t('product.onInstagram')), h('div.ig-strip', igPosts.map((post) => h('a', { href: post.url, target: '_blank', rel: 'noopener', 'aria-label': pick(post.label) }, LHF.img.el(post.images[0], { alt: '' }))))) : null);
-  refreshPrice();
+  /* price, quantity, add */
+  const settings = LHF.store.get('settings') || LHF.data.bookingDefaults, day = E.earliestDate(E.ctx(settings), { leadDays: p.leadDays || 1 });
+  const priceBox = h('div.pd-price', { 'aria-live': p.tiers ? 'polite' : null }), stick = h('div.pd-stick');
+  const unit = () => E.tierPrice(p, qty);
+  const add = (from) => LHF.bag.add(p.id, qty, { from: big });
+  const quoteHref = R.href('/custom', { product: p.id });
+  const main = (cls) => (mode === 'buy' ? h('button.btn.btn-primary.btn-lg', { type: 'button', class: cls, onClick: () => add() }, ui.icon('bag', 20), t('product.reserve')) : ui.btn(mode === 'season' ? t('product.similar') : t('product.request'), { className: 'btn-primary btn-lg ' + (cls || ''), href: quoteHref }));
+  const out = h('span', { 'aria-live': 'polite' }, '1');
+  const minus = h('button', { type: 'button', 'aria-label': t('product.qtyDown'), onClick: () => setQty(qty - 1) }, ui.icon('minus', 18)), plus = h('button', { type: 'button', 'aria-label': t('product.qtyUp'), onClick: () => setQty(qty + 1) }, ui.icon('plus', 18));
+  const tiers = p.tiers && mode === 'buy' ? h('ul.pd-tiers', p.tiers.map((x, i) => h('li', h('button', { type: 'button', 'data-min': x.min, onClick: () => setQty(x.min) }, h('span', (i < p.tiers.length - 1 ? x.min + '–' + (p.tiers[i + 1].min - 1) : x.min + '+') + tr(' ช่อ', '')), h('b.num', fmt(x.price)))))) : null;
+  function setQty(n) { qty = U.clamp(n, 1, p.maxQty || 20); paint(); }
+  function paint() {
+    out.textContent = qty; minus.disabled = qty <= 1; plus.disabled = qty >= (p.maxQty || 20);
+    U.empty(priceBox).append(...(mode === 'buy' ? [h('b.num', fmt(unit() * qty)), qty > 1 ? h('span.muted', qty + ' × ' + fmt(unit())) : null].filter(Boolean) : [LHF.cards.price(p)]));
+    if (tiers) { const cur = p.tiers.filter((x) => qty >= x.min).pop(); tiers.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', Number(b.dataset.min) === cur.min)); }
+    U.empty(stick).append(h('div', h('span.pd-stick-n', name), h('b.num', mode === 'buy' ? fmt(unit() * qty) : LHF.cards.price(p).textContent)), main());
+  }
+  const buyRow = mode === 'buy' ? h('div.pd-buy', h('div.stepper.is-lg', { role: 'group', 'aria-label': t('product.qty') }, minus, out, plus), main()) : h('div.pd-buy', main());
 
-  wrap.appendChild(h('div.product', mediaBox, info));
+  const facts = h('ul.pd-facts',
+    h('li', ui.icon('calendar', 20), h('span', mode === 'season' ? tr('เปิดพรีออเดอร์ก่อนถึงเทศกาลทุกปี', 'Pre-orders open before the festival each year') : [tr('รับได้เร็วสุด ', 'Earliest day '), h('b', LHF.i18n.fmtDate(day, 'weekday')), h('small', p.leadDays >= 3 ? tr('สั่งล่วงหน้า ' + p.leadDays + ' วันขึ้นไป ร้านยืนยันคิวทาง LINE', 'Needs at least ' + p.leadDays + ' days. We confirm the day on LINE.') : tr('ร้านยืนยันคิวอีกครั้งทาง LINE', 'We confirm the day on LINE.'))])),
+    h('li', ui.icon('track', 20), h('span', tr('ส่งในนนทบุรีและกรุงเทพฯ หรือมารับเอง', 'Delivery in Nonthaburi and Bangkok, or collect'), h('small', tr('ค่าส่งคิดตามระยะทาง แจ้งยอดก่อนชำระ', 'Delivery is by distance; you see the total before you pay.')))),
+    C.customisable(p) ? h('li', ui.icon('mail', 20), h('span', tr('เขียนการ์ดให้ฟรี เปลี่ยนสีกระดาษและริบบิ้นได้', 'Free message card. Paper and ribbon colours can change.'))) : null);
 
-  /* related */
+  const info = h('div.pd-info',
+    h('p.pd-cat', h('a', { href: R.href('/flowers', { type: p.category }) }, pick(C.category(p.category)))),
+    h('h1.pd-t', ui.thaiWrap(name)), priceBox,
+    mode === 'buy' && p.priceValidUntil ? h('p.small.muted', t('product.validTo', { date: LHF.i18n.fmtDate(p.priceValidUntil) })) : mode === 'quote' ? h('p.small.muted', tr('บอกงบกับวันที่ ร้านคิดราคาและตอบกลับทาง LINE', 'Tell us your budget and day. We reply with a price on LINE.')) : null,
+    tiers, buyRow,
+    mode === 'buy' && C.customisable(p) ? h('a.tlink', { href: quoteHref }, tr('อยากเปลี่ยนสีหรือขนาด ขอราคาแบบนี้', 'Want another colour or size? Ask for a quote'), ui.icon('arrow', 16)) : null,
+    facts, details());
+
+  function details() {
+    const row = (k, v) => (v ? [h('dt', k), h('dd', v)] : null), more = (title, open, ...body) => h('details', { open: open || null }, h('summary', title, ui.icon('down', 20)), h('div', body));
+    return h('div.pd-more',
+      more(tr('ขนาดและดอกไม้', 'Size and flowers'), true, p.size ? scale(p.size) : null, h('dl.kv', row(t('product.flowers'), (p.flowers || []).map((f) => pick(C.flower(f) || {})).join(', ')), row(t('product.wrap'), p.wrap && pick(p.wrap)), row(t('product.variants'), p.variants && pick(p.variants)), row(t('product.colors'), (p.colors || []).map((c) => pick(C.color(c))).join(', ')), row(t('product.notes'), p.notes && !p.notesArePrices && pick(p.notes))), h('p.small.muted', tr('ดอกไม้สดแต่ละช่อต่างกันเล็กน้อยตามฤดูกาล ถ้าต้องเปลี่ยนชนิด ร้านถามคุณก่อน', 'Fresh flowers vary a little with the season. If a flower has to change, we ask you first.'))),
+      p.meaning ? more(tr('ความหมายของดอกไม้', 'What the flowers say'), false, h('p', pick(p.meaning))) : null,
+      more(tr('โอกาสที่เหมาะ', 'Good for'), false, h('div.row-acts', (p.occasions || []).map((o) => h('a.tlink', { href: R.href('/occasions/' + o) }, pick(C.occasion(o) || {}))))),
+      p.source && p.source.date ? h('p.small', h('a.link', { href: p.source.url, target: '_blank', rel: 'noopener' }, t('product.source', { date: LHF.i18n.fmtDate(p.source.date) }))) : null);
+  }
+  /* the bouquet beside an A4 sheet, drawn to the same scale */
+  function scale(size) {
+    const k = 1.5, A = [21, 29.7], H = Math.max(size.h, 42) * k, W = (size.w + 14 + A[0]) * k, ns = 'http://www.w3.org/2000/svg', svg = document.createElementNS(ns, 'svg');
+    svg.setAttribute('viewBox', '-1 -1 ' + (W + 2) + ' ' + (H + 2)); svg.setAttribute('aria-hidden', 'true');
+    const w = size.w * k, hh = size.h * k, y = H - hh, ax = (size.w + 14) * k;
+    svg.innerHTML = '<path class="s-b" d="M' + w * .36 + ' ' + H + 'L' + w * .02 + ' ' + (y + hh * .34) + 'Q' + w * .1 + ' ' + y + ' ' + w * .5 + ' ' + y + 'T' + w * .98 + ' ' + (y + hh * .34) + 'L' + w * .64 + ' ' + H + 'Z"/><rect class="s-a" x="' + ax + '" y="' + (H - A[1] * k) + '" width="' + A[0] * k + '" height="' + A[1] * k + '" rx="1"/>';
+    return h('figure.pd-scale', svg, h('figcaption', h('b', tr('กว้าง ', 'W ') + size.w + tr(' × สูง ', ' × H ') + size.h + ' ' + t('size.cm')), h('span.muted', tr('เทียบกับกระดาษ A4', 'next to a sheet of A4'))));
+  }
+  paint();
   const rel = C.related(p, 4);
-  if (rel.length) wrap.appendChild(h('section.section', ui.head({ eyebrow: t('product.related'), title: t('home.today.title') }), h('div.pgrid', { 'data-reveal-group': true }, rel.map((q) => LHF.cards.card(q)))));
+  const page = h('div.page.page-enter.pd-page', h('div.wrap',
+    h('nav.crumb', { 'aria-label': tr('ทางกลับ', 'Back') }, h('a.tlink', { href: R.href('/flowers'), onClick: (e) => { if (LHF.cameFromShop) { e.preventDefault(); history.back(); } } }, ui.icon('back', 16), t('product.back'))),
+    h('div.pd', stage, info),
+    rel.length ? h('section.band', h('div.sh', h('h2.sh-t', tr('ช่ออื่นที่ใกล้เคียง', 'Similar designs'))), LHF.cards.grid(rel, { eager: false })) : null), stick);
+  /* the bar at the bottom of a phone shows only while the main button is out of sight */
+  if ('IntersectionObserver' in window) { const io = new IntersectionObserver((es) => stick.classList.toggle('is-on', !es[0].isIntersecting), { rootMargin: '-70px 0px 0px' }); io.observe(buyRow); R.onLeave(() => io.disconnect()); }
   return page;
 };
+/* Back from a product returns to the same filtered list, at the same place */
+LHF.router.after((cur, prev) => { LHF.cameFromShop = !!prev && prev.path === '/flowers' && /^\/flowers\/./.test(cur.path); });
 
 ;
 
 /* Source: /pages/occasions.js */
 /* ---- pages/occasions.js ---- */
 /* =====================================================================
-   OCCASIONS — editorial list, and one page per occasion
+   OCCASIONS — a photograph for each, and one page per occasion
    ===================================================================== */
 LHF.pages.occasions = function () {
-  const U = LHF.util, h = U.h, t = (k, p) => LHF.i18n.t(k, p), ui = LHF.ui, R = LHF.router, pick = (o) => LHF.i18n.pick(o), C = LHF.catalog;
-  const page = h('div.page.page-enter', h('div.wrap.section-tight',
-    ui.head({ eyebrow: t('home.occ.eyebrow'), title: t('occ.title'), sub: t('occ.sub'), level: 'h1', titleClass: 'h1' }),
-    h('div.occ-list', { 'data-reveal-group': true }, C.occasions.map((o) => {
-      const n = C.filter({ occasion: o.id, includeSeasonal: true }).length;
-      return h('article.occ-card', ui.mediaStatus(LHF.img.pic(o.image, { decorative: true }),{nestedControl:true}), h('div', h('h2.t', pick(o)), h('div.tag-line', o.tag), h('div.d', pick(o.blurb)), h('div.tiny', { style: { marginTop: '6px' } }, n ? t(n === 1 ? 'occ.count1' : 'occ.count', { n }) : t('occ.noneYet'))), h('a.cover', { href: R.href('/occasions/' + o.id), 'aria-label': pick(o) }));
+  const U = LHF.util, h = U.h, t = (k, p) => LHF.i18n.t(k, p), tr = (th, en) => (LHF.i18n.lang === 'th' ? th : en), R = LHF.router, pick = (o) => LHF.i18n.pick(o), C = LHF.catalog;
+  return h('div.page.page-enter', h('div.wrap.plain',
+    h('div.shop-head', h('h1.sh-t', tr('ให้ในโอกาสไหน', 'What is the occasion?')), h('p.sh-s', tr('เลือกโอกาส แล้วดูแบบที่ลูกค้าสั่งบ่อย', 'Choose one to see what people order most for it.'))),
+    h('div.oc-grid', { 'data-reveal-group': true }, C.occasions.map((o, i) => {
+      const n = C.filter({ occasion: o.id, includeSeasonal: true }).length, key = LHF.cards.occasionPic(o), seasonal = o.seasonal || o.id === 'valentine';
+      return h('article.oc', LHF.img.pic(key, { decorative: true, eager: i < 4, pos: LHF.cards.crop(key) }), h('div.oc-t', h('h2', pick(o)), h('p', seasonal ? tr('เปิดพรีออเดอร์ก่อนถึงวันทุกปี', 'Pre-orders open ahead of the day') : n ? t(n === 1 ? 'occ.count1' : 'occ.count', { n }) : tr('สั่งทำตามงบ', 'Made to your budget'))), h('a.cover', { href: R.href('/occasions/' + o.id), 'aria-label': pick(o) }));
     }))));
-  return page;
 };
-
 LHF.pages.occasion = function (params) {
-  const U = LHF.util, h = U.h, t = (k, p) => LHF.i18n.t(k, p), ui = LHF.ui, R = LHF.router, pick = (o) => LHF.i18n.pick(o), C = LHF.catalog;
+  const U = LHF.util, h = U.h, t = (k, p) => LHF.i18n.t(k, p), tr = (th, en) => (LHF.i18n.lang === 'th' ? th : en), ui = LHF.ui, R = LHF.router, pick = (o) => LHF.i18n.pick(o), C = LHF.catalog;
   const o = C.occasion(params.id);
   if (!o) return LHF.pages.notfound();
-  const items = C.filter({ occasion: o.id, includeSeasonal: true });
-  const page = h('div.page.page-enter', h('div.wrap.section-tight'));
-  const wrap = page.firstChild;
-  wrap.appendChild(h('div', { style: { marginBottom: '18px' } }, h('a.tlink', { href: R.href('/occasions') }, ui.icon('back', 16), t('occ.title'))));
-  wrap.appendChild(h('div.occ-hero', h('div', ui.head({ eyebrow: o.tag, title: pick(o), sub: pick(o.blurb), level: 'h1', titleClass: 'h1' }), o.seasonal ? h('div.notice', ui.heartTag('sm flat'), h('span', t('occ.seasonalNote') + ' · ' + o.seasonal.split('-').reverse().join('/'))) : null, h('div.hero-ctas', { style: { marginTop: '16px' } }, ui.btn(t('nav.reserve'), { className: 'btn-primary', href: R.href('/order') }), ui.btn(t('nav.custom'), { href: R.href('/custom', { occasion: o.id }) }))), LHF.img.pic(o.image, { eager: true })));
-  wrap.appendChild(h('section.section', ui.head({ eyebrow: t('occ.see'), title: o.listTitle ? pick(o.listTitle) : t('occ.listTitle') }), items.length ? LHF.cards.grid(items) : h('div.empty', t('occ.noneYet'), h('div', { style: { marginTop: '12px' } }, ui.btn(t('nav.custom'), { className: 'btn-primary', href: R.href('/custom', { occasion: o.id }) })))));
-  return page;
+  const key = LHF.cards.occasionPic(o), items = C.filter({ occasion: o.id, includeSeasonal: true }).sort((a, b) => (LHF.cards.mode(a) === 'buy' ? 0 : 1) - (LHF.cards.mode(b) === 'buy' ? 0 : 1) || a.order - b.order);
+  const looks = LHF.looks.looks.filter((l) => !l.real && (o.id === 'wedding' ? l.shape === 'wedding' : o.id === 'sympathy' ? l.shape === 'wreath' : false));
+  return h('div.page.page-enter', h('div.wrap.plain',
+    h('nav.crumb', { 'aria-label': tr('ทางกลับ', 'Back') }, h('a.tlink', { href: R.href('/occasions') }, ui.icon('back', 16), tr('ทุกโอกาส', 'All occasions'))),
+    h('div.oc-hero', h('div', h('h1.sh-t', pick(o)), h('p.sh-s', pick(o.blurb)), o.seasonal ? h('p.small.muted', t('occ.seasonalNote') + ' · ' + o.seasonal.split('-').reverse().join('/')) : null, h('div.row-acts', ui.btn(tr('ออกแบบตามงบ', 'Build one to your budget'), { className: 'btn-primary btn-lg', href: R.href('/custom', { occasion: o.id }) }), ui.btn(tr('ปรึกษาร้าน', 'Ask the shop'), { className: 'btn-lg', icon: 'line', href: LHF.data.shop.lineUrl, target: '_blank' }))), LHF.img.pic(key, { eager: true, decorative: true, pos: LHF.cards.crop(key) })),
+    items.length ? h('section.band', h('div.sh', h('h2.sh-t', o.listTitle ? pick(o.listTitle) : tr('แบบที่ร้านจัดให้', 'Our designs'))), LHF.cards.grid(items)) : null));
 };
 
 ;
@@ -3244,7 +3555,7 @@ LHF.pages.instagram = function (params, query) {
   const wrap = page.firstChild;
   wrap.appendChild(h('div.ig-head', ui.head({ eyebrow: t('home.held.eyebrow'), title: t('ig.title'), sub: t('ig.sub'), level: 'h1', titleClass: 'h1' }),
     h('div.ig-profile', LHF.img.el('logo_sm', { alt: '' }), h('div.meta', h('b', S.name), ' · @littlehouseflower', h('br'), h('a.link', { href: S.instagram, target: '_blank', rel: 'noopener' }, 'Instagram'), ' · ', h('a.link', { href: S.facebook, target: '_blank', rel: 'noopener' }, 'Facebook')), ui.btn('@littlehouseflower', { href: S.instagram, target: '_blank', icon: 'ig', className: 'btn-sm' })),
-    h('div', h('div.tiny', { style: { marginBottom: '8px' } }, t('ig.highlights')), h('div.avatar-row', P.highlights.map((hl) => h('a', { href: hl.url, target: '_blank', rel: 'noopener' }, LHF.img.el(hl.image, { alt: hl.label }), h('span', hl.label)))))));
+    h('div', h('div.tiny', { style: { marginBottom: '8px' } }, t('ig.highlights')), h('div.avatar-row', P.highlights.map((hl) => h('a', { href: hl.url, target: '_blank', rel: 'noopener' }, LHF.img.el(hl.image, { alt: '' }), h('span', hl.label)))))));
 
   const status = h('p.sr-only', { role: 'status' });
   const chips = h('div.chips', P.filters.map((f) => h('button.chip', { type: 'button', 'aria-pressed': filter === f.id, 'data-filter':f.id, onClick: () => {
@@ -3295,27 +3606,17 @@ LHF.pages.instagram = function (params, query) {
 /* Source: /pages/story.js */
 /* ---- pages/story.js ---- */
 /* =====================================================================
-   STORY — only what is verified: the little studio, the ritual, the voice
+   STORY — only what is verified: the little studio, the card, the voice
    ===================================================================== */
 LHF.pages.story = function () {
-  const U = LHF.util, h = U.h, t = (k, p) => LHF.i18n.t(k, p), ui = LHF.ui, R = LHF.router, S = LHF.data.shop;
+  const U = LHF.util, h = U.h, t = (k, p) => LHF.i18n.t(k, p), tr = (th, en) => (LHF.i18n.lang === 'th' ? th : en), ui = LHF.ui, R = LHF.router;
   const quotes = LHF.posts.posts.filter((p) => p.type === 'reel' && !p.caption.startsWith('#') && /[ก-๙]/.test(p.caption.split('\n')[0])).slice(0, 3);
-  const page = h('div.page.page-enter',
-    h('div.wrap.section-tight', h('div.story-hero',
-      h('div.stack', ui.head({ eyebrow: t('story.eyebrow'), title: t('story.title'), level: 'h1', titleClass: 'display' }), h('div.prose.measure', h('p.lede', t('story.p1')), h('p', t('story.p2'))), h('div.hero-ctas', ui.btn(t('nav.reserve'), { className: 'btn-primary', href: R.href('/order') }), ui.btn(t('nav.instagram'), { href: R.href('/instagram') }))),
-      LHF.img.pic('lily_lisianthus', { eager: true }))),
-    h('div.pleat'),
-    h('section.section', h('div.wrap.queue-wrap',
-      h('div', ui.head({ eyebrow: t('home.queue.eyebrow'), title: t('story.how') }), h('div.receipt', h('div.receipt-head', S.name + ' · ' + t('story.howShort')), h('ol.dotlist', [1, 2, 3].map((n) => h('li', h('span.n', '0' + n), h('span', t('story.how' + n))))), h('p.tiny', { style: { marginTop: '14px' } }, h('a.link', { href: S.facebook, target: '_blank', rel: 'noopener' }, 'facebook.com/Littlehouseflower')))),
-      h('div', ui.head({ eyebrow: t('story.materialsEyebrow'), title: t('story.materials') }), h('div.materials', { 'data-reveal-group': true },
-        h('div.material', h('div.sym', ui.heartTag()), h('div', t('story.m1'))),
-        h('div.material', h('div.sym', h('div.ribbon-mini', 'LOVE IS ETERNAL')), h('div', t('story.m2'))),
-        h('div.material', h('div.sym', h('div.card-mini')), h('div', t('story.m3'))),
-        h('div.material', h('div.sym', h('div.swatches', h('i', { style: { background: '#F4F1EA' } }), h('i', { style: { background: '#1B1A1A' } }), h('i', { style: { background: '#F4A9B1' } }), h('i', { style: { background: '#A9C4DD' } }))), h('div', t('story.m4'))))))),
-    h('section.section-tight', h('div.wrap', h('div.story-grid', { 'data-reveal-group': true }, ['white_rose', 'red_black', 'single_rose', 'box_congrats'].map((k) => LHF.img.pic(k))))),
-    h('section.section', h('div.wrap', ui.head({ eyebrow: '@littlehouseflower · reels', title: t('story.voice') }), h('div.voice-list', { 'data-reveal-group': true }, quotes.map((q) => h('a.voice', { href: q.url, target: '_blank', rel: 'noopener' }, h('span', q.caption.split('\n')[0]), h('small', LHF.i18n.fmtDate(q.date, 'short') + (q.views ? ' · ' + t('ig.views', { n: U.fmtNumber(q.views) }) : ''))))))),
-    h('section.section-tight', h('div.wrap', h('div.center', { style: { flexWrap: 'wrap', gap: '14px' } }, h('span.small.muted', t('story.social')), h('div.socials', LHF.nav.social('ig'), LHF.nav.social('fb'), LHF.nav.social('line'))))));
-  return page;
+  return h('div.page.page-enter',
+    h('div.wrap.plain', h('div.oc-hero.is-tall',
+      h('div', h('h1.sh-t', t('story.title')), h('p.sh-s', t('story.p1')), h('p', t('story.p2')), h('div.row-acts', ui.btn(t('nav.flowers'), { className: 'btn-primary btn-lg', href: R.href('/flowers') }), ui.btn(t('nav.instagram'), { className: 'btn-lg', href: R.href('/instagram') }))),
+      LHF.img.pic('red_crown', { eager: true, pos: '50% 40%' })),
+    h('section.band', h('div.sh', h('h2.sh-t', t('story.materials'))), h('ul.with', [['red_black', 'story.m1'], ['kitty', 'story.m2'], ['box_congrats', 'story.m3'], ['promo_bouquets', 'story.m4']].map(([k, s]) => h('li', LHF.img.pic(k, { decorative: true, pos: LHF.cards.crop(k) }), h('p', t(s)))))),
+    h('section.band', h('div.sh', h('h2.sh-t', t('story.voice'))), h('div.voices', quotes.map((q) => h('a', { href: q.url, target: '_blank', rel: 'noopener' }, h('span', q.caption.split('\n')[0]), h('small', LHF.i18n.fmtDate(q.date, 'short') + ' · Instagram')))))));
 };
 
 ;
@@ -3343,7 +3644,7 @@ LHF.pages.visit = function () {
           row(t('visit.delivery'), t('visit.deliveryVal')),
           row(t('visit.social'), h('div.socials', LHF.nav.social('ig'), LHF.nav.social('fb'), LHF.nav.social('line')))),
         h('div.notice.rose', ui.icon('phone', 18), h('span', t('visit.urgent'))),
-        h('div.contact-actions', ui.btn('LINE ' + S.lineId, { className: 'btn-primary', href: S.lineUrl, target: '_blank', icon: 'line' }), ui.btn(phone, { href: 'tel:' + S.phoneTel, icon: 'phone' }), ui.btn(t('nav.reserve'), { href: R.href('/order'), icon: 'heart' }), ui.btn(t('visit.map'), { href: S.mapsUrl, target: '_blank', icon: 'map' })),
+        h('div.contact-actions', ui.btn('LINE ' + S.lineId, { className: 'btn-primary', href: S.lineUrl, target: '_blank', icon: 'line' }), ui.btn(phone, { href: 'tel:' + S.phoneTel, icon: 'phone' }), ui.btn(t('nav.reserve'), { href: R.href('/order'), icon: 'flower' }), ui.btn(t('visit.map'), { href: S.mapsUrl, target: '_blank', icon: 'map' })),
         h('section', ui.head({ title: t('terms.title'), sub: t('terms.sub'), titleClass: 'h3' }),
           h('dl.contact-list', row(t('terms.pay'), t('terms.payVal')), row(t('terms.fee'), t('terms.feeVal')), row(t('terms.change'), t('terms.changeVal')), row(t('terms.season'), t('terms.seasonVal'))))),
       mapFigure())));
@@ -3420,6 +3721,143 @@ LHF.osm = (function () {
 
 ;
 
+/* Source: /pages/design.js */
+/* ---- pages/design.js ---- */
+/* =====================================================================
+   BUILD YOUR OWN — pick a finished picture, say what should change, set a
+   budget. The picture is always one whole image (data/looks.js); what is
+   typed becomes a request for the florist and never edits the picture.
+   ===================================================================== */
+LHF.pages.custom = function (params, query) {
+  const U = LHF.util, h = U.h, t = (k, p) => LHF.i18n.t(k, p), tr = (th, en) => (LHF.i18n.lang === 'th' ? th : en), ui = LHF.ui, R = LHF.router, pick = (o) => LHF.i18n.pick(o), C = LHF.catalog, K = LHF.looks, fmt = LHF.i18n.fmtPrice;
+  const saved = LHF.store.draft().custom || {}, asked = query.product && C.byId(query.product);
+  let c = { style: 'bouquet', look: 'pink', fromProduct: '', occasion: '', budgetTier: '', budgetCustom: '', feel: '', flowers: [], notes: '', hasReference: false };
+  Object.keys(c).forEach((k) => { if (saved[k] != null) c[k] = saved[k]; });
+  if (!K.shape(c.style)) c.style = 'bouquet';
+  if (query.look && K.byId(query.look)) { const l = K.byId(query.look); c.look = l.id; c.style = l.shape; c.fromProduct = ''; }
+  if (asked) { const l = K.forProduct(asked.id); c.fromProduct = asked.id; c.style = K.shape(asked.category) ? asked.category : 'bouquet'; const past = LHF.cards.mode(asked) === 'season' && K.forShape(c.style); /* last season's poster has old prices on it: open on a clean picture */
+    c.look = l ? l.id : past ? (past.find((x) => (asked.colors || []).includes(x.tone)) || past[0]).id : ''; }
+  if (query.occasion && C.occasion(query.occasion)) { c.occasion = query.occasion; if (query.occasion === 'sympathy' && !saved.look && !asked) { c.style = 'wreath'; c.look = 'wreath-soft'; } if (query.occasion === 'wedding' && !saved.look && !asked) { c.style = 'wedding'; c.look = 'bridal-white'; } }
+  if (!c.fromProduct && !K.byId(c.look)) c.look = K.forShape(c.style)[0].id;
+  if (K.byId(c.look) && K.byId(c.look).shape !== c.style && !c.fromProduct) c.look = K.forShape(c.style)[0].id;
+
+  /* choices are remembered as they are made; it joins the bag only on "put it in the bag" */
+  const keep = (patch) => { Object.assign(c, patch); const d = LHF.store.draft(); LHF.store.setDraft({ custom: Object.assign({}, c, { ready: !!(d.custom && d.custom.ready) }) }); };
+  const inBag = () => { const d = LHF.store.draft(); return LHF.engine.hasBrief(d); };
+
+  const pic = h('div.ds-pic'), cap = h('p.tone-cap', { 'aria-live': 'polite' }), shapes = h('div.types'), tones = h('div.ds-looks', { role: 'group', 'aria-label': tr('ภาพให้เลือก', 'Pictures to choose from') });
+  let shown = '';
+  function showPic() {
+    const l = K.byId(c.look), p = c.fromProduct && C.byId(c.fromProduct), key = (l && l.image) || (p && p.image);
+    if (key !== shown) { const old = Array.from(pic.children), next = key ? LHF.img.pic(key, { eager: true, pos: LHF.cards.crop(key) }) : h('div.pic'); pic.appendChild(next); if (old.length) next.classList.add('pic-in'); setTimeout(() => old.forEach((x) => x.remove()), 520); shown = key; }
+    const real = l ? l.real : true, src = l && l.product ? C.byId(l.product) : p, buy = src && real && LHF.cards.mode(src) === 'buy';
+    U.empty(cap).append(real ? tr('ผลงานจริงของร้าน', 'A real piece from the shop') : tr('ภาพตัวอย่าง ร้านยืนยันดอกไม้จริงก่อนจัด', 'Illustration. We confirm the real flowers before arranging.'), ...(buy ? [' ', tr('ช่อในภาพ ', 'As pictured: '), h('a.link', { href: R.href('/flowers/' + src.slug) }, LHF.ui.priceLabel(src))] : []));
+  }
+  function drawShapes() { U.empty(shapes).append(...K.shapes.map((x) => h('button.type', { type: 'button', 'aria-pressed': c.style === x.id, onClick: () => { keep({ style: x.id, look: K.forShape(x.id)[0].id, fromProduct: '' }); drawAll(); const b = U.qsa('.type', shapes).find((y) => y.getAttribute('aria-pressed') === 'true'); if (b) b.focus({ preventScroll: true }); } }, pick(x)))); }
+  function drawLooks() {
+    const list = K.forShape(c.style), p = c.fromProduct && C.byId(c.fromProduct);
+    U.empty(tones).append(...(p && !K.forProduct(p.id) && p.image && LHF.cards.mode(p) !== 'season' ? [tile({ id: '', image: p.image, th: p.name.th, en: p.name.en, real: true }, true)] : []), ...list.map((l) => tile(l, c.look === l.id)));
+  }
+  function tile(l, on) { return h('button.ds-look', { type: 'button', 'aria-pressed': on, onClick: (e) => { if (l.id) { keep({ look: l.id, fromProduct: '' }); } drawLooks(); showPic(); const b = U.qs('.ds-look[aria-pressed="true"]', tones); if (b) b.focus({ preventScroll: true }); } }, LHF.img.el(l.image, { alt: '' }), h('span', pick(l))); }
+
+  const flowers = Object.entries(C.flowers).filter(([id]) => !['banknotes', 'soap_rose'].includes(id));
+  const chips = h('div.ds-chips', { role: 'group', 'aria-label': tr('ดอกไม้ที่อยากได้', 'Flowers you would like') });
+  function drawChips() { U.empty(chips).append(...flowers.map(([id, f]) => { const on = c.flowers.includes(id); return h('button.chip2', { type: 'button', 'aria-pressed': on, disabled: !on && c.flowers.length >= 4, onClick: (e) => { keep({ flowers: on ? c.flowers.filter((x) => x !== id) : c.flowers.concat(id) }); const i = Array.from(chips.children).indexOf(e.currentTarget); drawChips(); chips.children[i].focus({ preventScroll: true }); } }, pick(f)); })); }
+
+  const tiers = LHF.data.bookingDefaults.budgetTiers, budget = h('div.ds-budget', { role: 'radiogroup', 'aria-labelledby': 'ds-b' }), err = h('p.field-err', { role: 'alert', hidden: true });
+  function drawBudget() { U.empty(budget).append(...tiers.map((x) => { const on = c.budgetTier === x.id; return h('label.pick', { class: on ? 'is-on' : '' }, h('input', { type: 'radio', name: 'budget', value: x.id, checked: on, onChange: () => { keep({ budgetTier: x.id, budgetCustom: '' }); err.hidden = true; U.qsa('.pick', budget).forEach((y) => y.classList.toggle('is-on', y.querySelector('input').checked)); } }), LHF.finder.range(x)); })); }
+  const feel = h('input.input', { maxlength: 120, value: c.feel, placeholder: tr('เช่น กระดาษขาว ริบบิ้นแดงเข้ม', 'e.g. white paper, dark red ribbon'), onInput: (e) => keep({ feel: e.target.value }) });
+  const notes = h('textarea.textarea', { rows: 3, maxlength: 400, placeholder: c.style === 'wreath' ? tr('ชื่อผู้วายชนม์ วัด ศาลา เวลาสวด และข้อความบนป้าย', 'Name of the deceased, temple, sala, prayer time and the ribbon wording') : tr('เช่น ช่อสูงไม่เกิน 60 ซม. ไม่เอาดอกไม้กลิ่นแรง', 'e.g. no taller than 60 cm, nothing strongly scented'), onInput: (e) => keep({ notes: e.target.value }) });
+  notes.value = c.notes;
+  const occ = h('select.select', { onChange: (e) => keep({ occasion: e.target.value }) }, h('option', { value: '' }, tr('ไม่ระบุ', 'Not sure yet')), C.occasions.map((o) => h('option', { value: o.id, selected: c.occasion === o.id }, pick(o))));
+  const ref = h('label.check', h('input', { type: 'checkbox', checked: c.hasReference, onChange: (e) => keep({ hasReference: e.target.checked }) }), h('span.box', ui.icon('check')), h('span', tr('มีรูปตัวอย่าง จะส่งให้ร้านในแชต LINE', 'I have a reference photo and will send it in the LINE chat')));
+
+  const submit = h('button.btn.btn-primary.btn-lg', { type: 'button', onClick: done }, ui.icon('bag', 20), inBag() ? tr('บันทึกการแก้ไข', 'Save changes') : tr('ใส่ตะกร้าเพื่อขอราคา', 'Add to bag for a quote'));
+  function done() {
+    if (!c.budgetTier) { err.hidden = false; err.textContent = tr('เลือกงบก่อนนะคะ ร้านจะได้จัดให้พอดี', 'Choose a budget so we can design to it.'); const f = budget.querySelector('input'); f.focus(); budget.scrollIntoView({ block: 'center', behavior: U.reducedMotion() ? 'auto' : 'smooth' }); return; }
+    const d = LHF.store.draft();
+    LHF.store.setDraft({ type: 'custom', items: d.items || [], custom: Object.assign({}, c, { ready: true }) });
+    const btn = Array.from(U.qsa('.bag-btn')).find((b) => b.offsetParent !== null), look = K.byId(c.look), m = look && LHF.img.meta(look.image);
+    LHF.butterfly.fly(pic, btn, { carry: m ? (m.srcset ? m.srcset.split(' ')[0] : m.src) : '' }).then(() => { if (btn && btn.isConnected) btn.classList.add('is-hit'); });
+    setTimeout(() => R.navigate('/order', { step: 'when' }), U.reducedMotion() ? 0 : 1100);
+    submit.disabled = true;
+  }
+  function drawAll() { drawShapes(); drawLooks(); showPic(); }
+  drawAll(); drawChips(); drawBudget();
+  const part = (id, title, ...body) => h('section.ds-part', { 'aria-labelledby': id }, h('h2', { id }, title), body);
+  return h('div.page.page-enter', h('div.wrap.ds',
+    h('div.ds-side', h('div.ds-stage', pic, cap)),
+    h('div.ds-form',
+      h('div', h('h1.sh-t', t('nav.custom')), h('p.sh-s', tr('เลือกภาพที่ใกล้ใจ บอกงบ แล้วร้านเสนอราคาทาง LINE ยังไม่มีค่าใช้จ่าย', 'Choose the picture closest to what you want and set a budget. We send a price on LINE. Nothing to pay yet.'))),
+      part('ds-a', tr('เลือกแบบ', 'Choose a design'), shapes, tones),
+      part('ds-b', tr('งบต่อชิ้น', 'Budget for each piece'), budget, err),
+      part('ds-c', tr('อยากให้ปรับตรงไหน', 'What should we change?'), h('p.small.muted', tr('ไม่บังคับ ภาพด้านบนไม่เปลี่ยนตาม แต่ร้านอ่านทุกข้อ', 'Optional. The picture won’t change, but the florist reads everything.')), h('label.field', h('span.label', tr('สีกระดาษ ริบบิ้น หรือดอกไม้', 'Paper, ribbon or flower colours')), feel), h('div.field', h('span.label', tr('ดอกไม้ที่อยากได้ (เลือกได้ 4 ชนิด)', 'Flowers you would like (up to 4)')), chips), h('div.field-row', h('label.field', h('span.label', tr('โอกาส', 'Occasion')), occ)), h('label.field', h('span.label', tr('ถึงร้าน', 'Note to the florist')), notes), ref),
+      h('div.ds-go', submit, h('a.tlink', { href: LHF.data.shop.lineUrl, target: '_blank', rel: 'noopener' }, ui.icon('line', 18), tr('คุยกับร้านก่อน', 'Talk to the shop first'))))));
+};
+
+;
+
+/* Source: /pages/track.js */
+/* ---- pages/track.js ---- */
+/* =====================================================================
+   TRACK — an order by its number, and its steps. The page only shows what
+   it knows: until the shop's system is connected that is "sent", and the
+   shop tells the rest on LINE.
+   ===================================================================== */
+LHF.trackSteps = function (b, opts) {
+  opts = opts || {};
+  const h = LHF.util.h, tr = (th, en) => (LHF.i18n.lang === 'th' ? th : en), O = LHF.orders, kind = O.kind(b), stage = opts.stage !== undefined ? opts.stage : O.stage(b), flow = O.FLOW[kind], at = stage ? flow.indexOf(stage) : -1;
+  return h('ol.steps2', { class: at < 0 ? 'is-unsent' : '' }, flow.map((s, i) => h('li', { class: i < at ? 'is-done' : i === at ? 'is-now' : '', 'aria-current': i === at ? 'step' : null },
+    i === at ? LHF.butterfly.make(44) : h('i.steps2-dot'), h('div', h('b', O.label(s)), i < at ? h('span.sr-only', tr(' เสร็จแล้ว', ' done')) : null, h('p', i === at || opts.all ? O.about(s) : i === at + 1 && at > -1 ? O.about(s) : '')))));
+};
+LHF.pages.track = function (params, query) {
+  const U = LHF.util, h = U.h, t = (k, p) => LHF.i18n.t(k, p), tr = (th, en) => (LHF.i18n.lang === 'th' ? th : en), ui = LHF.ui, R = LHF.router, S = LHF.data.shop, O = LHF.orders;
+  const out = h('div.tk-out'), recent = h('div');
+  const input = h('input.input', { name: 'ref', autocomplete: 'off', autocapitalize: 'characters', spellcheck: 'false', placeholder: 'LH261226-ABCD', value: query.ref || '', 'aria-describedby': 'tk-hint' });
+  const form = h('form.tk-form', { onSubmit: (e) => { e.preventDefault(); look(input.value); } }, h('label.field', h('span.label', t('done.ref')), input), h('button.btn.btn-primary.btn-lg', { type: 'submit' }, tr('ดูออเดอร์', 'Find order')), h('p.small.muted', { id: 'tk-hint' }, tr('หมายเลขอยู่ในข้อความที่คุณส่งให้ร้านทาง LINE', 'The number is in the message you sent us on LINE.')));
+  const page = h('div.page.page-enter', h('div.wrap.tk', h('div.tk-head', h('h1.sh-t', t('nav.track')), form), h('div', out, recent)));
+
+  async function look(ref) {
+    ref = String(ref || '').trim(); U.empty(out);
+    if (!ref) { input.focus(); return; }
+    const b = await O.find(ref);
+    U.empty(out).appendChild(b ? order(b) : missing(ref));
+    recent.hidden = !!b;
+    const f = out.querySelector('h2'); if (f) { f.tabIndex = -1; f.focus({ preventScroll: false }); }
+  }
+  function order(b, sample) {
+    const sent = sample || O.mark(b.id).sentAt, when = [LHF.i18n.fmtDate(b.date, 'weekday'), b.windowLabel ? h('span.nb', ' · ' + b.windowLabel) : ''], pickup = b.fulfil === 'pickup';
+    return h('article.tk-card',
+      sample ? h('p.sample', tr('ข้อมูลตัวอย่าง', 'Sample data')) : null,
+      h('div.tk-top', h('div', h('p.small.muted', t('done.ref')), h('h2.num', b.ref)), h('div.tk-when', h('p.small.muted', pickup ? tr('มารับ', 'Collect') : tr('ให้ร้านส่ง', 'Delivery')), h('b', when))),
+      LHF.trackSteps(b, sample ? { stage: sample } : {}),
+      !sent ? h('div.tk-send', h('p', tr('ออเดอร์นี้ยังไม่ได้ส่งให้ร้าน', 'This order hasn’t been sent to the shop yet.')), ui.btn(tr('ส่งให้ร้านทาง LINE', 'Send to the shop on LINE'), { href: LHF.sink.lineUrl(O.message(b)), target: '_blank', icon: 'line', className: 'btn-primary btn-lg', onClick: () => { O.markSent(b.id); setTimeout(() => look(b.ref), 400); } }))
+        : h('div.tk-note', h('p', tr('ร้านแจ้งความคืบหน้าของออเดอร์ให้ทางแชต LINE', 'The shop tells you about each step in your LINE chat.')), ui.btn(tr('เปิดแชตกับร้าน', 'Open the chat'), { href: LHF.sink.lineUrl(t('done.ref') + ' ' + b.ref), target: '_blank', icon: 'line' })),
+      pickup ? h('div.tk-pick', h('b', LHF.i18n.pick(S.address)), h('p.small.muted', t('strip.hours') + tr(' แจ้งหมายเลขออเดอร์ตอนรับ', '. Give your order number when you collect.')), ui.btn(tr('เปิดแผนที่', 'Open the map'), { href: S.mapsUrl, target: '_blank', icon: 'map', className: 'btn-sm' })) : null,
+      sample ? null : h('p', h('a.tlink', { href: R.href('/order/done/' + b.id) }, tr('ดูรายละเอียดออเดอร์', 'See the order details'), ui.icon('arrow', 16))));
+  }
+  function missing(ref) {
+    const ok = /^LH\d{6}-?[A-Z0-9]{4}$/i.test(ref.replace(/\s/g, ''));
+    return h('div.tk-card', h('h2.h3', ok ? tr('ไม่พบออเดอร์นี้ในเครื่องนี้', 'This order isn’t on this device') : tr('หมายเลขนี้ไม่ครบ', 'That number looks incomplete')), h('p', ok ? tr('ถ้าสั่งจากเครื่องอื่น ถามร้านด้วยหมายเลขนี้ได้เลยค่ะ', 'If you ordered on another phone, ask the shop with this number.') : tr('หมายเลขออเดอร์ขึ้นต้นด้วย LH ตามด้วยตัวเลข 6 หลัก และตัวอักษรอีก 4 ตัว', 'Order numbers start with LH, then 6 digits and 4 more characters.')), ok ? ui.btn(tr('ถามร้านทาง LINE', 'Ask the shop on LINE'), { href: LHF.sink.lineUrl(t('done.ref') + ' ' + ref.toUpperCase()), target: '_blank', icon: 'line', className: 'btn-primary' }) : null);
+  }
+  function guide() {
+    let kind = 'delivery'; const box = h('div'), tabs = h('div.types', { role: 'group', 'aria-label': tr('แบบออเดอร์', 'Kind of order') });
+    const draw = () => { U.empty(tabs).append(...[['delivery', tr('ให้ร้านส่ง', 'Delivery')], ['pickup', tr('มารับเอง', 'Collect')], ['quote', tr('ขอราคา', 'Quote')]].map(([k, l]) => h('button.type', { type: 'button', 'aria-pressed': k === kind, 'data-k': k, onClick: () => { kind = k; draw(); tabs.querySelector('[data-k="' + k + '"]').focus({ preventScroll: true }); } }, l))); U.empty(box).appendChild(LHF.trackSteps({ id: '-', fulfil: kind, hasQuote: kind === 'quote' }, { stage: null, all: true })); };
+    draw();
+    return h('section.tk-guide', h('h2.h3', tr('ขั้นตอนของออเดอร์', 'The steps of an order')), tabs, box);
+  }
+  O.list().then((rows) => {
+    if (rows.length) recent.appendChild(h('section.tk-recent', h('h2.h3', tr('ออเดอร์ในเครื่องนี้', 'Orders on this device')), h('ul', rows.map((b) => h('li', h('button', { type: 'button', onClick: () => { input.value = b.ref; look(b.ref); } }, h('b.num', b.ref), h('span', LHF.i18n.fmtDate(b.date, 'weekday')), h('span.muted', O.stage(b) ? O.label(O.stage(b)) : tr('ยังไม่ได้ส่ง', 'Not sent yet')), ui.icon('chevR', 18)))))));
+    recent.appendChild(guide());
+    if (query.ref) look(query.ref);
+  });
+  /* a labelled example of any step, for checking the page: #/track?sample=out */
+  if (query.sample) { const flow = Object.keys(O.FLOW).find((k) => O.FLOW[k].includes(query.sample) && (k === query.kind || !query.kind)) || 'delivery'; out.appendChild(order({ id: '-', ref: 'LH000000-DEMO', date: LHF.finder.earliest(), windowLabel: '12:00–15:00', fulfil: flow === 'pickup' ? 'pickup' : 'delivery', hasQuote: flow === 'quote' }, query.sample)); }
+  return page;
+};
+
+;
+
 /* Source: /pages/order.js */
 /* ---- pages/order.js ---- */
 /* =====================================================================
@@ -3456,13 +3894,12 @@ LHF.pages.order = function (params, query) {
   if (query.step && query.step !== step) { try { history.replaceState(null, '', R.href('/order', { step })); } catch (e) { /* the address just stays */ } }
   let loadMap = {};
   let sending = false;
-  let outcomeUnknown = false;   // the last send got no answer: it may have reached the shop
   let flash = '';   // a message for the top of the next step shown
   let errSeq = 0;
   const page = h('div.page.page-enter', h('div.wrap.section-tight'));
   const wrap = page.firstChild;
   const sheet = h('div.book');
-  wrap.appendChild(ui.head({ eyebrow: t('nav.reserve'), title: t('book.title'), level: 'h1', titleClass: 'h1' }));
+  wrap.appendChild(h('h1.book-title', t('book.title')));
   wrap.appendChild(sheet);
 
   /* restore banner when a fresh draft exists and we arrived cold */
@@ -3485,7 +3922,21 @@ LHF.pages.order = function (params, query) {
   };
   document.addEventListener('visibilitychange', recheck);
   window.addEventListener('pageshow', recheck);
-  R.onLeave(() => { document.removeEventListener('visibilitychange', recheck); window.removeEventListener('pageshow', recheck); });
+  /* the bag can be changed from the drawer while this page is open: take the change in, or the
+     order would be sent with the old quantity. This page's own saves arrive here unchanged. */
+  const bagOf = (x) => JSON.stringify([x.type || 'product', x.items || [], x.custom || null]);
+  const offBag = LHF.store.subscribe('draft', (v) => {
+    if (sending || !v || !document.querySelector('.sheet-overlay.is-drawer') || bagOf(v) === bagOf(d)) return;
+    d = Object.assign({}, v);
+    if (!(d.items || []).length && !E.hasBrief(d)) step = 'what';
+    else if (d.date && !E.dateStatus(d.date, E.ctx(settings), null, { type: d.type, leadDays: E.leadFor(d, settings) }).ok) {
+      flash = t('book.what.dateDropped', { n: E.leadFor(d, settings) });
+      save({ date: null, windowId: null, windowLabel: null });
+      if (STEPS.indexOf(step) > STEPS.indexOf('when')) step = 'when';
+    }
+    render(true);
+  });
+  R.onLeave(() => { offBag(); document.removeEventListener('visibilitychange', recheck); window.removeEventListener('pageshow', recheck); });
   render();
   return page;
 
@@ -3515,7 +3966,7 @@ LHF.pages.order = function (params, query) {
     const i = STEPS.indexOf(step);
     return h('div.book-nav', i > 0 ? ui.btn(t('book.back'), { onClick: () => go(STEPS[i - 1]), icon: 'back' }) : h('span'), h('span.spacer'), opts.next !== false ? ui.btn(opts.label || t('book.next'), { className: 'btn-primary btn-lg', iconRight: 'arrow', onClick: opts.onNext, type: opts.submit ? 'submit' : 'button' }) : null);
   }
-  function render() {
+  function render(quiet) {
     U.empty(body);
     body.appendChild(progress());
     const s = { what: stepWhat, when: stepWhen, how: stepHow, who: stepWho, card: stepCard, review: stepReview }[step]();
@@ -3524,7 +3975,7 @@ LHF.pages.order = function (params, query) {
     ui.reveal(body);
     /* the control that was focused has just been removed — move focus to the new step */
     const head = body.querySelector('.book-sheet > h2');
-    if (head) { head.setAttribute('tabindex', '-1'); head.focus({ preventScroll: true }); }
+    if (head && !quiet) { head.setAttribute('tabindex', '-1'); head.focus({ preventScroll: true }); }
   }
   /* an error sits in the field it is about, is tied to the control, and marks it invalid */
   function fieldErr(el, msg) {
@@ -3535,6 +3986,8 @@ LHF.pages.order = function (params, query) {
       if (!e) { e = h('div.error', { id: 'order-err-' + (++errSeq) }); f.appendChild(e); }
       e.textContent = msg;
       el.setAttribute('aria-invalid', 'true'); el.setAttribute('aria-describedby', e.id);
+      /* the message goes as soon as the field is touched; Next checks again */
+      ['input', 'change'].forEach((ev) => el.addEventListener(ev, () => fieldErr(el, ''), { once: true }));
     } else {
       if (e) e.remove();
       el.removeAttribute('aria-invalid'); el.removeAttribute('aria-describedby');
@@ -3549,43 +4002,30 @@ LHF.pages.order = function (params, query) {
   }
   /* prices as the order may state them: exact, "from", or on request */
   function unitLabel(i) { return i.kind === 'quote' ? t('price.quote') : i.kind === 'from' ? t('price.from', { price: LHF.i18n.fmtPrice(i.unit) }) : LHF.i18n.fmtPrice(i.unit); }
-  function briefLine(cu, noBudget) {
-    const p = cu.fromProduct ? C.byId(cu.fromProduct) : null;
-    const fmt = LHF.i18n.fmtPrice, tr = (settings.budgetTiers || LHF.data.bookingDefaults.budgetTiers).find((x) => x.id === cu.budgetTier);
-    const budget = Number(cu.budgetCustom) > 0 ? fmt(cu.budgetCustom) : tr ? (tr.max ? fmt(tr.min) + ' – ' + fmt(tr.max) : fmt(tr.min) + '+') : '';
-    return [p ? pick(p.name) : '', t('custom.style.' + (cu.style || 'bouquet')), pick(C.occasion(cu.occasion) || {}), noBudget ? '' : budget].filter(Boolean).join(' · ');
-  }
+  function briefLine(cu, noBudget) { return LHF.sink.briefRows(cu).slice(0, 1).map((r) => r[1]).concat(noBudget ? '' : LHF.sink.budgetLabel(cu)).filter(Boolean).join(' · '); }
 
-  /* ---------------- 1. what ---------------- */
+  /* ---------------- 1. the bag ---------------- */
   function stepWhat() {
-    const list = h('div.book-items');
     const leadNote = h('div.notice.rose', { hidden: true, role: 'status' });
+    const sum = h('div');
     /* a longer-lead bouquet can make the chosen day impossible: say so now and ask
        for the day again, instead of carrying a forbidden date to the last step */
-    function afterChange() {
+    const changed = () => {
+      d = Object.assign({}, LHF.store.draft());
+      if (!(d.items || []).length && !E.hasBrief(d)) { render(); return; }
+      U.empty(sum).appendChild(LHF.bag.totals());
       if (!d.date) return;
       const lead = E.leadFor(d, settings);
       if (E.dateStatus(d.date, E.ctx(settings), null, { type: d.type, leadDays: lead }).ok) return;
       save({ date: null, windowId: null, windowLabel: null });
       leadNote.hidden = false; leadNote.textContent = t('book.what.dateDropped', { n: lead });
-    }
-    function renderItems() {
-      U.empty(list);
-      if (E.hasBrief(d)) list.appendChild(h('div.book-item', h('span.thumb-empty', ui.heartTag('sm flat')), h('div', h('div.n', t('custom.summary')), h('div.m', briefLine(d.custom))), h('div.item-acts', h('a.remove', { href: R.href('/custom') }, t('book.edit')), h('button.remove', { type: 'button', 'aria-label': t('book.remove') + ' ' + t('custom.summary'), onClick: () => { save({ type: 'product', custom: null }); renderItems(); afterChange(); } }, t('book.remove')))));
-      E.priceSummary(d).items.forEach((it) => { const p = it.product; list.appendChild(h('div.book-item', p.image ? LHF.img.el(p.image, { alt: '' }) : h('span.thumb-empty'), h('div', h('div.n', pick(p.name)), h('div.m', (it.qty > 1 ? it.qty + ' × ' : '') + unitLabel(it) + (p.size ? ' · ' + ui.sizeLabel(p) : ''))), h('button.remove', { type: 'button', 'aria-label': t('book.remove') + ' ' + pick(p.name), onClick: () => { save({ items: d.items.filter((x) => x.productId !== p.id) }); renderItems(); refreshGrid(); afterChange(); LHF.heart.refresh(); } }, t('book.remove')))); });
-      if (!list.children.length) list.appendChild(h('div.empty', t('heart.empty')));
-    }
-    const grid = h('div.mini-grid');
-    function refreshGrid() { grid.querySelectorAll('.mini-card').forEach((c) => { const on = (d.items || []).some((x) => x.productId === c.dataset.id); c.classList.toggle('is-on', on); c.setAttribute('aria-pressed', on ? 'true' : 'false'); }); }
-    C.products.filter((p) => p.availability === 'available' && p.image).forEach((p) => {
-      /* adding a bouquet keeps a written brief: the order then carries both */
-      grid.appendChild(h('button.mini-card', { type: 'button', 'data-id': p.id, 'aria-pressed': (d.items || []).some((x) => x.productId === p.id), onClick: () => { const has = (d.items || []).some((x) => x.productId === p.id); if (has) save({ items: d.items.filter((x) => x.productId !== p.id) }); else save({ type: E.hasBrief(d) ? 'custom' : 'product', items: (d.items || []).concat([{ productId: p.id, qty: 1, options: {} }]) }); renderItems(); refreshGrid(); afterChange(); LHF.heart.refresh(true); } }, LHF.img.pic(p.image), ui.heartTag('sm'), h('span.n', pick(p.name)), h('span.p', ui.priceLabel(p) + (p.size ? ' · ' + ui.sizeLabel(p) : ''))));
-    });
-    renderItems(); refreshGrid();
+    };
+    if (!(d.items || []).length && !E.hasBrief(d)) return h('div.book-sheet', h('h2.h2', t('book.what.title')), LHF.bag.empty());
+    sum.appendChild(LHF.bag.totals());
     const colour = h('textarea.textarea', { rows: 2, maxlength: 300, placeholder: t('book.what.colourPh'), onInput: (e) => save({ colourNote: e.target.value }) });
     colour.value = d.colourNote || '';
-    const err = h('div.notice.rose', { hidden: true, role: 'alert' }, t('book.err.items'));
-    return h('div.book-sheet', h('h2.h2', t('book.what.title')), h('p.lede', t('book.what.sub')), err, leadNote, list, h('div.book-choose', h('h3.h4', t('home.today.title')), grid, h('div', ui.btn(t('book.what.custom'), { href: R.href('/custom'), icon: 'plus' }))), h('label.field', h('span.label', t('book.what.colour')), colour), nav({ onNext: () => { if (!((d.items || []).length || E.hasBrief(d))) { err.hidden = false; return; } go('when'); } }));
+    return h('div.book-sheet', h('h2.h2', t('book.what.title')), h('p.small.muted', t('book.what.sub')), leadNote, LHF.bag.lines(changed), (d.items || []).length ? h('label.field', h('span.label', t('book.what.colour')), colour) : null, sum,
+      h('div.book-nav', ui.btn(t('nav.flowers'), { href: R.href('/flowers'), icon: 'plus' }), h('span.spacer'), ui.btn(t('book.next'), { className: 'btn-primary btn-lg', iconRight: 'arrow', onClick: () => go('when') })));
   }
 
   /* ---------------- 2. when ---------------- */
@@ -3736,7 +4176,6 @@ LHF.pages.order = function (params, query) {
   function stepReview() {
     const sum = E.priceSummary(d);
     const brief = E.hasBrief(d);
-    let acknowledgedPrice = null;
     /* consent is asked for every order: never ticked in advance, never stored */
     const consentIn = h('input', { type: 'checkbox' });
     const consent = h('div.stack', { style: { display: 'grid', gap: '6px' } }, h('label.check', consentIn, h('span.box', ui.icon('check')), h('span', t('book.review.consent'))), h('p.tiny', h('a.link', { href: R.href('/privacy') }, t('book.privacyLink'))));
@@ -3745,7 +4184,6 @@ LHF.pages.order = function (params, query) {
     const hp = h('input', { type: 'text', name: 'website', tabindex: -1, autocomplete: 'off' });
     const trap = h('div.sr-only', { 'aria-hidden': 'true' }, hp);
     const err = h('div.notice.rose', { hidden: true, role: 'alert' });
-    const fail = h('div.send-fail', { hidden: true, role: 'alert', tabindex: -1 });
     const submitLabel = h('span', t('book.review.submit'));
     const submitBtn = h('button.btn.btn-primary.btn-lg', { type: 'button', onClick: submit }, submitLabel, ui.icon('arrow', 18));
     const editLink = (s) => h('a.edit', { href: R.href('/order', { step: s }), onClick: (e) => { e.preventDefault(); go(s); } }, t('book.edit'));
@@ -3763,15 +4201,15 @@ LHF.pages.order = function (params, query) {
       brief ? h('div.row', h('span.k', t('custom.step.budget')), h('span', d.custom.budgetCustom ? fmt(d.custom.budgetCustom) : (function () { const tr = (settings.budgetTiers || []).find((x) => x.id === d.custom.budgetTier); return tr ? (tr.max ? fmt(tr.min) + ' – ' + fmt(tr.max) : fmt(tr.min) + '+') : ''; })())) : null,
       sum.subtotal > 0 ? h('div.row', h('span.k', t('book.review.subtotal')), h('span.price.price-sm', sum.items.every((i) => i.kind === 'firm') ? fmt(sum.subtotal) : t('book.review.fromTotal', { price: fmt(sum.subtotal) }))) : null,
       h('div.row', h('span.k', t('book.review.delivery')), h('span.small', d.fulfil === 'delivery' ? t('book.review.deliveryNote') : t('book.review.pickupNote'))),
-      sum.hasQuote ? h('div.row', h('span.k', t('book.review.total')), h('span.small', t('book.review.quoteNote'))) : h('div.row.total', h('span.k', t('book.review.total')), h('span.price.price-md', (sum.priceFrom ? t('book.review.fromTotal', { price: fmt(sum.subtotal) }) : fmt(sum.subtotal)) + delivery)),
+      sum.hasQuote ? h('div.row', h('span.k', t('book.review.total')), h('span', { style: { textAlign: 'right' } }, LHF.sink.totalLabel({ hasQuote: true, subtotal: sum.subtotal }))) : h('div.row.total', h('span.k', t('book.review.total')), h('span.price.price-md', (sum.priceFrom ? t('book.review.fromTotal', { price: fmt(sum.subtotal) }) : fmt(sum.subtotal)) + delivery)),
       sum.priceFrom ? h('div.row', h('span.k', ''), h('span.small', t('book.review.fromNote'))) : null);
     const cardPrev = h('div.card-paper.review-receipt', ui.heartTag('sm'), h('div.tiny', t('done.card')), h('div.hand', (d.card && d.card.message) || '—'), h('div.tiny', t('book.card.sub')));
     const notes = h('div.stack', { style: { display: 'grid', gap: '10px' } },
-      brief && d.custom.reference ? h('div.notice', ui.icon('line', 18), h('span', t('book.review.photo'))) : null,
+      brief && d.custom.hasReference ? h('div.notice', ui.icon('line', 18), h('span', t('book.review.photo'))) : null,
       h('p.small.muted', t('book.review.policy')),
       /* the shop's review promo, mentioned, not a line that changes this order's total */
       h('p.tiny', t('book.review.review5')));
-    return h('div.book-sheet', { 'aria-busy': 'false' }, h('h2.h2', t('book.review.title')), h('p.lede', t('book.review.sub')), err, fail, h('div.review-grid', rows, cardPrev), LHF.designSnapshot && E.hasBrief(d) ? LHF.designSnapshot(d.custom) : null, notes, consent, trap, h('div.book-nav', ui.btn(t('book.back'), { onClick: () => go('card'), icon: 'back' }), h('span.spacer'), submitBtn));
+    return h('div.book-sheet', { 'aria-busy': 'false' }, h('h2.h2', t('book.review.title')), h('p.lede', t('book.review.sub')), err, h('div.review-grid', rows, cardPrev), brief ? LHF.designSnapshot(d.custom) : null, notes, consent, trap, h('div.book-nav', ui.btn(t('book.back'), { onClick: () => go('card'), icon: 'back' }), h('span.spacer'), submitBtn));
 
     function setBusy(on) {
       submitBtn.disabled = on;
@@ -3779,32 +4217,13 @@ LHF.pages.order = function (params, query) {
       submitLabel.textContent = t(on ? 'book.review.sending' : 'book.review.submit');
       const s = submitBtn.closest('.book-sheet'); if (s) s.setAttribute('aria-busy', on ? 'true' : 'false');
     }
-    /* Honest failure: the order has not reached the shop. Everything typed stays;
-       the customer can send again (same reference), send the whole order on LINE
-       as a written message, or call. */
-    function showFailure(booking, unknown) {
-      U.empty(fail);
-      /* unknown: the shop's system did not answer, so the booking may have arrived. Checking again
-         looks it up by its own id first and never sends it twice */
-      fail.append(
-        h('h3.h4', t(unknown ? 'book.unknown.title' : 'book.fail.title')),
-        h('p.small', t(unknown ? 'book.unknown.body' : 'book.fail.body')),
-        h('div.send-fail-acts',
-          ui.btn(t(unknown ? 'book.unknown.retry' : 'book.fail.retry'), { className: 'btn-primary', onClick: submit }),
-          ui.btn(t('book.fail.line'), { href: LHF.sink.lineUrl(LHF.sink.summary(booking)), target: '_blank', icon: 'line' }),
-          ui.btn(t('book.fail.call', { phone: LHF.data.shop.phoneDisplay }), { href: 'tel:' + LHF.data.shop.phoneTel, icon: 'phone' })));
-      fail.hidden = false;
-      fail.focus({ preventScroll: true });
-      fail.scrollIntoView({ block: 'center', behavior: U.reducedMotion() ? 'auto' : 'smooth' });
-    }
-
     async function submit() {
       if (sending) return;
       err.hidden = true;
-      if (!consentIn.checked) { fail.hidden = true; err.hidden = false; err.textContent = t('book.err.consent'); consentIn.focus(); return; }
+      if (hp.value) return;
+      if (!consentIn.checked) { err.hidden = false; err.textContent = t('book.err.consent'); consentIn.focus(); return; }
       const v = E.validate(Object.assign({}, d, { consent: true }));
       if (Object.keys(v).length) {
-        fail.hidden = true;
         err.hidden = false;
         const LABELS = { type: t('book.step.what'), items: t('book.step.what'), budget: t('custom.step.budget'), date: t('book.step.when'), fulfil: t('book.step.how'), windowId: t('book.when.window'), customerName: t('book.who.name'), customerPhone: t('book.who.phone'), recipientName: t('book.who.rName'), recipientPhone: t('book.who.rPhone'), addressLine: t('book.how.address'), district: t('book.how.district'), province: t('book.how.province'), cardMessage: t('book.step.card') };
         const names = Array.from(new Set(Object.keys(v).map((k) => LABELS[k]).filter(Boolean)));
@@ -3825,62 +4244,20 @@ LHF.pages.order = function (params, query) {
       }
       sending = true; setBusy(true);
       const booking = buildBooking();
+      /* the prices are worked out again now: a page left open past the last day of a price must not keep it */
+      const now = E.priceSummary(d), shown = JSON.stringify(sum.items.map((i) => [i.product.id, i.qty, i.unit, i.kind]));
+      if (shown !== JSON.stringify(now.items.map((i) => [i.product.id, i.qty, i.unit, i.kind]))) { sending = false; flash = t('book.err.price'); render(); return; }
       let saved = null;
-      try {
-        // Verify current prices immediately before any durable submission. Image
-        // availability does not affect this independent price check.
-        await LHF.localSession;
-        const checked=await LHF.localAPI('/Little-House-Flower/api/price-check',booking,{signal:AbortSignal.timeout(12000)});
-        const cost=e=>e?{kind:e.kind,low:e.low,high:e.high,currency:e.currency||'THB',rulesVersion:e.rulesVersion||null}:null;
-        const previous={subtotal:booking.subtotal,hasQuote:booking.hasQuote,priceFrom:booking.priceFrom,quoteOnly:booking.quoteOnly,items:booking.items.map(({productId,qty,unit,line,kind})=>({productId,qty,unit,line,kind})),estimate:cost(booking.custom?.estimate)};
-        const current={subtotal:checked.subtotal,hasQuote:checked.hasQuote,priceFrom:checked.priceFrom,quoteOnly:checked.quoteOnly,items:checked.items,estimate:cost(checked.estimate)};
-        if(JSON.stringify(previous)!==JSON.stringify(current)&&acknowledgedPrice!==checked.signature){
-          acknowledgedPrice=checked.signature;sending=false;setBusy(false);fail.hidden=true;err.hidden=false;
-          const th=LHF.i18n.lang==='th',designPrice=checked.estimate?.low!=null?fmt(checked.estimate.low/100)+(checked.estimate.high!==checked.estimate.low?'–'+fmt(checked.estimate.high/100):''):null,amount=designPrice?(th?'ราคาแบบที่เลือก ':'Design estimate ')+designPrice+(checked.subtotal>0?(th?' + สินค้าอื่น ':' + additional products ')+fmt(checked.subtotal):''):checked.hasQuote?(th?'ร้านต้องยืนยันราคา':'Florist price confirmation required'):fmt(checked.subtotal);
-          err.textContent=(th?'ข้อมูลราคามีการอัปเดต: ':'Price information has changed: ')+amount+(th?' ไม่รวมค่าจัดส่ง โปรดตรวจสอบแล้วกดยืนยันอีกครั้ง':' · delivery separate. Review this update, then confirm again.');
-          submitLabel.textContent=th?'ยอมรับข้อมูลใหม่และส่งคำขอ':'Accept update and send request';err.tabIndex=-1;err.focus({preventScroll:true});return;
-        }
-        booking.priceCheck=checked.signature;
-        if(booking.custom)booking.custom.estimate=checked.estimate;
-        await LHF.db.ready;
-        if (LHF.db.backend === 'artifact') {
-          /* inside the artifact its shared database is the record, and capacity is real there */
-          saved = await LHF.db.createBooking(booking, (load) => {
-            const c2 = E.ctx(settings);
-            const st2 = E.dateStatus(d.date, c2, load, { type: booking.type, leadDays: E.leadFor(d, settings) });
-            if (!st2.ok) return st2.reason;
-            const w2 = E.windowsFor(d.date, d.fulfil, c2, load).find((x) => x.id === d.windowId);
-            if (!w2 || !w2.ok) return w2 && w2.full ? 'full' : 'stale';
-            return null;
-          });
-          try { LHF.sink.send(saved); } catch (e) { console.error(e); }
-        } else {
-          /* sent first; confirmed only when the shop's script answers ok */
-          const res = await LHF.sink.deliver(booking, { hp: hp.value });
-          /* still unknown if the earlier try was unknown and this check could not reach the shop either */
-          if (!res.ok) { sending = false; setBusy(false); outcomeUnknown = !!res.unknown || (!!res.offline && outcomeUnknown); showFailure(booking, outcomeUnknown); return; }
-          outcomeUnknown = false;
-          /* the receipt copy on this phone is a convenience: the order has reached
-             the shop, so a browser that refuses storage changes nothing */
-          try { saved = await LHF.db.createBooking(booking, null); } catch (e) { saved = booking; }
-        }
-      } catch (e) {
-        sending = false; setBusy(false);
-        const code = e && e.code;
-        if (code === 'full') { err.hidden = false; err.textContent = t('book.err.slot'); }
-        else if (code === 'slot_busy') { err.hidden = false; err.textContent = t('book.err.busy'); }
-        else if (['past', 'today', 'leadtime', 'cutoff', 'horizon', 'closed', 'stale'].includes(code)) { save({ windowId: null, windowLabel: null }); flash = t('book.err.stale'); go('how'); return; }
-        else showFailure(booking);
-        if (!err.hidden) err.scrollIntoView({ block: 'center', behavior: U.reducedMotion() ? 'auto' : 'smooth' });
-        console.error(e);
-        return;
-      }
+      /* kept on this device; it reaches the shop as the LINE message on the next page */
+      try { saved = await LHF.db.createBooking(booking, null); } catch (e) { saved = booking; }
+      const id = saved.id || booking.id;
+      LHF.orders.keepMessage(id, LHF.sink.summary(booking));
       /* the confirmation renders from memory, whatever the browser let us store */
-      LHF.store.set('lastOrder', Object.assign({}, booking, { id: saved.id || booking.id }));
+      LHF.store.set('lastOrder', Object.assign({}, booking, { id }));
       LHF.store.clearDraft();
       LHF.heart.refresh();
       /* replace, not push: Back from the confirmation leaves the finished flow */
-      R.navigate('/order/done/' + (saved.id || booking.id), { ref: booking.ref }, { replace: true });
+      R.navigate('/order/done/' + id, { ref: booking.ref }, { replace: true });
     }
   }
 
@@ -3897,7 +4274,7 @@ LHF.pages.order = function (params, query) {
       type: brief ? 'custom' : 'product', date: d.date, windowId: d.windowId, windowLabel: d.windowLabel, fulfil: d.fulfil,
       items: sum.items.map((i) => ({ productId: i.product.id, name: pick(i.product.name), nameTh: (i.product.name && i.product.name.th) || pick(i.product.name), qty: i.qty, unit: i.unit, line: i.line, kind: i.kind })),
       /* the photo itself never leaves this phone: only the fact that there is one */
-      custom: brief ? Object.assign({}, d.custom, { reference: null, referenceName: '', hasReference: !!(d.custom.reference || d.custom.referenceAssetId) }) : null,
+      custom: brief ? Object.assign({}, d.custom, { reference: null, referenceName: '', hasReference: !!d.custom.hasReference }) : null,
       colourNote: String(d.colourNote || '').trim(),
       customer: { name: String(cust.name || '').trim(), phone: E.normPhone(cust.phone), line: String(cust.line || '').trim() },
       recipient: { name: String(rec.name || cust.name || '').trim(), phone: E.normPhone(rec.phone || cust.phone) },
@@ -3913,15 +4290,13 @@ LHF.pages.order = function (params, query) {
 /* Source: /pages/confirm.js */
 /* ---- pages/confirm.js ---- */
 /* =====================================================================
-   CONFIRMATION — the receipt, the heart stamp, next steps on LINE.
-   Reached only after the shop's script answered ok. The shop is not
-   notified by the Sheet, so the first thing asked of the customer is to
-   send the reservation number on LINE; nothing here claims the shop has
-   seen the order.
+   YOUR ORDER — one thing to do: send it to the shop on LINE. Until the
+   customer has opened LINE with the message, this page says the order has
+   not been sent; it never says the shop has seen it.
    ===================================================================== */
 LHF.pages.confirm = function (params) {
-  const U = LHF.util, h = U.h, t = (k, p) => LHF.i18n.t(k, p), ui = LHF.ui, R = LHF.router, pick = (o) => LHF.i18n.pick(o), S = LHF.data.shop, E = LHF.engine, I = LHF.i18n;
-  const page = h('div.page.page-enter', h('div.wrap.section-tight'));
+  const U = LHF.util, h = U.h, t = (k, p) => LHF.i18n.t(k, p), ui = LHF.ui, R = LHF.router, pick = (o) => LHF.i18n.pick(o), S = LHF.data.shop, E = LHF.engine, I = LHF.i18n, O = LHF.orders, tr = (th, en) => (I.lang === 'th' ? th : en);
+  const page = h('div.page.page-enter', h('div.wrap.done-wrap'));
   const wrap = page.firstChild;
   const holder = h('div.done', h('p.muted', '…'));
   wrap.appendChild(holder);
@@ -3932,45 +4307,39 @@ LHF.pages.confirm = function (params) {
   (cached && cached.id === params.id ? Promise.resolve(cached) : LHF.db.getBooking(params.id)).then(render).catch(() => render(null));
   return page;
 
-  function render(b) {
+  function render(b, focus) {
     U.empty(holder);
     if (!b) { elsewhere(); return; }
-    const text = LHF.sink.summary(b);
-    const photo = !!(b.custom && (b.custom.hasReference || b.custom.reference));
+    O.prune();
+    const text = O.message(b), sent = !!O.mark(b.id).sentAt, quote = b.hasQuote;
     const when = I.fmtDate(b.date, 'weekday') + (b.windowLabel ? ' · ' + b.windowLabel : '');
-    holder.append(
-      h('div.stamp', ui.heartTag('lg')),
-      h('h1.h1', t('done.title')),
-      h('p.lede', { style: { margin: '0 auto' } }, t('done.sub')),
-      h('div', h('div.tiny', t('done.ref')), h('div.ref', b.ref)),
-      h('section.done-next', { 'aria-labelledby': 'done-next-title' },
-        h('h2.h3', { id: 'done-next-title' }, t('done.next.title')),
-        photo ? h('div.notice', ui.icon('line', 18), h('span', t('done.photo'))) : null,
-        ui.btn(t('done.line'), { className: 'btn-primary btn-lg', icon: 'line', href: LHF.sink.lineUrl(text), target: '_blank' }),
-        /* what happens next, in order: a list that never pretends to move */
-        h('ol.dotlist.done-steps', [t('done.step1'), t('done.step2'), t(b.fulfil === 'delivery' ? 'done.step3.delivery' : 'done.step3.pickup', { when })].map((s, i) => h('li', h('span.n', '0' + (i + 1)), h('span', s))))),
-      receipt(b, when),
-      /* a catalogue booking has no design: add nothing (an empty value was printed as the word "null") */
-      ...[LHF.designSnapshot ? LHF.designSnapshot(b.custom) : null].filter(Boolean),
-      h('div.done-actions',
-        ui.btn(t('done.calendar'), { icon: 'calendar', onClick: () => ics(b) }),
-        ui.btn(t('done.copy'), { icon: 'copy', onClick: () => copy(text) }),
-        ui.btn(S.phoneDisplay, { icon: 'phone', href: 'tel:' + S.phoneTel, attrs: { 'aria-label': t('done.call', { phone: S.phoneDisplay }) } }),
-        ui.btn(t('done.again'), { href: R.href('/flowers') })));
+    const open = () => { O.markSent(b.id); setTimeout(() => render(b, true), 500); };
+    holder.append(h('div.done-main',
+      LHF.butterfly.make(sent ? 64 : 84),
+      h('h1.sh-t', { tabindex: -1 }, sent ? (quote ? tr('ส่งคำขอราคาแล้ว', 'Quote request sent') : tr('ส่งออเดอร์แล้ว', 'Order placed')) : tr([h('span.phrase', 'อีกขั้นเดียว'), ' ', h('span.phrase', 'ส่งให้ร้านทาง LINE')], 'One more step: send it on LINE')),
+      h('p.sh-s', sent ? tr('ร้านจะตอบกลับในแชต LINE เพื่อยืนยันคิวและยอดรวมก่อนชำระเงิน', 'The shop replies in your LINE chat to confirm the day and the total before you pay.') : tr('ข้อความพิมพ์ไว้ครบแล้ว กดปุ่มด้านล่าง แล้วกดส่งในแชต ร้านจะยังไม่เห็นออเดอร์จนกว่าคุณจะส่ง', 'The message is ready. Tap the button, then tap send in the chat. The shop won’t see your order until you do.')),
+      h('p.done-ref', h('span', t('done.ref')), h('b.num', b.ref)),
+      h('div.done-go', ui.btn(sent ? tr('เปิดแชตอีกครั้ง', 'Open the chat again') : quote ? tr('ส่งคำขอราคาทาง LINE', 'Send the request on LINE') : tr('ส่งออเดอร์ทาง LINE', 'Send the order on LINE'), { className: sent ? 'btn-lg' : 'btn-primary btn-lg', icon: 'line', href: LHF.sink.lineUrl(text), target: '_blank', onClick: open }),
+        ui.btn(t('done.copy'), { icon: 'copy', className: 'btn-lg', onClick: () => copy(text) })),
+      sent ? h('p.small.muted', tr('ถ้ายังไม่ได้กดส่งใน LINE เปิดแชตแล้วกดส่งอีกครั้งได้เลย', 'If you didn’t tap send in LINE, open the chat again and send it.')) : h('p.small.muted', tr('ไม่มี LINE ในเครื่องนี้ คัดลอกข้อความ หรือโทร ', 'No LINE on this device? Copy the message, or call '), h('a.link', { href: 'tel:' + S.phoneTel }, S.phoneDisplay)),
+      LHF.trackSteps(b)),
+      h('div.done-side', receipt(b, when), b.custom ? LHF.designSnapshot(b.custom) : null,
+        h('div.row-acts', ui.btn(t('done.calendar'), { icon: 'calendar', onClick: () => ics(b) }), ui.btn(t('done.again'), { href: R.href('/flowers') }))));
+    if (focus) { const x = holder.querySelector('h1'); if (x) x.focus({ preventScroll: true }); }
   }
 
   function receipt(b, when) {
     const fmt = I.fmtPrice;
     const cu = b.customer || null, a = b.address || null, c = b.custom || null;
     const items = (b.items || []).map((i) => (i.qty > 1 ? i.qty + ' × ' : '') + (pick((LHF.catalog.byId(i.productId) || {}).name) || i.name) + (i.kind === 'quote' ? ' (' + t('price.quote') + ')' : ''));
-    const briefText = c ? t('custom.summary') + ': ' + [c.fromProduct && LHF.catalog.byId(c.fromProduct) ? pick(LHF.catalog.byId(c.fromProduct).name) : '', t('custom.style.' + (c.style || 'bouquet')), pick(LHF.catalog.occasion(c.occasion) || {})].filter(Boolean).join(' · ') : '';
+    const briefText = c ? t('custom.summary') : '';
     const firm = !b.hasQuote && !b.priceFrom && !(b.quoteOnly && !b.priceFrom);
     return h('div.receipt',
       h('div.receipt-head', 'Little House Flower ', h('span.nowrap', '· ' + b.ref)),
       h('div.book-summary',
         h('div.row', h('span.k', t('book.step.what')), h('span', [briefText].concat(items).filter(Boolean).join(', ') || '—')),
         b.colourNote ? h('div.row', h('span.k', t('book.sum.colour')), h('span', b.colourNote)) : null,
-        h('div.row', h('span.k', t('book.step.when')), h('span', when)),
+        h('div.row', h('span.k', t('book.step.when')), h('span', I.fmtDate(b.date, 'weekday'), b.windowLabel ? h('span.nb', ' · ' + b.windowLabel) : '')),
         h('div.row', h('span.k', t('book.step.how')), h('span', b.fulfil ? t('book.how.' + b.fulfil) : '—')),
         b.fulfil === 'delivery' && a ? h('div.row', h('span.k', t('book.review.address')), h('span', [a.line, a.district].filter(Boolean).join(' '))) : null,
         cu && cu.name ? h('div.row', h('span.k', t('book.who.you')), h('span', cu.name + ' · ' + E.fmtPhone(cu.phone))) : null,
@@ -3984,15 +4353,14 @@ LHF.pages.confirm = function (params) {
   /* A confirmation link opened on another phone (or after 30 days): the details
      live only on the phone that ordered, so say that, and give the way in. */
   function elsewhere() {
-    holder.append(
-      h('div.stamp', ui.heartTag('lg')),
-      h('h1.h1', t('done.elsewhere.title')),
-      h('p.lede', { style: { margin: '0 auto' } }, t('done.elsewhere.sub')),
-      refHint ? h('div', h('div.tiny', t('done.ref')), h('div.ref', refHint)) : null,
-      h('div.done-actions',
-        ui.btn(t('done.elsewhere.line'), { className: 'btn-primary', icon: 'line', href: refHint ? LHF.sink.lineUrl(t('done.ref') + ' ' + refHint) : S.lineUrl, target: '_blank' }),
-        ui.btn(S.phoneDisplay, { icon: 'phone', href: 'tel:' + S.phoneTel, attrs: { 'aria-label': t('done.call', { phone: S.phoneDisplay }) } }),
-        ui.btn(t('nav.reserve'), { href: R.href('/order') })));
+    holder.append(h('div.done-main',
+      LHF.butterfly.make(84),
+      h('h1.sh-t', t('done.elsewhere.title')),
+      h('p.sh-s', t('done.elsewhere.sub')),
+      refHint ? h('p.done-ref', h('span', t('done.ref')), h('b.num', refHint)) : null,
+      h('div.done-go',
+        ui.btn(t('done.elsewhere.line'), { className: 'btn-primary btn-lg', icon: 'line', href: refHint ? LHF.sink.lineUrl(t('done.ref') + ' ' + refHint) : S.lineUrl, target: '_blank' }),
+        ui.btn(S.phoneDisplay, { icon: 'phone', className: 'btn-lg', href: 'tel:' + S.phoneTel, attrs: { 'aria-label': t('done.call', { phone: S.phoneDisplay }) } }))));
   }
 
   /* Copy for real: the clipboard API, else a selected textarea — and the toast
@@ -4022,7 +4390,7 @@ LHF.pages.confirm = function (params) {
     const stamp = (dt) => dt.toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
     const esc = (s) => String(s).replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\r?\n/g, '\\n');
     const title = 'Little House Flower · ' + b.ref;
-    const text = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Little House Flower//Reservation//TH', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH', 'BEGIN:VEVENT', 'UID:' + b.id + '@littlehouseflower', 'DTSTAMP:' + stamp(new Date()), 'DTSTART:' + stamp(start), 'DTEND:' + stamp(end), 'SUMMARY:' + esc(title), 'DESCRIPTION:' + esc(LHF.sink.summary(b)), b.fulfil === 'pickup' ? 'LOCATION:' + esc(pick(S.address)) : null, 'END:VEVENT', 'END:VCALENDAR'].filter(Boolean).map(fold).join('\r\n') + '\r\n';
+    const text = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Little House Flower//Reservation//TH', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH', 'BEGIN:VEVENT', 'UID:' + b.id + '@littlehouseflower', 'DTSTAMP:' + stamp(new Date()), 'DTSTART:' + stamp(start), 'DTEND:' + stamp(end), 'SUMMARY:' + esc(title), 'DESCRIPTION:' + esc(t('done.ref') + ' ' + b.ref + ' · LINE ' + S.lineId), b.fulfil === 'pickup' ? 'LOCATION:' + esc(pick(S.address)) : null, 'END:VEVENT', 'END:VCALENDAR'].filter(Boolean).map(fold).join('\r\n') + '\r\n';
     const filename = 'little-house-flower-' + b.ref + '.ics';
     try {
       const dl = window.claude && window.claude.use ? await window.claude.use('downloads') : null;
@@ -4117,7 +4485,7 @@ LHF.pages.privacy = function () {
       sec('who', para('privacy.who.p')),
       sec('what', h('ol.dotlist', [1, 2, 3, 4].map((n) => h('li', h('span.n', '0' + n), h('span', t('privacy.what.' + n))))), para('privacy.what.photo')),
       sec('why', para('privacy.why.p')),
-      sec('where', para('privacy.where.p'), para('privacy.where.fonts'), para('privacy.where.map')),
+      sec('where', para('privacy.where.p'), para('privacy.where.map')),
       sec('device', para('privacy.device.p')),
       sec('keep', para('privacy.keep.p')),
       sec('rights', para('privacy.rights.p'), h('div.hero-ctas', ui.btn('LINE ' + S.lineId, { className: 'btn-primary', href: S.lineUrl, target: '_blank', icon: 'line' }), ui.btn(fill.phone, { href: 'tel:' + S.phoneTel, icon: 'phone' }))))));
@@ -4184,345 +4552,326 @@ LHF.designConfig={VERSION,styles,containers,materials,finishes,finishFor,palette
 })();
 
 /* Source: /local-bridge.js */
-/* Hosted demo adapter. No production endpoint or notification fallback. */
-LHF.localAPI=async function(path,body,options={}){const r=await fetch(path,{...options,method:options.method||(body?'POST':'GET'),headers:{'Content-Type':'application/json','X-CSRF':'local-preview',...(options.headers||{})},...(body?{body:JSON.stringify(body)}:{})});const data=await r.json();if(!r.ok){const e=new Error(data.error||'Service unavailable');e.status=r.status;throw e;}return data;};
-LHF.localSession=LHF.localAPI('/Little-House-Flower/api/session',{}).catch(()=>null);
+/* Orders stay on the customer's device and travel to the shop as a LINE message (core/orders.js).
+   This file writes that message. It calls no server. */
 LHF.sink=(function(){
-  function summary(b) {
-    const t = (k, p) => LHF.i18n.t(k, p), pick = (o) => LHF.i18n.pick(o), I = LHF.i18n, E = LHF.engine;
-    const priceOf = (i) => (i.kind === 'quote' ? t('price.quote') : i.kind === 'from' ? t('price.from', { price: I.fmtPrice(i.line) }) : I.fmtPrice(i.line));
-    const c = b.custom || null;
-    const lines = ['Little House Flower · ' + t('done.ref') + ' ' + b.ref];
-    (b.items || []).forEach((i) => lines.push('• ' + (i.qty > 1 ? i.qty + ' × ' : '') + (pick((LHF.catalog.byId(i.productId) || {}).name) || i.name) + ' — ' + priceOf(i)));
-    if (c) {
-      const p = c.fromProduct && LHF.catalog.byId(c.fromProduct);
-      lines.push('• ' + t('custom.summary') + ': ' + [p ? pick(p.name) : '', t('custom.style.' + (c.style || 'bouquet')), c.occasion ? pick(LHF.catalog.occasion(c.occasion) || {}) : '', budgetLabel(c)].filter(Boolean).join(' · '));
-      if (c.feel) lines.push('  ' + c.feel);
-      if (c.notes) lines.push('  ' + c.notes);
-    }
-    if (b.colourNote) lines.push(t('book.sum.colour') + ': ' + b.colourNote);
-    lines.push(t('book.step.when') + ': ' + I.fmtDate(b.date, 'weekday') + (b.windowLabel ? ' · ' + b.windowLabel : ''));
-    const a = b.address;
-    lines.push(t('book.step.how') + ': ' + (b.fulfil ? t('book.how.' + b.fulfil) : '') + (b.fulfil === 'delivery' && a ? ' — ' + [a.line, a.district, pick((LHF.data.delivery.provinces || []).find((p) => p.id === a.province) || {}), a.note].filter(Boolean).join(' ') : ''));
-    if (b.customer && b.customer.name) lines.push(t('book.who.you') + ': ' + b.customer.name + ' · ' + E.fmtPhone(b.customer.phone) + (b.customer.line ? ' · LINE ' + b.customer.line : ''));
-    if (b.fulfil === 'delivery' && b.recipient && b.recipient.name) lines.push(t('book.who.recipient') + ': ' + b.recipient.name + ' · ' + E.fmtPhone(b.recipient.phone || (b.customer || {}).phone) + (b.anonymous ? ' · ' + t('book.who.anon') : ''));
-    if (b.card && b.card.message) lines.push(t('book.step.card') + ': ' + b.card.message);
-    lines.push(t('book.review.total') + ': ' + totalLabel(b));
-    if (c && (c.hasReference || c.reference)) lines.push(t('done.photo.line'));
+  const T=(k,p)=>LHF.i18n.t(k,p),pick=(o)=>LHF.i18n.pick(o||{}),tr=(th,en)=>LHF.i18n.lang==='th'?th:en;
+  const priceOf=(i)=>i.kind==='quote'?T('price.quote'):i.kind==='from'?T('price.from',{price:LHF.i18n.fmtPrice(i.line)}):LHF.i18n.fmtPrice(i.line);
+  function budgetLabel(c){
+    const I=LHF.i18n;
+    if(Number(c.budgetCustom)>0)return I.fmtPrice(c.budgetCustom);
+    const x=LHF.data.bookingDefaults.budgetTiers.find((b)=>b.id===c.budgetTier);
+    return x?LHF.finder.range(x):'';
+  }
+  /* a brief as rows of label and value: the page, the receipt and the message all read this */
+  function briefRows(c){
+    if(!c)return [];
+    const look=c.look&&LHF.looks.byId(c.look),p=c.fromProduct&&LHF.catalog.byId(c.fromProduct),shape=LHF.looks.shape(c.style);
+    return [
+      [tr('แบบ','Design'),[p?pick(p.name):'',!p&&shape?pick(shape):'',look&&!p?pick(look):''].filter(Boolean).join(' · ')],
+      [T('book.sum.colour'),c.feel],
+      [tr('ดอกไม้ที่อยากได้','Flowers wanted'),(c.flowers||[]).map((f)=>pick(LHF.catalog.flower(f))).filter(Boolean).join(', ')],
+      [tr('โอกาส','Occasion'),c.occasion?pick(LHF.catalog.occasion(c.occasion)):''],
+      [tr('งบ','Budget'),budgetLabel(c)],
+      [tr('ถึงร้าน','Note to the shop'),c.notes],
+    ].filter((r)=>r[1]);
+  }
+  function summary(b){
+    const I=LHF.i18n,E=LHF.engine,c=b.custom||null,a=b.address,lines=[(b.hasQuote?tr('ขอราคา','Quote request'):tr('ออเดอร์','Order'))+' '+b.ref+' · Little House Flower',''];
+    (b.items||[]).forEach((i)=>lines.push('• '+(pick(LHF.catalog.byId(i.productId)&&LHF.catalog.byId(i.productId).name)||i.name)+(i.qty>1?' × '+i.qty:'')+' — '+priceOf(i)));
+    if(c){lines.push('• '+T('custom.summary'));briefRows(c).forEach(([k,v])=>lines.push('   '+k+': '+v));}
+    if(b.colourNote)lines.push(T('book.sum.colour')+': '+b.colourNote);
+    lines.push('',T('book.step.when')+': '+I.fmtDate(b.date,'weekday')+(b.windowLabel?' · '+b.windowLabel:''));
+    lines.push(T('book.step.how')+': '+(b.fulfil?T('book.how.'+b.fulfil):'')+(b.fulfil==='delivery'&&a?' — '+[a.line,a.district,pick((LHF.data.delivery.provinces||[]).find((p)=>p.id===a.province)),a.note].filter(Boolean).join(' '):''));
+    if(b.customer&&b.customer.name)lines.push(T('book.who.you')+': '+b.customer.name+' · '+E.fmtPhone(b.customer.phone)+(b.customer.line?' · LINE '+b.customer.line:''));
+    if(b.fulfil==='delivery'&&b.recipient&&b.recipient.name)lines.push(T('book.who.recipient')+': '+b.recipient.name+' · '+E.fmtPhone(b.recipient.phone||(b.customer||{}).phone)+(b.anonymous?' · '+T('book.who.anon'):''));
+    if(b.card&&b.card.message)lines.push(T('book.step.card')+': '+b.card.message);
+    lines.push(T('book.review.total')+': '+totalLabel(b));
+    if(c&&c.hasReference)lines.push(T('done.photo.line'));
     return lines.join('\n');
   }
-  function budgetLabel(c) {
-    const I = LHF.i18n;
-    if (Number(c.budgetCustom) > 0) return I.fmtPrice(c.budgetCustom);
-    const tiers = ((LHF.store.get('settings') || {}).budgetTiers) || LHF.data.bookingDefaults.budgetTiers;
-    const tr = tiers.find((x) => x.id === c.budgetTier);
-    return tr ? (tr.max ? I.fmtPrice(tr.min) + ' – ' + I.fmtPrice(tr.max) : I.fmtPrice(tr.min) + '+') : '';
-  }
   /* the total as the customer may be told it: exact, "from", or confirmed on LINE */
-  function totalLabel(b) {
-    const t = (k, p) => LHF.i18n.t(k, p), I = LHF.i18n;
-    const delivery = b.fulfil === 'delivery' ? ' + ' + t('book.review.delivery').toLowerCase() : '';
-    if (b.hasQuote || (b.quoteOnly && !b.priceFrom)) return t('book.review.quoteNote');
-    if (b.priceFrom) return t('book.review.fromTotal', { price: I.fmtPrice(b.subtotal) }) + delivery;
-    return I.fmtPrice(b.subtotal) + delivery;
+  function totalLabel(b){
+    const I=LHF.i18n,delivery=b.fulfil==='delivery'?' + '+T('book.review.delivery').toLowerCase():'';
+    /* part priced, part to be quoted: say both, so the known part is never lost */
+    if(b.hasQuote&&b.subtotal>0)return I.fmtPrice(b.subtotal)+tr(' + รายการที่ร้านแจ้งราคาทาง LINE',' + the items we price on LINE')+delivery;
+    if(b.hasQuote||(b.quoteOnly&&!b.priceFrom))return T('book.review.quoteNote');
+    if(b.priceFrom)return T('book.review.fromTotal',{price:I.fmtPrice(b.subtotal)})+delivery;
+    return I.fmtPrice(b.subtotal)+delivery;
   }
   /* LINE's own "message this account" link, with the text already typed in */
-  const lineUrl = (text) => 'https://line.me/R/oaMessage/' + encodeURIComponent(LHF.data.shop.lineId) + '/?' + encodeURIComponent(text || '');
-
-
-function accept(booking,result){if(result.ok){if(result.receipt)Object.assign(booking,result.receipt);else for(const key of ['ref','windowId','windowLabel'])if(result[key]!=null)booking[key]=result[key];booking.revision=result.revision;booking.syncState=result.syncState;}return result;}
-async function deliver(booking,opts={}){if(opts.hp)return {ok:false};await LHF.localSession;try{const recovered=await LHF.localAPI('/Little-House-Flower/api/orders/submission/'+booking.id);if(recovered.ok)return accept(booking,recovered);}catch(e){if(e.status!==404)return {ok:false,offline:!e.status,reason:e.message};}try{return accept(booking,await LHF.localAPI('/Little-House-Flower/api/orders', {...booking,consent:true},{signal:AbortSignal.timeout(12000)}));}catch(e){
- // refused by the shop's system (a 4xx answer): it was not saved
- if(e.status&&e.status<500&&e.status!==408&&e.status!==429)return {ok:false,reason:e.message};
- // no answer, or a server error: it may have been saved. Ask once more by this booking's own id before saying anything
- try{const again=await LHF.localAPI('/Little-House-Flower/api/orders/submission/'+booking.id,undefined,{signal:AbortSignal.timeout(8000)});if(again.ok)return accept(booking,again);}catch(e2){if(e2.status===404)return {ok:false,reason:e.message};}
- return {ok:false,unknown:true,reason:e.message};
-}}
-return {deliver,summary,totalLabel,lineUrl,start(){},send(){},status:()=>({configured:true,blocked:false,queued:0})};
+  const lineUrl=(text)=>'https://line.me/R/oaMessage/'+encodeURIComponent(LHF.data.shop.lineId)+'/?'+encodeURIComponent(text||'');
+  return {summary,briefRows,totalLabel,budgetLabel,lineUrl,start(){},send(){}};
 })();
-LHF.pages.custom=async function(params,query){const {renderCustomizer}=await import('/Little-House-Flower/customizer.mjs?v=brief-20261015-2');return renderCustomizer(params,query);};
-
-;
-
-/* Source: /data/hero.js */
-/* Approved source-photo order and editable responsive focal points. */
-LHF.heroSlides=[
- {key:'box_congrats',product:'box-congratulations',desktop:'50% 35%',mobile:'50% 38%'},
- {key:'flowers_basket',product:'flowers-basket',desktop:'50% 48%',mobile:'50% 45%'},
- {key:'red_black',product:'red-black',desktop:'50% 52%',mobile:'50% 45%'},
- {key:'basket_boxset',product:'basket-boxset',desktop:'50% 50%',mobile:'50% 45%'}
-];
-
-;
-
-/* Source: /upgrade.js */
-/* Enhancements to the existing live-site composition. */
-(function(){
-const {h}=LHF.util;const tr=(th,en)=>LHF.i18n.lang==='th'?th:en;
-Object.assign(LHF.data.strings,{
- 'book.who.privacy':{ th: "ข้อมูลที่กรอกใช้บันทึกคำจองและรายละเอียดออเดอร์ กรุณาติดต่อทางร้านเพื่อยืนยันวันรับหรือจัดส่งและราคาสุดท้ายค่ะ", en: "The details you enter are used to save your reservation and order details. Please contact the shop to confirm the handover date and final price." },
- 'done.title':{ th: "บันทึกคำจองแล้ว", en: "Reservation saved" },
- 'done.sub':{ th: "บันทึกรายละเอียดคำจองแล้ว กรุณาติดต่อทางร้านเพื่อยืนยันคิว ราคา และการรับหรือจัดส่งค่ะ", en: "Your reservation details are saved. Please contact the shop to confirm availability, the final price and delivery or collection." },
- 'done.elsewhere.title':{ th: "เปิดคำจองนี้ในเบราว์เซอร์นี้ไม่ได้", en: "This reservation is not available in this browser" },
- 'done.elsewhere.sub':{ th: "กรุณาเปิดจากเบราว์เซอร์ที่ใช้สร้างคำจอง หรือกลับไปสร้างคำจองใหม่ค่ะ", en: "Open it in the browser session that created it, or return to create a new reservation." },
- 'done.next.title':{ th: "ขั้นตอนถัดไป", en: "Next steps" },
- 'done.photo':{ th: "บันทึกรูปอ้างอิงไว้กับคำจองแล้ว", en: "Your reference image is saved with the reservation." },
- 'done.photo.line':{ th: "แนบรูปอ้างอิงไว้กับคำจองแล้ว", en: "Reference image included in the reservation" }
-});
-const originalHome=LHF.pages.home;
-LHF.pages.home=function(){const page=originalHome();const media=page.querySelector('.hero-media'),layer=media.querySelector('.hero-scale'),caption=media.querySelector('.hero-caption');
- const slides=LHF.heroSlides.map(s=>[s.key,s.product,s.desktop,s.mobile]);let idx=0,playing=!LHF.util.reducedMotion(),hover=false,focused=false,busy=false,closed=false;
- const controls=h('div.hero-controls',{role:'group','aria-label':tr('ภาพดอกไม้','Flower photographs')});const pos=h('span.hero-position','01 / 04');const prev=h('button',{type:'button','aria-label':tr('ภาพก่อนหน้า','Previous photograph'),onClick:()=>{playing=false;paint();change(-1);}},'←'),next=h('button',{type:'button','aria-label':tr('ภาพถัดไป','Next photograph'),onClick:()=>{playing=false;paint();change(1);}},'→'),pause=h('button',{type:'button',onClick:()=>{playing=!playing;if(playing){focused=false;hover=false;}paint();}},'');controls.append(prev,pos,next,pause);media.append(controls);
- function paint(){pause.textContent=playing?tr('หยุด','Pause'):tr('เล่น','Play');pause.setAttribute('aria-label',playing?tr('หยุดภาพอัตโนมัติ','Pause slideshow'):tr('เล่นภาพอัตโนมัติ','Play slideshow'));}
- function describe(){const [key,pid]=slides[idx];const p=LHF.catalog.byId(pid)||LHF.catalog.products.find(p=>p.image===key);const size=p?LHF.ui.sizeLabel(p):'';caption.textContent=p?LHF.i18n.pick(p.name)+' · '+LHF.ui.priceLabel(p)+(size?' · '+size:''):LHF.img.alt(key);pos.textContent=String(idx+1).padStart(2,'0')+' / 04';}
- async function change(dir){if(busy||closed)return;busy=true;try{for(let attempt=0;attempt<4;attempt++){const n=(idx+dir*(attempt+1)+4)%4;try{if(!await preload(n))throw new Error('unavailable');if(closed)return;const pic=LHF.img.pic(slides[n][0],{eager:true});position(pic,n);const previous=layer.firstElementChild;layer.append(pic);pic.classList.add('hero-frame-enter');idx=n;describe();setTimeout(()=>previous?.remove(),800);break;}catch{}}}finally{busy=false;}}
- function position(pic,n){pic.style.setProperty('--hero-desktop-pos',slides[n][2]);pic.style.setProperty('--hero-mobile-pos',slides[n][3]);} position(layer.firstElementChild,0);
- const prefetched=new Map();function preload(n){if(prefetched.has(n))return prefetched.get(n);const im=new Image(),m=LHF.img.meta(slides[n][0]);im.decoding='async';im.fetchPriority='low';im.sizes=Math.ceil(media.getBoundingClientRect().width||innerWidth)+'px';if(m.srcset)im.srcset=m.srcset;im.src=m.src;const task=im.decode().then(()=>true,()=>(prefetched.delete(n),false));prefetched.set(n,task);return task;}
- const first=layer.querySelector('img.hi');const stageNext=()=>{if(closed)return;preload(1).then(()=>{if(closed)return;setTimeout(()=>{if(!closed){preload(2);preload(3);}},1500);});};if(first?.complete&&first.naturalWidth)setTimeout(stageNext,1000);else first?.addEventListener('load',()=>setTimeout(stageNext,1000),{once:true});first?.addEventListener('error',()=>change(1),{once:true});if(first?.complete&&!first.naturalWidth&&first.getAttribute('src'))change(1);
- const timer=setInterval(()=>{if(playing&&!hover&&!focused&&!document.hidden&&!LHF.logoIntro?.state)change(1);},6000);media.addEventListener('mouseenter',()=>hover=true);media.addEventListener('mouseleave',()=>hover=false);controls.addEventListener('focusin',()=>focused=true);controls.addEventListener('focusout',()=>focused=false);LHF.router.onLeave(()=>{closed=true;clearInterval(timer);});paint();describe();return page;};
-// the current page, from the route itself (the highlight class is set by a later hook, so copying it lagged one page behind)
-LHF.router.after(cur=>{const section=cur.path.split('/').slice(0,2).join('/');document.querySelectorAll('.nav-main a').forEach(a=>{const href=(a.getAttribute('href')||'').replace('#','');if(href!=='/'&&href===section)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});});
-})();
-LHF.designRows=function(c){
- if(!c?.config)return [];const th=LHF.i18n.lang==='th',t=(a,b)=>th?a:b,I=LHF.i18n;
- const rows=LHF.designConfig.configSummary(c.config,I.lang,LHF.catalog.flowers);
- const tier=LHF.data.bookingDefaults.budgetTiers.find(x=>x.id===c.budgetTier);
- const budget=Number(c.budgetCustom)>0?I.fmtPrice(Number(c.budgetCustom)):tier?I.fmtPrice(tier.min)+(tier.max?'–'+I.fmtPrice(tier.max):'+'):t('ยังไม่ระบุ','Not chosen');
- rows.push([t('งบที่แจ้ง','Requested budget'),budget]);
- if(c.occasion)rows.push([t('โอกาส','Occasion'),I.pick(LHF.catalog.occasion(c.occasion)||{})||c.occasion]);
- if(c.feel)rows.push([t('ความรู้สึกที่ต้องการ','Desired feeling'),c.feel]);
- if(c.notes)rows.push([t('หมายเหตุ','Florist notes'),c.notes]);
- if(c.config.style==='money')rows.push([t('มูลค่าธนบัตร (แยกต่างหาก)','Banknote face value (separate)'),Number(c.banknoteValue)>0?I.fmtPrice(Number(c.banknoteValue)):t('ให้ร้านยืนยัน','Confirm with florist')]);
- const estimate=c.estimate,current=estimate?.kind==='published'&&(!estimate.expires||LHF.time.today()<=estimate.expires);
- rows.push([t('สถานะราคา','Price status'),current&&estimate.low!=null?I.fmtPrice(estimate.low/100)+(estimate.high!==estimate.low?'–'+I.fmtPrice(estimate.high/100):'')+' · '+t('ราคาประกาศ ณ วันที่บันทึก','Published price at save time'):t('รอยืนยันราคา — งบไม่ใช่ราคาเสนอ','Price confirmation needed — budget is not a quote')]);
- rows.push([t('รูปแบบภาพ','Image role'),c.previewAssetId&&c.preview?.asset?(c.preview.asset.kind==='actual'?t('ภาพสินค้าจริงจากร้าน','Actual shop product'):c.preview.asset.kind==='composition'?t('ภาพจัดองค์ประกอบ — ให้ร้านยืนยันแบบจริง','Live composition — final design needs florist confirmation'):t('ภาพแนวคิด AI — ให้ร้านยืนยันแบบจริง','AI concept — final design needs florist confirmation')):t('ไม่มีภาพตรงแบบ — ขอคำแนะนำจากร้าน','No matching preview — consultation requested')]);
- return rows;
-};
+/* the picture and rows of a design, for the review step and the receipt */
 LHF.designSnapshot=function(c){
- if(!c?.config)return null;const h=LHF.util.h,th=LHF.i18n.lang==='th';
- const box=h('section.book-snapshot',h('h3.h4',th?'แบบที่บันทึกไว้':'Saved design'));
- if(c.previewAssetId&&c.preview?.asset)box.append(h('img',{src:c.preview.asset.url,alt:th?(c.preview.asset.kind==='actual'?'ภาพสินค้าจริงจากร้าน':c.preview.asset.kind==='composition'?'ภาพจัดองค์ประกอบตามตัวเลือก':'ภาพแนวคิดจาก AI'):c.preview.asset.label,width:120,height:120}));
- box.append(h('dl.custom-review',LHF.designRows(c).map(([k,v])=>h('div',h('dt',k),h('dd',v||'—')))),h('p.tiny',th?'ค่าจัดส่งคิดแยกตามระยะทาง ร้านยืนยันดอกไม้และราคาสุดท้ายทาง LINE':'Delivery is separate by distance. The shop confirms final flowers and price on LINE.'));
- // An acknowledged receipt is immutable. Editing creates the next draft.
- box.append(h('a.tlink',{href:LHF.router.href('/custom')},th?'ออกแบบใหม่หรือแก้ไขฉบับร่าง':'Open design draft'));
- return box;
+  if(!c)return null;const h=LHF.util.h,look=c.look&&LHF.looks.byId(c.look),p=c.fromProduct&&LHF.catalog.byId(c.fromProduct),key=(look&&look.image)||(p&&p.image);
+  return h('section.design-snap',key?LHF.img.pic(key,{decorative:true}):null,h('div',h('h3.h4',LHF.i18n.t('custom.summary')),h('dl.kv',LHF.sink.briefRows(c).map(([k,v])=>[h('dt',k),h('dd',v)]))));
 };
-const originalSummary=LHF.sink.summary;
-LHF.sink.summary=function(b){const text=originalSummary(b);return b.custom?.config?text+'\n\n'+LHF.designRows(b.custom).map(([k,v])=>k+': '+v).join('\n'):text;};
 
 ;
 
-/* Source: /Little-House-Flower/shared/opening-film.js */
-/* The opening film, shared by the website (logo-intro.js) and the Studio (studio/opening.js).
-   The opening IS the supplied film, little-house-flower-loading-v5-1080p.mp4 (4.4 s, the owner's file, unchanged).
-   - It plays once, from its first frame, a little faster than its own speed (SPEED, the owner's "a little faster",
-     15 Oct 2026: 4.4 s of film in about 3.5 s on screen); every frame is shown, never held, slowed or looped.
-   - It is never on screen longer than the film takes at that speed (SCREEN_MS): the cover's fade runs over the
-     film's last, still 100% frame and the cover is gone when the film ends.
-   - It is never replaced by a picture. Until the film moves the cover is plain paper in the film's own colour.
-     If it cannot start within START_WAIT_MS of the page being visible (a device that refuses video by itself,
-     a slow network, a missing file) or stops moving, the cover closes and the page shows without an opening.
-   The page shell starts the film's download before the application loads (window.LHF_OPENING_FILM). */
+/* Source: /opening.js */
+/* The website's opening, drawn live from the shop's own logo.
+   Everything on screen is cut from the finished artwork (scripts/logo/trace-logo.mjs), so the last frame IS the logo:
+   the flowers grow out from the foot of the stem, the letters rise behind them, and the butterfly flies in, lands
+   behind the H exactly where the logo has it, opens and closes its wings and is still. Nothing is drawn twice,
+   erased or covered up.
+   - Homepage only; a link to any other page opens at once. The first homepage visit of a browser session gets the
+     whole opening (about 3.6 s); later homepage loads get the short one (the logo, the butterfly takes off, under 1 s).
+   - A tap, a key, a scroll or the Skip button ends it at once. Reduced motion: no opening at all.
+   - No WebGL2, no graphics chip, or artwork that does not arrive in time: the page simply opens.
+   - A device that cannot keep up is never made to wait: the page opens as soon as the flight falls behind, and
+     always within LIMIT_MS. */
 (function(){
 'use strict';
-const FILM='/Little-House-Flower/media/little-house-flower-loading-v5-1080p.mp4';
-const FILM_MS=4400,START_WAIT_MS=2000,STALL_MS=1200,FADE_MS=180;
-const SPEED=1.25,SCREEN_MS=FILM_MS/SPEED;   // FILM_MS is the film's own length; SCREEN_MS the time it is on screen
-
-function configure(video){
-  video.muted=true;video.defaultMuted=true;video.defaultPlaybackRate=SPEED;video.playbackRate=SPEED;video.playsInline=true;video.preload='auto';
-  video.autoplay=false;video.loop=false;video.controls=false;video.disablePictureInPicture=true;
-  video.setAttribute('muted','');video.setAttribute('playsinline','');video.setAttribute('aria-hidden','true');video.setAttribute('tabindex','-1');
-  return video;
-}
-// The element the page shell made early, if any; otherwise a new one.
-function element(){
-  const early=window.LHF_OPENING_FILM;window.LHF_OPENING_FILM=null;
-  if(early instanceof HTMLVideoElement&&!early.error)return configure(early);
-  const video=configure(document.createElement('video'));video.src=FILM;return video;
-}
-// A page that will not show the opening lets the early download go.
-function discard(){
-  const early=window.LHF_OPENING_FILM;window.LHF_OPENING_FILM=null;
-  if(early instanceof HTMLVideoElement){early.removeAttribute('src');early.load();}
-}
-
-function run(stage,{onEnd}={}){
-  const video=element();video.classList.add('lhf-logo-video');stage.append(video);
-  const state={playback:'waiting',reason:null,timeline:0,startDelay:null,duration:FILM_MS/1000,speed:null};
-  let over=false,began=null,startedAt=null,lastTime=-1,lastMove=0,waitTimer=null,endTimer=null,safety=null,poll=null,lastAttempt=-Infinity;
-  const now=()=>performance.now();
-  const filmMs=()=>Number.isFinite(video.duration)&&video.duration>0?video.duration*1000:FILM_MS;   // film time
-  const fadeFilm=FADE_MS*SPEED;   // the fade's length in film time
-
-  function close(reason){
-    if(over)return false;over=true;state.reason=reason;state.timeline=video.currentTime*1000;
-    clearTimeout(waitTimer);clearTimeout(endTimer);clearTimeout(safety);clearInterval(poll);
-    document.removeEventListener('visibilitychange',visibility);
-    return true;
-  }
-  function end(reason){if(close(reason))onEnd?.(reason,state);}
-  function attempt(){
-    if(over||document.hidden)return;
-    lastAttempt=now();
-    let promise;
-    if(video.playbackRate!==SPEED)video.playbackRate=SPEED;   // some browsers reset it when the file loads
-    try{promise=video.play();}catch(error){promise=Promise.reject(error);}
-    Promise.resolve(promise).catch(error=>{
-      if(over||startedAt!==null)return;
-      // A device that refuses video by itself (iPhone Low Power Mode, a browser setting) will not change its mind
-      // while the cover waits: open the page now rather than show a frozen picture.
-      if(error?.name==='NotAllowedError'&&!document.hidden){state.playback='refused';end('film-refused');return;}
-      // Interrupted (the tab was hidden, a new load): the poll tries again while the wait lasts.
-      state.playback='retrying';
-    });
-  }
-  function check(){
-    if(over)return;
-    const t=video.currentTime;state.timeline=t*1000;
-    if(startedAt===null){
-      if(t>0&&!video.paused){
-        if(video.playbackRate!==SPEED)video.playbackRate=SPEED;
-        startedAt=now()-t*1000/SPEED;state.startDelay=startedAt-began;state.playback='playing';state.speed=video.playbackRate;lastTime=t;lastMove=now();
-        clearTimeout(waitTimer);
-        // the wall clock agrees with the film: whatever the network does, the cover is gone when the film's length is up
-        endTimer=setTimeout(()=>end('film-length'),Math.max(0,(filmMs()-t*1000)/SPEED-FADE_MS));
-      }else if(video.paused&&video.readyState>=2&&now()-lastAttempt>250)attempt();
-      return;
-    }
-    if(video.ended||t*1000>=filmMs()-fadeFilm){state.playback='ended';end('film-ended');return;}
-    if(t!==lastTime){lastTime=t;lastMove=now();}
-    else if(now()-lastMove>STALL_MS){state.playback='stalled';end('film-stalled');}
-  }
-  function begin(){
-    if(began!==null||over)return;
-    began=now();
-    waitTimer=setTimeout(()=>{if(startedAt===null){state.playback=video.error?'error':'not-started';end('film-not-started');}},START_WAIT_MS);
-    safety=setTimeout(()=>end('film-limit'),START_WAIT_MS+SCREEN_MS);
-    poll=setInterval(check,50);
-    attempt();
-  }
-  function visibility(){
-    if(over||document.hidden)return;
-    if(began===null)begin();else if(video.paused)attempt();
-  }
-  video.addEventListener('playing',check);video.addEventListener('timeupdate',check);
-  video.addEventListener('ended',()=>{if(!over){state.playback='ended';end('film-ended');}});
-  video.addEventListener('error',()=>{if(!over){state.playback='error';end('film-error');}});
-  document.addEventListener('visibilitychange',visibility);
-  // A page opened in a background tab waits until it is seen; the film is not spent unseen.
-  if(!document.hidden)begin();
-  // stop() is the owner taking the cover away; it does not call onEnd
-  return {video,state,stop(){close('stopped');video.pause();video.removeAttribute('src');video.load();}};
-}
-
-window.LHFOpeningFilm=Object.freeze({FILM,FILM_MS,SPEED,SCREEN_MS,START_WAIT_MS,FADE_MS,run,discard});
-})();
-
-;
-
-/* Source: /logo-intro.js */
-/* The website's opening: the supplied v5 brand film over the page while it loads. Kept separate from routing and
-   shop operations. How the film plays (and why it is never a still picture) is in shared/opening-film.js.
-   Homepage loads always play it; other routes once per browser session; never with reduced motion. */
-(function(){
-'use strict';
-const SESSION_KEY='lhf.logo.intro.v5';
+const SESSION_KEY='lhf.opening.v1',ART='/Little-House-Flower/media/opening/',WAIT_MS=2500,LIMIT_MS={full:7000,short:3200},LAG_MS=700,W=700,H=500;
 const local=['127.0.0.1','localhost','[::1]'].includes(location.hostname);
-const query=new URLSearchParams(location.search);
-const forced=local&&query.get('intro')==='1';
+const forced=local&&new URLSearchParams(location.search).get('intro');
 const tr=(th,en)=>LHF.i18n?.lang==='th'?th:en;
-let running=null,lastReport=null;
-function seen(){try{return sessionStorage.getItem(SESSION_KEY)==='1';}catch{return false;}}
-function markSeen(){try{sessionStorage.setItem(SESSION_KEY,'1');}catch{}}
-function elem(tag,className,text){const e=document.createElement(tag);if(className)e.className=className;if(text)e.textContent=text;return e;}
-function safeFallback(){
- const main=document.querySelector('#main');
- if(!main||main.children.length)return;
- const box=elem('section','lhf-logo-error');
- box.append(elem('h1','', 'Little House Flower'),elem('p','',tr('หน้าเว็บยังไม่พร้อม กรุณาลองอีกครั้ง หรือติดต่อร้านผ่าน LINE','The page could not finish loading. Please retry or contact the shop through LINE.')));
- const retry=elem('button','',tr('ลองอีกครั้ง','Retry'));retry.type='button';retry.addEventListener('click',()=>location.reload());
- const contact=elem('a','','LINE @littlehouseflower');contact.href='https://lin.ee/2RYsFwz';
- box.append(retry,contact);main.append(box);
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),mix=(a,b,t)=>a+(b-a)*t,rad=Math.PI/180;
+const ease=(a,b,x)=>{const t=clamp((x-a)/(b-a));return t*t*(3-2*t);};
+
+/* ---- the flight, worked out once in advance -------------------------------------------------------------------- */
+const LAND=2.62,STILL=3.42,LEAVE=3.6,END=4.75,STEP=1/240;
+// a smooth line through [time, value] marks, level where the marks turn round (no overshoot)
+function line(keys){
+ const n=keys.length,d=[],m=[];
+ for(let i=0;i<n-1;i++)d[i]=(keys[i+1][1]-keys[i][1])/(keys[i+1][0]-keys[i][0]);
+ for(let i=0;i<n;i++)m[i]=i===0||i===n-1?0:d[i-1]*d[i]<=0?0:2*d[i-1]*d[i]/(d[i-1]+d[i]);
+ return t=>{if(t<=keys[0][0])return keys[0][1];for(let i=0;i<n-1;i++)if(t<keys[i+1][0]){const h=keys[i+1][0]-keys[i][0],s=(t-keys[i][0])/h,s2=s*s,s3=s2*s;return (2*s3-3*s2+1)*keys[i][1]+(s3-2*s2+s)*h*m[i]+(3*s2-2*s3)*keys[i+1][1]+(s3-s2)*h*m[i+1];}return keys[n-1][1];};
 }
-function start({demo=false}={}){
- document.querySelector('#loader')?.remove();
+// a flight path through [time, x, y] marks: keeps its speed through the turns
+function route(keys){
+ const n=keys.length,v=keys.map((k,i)=>{const a=keys[Math.max(0,i-1)],b=keys[Math.min(n-1,i+1)];return [(b[1]-a[1])/(b[0]-a[0]),(b[2]-a[2])/(b[0]-a[0])];});
+ v[n-1]=[0,0];
+ return t=>{t=clamp(t,keys[0][0],keys[n-1][0]);let i=0;while(i<n-2&&t>=keys[i+1][0])i++;const h=keys[i+1][0]-keys[i][0],s=(t-keys[i][0])/h,s2=s*s,s3=s2*s;
+  return [1,2].map(c=>(2*s3-3*s2+1)*keys[i][c]+(s3-2*s2+s)*h*v[i][c-1]+(3*s2-2*s3)*keys[i+1][c]+(s3-s2)*h*v[i+1][c-1]);};
+}
+const PERCH=[490.5,130];                               // where the wings meet the body, in the logo
+function plan(view){
+ const {left,right,top,bottom}=view,low=Math.min(bottom+150,900),far=Math.max(left-140,-330),east=Math.min(664,right-104);
+ const inbound=route([[0,far,low],[.42,mix(far,60,.52),mix(low,300,.62)],[.86,96,262],[1.22,300,92],[1.6,520,8],[1.94,east,-18],[2.26,east-44,44],[LAND,PERCH[0],PERCH[1]]]);
+ const away=route([[LEAVE+.06,PERCH[0],PERCH[1]],[LEAVE+.34,PERCH[0]-34,PERCH[1]-92],[LEAVE+.7,PERCH[0]-190,-150],[END,PERCH[0]-420,Math.min(top-260,-520)]]);
+ const size=line([[0,2.1],[.5,1.72],[1.1,1.42],[1.7,1.2],[2.2,1.06],[LAND,1],[LEAVE+.1,1],[END,1.75]]);
+ const yaw=line([[0,196],[.6,176],[1.15,164],[1.5,138],[1.78,92],[2.06,40],[2.35,22],[LAND,17],[3.0,11],[STILL-.06,0],[LEAVE,0],[LEAVE+.3,-24],[END,-46]]);
+ const pitch=line([[0,30],[.8,22],[1.3,34],[1.75,16],[2.1,14],[2.42,60],[LAND,50],[2.86,42.4],[LEAVE,42.4],[LEAVE+.3,64],[END,40]]);
+ const roll=line([[0,-14],[.7,8],[1.2,-6],[1.7,-30],[2.02,-20],[2.3,4],[LAND,0],[LEAVE,0],[LEAVE+.4,14],[END,20]]);
+ const above=line([[0,44],[1.1,38],[1.8,44],[2.3,30],[LAND,15],[3.05,9],[STILL-.04,0],[LEAVE,0],[LEAVE+.35,34],[END,40]]);
+ // wing beats: quick bursts with a glide between, as butterflies fly; a flutter to brake, then slow breathing on the perch
+ const beats=line([[0,5.4],[.62,5.2],[.8,3.2],[1.02,3.4],[1.2,5.8],[1.62,5.6],[1.8,3.0],[2.0,3.2],[2.14,7],[2.5,7.4],[LAND,6]]);
+ const reach=line([[0,54],[.58,54],[.78,10],[.98,12],[1.16,56],[1.6,54],[1.78,13],[1.98,16],[2.12,46],[2.42,42],[LAND-.02,17],[LAND+.1,0]]);
+ const middle=line([[0,60],[.6,60],[.78,66],[1,66],[1.2,60],[1.6,60],[1.8,58],[2,60],[2.2,56],[2.45,48],[LAND,30],[2.8,54],[3.02,8],[3.18,24],[STILL-.02,0],[LEAVE,0],[LEAVE+.1,34]]);
+ const out={reach:line([[LEAVE+.04,0],[LEAVE+.16,52],[END,56]]),middle:line([[LEAVE,0],[LEAVE+.12,58],[END,60]])};
+ const colour=line([[0,1],[LAND+.2,1],[STILL-.04,0],[LEAVE,0],[LEAVE+.24,1]]);
+ const count=Math.ceil((END+.1)/STEP),wing=new Float32Array(count),bob=new Float32Array(count),beat=new Float32Array(count);
+ let phase=2.2;
+ for(let i=0;i<count;i++){const t=i*STEP,leaving=t>LEAVE,a=leaving?out.reach(t):reach(t);
+  if(leaving&&t-STEP<=LEAVE)phase=0;phase+=(leaving?6.4:beats(t))*2*Math.PI*STEP;
+  // down is quicker than up
+  wing[i]=Math.max(0,(leaving?out.middle(t):middle(t))-a*Math.cos(phase+.34*Math.sin(phase)));beat[i]=a/54;bob[i]=Math.sin(phase-.35)*a/54;}
+ // the wings are light and soft: they follow the beat rather than jump to it
+ for(let r=0;r<2;r++)for(let i=1;i<count;i++)wing[i]=mix(wing[i-1],wing[i],.42);
+ const at=(a,t)=>{const i=clamp(t/STEP,0,count-2),j=i|0;return mix(a[j],a[j+1],i-j);};
+ const rate=t=>(at(wing,t+.006)-at(wing,t-.006))/.012;
+ return t=>{
+  const [x,y]=t<=LEAVE?inbound(t):away(t),k=size(t),strength=at(beat,t),lift=at(bob,t);
+  const flutter=strength*(t<LAND?1:.9);
+  return {x:x+Math.sin(t*9.1)*3*flutter,y:y+lift*13*k*flutter+Math.sin(t*5.3+1)*5*flutter,k,yaw:yaw(t),pitch:pitch(t)-lift*7*flutter,roll:roll(t)+Math.sin(t*7.7)*5*flutter,above:above(t),
+   fore:at(wing,t),hind:at(wing,t-.026)*.94,foreRate:clamp(rate(t),-1500,1500),hindRate:clamp(rate(t-.026),-1500,1500),colour:colour(t),
+   height:t<=LEAVE?clamp((LAND-t)/1.7):clamp((t-LEAVE)/.6),behind:t>2.12&&t<LEAVE+.12,feel:strength};
+ };
+}
+
+/* ---- drawing ---------------------------------------------------------------------------------------------------- */
+const HEAD='#version 300 es\nprecision highp float;';
+const LOGO_V=HEAD+'in vec2 p;uniform vec4 box;out vec2 q;void main(){q=p;gl_Position=vec4(box.xy+p*box.zw,0.,1.);}';
+const LOGO_F=HEAD+`in vec2 q;out vec4 o;uniform sampler2D ink,grow;uniform float t,fade;
+const vec3 brown=vec3(.169,.082,.055),rose=vec3(.70,.13,.20);
+float hash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+float noise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),mix(hash(i+vec2(0,1)),hash(i+vec2(1,1)),f.x),f.y);}
+float ease(float a,float b,float x){float s=clamp((x-a)/(b-a),0.,1.);return s*s*(3.-2.*s);}
+void main(){
+ vec2 P=q*vec2(700.,500.);
+ // flowers: ink climbs from the foot of the stem; the outer blooms nod in the butterfly's wake
+ float far=texture(grow,q,2.).r;
+ float gust=ease(.45,.95,t)*(1.-ease(1.3,2.5,t));
+ float free=smoothstep(12.,46.,abs(P.x-222.)-16.)*step(P.x,335.)*smoothstep(.1,.55,far);
+ vec2 n=vec2(sin(t*8.5-far*5.),.5*cos(t*7.1-far*4.))*gust*free*vec2(5.,3.2)/vec2(700.,500.);
+ vec2 u=q+n;vec4 g=texture(grow,u);float wob=(noise(P*.11)-.5)*.03;
+ float front=mix(-.03,1.06,1.-pow(1.-clamp((t-.06)/2.05,0.,1.),1.35));
+ float age=front-g.r-wob;
+ float line=texture(ink,u).g*smoothstep(0.,.022,age);
+ vec3 lineC=mix(rose,brown,max(smoothstep(.03,.34,age),ease(2.3,3.1,t)));
+ // a wash of colour floods each petal just behind the line, then dries away
+ float dry=1.-ease(2.55,3.3,t);vec4 soft=texture(grow,u,1.2);
+ float flood=smoothstep(.03,.17,front-soft.r-(noise(P*.05)-.5)*.08)*dry;
+ float petal=smoothstep(.25,.9,soft.g)*flood,leaf=smoothstep(.25,.9,soft.b)*flood;
+ float grain=.82+.36*noise(P*.035+3.)-.1*noise(P*.4);
+ vec3 petalC=mix(vec3(.975,.80,.80),vec3(.90,.47,.50),clamp(noise(P*.028)*1.1-.08,0.,1.));
+ vec4 c=vec4(petalC,1.)*petal*.86*grain;c+=vec4(.66,.70,.55,1.)*leaf*.55*grain*(1.-c.a);c=min(c,vec4(1.));
+ // letters: the foot sweeps out of the stem, then L and H rise like ink drawn up by the paper
+ float o_,start,len;
+ if(P.y>335.){o_=(P.x-281.)/102.;start=.42;len=.7;}
+ else if(P.x<275.){float e=clamp((P.x-222.)/18.,-1.,1.);o_=(318.-P.y)/142.-.018*e*e;start=.56;len=.72;}
+ else if(P.x>371.&&P.x<453.&&P.y>170.&&P.y<260.){o_=.52+(P.x-371.)/82.*.2;start=.92;len=.9;}   // the bar of the H runs out of the left stem to meet the right one
+ else{float s=P.x<410.?353.:473.,e=clamp((P.x-s)/15.,-1.,1.);o_=(322.-P.y)/205.-.018*e*e;start=P.x<410.?.92:1.08;len=.9;}
+ float rise=mix(-.06,1.4,ease(0.,1.,(t-start)/(len*1.18))),lead=rise-o_-(noise(P*.045)-.5)*.05;
+ float letter=texture(ink,q).r*smoothstep(0.,.022,lead);
+ vec3 letterC=mix(rose,brown,smoothstep(.0,.24,lead));
+ // name: each letter settles into place, left to right
+ float w=clamp((t-1.72-P.x/700.*.62)/.62,0.,1.);w=1.-pow(1.-w,3.);
+ float name=P.y>425.?texture(ink,q-vec2(0.,(1.-w)*11./500.)).b*w:0.;
+ c=mix(c,vec4(lineC,1.),line);c=mix(c,vec4(letterC,1.),letter);c=mix(c,vec4(brown,1.),name);
+ o=c*fade;
+}`;
+const FLY_V=HEAD+`in vec2 p;uniform vec4 tile,place;uniform vec2 atlas,foot,at,view;uniform mat3 turn;uniform float k,flap,bend,side,kind,splay;out vec2 uv;out vec3 lit;out float span;
+const vec2 A=vec2(.7385,.6743);                        // along the body, head to tail, as the logo has it
+void main(){
+ vec2 P=tile.xy+p*tile.zw;uv=(place.xy+p*tile.zw)/atlas;vec2 r=P-foot;float X=-dot(r,A),Y=dot(r,vec2(A.y,-A.x));
+ vec3 L=vec3(X,Y,0.),N=vec3(0.,0.,side);span=clamp(Y/105.,0.,1.);
+ vec2 s;
+ if(kind<.5){ // a wing: hinged on the body, curving along its length as the air resists it
+  float a=flap+bend*X/210.,c=bend/105.,y=max(Y,0.),b=a+c*y;
+  float cy=abs(c)<1e-4?y*cos(a):(sin(b)-sin(a))/c,cz=abs(c)<1e-4?y*sin(a):(cos(a)-cos(b))/c;
+  L=vec3(X,cy+min(Y,0.),cz*side);N=vec3(0.,-side*sin(b),cos(b));if(side<0.)N=vec3(0.,sin(b),-cos(b))*-1.;
+  vec3 q=turn*L;float z=1./(1.-q.z*k/1500.);s=q.xy*k*z;
+ }else if(kind<1.5){ // the body: always round, so its width faces the viewer
+  vec3 c=turn*vec3(X,0.,0.),d=turn*vec3(1.,0.,0.),u=turn*vec3(0.,1.,0.);vec2 e=normalize(d.xy+vec2(1e-4,0.)),w=vec2(-e.y,e.x);w*=dot(w,u.xy)<0.?-1.:1.;
+  s=(c.xy+w*Y)*k;
+ }else{ // antennae: spread a little to each side of the head
+  float y=Y+13.4;L=vec3(X,y*cos(splay)-13.4,y*sin(splay)*side);vec3 q=turn*L;s=q.xy*k;
+ }
+ lit=normalize(turn*N);
+ vec2 pos=(at+vec2(s.x,-s.y))/view;gl_Position=vec4(pos.x*2.-1.,1.-pos.y*2.,0.,1.);
+}`;
+const FLY_F=HEAD+`in vec2 uv;in vec3 lit;in float span;out vec4 o;uniform sampler2D art;uniform float colour,kind,flat_,near,fade;uniform vec3 paper;
+void main(){
+ vec4 a=texture(art,uv);float ink=a.r,fill=a.g,edge=a.b;
+ if(flat_>.5){o=vec4(0.,0.,0.,max(fill,ink));return;}
+ vec3 brown=vec3(.169,.082,.055),c;
+ if(kind<.5){
+  float rim=1.-smoothstep(.5,.98,edge);
+  vec3 wash=mix(vec3(.90,.33,.38),vec3(.985,.68,.645),smoothstep(.02,.55,span));wash=mix(wash,vec3(.995,.86,.80),smoothstep(.5,.95,span)*(1.-rim));
+  wash=mix(wash,vec3(.68,.15,.23),rim*.52);
+  // light from above: the upper face glows, the turned-away face lets a little light through
+  float up=dot(normalize(lit),normalize(vec3(-.25,.62,.74)));float shade=.84+.20*abs(up)+.06*max(up,0.);float sheen=pow(max(abs(up),0.),9.)*.10;
+  wash=wash*mix(shade,shade*.93,1.-near)+sheen;
+  c=mix(paper,wash,colour);c=mix(c,mix(brown,vec3(.24,.06,.07),colour*.6),ink);
+ }else if(kind<1.5){
+  float round_=smoothstep(.35,1.,edge);vec3 fur=mix(vec3(.12,.055,.04),vec3(.36,.20,.14),round_*.8);fur*=.88+.12*sin(uv.x*460.+uv.y*300.);
+  c=mix(mix(paper,brown,ink),fur,colour);
+ }else c=brown;
+ float alpha=max(fill,ink);o=vec4(min(c,vec3(1.)),1.)*alpha*fade;
+}`;
+const SHADE_F=HEAD+`in vec2 q;out vec4 o;uniform sampler2D art;uniform float soft,strength;
+void main(){float s=0.;for(int i=0;i<24;i++){float a=float(i)*2.39996,r=sqrt((float(i)+.5)/24.);s+=texture(art,q+vec2(cos(a),sin(a))*r*soft,soft*22.).a;}o=vec4(.17,.08,.055,1.)*s/24.*strength;}`;
+const TILES={atlas:[220,216],fore:[[480,8,90,130],[0,0]],hind:[[482,96,126,84],[92,0]],body:[[458,114,72,70],[92,86]],antA:[[426,64,48,72],[166,86]],antB:[[408,80,66,56],[92,158]]};
+const PAPER=[247/255,246/255,244/255];
+
+function painter(canvas,art){
+ const gl=canvas.getContext('webgl2',{alpha:true,premultipliedAlpha:true,antialias:true,powerPreference:'low-power',failIfMajorPerformanceCaveat:true});if(!gl)return null;   // no graphics chip: no opening
+ const program=(v,f)=>{const p=gl.createProgram();for(const [k,s] of [[gl.VERTEX_SHADER,v],[gl.FRAGMENT_SHADER,f]]){const h=gl.createShader(k);gl.shaderSource(h,s);gl.compileShader(h);if(!gl.getShaderParameter(h,gl.COMPILE_STATUS))throw new Error(gl.getShaderInfoLog(h));gl.attachShader(p,h);}
+  gl.bindAttribLocation(p,0,'p');gl.linkProgram(p);if(!gl.getProgramParameter(p,gl.LINK_STATUS))throw new Error(gl.getProgramInfoLog(p));const u={};for(let i=gl.getProgramParameter(p,gl.ACTIVE_UNIFORMS)-1;i>=0;i--){const n=gl.getActiveUniform(p,i).name;u[n]=gl.getUniformLocation(p,n);}return {p,u};};
+ const logo=program(LOGO_V,LOGO_F),fly=program(FLY_V,FLY_F),shade=program(LOGO_V,SHADE_F);
+ const texture=(img,edge)=>{const t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);gl.pixelStorei(gl.UNPACK_COLORSPACE_CONVERSION_WEBGL,gl.NONE);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,img);gl.generateMipmap(gl.TEXTURE_2D);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);return t;};
+ const ink=texture(art.ink),grow=texture(art.growth),wings=texture(art.butterfly);
+ // one grid does for every part
+ const G=22,pts=[],idx=[];for(let y=0;y<=G;y++)for(let x=0;x<=G;x++)pts.push(x/G,y/G);for(let y=0;y<G;y++)for(let x=0;x<G;x++){const i=y*(G+1)+x;idx.push(i,i+1,i+G+1,i+1,i+G+2,i+G+1);}
+ gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(pts),gl.STATIC_DRAW);gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,new Uint16Array(idx),gl.STATIC_DRAW);gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,2,gl.FLOAT,false,0,0);
+ const draw=()=>gl.drawElements(gl.TRIANGLES,idx.length,gl.UNSIGNED_SHORT,0);
+ const SH=256,cast=gl.createTexture(),frame=gl.createFramebuffer();gl.bindTexture(gl.TEXTURE_2D,cast);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,SH,SH,0,gl.RGBA,gl.UNSIGNED_BYTE,null);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
+ gl.bindFramebuffer(gl.FRAMEBUFFER,frame);gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,cast,0);gl.bindFramebuffer(gl.FRAMEBUFFER,null);
+ gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);
+ let vw=1,vh=1,scale=1,ox=0,oy=0,flight=null;
+ const bind=(unit,t)=>{gl.activeTexture(gl.TEXTURE0+unit);gl.bindTexture(gl.TEXTURE_2D,t);};
+ function measure(){
+  const dpr=Math.min(devicePixelRatio||1,2);vw=canvas.clientWidth||innerWidth;vh=canvas.clientHeight||innerHeight;
+  const w=Math.round(vw*dpr),h=Math.round(vh*dpr);if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h;}
+  const wide=Math.min(vw*.8,vh*.86,600);scale=wide/W;ox=(vw-wide)/2-wide*.012;oy=(vh-H*scale)/2-vh*.015;
+  flight=plan({left:-ox/scale,right:(vw-ox)/scale,top:-oy/scale,bottom:(vh-oy)/scale});
+ }
+ function turning(f){
+  // local (forward, up, side) -> screen (right, up, towards the viewer)
+  const y=f.yaw*rad,p=f.pitch*rad,r=f.roll*rad,e=f.above*rad,cr=Math.cos(r),sr=Math.sin(r),cp=Math.cos(p),sp=Math.sin(p),cy=Math.cos(y),sy=Math.sin(y),ce=Math.cos(e),se=Math.sin(e);
+  const one=v=>{const Y=v[1]*cr-v[2]*sr,Z=v[1]*sr+v[2]*cr,L=v[0]*cp-Y*sp,U=v[0]*sp+Y*cp,L2=L*cy+Z*sy,Z2=-L*sy+Z*cy;return [-L2,U*ce-Z2*se,U*se+Z2*ce];};
+  return [one([1,0,0]),one([0,1,0]),one([0,0,1])];
+ }
+ function insect(f,at,k,view,flat,fade){
+  const m=turning(f),u=fly.u;gl.useProgram(fly.p);bind(0,wings);gl.uniform1i(u.art,0);gl.uniformMatrix3fv(u.turn,false,m.flat());gl.uniform2fv(u.atlas,TILES.atlas);gl.uniform2fv(u.foot,PERCH);gl.uniform2fv(u.at,at);gl.uniform2fv(u.view,view);gl.uniform1f(u.k,k);gl.uniform1f(u.colour,f.colour);gl.uniform1f(u.flat_,flat?1:0);gl.uniform1f(u.fade,fade);gl.uniform3fv(u.paper,PAPER);
+  const part=(name,kind,side,flap=0,rate=0,near=1,splay=0)=>{const [t,p]=TILES[name];gl.uniform4f(u.tile,...t);gl.uniform4f(u.place,p[0],p[1],0,0);gl.uniform1f(u.kind,kind);gl.uniform1f(u.side,side);gl.uniform1f(u.flap,flap*rad);gl.uniform1f(u.bend,clamp(-rate*(name==='fore'?.030:.024),-46,46)*rad);gl.uniform1f(u.near,near);gl.uniform1f(u.splay,splay);draw();};
+  const nearSide=m[2][2]>=0?1:-1,spread=(clamp(f.above/30)*.62+f.feel*.05)+Math.abs(f.yaw%180)/90*.0;
+  const pair=(side,near)=>{part('hind',0,side,f.hind,f.hindRate,near);part('fore',0,side,f.fore,f.foreRate,near);};
+  pair(-nearSide,0);part('antA',2,-nearSide,0,0,1,spread);part('body',1,1);part('antB',2,nearSide,0,0,1,spread);pair(nearSide,1);
+ }
+ function render(t,opt={}){
+  if(!flight)measure();
+  const f=flight(t),at=[ox+f.x*scale,oy+f.y*scale],k=f.k*scale,logoFade=opt.logoFade??1,flyFade=opt.flyFade??1;
+  const casting=f.height>.01&&t<LAND&&!opt.flat;
+  if(casting){gl.bindFramebuffer(gl.FRAMEBUFFER,frame);gl.viewport(0,0,SH,SH);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);insect(f,[180,180],1,[360,360],true,1);gl.bindFramebuffer(gl.FRAMEBUFFER,null);bind(0,cast);gl.generateMipmap(gl.TEXTURE_2D);}
+  gl.viewport(0,0,canvas.width,canvas.height);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);
+  const page=()=>{if(logoFade<=0)return;gl.useProgram(logo.p);bind(0,ink);bind(1,grow);gl.uniform1i(logo.u.ink,0);gl.uniform1i(logo.u.grow,1);gl.uniform1f(logo.u.t,t);gl.uniform1f(logo.u.fade,logoFade);gl.uniform4f(logo.u.box,ox/vw*2-1,1-oy/vh*2,W*scale/vw*2,-H*scale/vh*2);draw();
+   if(casting){const h=f.height,r=360*k/2,cx=at[0]+(16+70*h)*scale,cy=at[1]+(22+150*h)*scale;gl.useProgram(shade.p);bind(0,cast);gl.uniform1i(shade.u.art,0);gl.uniform1f(shade.u.soft,.02+.075*h);gl.uniform1f(shade.u.strength,mix(.2,.09,h)*ease(0,.12,h));gl.uniform4f(shade.u.box,(cx-r)/vw*2-1,1-(cy+r)/vh*2,r*2/vw*2,r*2/vh*2);draw();}};
+  if(f.behind){insect(f,at,k,[vw,vh],false,flyFade);page();}else{page();insect(f,at,k,[vw,vh],false,flyFade);}
+ }
+ return {measure,render,lost:()=>gl.isContextLost(),free(){gl.getExtension('WEBGL_lose_context')?.loseContext();}};
+}
+
+/* ---- the cover ---------------------------------------------------------------------------------------------------- */
+function artwork(){
+ const early=window.LHF_OPENING_ART||{},one=name=>{const img=early[name]||new Image();if(!img.src)img.src=ART+name+'.webp';return img.decode().then(()=>img);};
+ return Promise.all(['ink','growth','butterfly'].map(one)).then(([ink,growth,butterfly])=>({ink,growth,butterfly}));
+}
+const seen=()=>{try{return sessionStorage.getItem(SESSION_KEY)==='1';}catch{return false;}};
+const markSeen=()=>{try{sessionStorage.setItem(SESSION_KEY,'1');}catch{}};
+const uncover=()=>document.documentElement.classList.remove('lhf-opening');
+let running=null,lastReport=null;
+function safeFallback(){
+ const main=document.querySelector('#main');if(!main||main.children.length)return;const e=(tag,c,text)=>{const n=document.createElement(tag);if(c)n.className=c;if(text)n.textContent=text;return n;};
+ const box=e('section','lhf-opening-error'),retry=e('button','',tr('ลองอีกครั้ง','Try again')),line=e('a','','LINE @littlehouseflower');retry.type='button';retry.onclick=()=>location.reload();line.href='https://lin.ee/2RYsFwz';
+ box.append(e('h1','','Little House Flower'),e('p','',tr('หน้าเว็บยังโหลดไม่เสร็จ ลองอีกครั้ง หรือทักร้านทาง LINE ได้เลยค่ะ','The page did not finish loading. Please try again, or message the shop on LINE.')),retry,line);main.append(box);
+}
+function start({mode}={}){
  if(running)return running;
- const film=window.LHFOpeningFilm;
- if(!film)return null;
- if(matchMedia('(prefers-reduced-motion: reduce)').matches){film.discard();markSeen();lastReport={reason:'reduced-motion',elapsed:0,milestones:{},progress:0};return null;}
- // Homepage reloads always replay; other routes keep their once-per-session opening.
- if(!demo&&seen()&&LHF.router.parse(location.hash).path!=='/'){film.discard();return null;}
- const begun=performance.now(),milestones={shell:false,logo:false,criticalImage:false,route:false};
- const state={elapsed:0,timeline:0,progress:0,milestones,reason:null,demo,media:'video',playback:'waiting',startDelay:null,speed:null,duration:film.SCREEN_MS/1000};
- const overlay=elem('div','lhf-logo-intro');overlay.setAttribute('role','dialog');overlay.setAttribute('aria-modal','true');overlay.setAttribute('tabindex','-1');overlay.setAttribute('aria-label',tr('ยินดีต้อนรับสู่ลิตเติลเฮาส์ฟลาวเวอร์','Welcome to Little House Flower'));
- const stage=elem('div','lhf-logo-stage');
- // Keep the supplied artwork intact; the film's decorative percentage is not network readiness.
- stage.setAttribute('role','img');stage.setAttribute('aria-label','Little House Flower — Represent your love');
- const number=elem('span','lhf-logo-progress','0%');number.setAttribute('role','progressbar');number.setAttribute('aria-valuemin','0');number.setAttribute('aria-valuemax','100');number.setAttribute('aria-valuenow','0');number.setAttribute('aria-label',tr('ความพร้อมของหน้าเว็บ','Page readiness'));
- const caption=elem('span','lhf-logo-progress-label',tr('กำลังเตรียมหน้าเว็บ','Preparing your visit'));
- const announce=elem('span','lhf-logo-sr',tr('กำลังเตรียมหน้าเว็บ','Preparing the page'));announce.setAttribute('role','status');announce.setAttribute('aria-live','polite');
- overlay.append(stage,number,caption,announce);
- const previous=document.activeElement;
- const background=[...document.body.children].map(el=>[el,el.inert]);
- let finished=false,dismissing=false,observer=null,criticalStarted=false,criticalCleanup=null,player=null;
- function finish(reason){
-  if(finished)return;finished=true;
-  player?.stop();
-  const f=player?.state;
-  state.reason=reason;state.elapsed=performance.now()-begun;
-  state.timeline=f?.timeline??0;state.playback=f?.playback??'none';state.startDelay=f?.startDelay??null;state.speed=f?.speed??null;
-  // 'video' only if the film actually moved on screen; otherwise the page opened without an opening
-  state.media=f?.startDelay!=null?'video':'none';
-  observer?.disconnect();criticalCleanup?.();window.removeEventListener('error',onError);window.removeEventListener('unhandledrejection',onError);overlay.remove();
-  background.forEach(([el,inert])=>{if(el.isConnected)el.inert=inert;});
-  if(previous&&previous!==document.body&&previous.isConnected&&!previous.inert){previous.focus({preventScroll:true});}
-  // otherwise focus goes back to the top of the page: the first Tab lands on the skip link, which no longer pops up over the page for every visitor
-  // the page goes on loading behind the opening; only if it is still empty a while later does it offer Retry and LINE
-  if(!milestones.route)setTimeout(safeFallback,6000);
-  markSeen();running=null;lastReport=structuredClone(state);document.dispatchEvent(new CustomEvent('lhf:intro-dismissed',{detail:lastReport}));
+ setTimeout(safeFallback,8000);
+ const home=LHF.router.parse(location.hash).path==='/';
+ if(!mode){if(matchMedia('(prefers-reduced-motion: reduce)').matches||!home){uncover();return null;}mode=seen()?'short':'full';}
+ markSeen();
+ const cover=document.createElement('div'),canvas=document.createElement('canvas'),skip=document.createElement('button');
+ cover.className='lhf-cover';cover.setAttribute('role','dialog');cover.setAttribute('aria-modal','true');cover.setAttribute('aria-label','Little House Flower');cover.tabIndex=-1;
+ canvas.setAttribute('aria-hidden','true');skip.type='button';skip.className='lhf-cover-skip';skip.textContent=tr('ข้าม','Skip');cover.append(canvas,skip);
+ const others=[...document.body.children].map(el=>[el,el.inert]);others.forEach(([el])=>{el.inert=true;});document.body.append(cover);cover.focus({preventScroll:true});uncover();
+ const state=running={mode,reason:null,startDelay:null,frames:0,worst:0};
+ let brush=null,over=false,leaving=null,begun=null,raf=0,last=0,wait=0,lag=0;
+ const from=mode==='short'?STILL:0,t0=performance.now();
+ function release(){others.forEach(([el,was])=>{if(el.isConnected)el.inert=was;});cover.classList.add('is-leaving');cover.removeAttribute('aria-modal');cover.removeAttribute('role');cover.setAttribute('aria-hidden','true');skip.remove();events(false);}
+ function done(){if(over)return;over=true;cancelAnimationFrame(raf);clearTimeout(wait);clearTimeout(limit);if(leaving===null)release();cover.remove();brush?.free();running=null;state.elapsed=performance.now()-t0;lastReport=state;document.dispatchEvent(new CustomEvent('lhf:intro-dismissed',{detail:state}));}
+ function leave(reason){if(over||leaving!==null)return;state.reason=reason;leaving=performance.now();release();if(!brush||reason!=='finished'){cover.classList.add('is-skipped');setTimeout(done,260);}}
+ const quit=e=>{if(e.type==='keydown'&&(e.key==='Tab'||e.key==='Shift'||e.metaKey||e.ctrlKey||e.altKey))return;if(e.type==='keydown')e.preventDefault();leave('skipped');};
+ const resized=()=>brush?.measure();
+ function events(on){const f=on?'addEventListener':'removeEventListener';for(const n of ['pointerdown','keydown','wheel','touchmove'])window[f](n,quit,{passive:n!=='keydown'});window[f]('resize',resized);}
+ events(true);
+ function tick(now){
+  if(over)return;
+  if(document.hidden){last=0;raf=requestAnimationFrame(tick);return;}
+  if(begun===null){begun=0;state.startDelay=now-t0;last=now;}
+  const real=last?now-last:0,step=Math.min(real,50);last=now;begun+=step/1000;lag+=real-step;if(lag>LAG_MS&&leaving===null)return leave('slow');state.frames++;state.worst=Math.max(state.worst,step);   // a slow frame delays the flight, it never makes it jump
+  const t=from+begun;
+  if(t>=LEAVE&&leaving===null)leave('finished');
+  if(brush.lost()){leave('context-lost');return done();}
+  brush.render(t,{logoFade:1-ease(LEAVE+.1,LEAVE+.5,t),flyFade:1-ease(END-.3,END,t)});
+  if(t>=END)return done();
+  raf=requestAnimationFrame(tick);
  }
- function dismiss(reason){if(finished||dismissing)return;dismissing=true;overlay.classList.add('is-dismissing');setTimeout(()=>finish(reason),film.FADE_MS);}
- function onError(){safeFallback();finish('application-error');}
- overlay.addEventListener('keydown',e=>{if(e.key==='Tab'){e.preventDefault();overlay.focus({preventScroll:true});}});
- background.forEach(([el])=>{el.inert=true;});document.body.append(overlay);overlay.focus({preventScroll:true});running=state;
- window.addEventListener('error',onError);window.addEventListener('unhandledrejection',onError);
- function mark(name){
-  if(finished||milestones[name])return;milestones[name]=true;
-  state.progress=(milestones.shell?40:0)+(milestones.logo?20:0)+(milestones.criticalImage?20:0)+(milestones.route?20:0);
-  number.textContent=state.progress+'%';number.setAttribute('aria-valuenow',String(state.progress));
-  if(state.progress===100){announce.textContent=tr('หน้าเว็บพร้อมแล้ว','Page ready');caption.textContent=tr('ยินดีต้อนรับ','Welcome');}
- }
- function criticalImage(){
-  if(criticalStarted)return;criticalStarted=true;
-  // The inline LQIP is already decoded, but is not the critical photograph.
-  const hero=document.querySelector('#main .hero-media img.hi')||document.querySelector('#main img[fetchpriority="high"]:not(.lq)')||document.querySelector('#main img[loading="eager"]:not(.lq):not([src^="data:"])');
-  if(!hero){mark('criticalImage');return;}
-  let settled=false,decoding=false;
-  criticalCleanup=()=>{hero.removeEventListener('load',loaded);hero.removeEventListener('error',settle);};
-  function settle(){if(finished||settled)return;settled=true;criticalCleanup();if(!hero.naturalWidth){const holder=hero.closest('.hero-media')||hero.parentElement;if(holder){holder.dataset.introImageFallback='true';holder.style.backgroundColor='#eeeae2';}hero.dataset.imageFallback='true';}mark('criticalImage');}
-  function loaded(){if(finished||decoding)return;decoding=true;if(typeof hero.decode==='function')hero.decode().then(settle,settle);else settle();}
-  // ResizeObserver supplies src after layout. Calling decode on the empty
-  // element rejects immediately, so wait for its real load/error first.
-  hero.addEventListener('load',loaded,{once:true});hero.addEventListener('error',settle,{once:true});
-  if((hero.currentSrc||hero.getAttribute('src')||hero.getAttribute('srcset'))&&hero.complete){if(hero.naturalWidth)loaded();else settle();}
- }
- function check(){
-  const main=document.querySelector('#main');
-  if(main&&document.querySelector('header'))mark('shell');
-  if(main?.children.length&&main.dataset.route){mark('route');criticalImage();}
- }
- observer=new MutationObserver(check);observer.observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['data-route']});check();
- // The film decides when the cover goes: at its end, or at once if it cannot play. The page loads behind it.
- player=film.run(stage,{onEnd:reason=>dismiss(reason)});
- player.video.addEventListener('loadeddata',()=>mark('logo'),{once:true});
- if(player.video.readyState>=2)mark('logo');
+ wait=setTimeout(()=>{if(!brush)leave('art-late');},WAIT_MS);
+ const limit=setTimeout(()=>{if(leaving===null)leave('too-long');else done();},LIMIT_MS[mode]);
+ artwork().then(art=>{if(over||leaving!==null)return;const s=performance.now();brush=painter(canvas,art);if(!brush)return leave('no-webgl');clearTimeout(wait);if(performance.now()-s>LAG_MS)return leave('slow');brush.measure();raf=requestAnimationFrame(tick);}).catch(error=>{state.error=String(error?.message||error);if(local)console.warn('opening',error);leave('art-failed');});
  return state;
 }
-LHF.localIntro=()=>start({demo:forced});
-// Local-only inspection tooling. No route change, data mutation or live request.
-LHF.logoIntro={replay(){return local?start({demo:true}):null;},get report(){return lastReport;},get state(){return running;}};
-document.addEventListener('lhf:replay-intro',()=>{if(local)LHF.logoIntro.replay();});
+LHF.localIntro=()=>start(forced==='full'||forced==='short'||forced==='1'?{mode:forced==='short'?'short':'full'}:{});
+// local inspection only: replay it, or draw a single moment of it on a canvas
+LHF.logoIntro={LAND,STILL,LEAVE,END,artwork,painter,ease,replay:(mode='full')=>local?start({mode}):null,get report(){return lastReport;},get state(){return running;}};
 })();
 
 ;
@@ -4548,6 +4897,7 @@ document.addEventListener('lhf:replay-intro',()=>{if(local)LHF.logoIntro.replay(
   R.add('/story', () => LHF.pages.story(), { name: 'story', title: () => t('seo.story') });
   R.add('/contact', () => LHF.pages.visit(), { name: 'contact', title: () => t('seo.contact') });
   R.add('/order', (p, q) => LHF.pages.order(p, q), { name: 'order', title: () => t('seo.order'), keepScroll: false });
+  R.add('/track', (p, q) => LHF.pages.track(p, q), { name: 'track', title: () => t('seo.track') });
   /* "sent" only for the booking this browser just sent; any other link gets a neutral title,
      since the page may have to say it cannot find the booking */
   R.add('/order/done/:id', (p) => LHF.pages.confirm(p), { name: 'done', title: (p) => { const b = LHF.store.get('lastOrder'); return b && b.id === p.id ? t('seo.done') : t('seo.booking'); } });
@@ -4555,7 +4905,7 @@ document.addEventListener('lhf:replay-intro',()=>{if(local)LHF.logoIntro.replay(
   R.add('/privacy', () => LHF.pages.privacy(), { name: 'privacy', title: () => t('seo.privacy') });
   R.add('/404', () => LHF.pages.notfound(), { name: 'notfound', title: () => t('seo.notfound') });
 
-  /* page transition: a brief opacity dip (the paper ribbon is reserved for language switches) */
+  /* page transition: a brief opacity dip between pages */
   LHF.transition = {
     async run(fn) {
       const main = U.qs('#main');
@@ -4572,14 +4922,12 @@ document.addEventListener('lhf:replay-intro',()=>{if(local)LHF.logoIntro.replay(
 
   R.after((cur) => {
     LHF.ui.reveal(U.qs('#main'));
-    document.body.classList.toggle('no-doorstep', /^\/order/.test(cur.path));
-    U.qsa('.nav-main a').forEach((a) => a.classList.toggle('is-active', a.getAttribute('href') !== '#/' && (a.getAttribute('href') || '').replace('#', '') === cur.path.split('/').slice(0, 2).join('/')));
+    document.body.classList.toggle('no-doorstep', /^\/(order|flowers\/.)/.test(cur.path));
   });
 
-  /* language switch: keep route + draft, re-render with a ribbon pass */
+  /* language switch: keep route + draft, re-render in place */
   LHF.i18n.onChange(() => {
-    if (!U.reducedMotion()) { const pass = U.h('div.ribbon-pass', U.h('div.band')); document.body.appendChild(pass); setTimeout(() => pass.remove(), 700); }
-    setTimeout(() => { LHF.nav.mountAll(); LHF.footer.mount(); R.render(); const m = U.qs('#main'); m.classList.remove('lang-fade'); void m.offsetWidth; m.classList.add('lang-fade'); }, U.reducedMotion() ? 0 : 260);
+    setTimeout(() => { LHF.nav.mountAll(); LHF.footer.mount(); R.render(); const m = U.qs('#main'); m.classList.remove('lang-fade'); void m.offsetWidth; m.classList.add('lang-fade'); }, 0);
   });
 
   /* the skip link must move focus, not navigate the hash router */

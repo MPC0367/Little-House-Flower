@@ -1,14 +1,12 @@
 /* ---- pages/confirm.js ---- */
 /* =====================================================================
-   CONFIRMATION — the receipt, the heart stamp, next steps on LINE.
-   Reached only after the shop's script answered ok. The shop is not
-   notified by the Sheet, so the first thing asked of the customer is to
-   send the reservation number on LINE; nothing here claims the shop has
-   seen the order.
+   YOUR ORDER — one thing to do: send it to the shop on LINE. Until the
+   customer has opened LINE with the message, this page says the order has
+   not been sent; it never says the shop has seen it.
    ===================================================================== */
 LHF.pages.confirm = function (params) {
-  const U = LHF.util, h = U.h, t = (k, p) => LHF.i18n.t(k, p), ui = LHF.ui, R = LHF.router, pick = (o) => LHF.i18n.pick(o), S = LHF.data.shop, E = LHF.engine, I = LHF.i18n;
-  const page = h('div.page.page-enter', h('div.wrap.section-tight'));
+  const U = LHF.util, h = U.h, t = (k, p) => LHF.i18n.t(k, p), ui = LHF.ui, R = LHF.router, pick = (o) => LHF.i18n.pick(o), S = LHF.data.shop, E = LHF.engine, I = LHF.i18n, O = LHF.orders, tr = (th, en) => (I.lang === 'th' ? th : en);
+  const page = h('div.page.page-enter', h('div.wrap.done-wrap'));
   const wrap = page.firstChild;
   const holder = h('div.done', h('p.muted', '…'));
   wrap.appendChild(holder);
@@ -19,45 +17,39 @@ LHF.pages.confirm = function (params) {
   (cached && cached.id === params.id ? Promise.resolve(cached) : LHF.db.getBooking(params.id)).then(render).catch(() => render(null));
   return page;
 
-  function render(b) {
+  function render(b, focus) {
     U.empty(holder);
     if (!b) { elsewhere(); return; }
-    const text = LHF.sink.summary(b);
-    const photo = !!(b.custom && (b.custom.hasReference || b.custom.reference));
+    O.prune();
+    const text = O.message(b), sent = !!O.mark(b.id).sentAt, quote = b.hasQuote;
     const when = I.fmtDate(b.date, 'weekday') + (b.windowLabel ? ' · ' + b.windowLabel : '');
-    holder.append(
-      h('div.stamp', ui.heartTag('lg')),
-      h('h1.h1', t('done.title')),
-      h('p.lede', { style: { margin: '0 auto' } }, t('done.sub')),
-      h('div', h('div.tiny', t('done.ref')), h('div.ref', b.ref)),
-      h('section.done-next', { 'aria-labelledby': 'done-next-title' },
-        h('h2.h3', { id: 'done-next-title' }, t('done.next.title')),
-        photo ? h('div.notice', ui.icon('line', 18), h('span', t('done.photo'))) : null,
-        ui.btn(t('done.line'), { className: 'btn-primary btn-lg', icon: 'line', href: LHF.sink.lineUrl(text), target: '_blank' }),
-        /* what happens next, in order: a list that never pretends to move */
-        h('ol.dotlist.done-steps', [t('done.step1'), t('done.step2'), t(b.fulfil === 'delivery' ? 'done.step3.delivery' : 'done.step3.pickup', { when })].map((s, i) => h('li', h('span.n', '0' + (i + 1)), h('span', s))))),
-      receipt(b, when),
-      /* a catalogue booking has no design: add nothing (an empty value was printed as the word "null") */
-      ...[LHF.designSnapshot ? LHF.designSnapshot(b.custom) : null].filter(Boolean),
-      h('div.done-actions',
-        ui.btn(t('done.calendar'), { icon: 'calendar', onClick: () => ics(b) }),
-        ui.btn(t('done.copy'), { icon: 'copy', onClick: () => copy(text) }),
-        ui.btn(S.phoneDisplay, { icon: 'phone', href: 'tel:' + S.phoneTel, attrs: { 'aria-label': t('done.call', { phone: S.phoneDisplay }) } }),
-        ui.btn(t('done.again'), { href: R.href('/flowers') })));
+    const open = () => { O.markSent(b.id); setTimeout(() => render(b, true), 500); };
+    holder.append(h('div.done-main',
+      LHF.butterfly.make(sent ? 64 : 84),
+      h('h1.sh-t', { tabindex: -1 }, sent ? (quote ? tr('ส่งคำขอราคาแล้ว', 'Quote request sent') : tr('ส่งออเดอร์แล้ว', 'Order placed')) : tr([h('span.phrase', 'อีกขั้นเดียว'), ' ', h('span.phrase', 'ส่งให้ร้านทาง LINE')], 'One more step: send it on LINE')),
+      h('p.sh-s', sent ? tr('ร้านจะตอบกลับในแชต LINE เพื่อยืนยันคิวและยอดรวมก่อนชำระเงิน', 'The shop replies in your LINE chat to confirm the day and the total before you pay.') : tr('ข้อความพิมพ์ไว้ครบแล้ว กดปุ่มด้านล่าง แล้วกดส่งในแชต ร้านจะยังไม่เห็นออเดอร์จนกว่าคุณจะส่ง', 'The message is ready. Tap the button, then tap send in the chat. The shop won’t see your order until you do.')),
+      h('p.done-ref', h('span', t('done.ref')), h('b.num', b.ref)),
+      h('div.done-go', ui.btn(sent ? tr('เปิดแชตอีกครั้ง', 'Open the chat again') : quote ? tr('ส่งคำขอราคาทาง LINE', 'Send the request on LINE') : tr('ส่งออเดอร์ทาง LINE', 'Send the order on LINE'), { className: sent ? 'btn-lg' : 'btn-primary btn-lg', icon: 'line', href: LHF.sink.lineUrl(text), target: '_blank', onClick: open }),
+        ui.btn(t('done.copy'), { icon: 'copy', className: 'btn-lg', onClick: () => copy(text) })),
+      sent ? h('p.small.muted', tr('ถ้ายังไม่ได้กดส่งใน LINE เปิดแชตแล้วกดส่งอีกครั้งได้เลย', 'If you didn’t tap send in LINE, open the chat again and send it.')) : h('p.small.muted', tr('ไม่มี LINE ในเครื่องนี้ คัดลอกข้อความ หรือโทร ', 'No LINE on this device? Copy the message, or call '), h('a.link', { href: 'tel:' + S.phoneTel }, S.phoneDisplay)),
+      LHF.trackSteps(b)),
+      h('div.done-side', receipt(b, when), b.custom ? LHF.designSnapshot(b.custom) : null,
+        h('div.row-acts', ui.btn(t('done.calendar'), { icon: 'calendar', onClick: () => ics(b) }), ui.btn(t('done.again'), { href: R.href('/flowers') }))));
+    if (focus) { const x = holder.querySelector('h1'); if (x) x.focus({ preventScroll: true }); }
   }
 
   function receipt(b, when) {
     const fmt = I.fmtPrice;
     const cu = b.customer || null, a = b.address || null, c = b.custom || null;
     const items = (b.items || []).map((i) => (i.qty > 1 ? i.qty + ' × ' : '') + (pick((LHF.catalog.byId(i.productId) || {}).name) || i.name) + (i.kind === 'quote' ? ' (' + t('price.quote') + ')' : ''));
-    const briefText = c ? t('custom.summary') + ': ' + [c.fromProduct && LHF.catalog.byId(c.fromProduct) ? pick(LHF.catalog.byId(c.fromProduct).name) : '', t('custom.style.' + (c.style || 'bouquet')), pick(LHF.catalog.occasion(c.occasion) || {})].filter(Boolean).join(' · ') : '';
+    const briefText = c ? t('custom.summary') : '';
     const firm = !b.hasQuote && !b.priceFrom && !(b.quoteOnly && !b.priceFrom);
     return h('div.receipt',
       h('div.receipt-head', 'Little House Flower ', h('span.nowrap', '· ' + b.ref)),
       h('div.book-summary',
         h('div.row', h('span.k', t('book.step.what')), h('span', [briefText].concat(items).filter(Boolean).join(', ') || '—')),
         b.colourNote ? h('div.row', h('span.k', t('book.sum.colour')), h('span', b.colourNote)) : null,
-        h('div.row', h('span.k', t('book.step.when')), h('span', when)),
+        h('div.row', h('span.k', t('book.step.when')), h('span', I.fmtDate(b.date, 'weekday'), b.windowLabel ? h('span.nb', ' · ' + b.windowLabel) : '')),
         h('div.row', h('span.k', t('book.step.how')), h('span', b.fulfil ? t('book.how.' + b.fulfil) : '—')),
         b.fulfil === 'delivery' && a ? h('div.row', h('span.k', t('book.review.address')), h('span', [a.line, a.district].filter(Boolean).join(' '))) : null,
         cu && cu.name ? h('div.row', h('span.k', t('book.who.you')), h('span', cu.name + ' · ' + E.fmtPhone(cu.phone))) : null,
@@ -71,15 +63,14 @@ LHF.pages.confirm = function (params) {
   /* A confirmation link opened on another phone (or after 30 days): the details
      live only on the phone that ordered, so say that, and give the way in. */
   function elsewhere() {
-    holder.append(
-      h('div.stamp', ui.heartTag('lg')),
-      h('h1.h1', t('done.elsewhere.title')),
-      h('p.lede', { style: { margin: '0 auto' } }, t('done.elsewhere.sub')),
-      refHint ? h('div', h('div.tiny', t('done.ref')), h('div.ref', refHint)) : null,
-      h('div.done-actions',
-        ui.btn(t('done.elsewhere.line'), { className: 'btn-primary', icon: 'line', href: refHint ? LHF.sink.lineUrl(t('done.ref') + ' ' + refHint) : S.lineUrl, target: '_blank' }),
-        ui.btn(S.phoneDisplay, { icon: 'phone', href: 'tel:' + S.phoneTel, attrs: { 'aria-label': t('done.call', { phone: S.phoneDisplay }) } }),
-        ui.btn(t('nav.reserve'), { href: R.href('/order') })));
+    holder.append(h('div.done-main',
+      LHF.butterfly.make(84),
+      h('h1.sh-t', t('done.elsewhere.title')),
+      h('p.sh-s', t('done.elsewhere.sub')),
+      refHint ? h('p.done-ref', h('span', t('done.ref')), h('b.num', refHint)) : null,
+      h('div.done-go',
+        ui.btn(t('done.elsewhere.line'), { className: 'btn-primary btn-lg', icon: 'line', href: refHint ? LHF.sink.lineUrl(t('done.ref') + ' ' + refHint) : S.lineUrl, target: '_blank' }),
+        ui.btn(S.phoneDisplay, { icon: 'phone', className: 'btn-lg', href: 'tel:' + S.phoneTel, attrs: { 'aria-label': t('done.call', { phone: S.phoneDisplay }) } }))));
   }
 
   /* Copy for real: the clipboard API, else a selected textarea — and the toast
@@ -109,7 +100,7 @@ LHF.pages.confirm = function (params) {
     const stamp = (dt) => dt.toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
     const esc = (s) => String(s).replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\r?\n/g, '\\n');
     const title = 'Little House Flower · ' + b.ref;
-    const text = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Little House Flower//Reservation//TH', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH', 'BEGIN:VEVENT', 'UID:' + b.id + '@littlehouseflower', 'DTSTAMP:' + stamp(new Date()), 'DTSTART:' + stamp(start), 'DTEND:' + stamp(end), 'SUMMARY:' + esc(title), 'DESCRIPTION:' + esc(LHF.sink.summary(b)), b.fulfil === 'pickup' ? 'LOCATION:' + esc(pick(S.address)) : null, 'END:VEVENT', 'END:VCALENDAR'].filter(Boolean).map(fold).join('\r\n') + '\r\n';
+    const text = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Little House Flower//Reservation//TH', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH', 'BEGIN:VEVENT', 'UID:' + b.id + '@littlehouseflower', 'DTSTAMP:' + stamp(new Date()), 'DTSTART:' + stamp(start), 'DTEND:' + stamp(end), 'SUMMARY:' + esc(title), 'DESCRIPTION:' + esc(t('done.ref') + ' ' + b.ref + ' · LINE ' + S.lineId), b.fulfil === 'pickup' ? 'LOCATION:' + esc(pick(S.address)) : null, 'END:VEVENT', 'END:VCALENDAR'].filter(Boolean).map(fold).join('\r\n') + '\r\n';
     const filename = 'little-house-flower-' + b.ref + '.ics';
     try {
       const dl = window.claude && window.claude.use ? await window.claude.use('downloads') : null;

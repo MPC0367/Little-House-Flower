@@ -1,64 +1,80 @@
 /* ---- pages/product.js ---- */
 /* =====================================================================
-   PRODUCT — a dictionary entry with a photo: meaning, flowers, wrap, size
+   PRODUCT — the whole piece first, then the answer to "can I have it,
+   by when, for how much", then everything else.
    ===================================================================== */
 LHF.pages.product = function (params) {
-  const U = LHF.util, h = U.h, t = (k, p) => LHF.i18n.t(k, p), ui = LHF.ui, R = LHF.router, pick = (o) => LHF.i18n.pick(o), C = LHF.catalog;
+  const U = LHF.util, h = U.h, t = (k, p) => LHF.i18n.t(k, p), tr = (th, en) => (LHF.i18n.lang === 'th' ? th : en), ui = LHF.ui, R = LHF.router, pick = (o) => LHF.i18n.pick(o), C = LHF.catalog, E = LHF.engine, fmt = LHF.i18n.fmtPrice;
   const p = C.bySlug(params.slug);
   if (!p) return LHF.pages.notfound();
-  const page = h('div.page.page-enter', h('div.wrap.section-tight'));
-  const wrap = page.firstChild;
-  wrap.appendChild(h('div', { style: { marginBottom: '18px' } }, h('a.tlink', { href: R.href('/flowers') }, ui.icon('back', 16), t('product.back'))));
-
-  /* media */
-  let current = p.image;
-  const mediaBox = h('div.product-media');
-  const picWrap = h('div', { style: { '--ar': p.image ? LHF.img.ratio(p.image) : 0.8 } });
-  function showImg(key) { current = key; U.empty(picWrap); picWrap.appendChild(p.image ? LHF.img.pic(key, { eager: true }) : h('div.pcard-noimg', { style: { aspectRatio: '4/5' } }, p.thumb ? LHF.img.el(p.thumb) : ui.heartTag('lg'), h('span', t('product.noPhoto')), ui.btn('Instagram', { href: LHF.data.shop.instagram, target: '_blank', icon: 'ig', className: 'btn-sm' }))); mediaBox.querySelectorAll('.product-thumbs button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.key === key)); }
-  mediaBox.appendChild(ui.heartTag());
-  mediaBox.appendChild(picWrap); picWrap.classList.add('product-pic');
-  if ((p.images || []).length > 1) mediaBox.appendChild(h('div.product-thumbs', p.images.map((k, i) => h('button', { type: 'button', 'data-key': k, 'aria-pressed': k === current, 'aria-label': t('product.photo', { i: i + 1, n: p.images.length }), onClick: () => showImg(k) }, LHF.img.el(k, { alt: '' })))));
-  showImg(current);
-  const igPosts = LHF.posts.forProduct(p.id);
-
-  /* info */
+  const mode = LHF.cards.mode(p), name = pick(p.name), lookKey = LHF.cards.pictureOf(p), pics = p.image ? (p.images || [p.image]) : lookKey ? [lookKey] : [];
   let qty = 1;
-  const qtyOut = h('output', { 'aria-label': t('product.qty') }, qty);
-  /* the total changes with the quantity: announce it */
-  const priceEl = h('span.price.price-lg', { 'aria-live': p.pricing === 'tiers' ? 'polite' : null }, ui.priceLabel(p));
-  const unitLine = h('div.tiny');
-  function refreshPrice() { if (p.pricing === 'tiers') { const unit = LHF.engine.tierPrice(p, qty); priceEl.textContent = LHF.i18n.fmtPrice(unit * qty); unitLine.textContent = qty + ' × ' + LHF.i18n.fmtPrice(unit); } }
-  const counter = p.pricing === 'tiers' ? h('div.center', { style: { gap: '12px' } }, h('span.label', t('product.qty')), h('div.counter', h('button', { type: 'button', 'aria-label': t('product.qtyDown'), onClick: () => { qty = Math.max(1, qty - 1); qtyOut.value = qty; refreshPrice(); } }, ui.icon('minus')), qtyOut, h('button', { type: 'button', 'aria-label': t('product.qtyUp'), onClick: () => { qty = Math.min(p.maxQty || 20, qty + 1); qtyOut.value = qty; refreshPrice(); } }, ui.icon('plus'))), unitLine) : null;
 
-  const primaryBtn = p.availability === 'available'
-    ? ui.btn(t('product.reserve'), { className: 'btn-primary btn-lg', onClick: (e) => { LHF.heart.add(p.id, qty, { from: e.currentTarget }); setTimeout(() => R.navigate('/order'), 560); } })
-    : ui.btn(p.availability === 'seasonal' ? t('product.similar') : t('product.request'), { className: 'btn-primary btn-lg', href: R.href('/custom', { product: p.id }) });
+  /* pictures: the first is shown whole, never cropped */
+  const big = h('div.pd-big'), stage = h('div.pd-pics', big);
+  const show = (key) => { U.empty(big); if (key) { const pic = LHF.img.pic(key, { eager: true, ratio: String(LHF.img.ratio(key)) }); big.appendChild(pic); } U.qsa('.pd-thumbs button', stage).forEach((b) => b.setAttribute('aria-pressed', b.dataset.key === key)); };
+  if (pics.length > 1) stage.appendChild(h('div.pd-thumbs', pics.map((k, i) => h('button', { type: 'button', 'data-key': k, 'aria-label': t('product.photo', { i: i + 1, n: pics.length }), 'aria-pressed': i === 0, onClick: () => show(k) }, LHF.img.el(k, { alt: '' })))));
+  show(pics[0]);
+  if (mode === 'season') stage.appendChild(h('p.tone-cap', tr('โปสเตอร์ของเทศกาลปี 2569 ราคาในภาพสิ้นสุดแล้ว', 'Poster from the 2026 season. The prices in the picture have ended.')));
+  if (LHF.cards.isIllustration(p)) stage.appendChild(h('p.tone-cap', tr('ภาพตัวอย่าง ไม่ใช่ผลงานจริงของร้าน ดูงานจริงได้ใน Instagram', 'Illustration, not a photo of the shop’s work. See real ones on Instagram.')));
 
-  const info = h('div.product-info',
-    h('div.eyebrow', pick(C.category(p.category) || {}) + (p.availability === 'seasonal' ? ' · ' + t('avail.seasonal') : '')),
-    h('h1.h1.product-title', ui.thaiWrap(pick(p.name))),
-    h('div.product-price-row', h('div', priceEl, p.pricing === 'tiers' ? h('div.tiny', t('product.tiers')) : (p.priceValidUntil ? h('div.tiny', t('product.validTo', { date: LHF.i18n.fmtDate(p.priceValidUntil) })) : null)), p.size ? h('div', h('div.pcard-size', ui.sizeLabel(p)), h('div.ruler-h', { style: { width: Math.round(p.size.w * 2.2) + 'px', maxWidth: '100%' } }, h('span', 'W' + p.size.w))) : null),
-    p.pricing === 'tiers' ? h('div.tiers', p.tiers.map((tr, i) => h('div', h('b', (i < p.tiers.length - 1 ? tr.min + '–' + (p.tiers[i + 1].min - 1) : tr.min + '+')), t('price.perBouquet', { price: LHF.i18n.fmtPrice(tr.price) })))) : null,
-    counter,
-    p.meaning ? h('div.product-meaning', h('div.lbl', t('product.meaning') + ' · ' + t('product.meaningNote')), h('div.txt', pick(p.meaning))) : null,
-    h('dl.spec',
-      h('div.spec-row', h('dt', t('product.flowers')), h('dd', (p.flowers || []).map((f, i) => [i ? ' · ' : null, h('span.nowrap', pick(C.flower(f) || {}))]))),
-      p.wrap ? h('div.spec-row', h('dt', t('product.wrap')), h('dd', pick(p.wrap))) : null,
-      p.variants ? h('div.spec-row', h('dt', t('product.variants')), h('dd', pick(p.variants))) : null,
-      h('div.spec-row', h('dt', t('product.colors')), h('dd', h('div.center', { style: { gap: '8px', flexWrap: 'wrap' } }, (p.colors || []).map((c) => { const col = C.color(c); return h('span.center', { style: { gap: '6px', fontSize: '14px' } }, h('i.swatch', { style: { background: col.hex, width: '16px', height: '16px' } }), pick(col)); })))),
-      h('div.spec-row', h('dt', t('product.occasions')), h('dd', h('div.spec-links', (p.occasions || []).map((o) => h('a.link', { href: R.href('/occasions/' + o) }, pick(C.occasion(o) || {})))))),
-      h('div.spec-row', h('dt', t('lead.label')), h('dd', p.availability === 'quote' ? t('lead.ask') : (p.leadNote ? t('lead.handmade') : t('lead.days1')))),
-      p.notes ? h('div.spec-row', h('dt', t('product.notes')), h('dd', pick(p.notes))) : null),
-    C.customisable(p) ? h('div.notice', ui.heartTag('sm flat'), h('span', t('product.customise'))) : null,
-    /* Customize only where it adds something: the main button already opens the builder for quote-only and seasonal products, and some products are not customisable */
-    h('div.product-actions', h('div.row', primaryBtn, p.availability === 'available' && C.customisable(p) ? ui.btn(LHF.i18n.lang === 'th' ? 'ปรับแบบนี้เป็นของคุณ' : 'Customize this design', {href:R.href('/custom',{product:p.id})}) : null, ui.btn('LINE', { href: LHF.data.shop.lineUrl, target: '_blank', icon: 'line' })), h('div.product-source', p.source && p.source.date ? h('a.link', { href: p.source.url, target: '_blank', rel: 'noopener' }, t('product.source', { date: LHF.i18n.fmtDate(p.source.date, 'short') })) : null)),
-    igPosts.length ? h('div', h('div.eyebrow', { style: { marginBottom: '8px' } }, t('product.onInstagram')), h('div.ig-strip', igPosts.map((post) => h('a', { href: post.url, target: '_blank', rel: 'noopener', 'aria-label': pick(post.label) }, LHF.img.el(post.images[0], { alt: '' }))))) : null);
-  refreshPrice();
+  /* price, quantity, add */
+  const settings = LHF.store.get('settings') || LHF.data.bookingDefaults, day = E.earliestDate(E.ctx(settings), { leadDays: p.leadDays || 1 });
+  const priceBox = h('div.pd-price', { 'aria-live': p.tiers ? 'polite' : null }), stick = h('div.pd-stick');
+  const unit = () => E.tierPrice(p, qty);
+  const add = (from) => LHF.bag.add(p.id, qty, { from: big });
+  const quoteHref = R.href('/custom', { product: p.id });
+  const main = (cls) => (mode === 'buy' ? h('button.btn.btn-primary.btn-lg', { type: 'button', class: cls, onClick: () => add() }, ui.icon('bag', 20), t('product.reserve')) : ui.btn(mode === 'season' ? t('product.similar') : t('product.request'), { className: 'btn-primary btn-lg ' + (cls || ''), href: quoteHref }));
+  const out = h('span', { 'aria-live': 'polite' }, '1');
+  const minus = h('button', { type: 'button', 'aria-label': t('product.qtyDown'), onClick: () => setQty(qty - 1) }, ui.icon('minus', 18)), plus = h('button', { type: 'button', 'aria-label': t('product.qtyUp'), onClick: () => setQty(qty + 1) }, ui.icon('plus', 18));
+  const tiers = p.tiers && mode === 'buy' ? h('ul.pd-tiers', p.tiers.map((x, i) => h('li', h('button', { type: 'button', 'data-min': x.min, onClick: () => setQty(x.min) }, h('span', (i < p.tiers.length - 1 ? x.min + '–' + (p.tiers[i + 1].min - 1) : x.min + '+') + tr(' ช่อ', '')), h('b.num', fmt(x.price)))))) : null;
+  function setQty(n) { qty = U.clamp(n, 1, p.maxQty || 20); paint(); }
+  function paint() {
+    out.textContent = qty; minus.disabled = qty <= 1; plus.disabled = qty >= (p.maxQty || 20);
+    U.empty(priceBox).append(...(mode === 'buy' ? [h('b.num', fmt(unit() * qty)), qty > 1 ? h('span.muted', qty + ' × ' + fmt(unit())) : null].filter(Boolean) : [LHF.cards.price(p)]));
+    if (tiers) { const cur = p.tiers.filter((x) => qty >= x.min).pop(); tiers.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', Number(b.dataset.min) === cur.min)); }
+    U.empty(stick).append(h('div', h('span.pd-stick-n', name), h('b.num', mode === 'buy' ? fmt(unit() * qty) : LHF.cards.price(p).textContent)), main());
+  }
+  const buyRow = mode === 'buy' ? h('div.pd-buy', h('div.stepper.is-lg', { role: 'group', 'aria-label': t('product.qty') }, minus, out, plus), main()) : h('div.pd-buy', main());
 
-  wrap.appendChild(h('div.product', mediaBox, info));
+  const facts = h('ul.pd-facts',
+    h('li', ui.icon('calendar', 20), h('span', mode === 'season' ? tr('เปิดพรีออเดอร์ก่อนถึงเทศกาลทุกปี', 'Pre-orders open before the festival each year') : [tr('รับได้เร็วสุด ', 'Earliest day '), h('b', LHF.i18n.fmtDate(day, 'weekday')), h('small', p.leadDays >= 3 ? tr('สั่งล่วงหน้า ' + p.leadDays + ' วันขึ้นไป ร้านยืนยันคิวทาง LINE', 'Needs at least ' + p.leadDays + ' days. We confirm the day on LINE.') : tr('ร้านยืนยันคิวอีกครั้งทาง LINE', 'We confirm the day on LINE.'))])),
+    h('li', ui.icon('track', 20), h('span', tr('ส่งในนนทบุรีและกรุงเทพฯ หรือมารับเอง', 'Delivery in Nonthaburi and Bangkok, or collect'), h('small', tr('ค่าส่งคิดตามระยะทาง แจ้งยอดก่อนชำระ', 'Delivery is by distance; you see the total before you pay.')))),
+    C.customisable(p) ? h('li', ui.icon('mail', 20), h('span', tr('เขียนการ์ดให้ฟรี เปลี่ยนสีกระดาษและริบบิ้นได้', 'Free message card. Paper and ribbon colours can change.'))) : null);
 
-  /* related */
+  const info = h('div.pd-info',
+    h('p.pd-cat', h('a', { href: R.href('/flowers', { type: p.category }) }, pick(C.category(p.category)))),
+    h('h1.pd-t', ui.thaiWrap(name)), priceBox,
+    mode === 'buy' && p.priceValidUntil ? h('p.small.muted', t('product.validTo', { date: LHF.i18n.fmtDate(p.priceValidUntil) })) : mode === 'quote' ? h('p.small.muted', tr('บอกงบกับวันที่ ร้านคิดราคาและตอบกลับทาง LINE', 'Tell us your budget and day. We reply with a price on LINE.')) : null,
+    tiers, buyRow,
+    mode === 'buy' && C.customisable(p) ? h('a.tlink', { href: quoteHref }, tr('อยากเปลี่ยนสีหรือขนาด ขอราคาแบบนี้', 'Want another colour or size? Ask for a quote'), ui.icon('arrow', 16)) : null,
+    facts, details());
+
+  function details() {
+    const row = (k, v) => (v ? [h('dt', k), h('dd', v)] : null), more = (title, open, ...body) => h('details', { open: open || null }, h('summary', title, ui.icon('down', 20)), h('div', body));
+    return h('div.pd-more',
+      more(tr('ขนาดและดอกไม้', 'Size and flowers'), true, p.size ? scale(p.size) : null, h('dl.kv', row(t('product.flowers'), (p.flowers || []).map((f) => pick(C.flower(f) || {})).join(', ')), row(t('product.wrap'), p.wrap && pick(p.wrap)), row(t('product.variants'), p.variants && pick(p.variants)), row(t('product.colors'), (p.colors || []).map((c) => pick(C.color(c))).join(', ')), row(t('product.notes'), p.notes && !p.notesArePrices && pick(p.notes))), h('p.small.muted', tr('ดอกไม้สดแต่ละช่อต่างกันเล็กน้อยตามฤดูกาล ถ้าต้องเปลี่ยนชนิด ร้านถามคุณก่อน', 'Fresh flowers vary a little with the season. If a flower has to change, we ask you first.'))),
+      p.meaning ? more(tr('ความหมายของดอกไม้', 'What the flowers say'), false, h('p', pick(p.meaning))) : null,
+      more(tr('โอกาสที่เหมาะ', 'Good for'), false, h('div.row-acts', (p.occasions || []).map((o) => h('a.tlink', { href: R.href('/occasions/' + o) }, pick(C.occasion(o) || {}))))),
+      p.source && p.source.date ? h('p.small', h('a.link', { href: p.source.url, target: '_blank', rel: 'noopener' }, t('product.source', { date: LHF.i18n.fmtDate(p.source.date) }))) : null);
+  }
+  /* the bouquet beside an A4 sheet, drawn to the same scale */
+  function scale(size) {
+    const k = 1.5, A = [21, 29.7], H = Math.max(size.h, 42) * k, W = (size.w + 14 + A[0]) * k, ns = 'http://www.w3.org/2000/svg', svg = document.createElementNS(ns, 'svg');
+    svg.setAttribute('viewBox', '-1 -1 ' + (W + 2) + ' ' + (H + 2)); svg.setAttribute('aria-hidden', 'true');
+    const w = size.w * k, hh = size.h * k, y = H - hh, ax = (size.w + 14) * k;
+    svg.innerHTML = '<path class="s-b" d="M' + w * .36 + ' ' + H + 'L' + w * .02 + ' ' + (y + hh * .34) + 'Q' + w * .1 + ' ' + y + ' ' + w * .5 + ' ' + y + 'T' + w * .98 + ' ' + (y + hh * .34) + 'L' + w * .64 + ' ' + H + 'Z"/><rect class="s-a" x="' + ax + '" y="' + (H - A[1] * k) + '" width="' + A[0] * k + '" height="' + A[1] * k + '" rx="1"/>';
+    return h('figure.pd-scale', svg, h('figcaption', h('b', tr('กว้าง ', 'W ') + size.w + tr(' × สูง ', ' × H ') + size.h + ' ' + t('size.cm')), h('span.muted', tr('เทียบกับกระดาษ A4', 'next to a sheet of A4'))));
+  }
+  paint();
   const rel = C.related(p, 4);
-  if (rel.length) wrap.appendChild(h('section.section', ui.head({ eyebrow: t('product.related'), title: t('home.today.title') }), h('div.pgrid', { 'data-reveal-group': true }, rel.map((q) => LHF.cards.card(q)))));
+  const page = h('div.page.page-enter.pd-page', h('div.wrap',
+    h('nav.crumb', { 'aria-label': tr('ทางกลับ', 'Back') }, h('a.tlink', { href: R.href('/flowers'), onClick: (e) => { if (LHF.cameFromShop) { e.preventDefault(); history.back(); } } }, ui.icon('back', 16), t('product.back'))),
+    h('div.pd', stage, info),
+    rel.length ? h('section.band', h('div.sh', h('h2.sh-t', tr('ช่ออื่นที่ใกล้เคียง', 'Similar designs'))), LHF.cards.grid(rel, { eager: false })) : null), stick);
+  /* the bar at the bottom of a phone shows only while the main button is out of sight */
+  if ('IntersectionObserver' in window) { const io = new IntersectionObserver((es) => stick.classList.toggle('is-on', !es[0].isIntersecting), { rootMargin: '-70px 0px 0px' }); io.observe(buyRow); R.onLeave(() => io.disconnect()); }
   return page;
 };
+/* Back from a product returns to the same filtered list, at the same place */
+LHF.router.after((cur, prev) => { LHF.cameFromShop = !!prev && prev.path === '/flowers' && /^\/flowers\/./.test(cur.path); });
