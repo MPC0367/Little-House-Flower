@@ -23,10 +23,17 @@ LHF.nav = (function () {
   }
   const logo = (onClick) => h('a.logo', { href: R.href('/'), 'aria-label': t('nav.home'), onClick }, h('img', { src: '/Little-House-Flower/img/logo-mark-192.webp', alt: '', width: 228, height: 192, draggable: 'false' }), h('span.word', { lang: 'en' }, 'Little House Flower'));
 
+  /* on a computer there is no menu: the account sits beside the bag, with the LINE picture once logged in */
+  function account() {
+    if (!LHF.line.on()) return null;
+    const m = LHF.line.me(), a = h('a.acct', { href: R.href('/account'), 'aria-label': t('nav.account'), title: t('nav.account') }, m && m.picture ? h('img', { src: m.picture, alt: '', width: 40, height: 40, referrerpolicy: 'no-referrer' }) : ui.icon('person', 22));
+    const i = a.querySelector('img'); if (i) i.addEventListener('error', () => i.replaceWith(ui.icon('person', 22)));
+    return a;
+  }
   function header() {
     return h('div.wrap', h('div.header-in', logo(),
       h('nav.nav-main', { 'aria-label': t('nav.main') }, LINKS.map((l) => h('a', { href: R.href(l.path), 'aria-current': mark(l) }, t(l.key)))),
-      h('div.header-right', langSwitch(), LHF.bag.button(),
+      h('div.header-right', langSwitch(), account(), LHF.bag.button(),
         h('button.menu-btn', { type: 'button', 'aria-label': t('nav.menu'), 'aria-expanded': 'false', onClick: openMenu }, ui.icon('menu', 22)))));
   }
 
@@ -35,7 +42,7 @@ LHF.nav = (function () {
     const row = (l) => h('a', { href: R.href(l.path), 'aria-current': mark(l), onClick: () => closeMenu() }, l.icon ? ui.icon(l.icon, 24) : null, h('span', t(l.key)));
     return [
       h('div.top', logo(() => closeMenu()), h('div.center', langSwitch(), h('button.close-x', { type: 'button', 'aria-label': t('nav.close'), onClick: () => closeMenu() }, ui.icon('close')))),
-      h('nav.menu-main', { 'aria-label': t('nav.main') }, LINKS.map(row)),
+      h('nav.menu-main', { 'aria-label': t('nav.main') }, LINKS.concat(LHF.line.on() ? { key: 'nav.account', path: '/account', icon: 'person' } : []).map(row)),
       h('nav.menu-more', { 'aria-label': t('more') }, MORE.map(row)),
       h('div.menu-foot', h('div', ui.openBadge(), h('span.muted', ' · ' + t('strip.hours'))),
         h('div.row-acts', ui.btn('LINE ' + S.lineId, { href: S.lineUrl, target: '_blank', icon: 'line', className: 'btn-primary' }), ui.btn(LHF.i18n.lang === 'en' ? S.phoneIntl : S.phoneDisplay, { href: 'tel:' + S.phoneTel, icon: 'phone' })),

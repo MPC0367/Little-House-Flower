@@ -3,7 +3,7 @@
    The old demo connection (pages-sw.js) is switched off for returning visitors. */
 (function(){
   'use strict';
-  const BASE='/Little-House-Flower/',VERSION='shop-20261225-1';
+  const BASE='/Little-House-Flower/',VERSION='shop-20261227-1';
   window.LHF_PAGES_APP=true;
   window.LHF_PUBLIC_PREVIEW=true;
   window.LHF_SHARE_CONTEXT={customerURL:BASE,studioURL:'/little-house-flower-studio/'};

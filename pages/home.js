@@ -14,8 +14,11 @@ LHF.pages.home = function () {
   const of = (k) => (v) => F.search(Object.assign({}, q, { [k]: v })).length;
   const pickOne = (patch, i) => { Object.assign(q, patch); drawFinder(); asks.children[i].focus({ preventScroll: true }); };
   function drawFinder() {
+    U.empty(asks).append(F.askOccasion(q.occasion, (v) => pickOne({ occasion: v }, 0), of('occasion')), F.askDate(q.date, (v) => pickOne({ date: v }, 1)), F.askBudget(q.budget, (v) => { q.budget = v; drawGo(); }, of('budget')));
+    drawGo();
+  }
+  function drawGo() {
     const n = F.search(q).length;
-    U.empty(asks).append(F.askOccasion(q.occasion, (v) => pickOne({ occasion: v }, 0), of('occasion')), F.askDate(q.date, (v) => pickOne({ date: v }, 1)), F.askBudget(q.budget, (v) => pickOne({ budget: v }, 2), of('budget')));
     go.href = R.href('/flowers', { occasion: q.occasion, date: q.date, budget: q.budget });
     U.empty(go).append(n ? tr('ดูดอกไม้ ' + n + ' แบบ', 'See ' + n + (n === 1 ? ' design' : ' designs')) : tr('ดูตัวเลือกอื่น', 'See other options'), ui.icon('arrow', 18));
   }
@@ -65,7 +68,7 @@ LHF.pages.home = function () {
   ];
 
   /* the shop's own reels, opened in the same viewer as the work page */
-  const reels = LHF.posts.posts.filter((p) => p.type === 'reel'), work = ['reel_couple', 'reel_10k', 'reel_51k', 'reel_grad', 'reel_safe', 'reel_3k'].map((k) => reels.find((p) => p.images[0] === k)).filter(Boolean);
+  const reels = LHF.posts.posts.filter((p) => ['file', 'embed'].includes(LHF.posts.clip(p))), work = ['reel_couple', 'reel_10k', 'reel_safe', 'reel_3k', 'reel_51k', 'reel_grad', 'reel_19k', 'reel_love', 'reel_200roses'].map((k) => reels.find((p) => p.images[0] === k)).filter(Boolean).slice(0, 6);
   const page = h('div.home',
     h('div.wrap.hero2-wrap', hero, soonest),
     h('section.wrap.band', head(ready.length ? tr('พร้อมสั่ง ราคาชัดเจน', 'Ready to order, price included') : tr('แบบของร้าน', 'Our designs'), ready.length ? tr('ราคานี้ถึง ', 'Prices valid until ') + LHF.i18n.fmtDate(LHF.data.policies.priceValidUntil) + tr(' ยังไม่รวมค่าส่ง', ', delivery not included') : tr('บอกงบกับวันที่ แล้วร้านคิดราคาให้', 'Tell us your budget and day, and we will price it.')), products),

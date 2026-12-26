@@ -6,16 +6,23 @@
 LHF.finder = (function () {
   const U = LHF.util, h = U.h, t = (k, p) => LHF.i18n.t(k, p), tr = (th, en) => (LHF.i18n.lang === 'th' ? th : en), pick = (o) => LHF.i18n.pick(o), ui = LHF.ui, E = LHF.engine, C = LHF.catalog;
   const settings = () => LHF.store.get('settings') || LHF.data.bookingDefaults;
-  const BUDGETS = [{ id: 'u1000', min: 0, max: 1000 }, { id: 'u1500', min: 1000, max: 1500 }, { id: 'u2500', min: 1500, max: 2500 }, { id: 'o2500', min: 2500, max: Infinity }];
+  /* the budget is a from–to on one scale. In the address: 500-1500, -1000 (up to), 2500- (and over) */
+  const SCALE = { min: 0, max: 3000, step: 100 }, OLD = { u1000: '-1000', u1500: '1000-1500', u2500: '1500-2500', o2500: '2500-' };
+  function budget(id) {
+    const m = /^(\d{0,5})-(\d{0,5})$/.exec(OLD[id] || id || ''); if (!m) return null;
+    const near = (v) => Math.round(v / SCALE.step) * SCALE.step, min = m[1] ? near(m[1]) : 0, max = m[2] && near(m[2]) < SCALE.max ? near(m[2]) : Infinity;
+    return min >= max || min >= SCALE.max || (min === 0 && max === Infinity) ? null : { min, max };
+  }
+  const budgetId = (min, max) => (min <= SCALE.min && max >= SCALE.max ? '' : (min > SCALE.min ? min : '') + '-' + (max < SCALE.max ? max : ''));
   const budgetLabel = (b) => { const f = LHF.i18n.fmtPrice; return b.min === 0 ? tr('ไม่เกิน ', 'Up to ') + f(b.max) : b.max === Infinity ? f(b.min) + tr(' ขึ้นไป', ' and over') : f(b.min).replace(/\.-$/, '') + '–' + f(b.max).replace(/^฿/, ''); };
   /* seasonal occasions show only while they can be ordered for, unless one is already chosen */
   const occasions = (keep) => C.occasions.filter((o) => o.id === keep || !(o.seasonal || o.id === 'valentine') || C.filter({ occasion: o.id }).some((p) => p.availability !== 'seasonal'));
   const earliest = (lead) => E.earliestDate(E.ctx(settings()), { leadDays: lead || 1 });
   const okOn = (p, date) => !date || E.dateStatus(date, E.ctx(settings()), null, { leadDays: p.leadDays || 1 }).ok;
-  const inBudget = (p, b) => { if (!b || LHF.cards.mode(p) !== 'buy') return true; const lo = p.tiers ? Math.min.apply(null, p.tiers.map((x) => x.price)) : p.price; return p.price > b.min && p.price <= b.max || (p.tiers && lo > b.min && lo <= b.max); };
+  const inBudget = (p, b) => { if (!b || LHF.cards.mode(p) !== 'buy') return true; const lo = p.tiers ? Math.min.apply(null, p.tiers.map((x) => x.price)) : p.price; return p.price >= b.min && p.price <= b.max || (p.tiers && lo >= b.min && lo <= b.max); };
   const range = (x) => (x.max ? LHF.i18n.fmtPrice(x.min).replace(/\.-$/, '') + '–' + LHF.i18n.fmtPrice(x.max).replace(/^฿/, '') : LHF.i18n.fmtPrice(x.min) + tr(' ขึ้นไป', '+'));
   function search(q) {
-    const b = BUDGETS.find((x) => x.id === q.budget), words = String(q.q || '').trim().toLowerCase().split(/\s+/).filter(Boolean);
+    const b = budget(q.budget), words = String(q.q || '').trim().toLowerCase().split(/\s+/).filter(Boolean);
     return C.filter({ occasion: q.occasion || '', category: q.type || '', color: q.colour || '' }).filter((p) => (p.availability !== 'seasonal' || q.occasion === p.season) && okOn(p, q.date) && inBudget(p, b) && words.every((w) => hay(p).includes(w)));
   }
   const hays = new Map();
@@ -42,7 +49,34 @@ LHF.finder = (function () {
     ui.sheet({ title, trigger, content, onClose: () => { if (!picked && back) back(); } });
   }
   const askOccasion = (v, fn, n) => ask(tr('โอกาส', 'Occasion'), v || '', [['', tr('ทุกโอกาส', 'Any occasion')]].concat(occasions(v).map((o) => [o.id, pick(o)])), fn, n);
-  const askBudget = (v, fn, n) => ask(tr('งบ', 'Budget'), v || '', [['', tr('ทุกราคา', 'Any price')]].concat(BUDGETS.map((b) => [b.id, budgetLabel(b)])), fn, n);
+  /* the budget: the same question, answered with a slider. The answer counts as soon as a handle rests,
+     so the page behind follows; fn must leave the question itself in place. */
+  const anyPrice = () => tr('ทุกราคา', 'Any price'), budgetText = (id) => { const b = budget(id); return b ? budgetLabel(b) : anyPrice(); };
+  function budgetSlider(v, fn, n, onText) {
+    const b = budget(v) || { min: SCALE.min, max: SCALE.max }, f = LHF.i18n.fmtPrice, found = h('span.rng-n', { role: 'status' });
+    let id = budgetId(b.min, Math.min(b.max, SCALE.max));
+    const tell = () => { const k = n(id); found.textContent = tr(k + ' แบบ', k + (k === 1 ? ' design' : ' designs')); onText(budgetText(id), id); };
+    const r = LHF.range(Object.assign({ lo: b.min, hi: Math.min(b.max, SCALE.max), labels: [tr('ราคาต่ำสุด', 'Lowest price'), tr('ราคาสูงสุด', 'Highest price')],
+      text: (x, i) => (i && x >= SCALE.max ? tr('ไม่จำกัด', 'No limit') : f(x)), onMove: (lo, hi) => { id = budgetId(lo, hi); tell(); }, onPick: () => fn(id) }, SCALE));
+    const ends = h('div.rng-ends', { 'aria-hidden': 'true' }, h('span', f(SCALE.min)), h('span', f(SCALE.max).replace(/\.-$/, '') + '+'));
+    return { el: [r.el, ends], found, tell, clear: () => r.set(SCALE.min, SCALE.max) };
+  }
+  function askBudget(v, fn, n) {
+    const text = h('span', budgetText(v)), btn = h('button.ask', { type: 'button', 'aria-haspopup': 'dialog', 'aria-expanded': 'false', class: budget(v) ? 'is-set' : '', onClick: open }, h('span.ask-k', tr('งบ', 'Budget')), h('span.ask-v', text, ui.icon('down', 18)));
+    function open() {
+      const shown = h('b.rng-v'), any = ui.btn(anyPrice(), { className: 'btn-sm', onClick: () => s.clear() });
+      const s = budgetSlider(v, (id) => { v = id; fn(id); }, n, (words, id) => { shown.textContent = text.textContent = words; btn.classList.toggle('is-set', !!id); any.disabled = !id; });
+      s.tell();
+      const pop = LHF.choose.panel(btn, h('div.rng-box', h('div.rng-top', shown, s.found), s.el, h('div.rng-acts', any, ui.btn(tr('ตกลง', 'Done'), { className: 'btn-sm btn-primary', onClick: () => pop.close() }))), { label: tr('งบ', 'Budget') });
+    }
+    return btn;
+  }
+  /* in the phone's filters there is room for the slider itself */
+  function budgetRow(v, fn, n) {
+    const shown = h('b.rng-v'), s = budgetSlider(v, fn, n, (words) => { shown.textContent = words; });
+    s.tell();
+    return h('div.ask.is-range', { role: 'group', 'aria-label': tr('งบ', 'Budget') }, h('span.ask-k', { 'aria-hidden': 'true' }, tr('งบ', 'Budget')), h('div.rng-top', shown, s.found), s.el);
+  }
   const askColour = (v, fn, n) => ask(tr('โทนสี', 'Colour'), v || '', [['', tr('ทุกสี', 'Any colour')]].concat(C.colors.map((c) => [c.id, pick(c)])), fn, n);
-  return { BUDGETS, budgetLabel, range, search, earliest, ask, askDate, askOccasion, askBudget, askColour, pickDate };
+  return { budget, budgetId, budgetText, budgetLabel, range, search, earliest, ask, askDate, askOccasion, askBudget, budgetRow, askColour, pickDate };
 })();

@@ -32,7 +32,7 @@ LHF.pages.instagram = function (params, query) {
 
   function items() { return P.byTag(filter); }
   /* each post goes to the shortest column, so the columns end together; more posts join the same columns */
-  const colsFor = () => (window.innerWidth >= 1100 ? 4 : window.innerWidth >= 720 ? 3 : 2);
+  const colsFor = () => (window.innerWidth >= 1800 ? 5 : window.innerWidth >= 1100 ? 4 : window.innerWidth >= 720 ? 3 : 2);
   let cols = 0, heights = [], placed = 0;
   function put(el, tall) { const k = heights.indexOf(Math.min(...heights)); grid.children[k].appendChild(el); heights[k] += tall + .04; }
   function render(add) {
@@ -53,7 +53,7 @@ LHF.pages.instagram = function (params, query) {
       }
       const key = p.images[0];
       const tile = h('button.mtile', { type: 'button', style: { '--ar': LHF.img.ratio(key) }, 'aria-label': pick(p.label), onClick: e => LHF.viewer.open(list, i, e.currentTarget) },
-        ui.mediaStatus(LHF.img.pic(key, { eager: i < 4 }),{nestedControl:true}), h('span.ov'), p.type === 'reel' ? h('span.clip-play', { 'aria-hidden': 'true' }, ui.icon('play')) : (p.images.length > 1 ? h('span.kind', ui.icon('copy')) : null),
+        ui.mediaStatus(LHF.img.pic(key, { eager: i < 4 }),{nestedControl:true}), h('span.ov'), p.type === 'reel' ? h('span.clip-play', { 'aria-hidden': 'true' }, ui.icon(LHF.posts.clip(p) === 'link' ? 'ig' : 'play')) : (p.images.length > 1 ? h('span.kind', ui.icon('copy')) : null),
         h('span.lab', pick(p.label), p.productId ? ' · ' + ui.priceLabel(LHF.catalog.byId(p.productId)) : ''));
       put(tile, 1 / LHF.img.ratio(key)); first = first || tile;
     });

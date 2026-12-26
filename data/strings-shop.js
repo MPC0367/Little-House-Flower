@@ -7,6 +7,7 @@ Object.assign(LHF.data.strings, {
   'nav.custom': { th: 'ออกแบบเอง', en: 'Build your own' },
   'nav.occasions': { th: 'โอกาส', en: 'Occasions' },
   'nav.track': { th: 'ติดตามออเดอร์', en: 'Track order' },
+  'nav.account': { th: 'บัญชีของคุณ', en: 'Your account' },
   'nav.meanings': { th: 'ความหมายดอกไม้', en: 'Flower meanings' },
   'nav.instagram': { th: 'ผลงานและโพสต์', en: 'Our work' },
   'nav.story': { th: 'เรื่องของร้าน', en: 'Our story' },
@@ -67,6 +68,8 @@ Object.assign(LHF.data.strings, {
   'privacy.what.photo': { th: 'เว็บไซต์นี้ไม่รับอัปโหลดรูป ถ้ามีรูปตัวอย่าง ส่งให้ร้านในแชต LINE ได้เลยค่ะ', en: 'This website does not take photo uploads. If you have a reference photo, send it to us in the LINE chat.' },
   'privacy.where.p': { th: 'รายละเอียดออเดอร์เก็บในเบราว์เซอร์ของคุณ และจะถึงร้านเมื่อคุณกดส่งข้อความทาง LINE สำหรับออเดอร์ที่ให้ร้านส่ง ร้านจะให้ชื่อ เบอร์โทร และที่อยู่ของผู้รับแก่ผู้ให้บริการขนส่ง เช่น Lalamove เพื่อนำดอกไม้ไปส่งค่ะ', en: 'Your order details are kept in your browser and reach the shop when you send the message on LINE. For deliveries, the shop gives the recipient’s name, phone number and address to the courier, such as Lalamove.' },
   'privacy.device.p': { th: 'ระหว่างสั่ง เบราว์เซอร์จะเก็บสิ่งที่คุณพิมพ์ไว้ในเครื่องนี้เพื่อไม่ให้ข้อมูลหาย ถ้าทำค้างไว้โดยไม่ได้ส่ง ชื่อ เบอร์โทร ที่อยู่ และข้อความการ์ดจะถูกลบเองหลัง 36 ชั่วโมง ส่วนใบสรุปออเดอร์เก็บไว้ 30 วันเพื่อให้คุณกลับมาดูได้ค่ะ', en: 'While you order, your browser keeps what you type on this device so nothing is lost. If you leave an order unfinished, names, phone numbers, the address and the card message are removed after 36 hours. Order summaries stay for 30 days so you can look them up.' },
+  'privacy.where.clip': { th: 'เมื่อคุณเปิดคลิปวิดีโอของร้าน คลิปจะเล่นจาก Instagram ในหน้านี้ Instagram จะเห็นหมายเลข IP ของคุณ และอาจใช้คุกกี้ตามนโยบายของ Instagram เว็บไซต์จะไม่ติดต่อ Instagram ถ้าคุณไม่ได้เปิดคลิป', en: 'When you open one of the shop’s video clips, it plays from Instagram inside this page. Instagram then sees your IP address and may use cookies under its own policy. This website does not contact Instagram unless you open a clip.' },
+  'privacy.where.line': { th: 'ถ้าคุณเลือกล็อกอินด้วย LINE หน้าล็อกอินเป็นของ LINE เอง เว็บไซต์นี้ได้รับชื่อและรูปโปรไฟล์ LINE ของคุณ ไม่ได้รับรหัสผ่าน แชต หรือรายชื่อเพื่อน ชื่อ รูป และเบอร์โทรที่คุณกรอก เก็บในเบราว์เซอร์เครื่องนี้ 90 วันหลังเข้าใช้ครั้งล่าสุด และลบทันทีเมื่อออกจากระบบ', en: 'If you choose to log in with LINE, the login page is LINE’s own. This website receives your LINE name and picture, never your password, chats or friends. Your name, picture and the phone number you type are kept in this browser for 90 days after your last visit, and deleted as soon as you log out.' },
   'privacy.keep.p': { th: 'ข้อมูลในเบราว์เซอร์ลบเองตามเวลาข้างต้น หรือคุณล้างข้อมูลเว็บไซต์เองได้ทุกเมื่อ ส่วนข้อความที่ส่งทาง LINE อยู่ในแชตกับร้าน ถ้าต้องการให้ร้านลบ ทักมาได้เลยค่ะ', en: 'Data in your browser is removed on the schedule above, or whenever you clear this site’s data. Messages you send stay in your LINE chat with the shop; ask us there if you want them deleted.' },
 });
-LHF.data.privacy.updated = '2026-12-24';
+LHF.data.privacy.updated = '2026-12-27';

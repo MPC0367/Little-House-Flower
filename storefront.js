@@ -972,6 +972,12 @@ LHF.data.policies = {
    summed. Put the shop's new prices and date above to bring them back. */
 LHF.data.pricesCurrent = LHF.i18n.shopNow().iso <= LHF.data.policies.priceValidUntil;
 
+/* Log in with LINE (core/line-login.js). Off while liffId is empty: no button, no account page, nothing asked of LINE.
+   To switch it on, the shop's LINE Login channel needs a LIFF app with `site` as its endpoint, the scopes openid and
+   profile, and the channel published; then its LIFF ID (public, not a secret) goes here. The channel must sit under
+   the same provider as the shop's Messaging API channel, or SPINE cannot match the person to their LINE chat. */
+LHF.data.lineLogin = { liffId: '', site: 'https://mpc0367.github.io/Little-House-Flower/', sdk: 'https://static.line-scdn.net/liff/edge/2/sdk.js' };
+
 /* The privacy notice at /privacy (PDPA). The controller is the shop; the date is
    shown on the page, so change it whenever the notice changes. */
 LHF.data.privacy = { updated: '2026-10-15', retentionMonths: 12 };
@@ -1979,6 +1985,7 @@ Object.assign(LHF.data.strings, {
   'nav.custom': { th: 'ออกแบบเอง', en: 'Build your own' },
   'nav.occasions': { th: 'โอกาส', en: 'Occasions' },
   'nav.track': { th: 'ติดตามออเดอร์', en: 'Track order' },
+  'nav.account': { th: 'บัญชีของคุณ', en: 'Your account' },
   'nav.meanings': { th: 'ความหมายดอกไม้', en: 'Flower meanings' },
   'nav.instagram': { th: 'ผลงานและโพสต์', en: 'Our work' },
   'nav.story': { th: 'เรื่องของร้าน', en: 'Our story' },
@@ -2039,9 +2046,11 @@ Object.assign(LHF.data.strings, {
   'privacy.what.photo': { th: 'เว็บไซต์นี้ไม่รับอัปโหลดรูป ถ้ามีรูปตัวอย่าง ส่งให้ร้านในแชต LINE ได้เลยค่ะ', en: 'This website does not take photo uploads. If you have a reference photo, send it to us in the LINE chat.' },
   'privacy.where.p': { th: 'รายละเอียดออเดอร์เก็บในเบราว์เซอร์ของคุณ และจะถึงร้านเมื่อคุณกดส่งข้อความทาง LINE สำหรับออเดอร์ที่ให้ร้านส่ง ร้านจะให้ชื่อ เบอร์โทร และที่อยู่ของผู้รับแก่ผู้ให้บริการขนส่ง เช่น Lalamove เพื่อนำดอกไม้ไปส่งค่ะ', en: 'Your order details are kept in your browser and reach the shop when you send the message on LINE. For deliveries, the shop gives the recipient’s name, phone number and address to the courier, such as Lalamove.' },
   'privacy.device.p': { th: 'ระหว่างสั่ง เบราว์เซอร์จะเก็บสิ่งที่คุณพิมพ์ไว้ในเครื่องนี้เพื่อไม่ให้ข้อมูลหาย ถ้าทำค้างไว้โดยไม่ได้ส่ง ชื่อ เบอร์โทร ที่อยู่ และข้อความการ์ดจะถูกลบเองหลัง 36 ชั่วโมง ส่วนใบสรุปออเดอร์เก็บไว้ 30 วันเพื่อให้คุณกลับมาดูได้ค่ะ', en: 'While you order, your browser keeps what you type on this device so nothing is lost. If you leave an order unfinished, names, phone numbers, the address and the card message are removed after 36 hours. Order summaries stay for 30 days so you can look them up.' },
+  'privacy.where.clip': { th: 'เมื่อคุณเปิดคลิปวิดีโอของร้าน คลิปจะเล่นจาก Instagram ในหน้านี้ Instagram จะเห็นหมายเลข IP ของคุณ และอาจใช้คุกกี้ตามนโยบายของ Instagram เว็บไซต์จะไม่ติดต่อ Instagram ถ้าคุณไม่ได้เปิดคลิป', en: 'When you open one of the shop’s video clips, it plays from Instagram inside this page. Instagram then sees your IP address and may use cookies under its own policy. This website does not contact Instagram unless you open a clip.' },
+  'privacy.where.line': { th: 'ถ้าคุณเลือกล็อกอินด้วย LINE หน้าล็อกอินเป็นของ LINE เอง เว็บไซต์นี้ได้รับชื่อและรูปโปรไฟล์ LINE ของคุณ ไม่ได้รับรหัสผ่าน แชต หรือรายชื่อเพื่อน ชื่อ รูป และเบอร์โทรที่คุณกรอก เก็บในเบราว์เซอร์เครื่องนี้ 90 วันหลังเข้าใช้ครั้งล่าสุด และลบทันทีเมื่อออกจากระบบ', en: 'If you choose to log in with LINE, the login page is LINE’s own. This website receives your LINE name and picture, never your password, chats or friends. Your name, picture and the phone number you type are kept in this browser for 90 days after your last visit, and deleted as soon as you log out.' },
   'privacy.keep.p': { th: 'ข้อมูลในเบราว์เซอร์ลบเองตามเวลาข้างต้น หรือคุณล้างข้อมูลเว็บไซต์เองได้ทุกเมื่อ ส่วนข้อความที่ส่งทาง LINE อยู่ในแชตกับร้าน ถ้าต้องการให้ร้านลบ ทักมาได้เลยค่ะ', en: 'Data in your browser is removed on the schedule above, or whenever you clear this site’s data. Messages you send stay in your LINE chat with the shop; ask us there if you want them deleted.' },
 });
-LHF.data.privacy.updated = '2026-12-24';
+LHF.data.privacy.updated = '2026-12-27';
 
 ;
 
@@ -2156,11 +2165,16 @@ LHF.posts = (function () {
     { id: 'promo', th: 'โปรโมชัน', en: 'Promotions' },
   ];
 
+  /* How a clip plays. 'file': the shop's own video in this site (add video: '/Little-House-Flower/media/clips/<id>.mp4' to the post). 'embed':
+     Instagram's own player, inside this page. 'link': Instagram lets no other page play it, because of its music (checked
+     27 December 2026), so it can only be opened there until the shop sends the file. */
+  const LINK_ONLY = ['DcuWiZ_zFiV', 'DckdCAFT44J', 'Dch0UGrTIbN', 'DcNK6PDTe9G'];
+  const clip = (p) => (p.type !== 'reel' ? '' : p.video ? 'file' : LINK_ONLY.includes(p.id) ? 'link' : 'embed');
   const byId = (id) => posts.find((p) => p.id === id);
   const byTag = (tag) => (tag && tag !== 'all' ? posts.filter((p) => p.tags.includes(tag) || (tag === 'basket' && p.tags.includes('box'))) : posts.slice());
   const filters = FILTERS.filter((f) => f.id === 'all' || byTag(f.id).length);   // no chip that opens an empty gallery
   const forProduct = (productId) => posts.filter((p) => p.productId === productId);
-  return { posts, highlights, filters, byId, byTag, forProduct, FOOTER };
+  return { posts, clip, highlights, filters, byId, byTag, forProduct, FOOTER };
 })();
 
 ;
@@ -2283,6 +2297,7 @@ LHF.ui = (function () {
     bag: '<path d="M5.5 8.5h13l1 11.2a1.2 1.2 0 0 1-1.2 1.3H5.7a1.2 1.2 0 0 1-1.2-1.3zM8.5 11V7a3.5 3.5 0 0 1 7 0v4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>',
     flower: '<path d="M12 12.2c-2.6-1.4-3.2-4-1.8-6.2.5-.8 1.1-1.4 1.8-1.8.7.4 1.3 1 1.8 1.8 1.4 2.2.8 4.8-1.8 6.2zM12 12.2C9.200 13 6.900 11.900 6 9.500c-.3-.9-.4-1.700-.2-2.500 1.500-.2 2.900.2 3.900 1M12 12.200c2.800.8 5.100-.3 6-2.700.3-.9.4-1.700.2-2.500-1.500-.2-2.900.2-3.900 1M12 12.200V21M12 18c-1.200-1.700-2.900-2.500-5-2.400M12 16c1.200-1.500 2.700-2.100 4.600-2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>',
     compose: '<path d="M4 20l1-4L15.500 5.500a2.100 2.100 0 0 1 3 3L8 19zM13.500 7.500l3 3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>',
+    person: '<circle cx="12" cy="8.2" r="3.7" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M4.8 20c.6-3.8 3.4-6 7.2-6s6.6 2.2 7.2 6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>',
     track: '<circle cx="6" cy="18" r="2.200" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="18" cy="6" r="2.200" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M8.200 18H15a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h6.800" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>',
     filter: '<path d="M4 7h16M7 12h10M10 17h4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>',
     menu: '<path d="M4 8h16M4 16h16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>',
@@ -2649,11 +2664,60 @@ LHF.choose = (function () {
     const outside = (e) => { if (!pop.contains(e.target) && !btn.contains(e.target)) self.close(true); }, key = (e) => { if (e.key === 'Escape') { e.stopPropagation(); self.close(); } }, left = (e) => { if (e.relatedTarget && !pop.contains(e.relatedTarget) && !btn.contains(e.relatedTarget)) self.close(true); }, again = (e) => { e.stopImmediatePropagation(); e.preventDefault(); self.close(); };
     const self = panel = { el: pop, close(stay) { if (panel !== self) return; panel = null; document.removeEventListener('pointerdown', outside, true); window.removeEventListener('scroll', place, true); window.removeEventListener('resize', place); btn.removeEventListener('click', again, true); pop.remove(); btn.setAttribute('aria-expanded', 'false'); if (!stay && btn.isConnected) btn.focus({ preventScroll: true }); } };
     document.addEventListener('pointerdown', outside, true); window.addEventListener('scroll', place, true); window.addEventListener('resize', place); btn.addEventListener('click', again, true); pop.addEventListener('keydown', key); pop.addEventListener('focusout', left);
-    place(); const f = pop.querySelector('[data-iso][tabindex="0"]') || pop.querySelector('button'); if (f) f.focus({ preventScroll: true });
+    place(); const f = pop.querySelector('[data-iso][tabindex="0"]') || pop.querySelector('input,button'); if (f) f.focus({ preventScroll: true });
     return self;
   };
   return create;
 })();
+
+;
+
+/* Source: /components/range.js */
+/* ---- components/range.js ---- */
+/* =====================================================================
+   range — the shop's own slider with two handles, for a price from–to.
+   Press or drag anywhere on it: the nearer handle comes along. Each
+   handle is a real range input underneath, so arrows, Page Up/Down,
+   Home/End and a screen reader work as they do on any slider.
+
+     LHF.range({ min, max, step, lo, hi, labels: [low, high], text, onMove, onPick })
+       text   (value, which) → how a value is said aloud
+       onMove (lo, hi) while a handle moves · onPick (lo, hi) once it rests
+   Returns { el, set(lo, hi) }.
+   ===================================================================== */
+LHF.range = function (o) {
+  const U = LHF.util, h = U.h, at = [o.lo, o.hi];
+  let held = -1, said = at.join();
+  const input = (i) => h('input.rng-in', { type: 'range', min: o.min, max: o.max, step: o.step, value: at[i], 'aria-label': o.labels[i], onInput: (e) => move(i, Number(e.target.value)), onChange: rest });
+  const ins = [input(0), input(1)], rail = h('div.rng-rail', h('i.rng-fill'), h('i.rng-dot'), h('i.rng-dot'));
+  const el = h('div.rng', ins, rail);
+  function paint() {
+    const part = (v) => (v - o.min) / (o.max - o.min);
+    el.style.setProperty('--lo', part(at[0])); el.style.setProperty('--hi', part(at[1]));
+    ins.forEach((x, i) => { x.value = at[i]; x.setAttribute('aria-valuetext', o.text(at[i], i)); });
+  }
+  /* the handles never cross or meet: there is always one step between them */
+  function move(i, v) {
+    v = Math.round(v / o.step) * o.step;
+    v = i ? U.clamp(v, at[0] + o.step, o.max) : U.clamp(v, o.min, at[1] - o.step);
+    const same = v === at[i]; at[i] = v; paint();
+    if (!same && o.onMove) o.onMove(at[0], at[1]);
+  }
+  function rest() { if (at.join() === said) return; said = at.join(); if (o.onPick) o.onPick(at[0], at[1]); }
+  const under = (e) => { const r = rail.getBoundingClientRect(); return o.min + U.clamp((e.clientX - r.left) / r.width, 0, 1) * (o.max - o.min); };
+  el.addEventListener('pointerdown', (e) => {
+    if (e.button) return;
+    const v = under(e); held = Math.abs(v - at[0]) < Math.abs(v - at[1]) || v < at[0] ? 0 : 1;
+    try { el.setPointerCapture(e.pointerId); } catch (x) { /* the press still counts */ }
+    ins[held].focus({ preventScroll: true }); el.classList.add(held ? 'is-hi' : 'is-lo'); move(held, v);
+  });
+  el.addEventListener('pointermove', (e) => { if (held > -1) move(held, under(e)); });
+  const drop = () => { if (held < 0) return; held = -1; el.classList.remove('is-hi', 'is-lo'); rest(); };
+  el.addEventListener('pointerup', drop); el.addEventListener('pointercancel', drop); el.addEventListener('lostpointercapture', drop);
+  el.addEventListener('mousedown', (e) => e.preventDefault());
+  paint();
+  return { el, set(lo, hi) { at[0] = lo; at[1] = hi; paint(); if (o.onMove) o.onMove(lo, hi); rest(); } };
+};
 
 ;
 
@@ -3022,6 +3086,120 @@ LHF.orders = (function () {
 
 ;
 
+/* Source: /core/line-login.js */
+/* ---- core/line-login.js ---- */
+/* =====================================================================
+   Log in with LINE — LINE's own login (LIFF), for a site with no server.
+   It is off until data/settings.js names the shop's LIFF app: then the
+   button shows on the order page and in the account page.
+
+   What it takes: the LINE name and picture. What it keeps, on this device
+   only: those two, and the name and phone typed in the order, for 90 days
+   after the last visit. LINE's own keys are thrown away as soon as the name
+   is read; no LINE user id is kept. A name read here fills in a form. It
+   proves nothing to the shop: SPINE must check LINE's token itself before
+   it trusts who somebody is.
+   ===================================================================== */
+LHF.line = (function () {
+  const U = LHF.util, h = U.h, S = U.storage, cfg = LHF.data.lineLogin, tr = (th, en) => (LHF.i18n.lang === 'th' ? th : en);
+  const ME = 'lhf.line.v1', BACK = 'lhf.line.back.v1', KEEP = 90 * 864e5, WAIT = 12000;
+  const on = () => !!cfg.liffId && location.href.startsWith(cfg.site);
+
+  /* ---- who is logged in on this device ---- */
+  function me() {
+    const m = S.get(ME, null);
+    if (!m) return null;
+    if (!on() || typeof m.name !== 'string' || !m.name || Date.now() - (m.at || 0) > KEEP) { S.del(ME); return null; }
+    if (Date.now() - m.at > 864e5) S.set(ME, Object.assign(m, { at: Date.now() }));
+    return m;
+  }
+  const remember = (patch) => { const m = me(); if (m) S.set(ME, Object.assign(m, patch, { at: Date.now() })); };
+  const clean = (s) => String(s || '').replace(/[\u0000-\u001f\u007f\u2028\u2029\u202a-\u202e\u2066-\u2069]+/g, ' ').trim().slice(0, 60);
+  const picture = (u) => (/^https:\/\/[a-z0-9.-]+\.line-scdn\.net\/[^\s"'<>]*$/i.test(u || '') ? u : '');
+
+  /* ---- LINE's program, asked for only when somebody logs in ---- */
+  const late = (p) => Promise.race([p, new Promise((_, no) => setTimeout(() => no(new Error('LINE did not answer')), WAIT))]);
+  let sdk = null;
+  function ready() {
+    if (sdk) return sdk;
+    const load = new Promise((yes, no) => { if (window.liff) return yes(); const s = h('script', { src: cfg.sdk }); s.onload = yes; s.onerror = () => { s.remove(); no(new Error('LINE could not be loaded')); }; document.head.appendChild(s); });
+    sdk = late(load.then(() => window.liff.init({ liffId: cfg.liffId })));
+    sdk.catch(() => { sdk = null; });
+    return sdk;
+  }
+  async function take() {
+    const liff = window.liff, id = liff.getDecodedIDToken && liff.getDecodedIDToken();
+    let p = id && id.name ? { name: id.name, picture: id.picture } : null;
+    if (!p) { const x = await late(liff.getProfile()); p = { name: x.displayName, picture: x.pictureUrl }; }
+    const name = clean(p.name);
+    if (!name) throw new Error('no name');
+    S.set(ME, Object.assign({}, me(), { name, picture: picture(p.picture), at: Date.now() }));
+    if (!liff.isInClient()) liff.logout();
+  }
+
+  /* true: logged in without leaving the page (inside LINE). Otherwise LINE's own page opens. */
+  async function login() {
+    S.set(BACK, { hash: location.hash || '#/', at: Date.now() });
+    await ready();
+    if (window.liff.isLoggedIn()) { S.del(BACK); await take(); return true; }
+    window.liff.login({ redirectUri: cfg.site });
+    return false;
+  }
+  function logout() {
+    const m = me(), d = LHF.store.get('draft');
+    S.del(ME);
+    /* what the login filled in goes with it */
+    if (m && d && d.customer) LHF.store.setDraft({ customer: null, recipient: d.sameAsMe === false ? d.recipient : null });
+  }
+
+  /* ---- back from LINE: finish before the first page is drawn, then open the page the person left ---- */
+  const returning = () => on() && (/[?&](liff\.\w+|liffClientId|code|error)=/.test(location.search) || /^#(access_token|context_token|feature_token|id_token)=/.test(location.hash));
+  async function resume() {
+    const b = S.get(BACK, null), to = b && Date.now() - b.at < 30 * 6e4 && /^#\//.test(b.hash) ? b.hash : '#/account';
+    let ok = false;
+    S.del(BACK);
+    try { await ready(); if (window.liff.isLoggedIn()) { await take(); ok = true; } } catch (e) { console.warn('LINE login: ' + (e && e.message)); }
+    /* LINE's one-time codes leave the address before anything else reads it */
+    const hash = /^#\//.test(location.hash) ? location.hash : to;
+    try { history.replaceState(null, '', location.pathname + hash); } catch (e) { location.hash = hash; }
+    return ok;
+  }
+  const failed = () => LHF.ui.toast(tr('ล็อกอินด้วย LINE ไม่สำเร็จ ลองอีกครั้ง หรือกรอกเองได้เลยค่ะ', 'LINE login didn’t finish. Try again, or fill it in yourself.'));
+  const waiting = () => h('div.wrap.line-wait', { role: 'status' }, h('i.line-spin', { 'aria-hidden': 'true' }), h('p', tr('กำลังล็อกอินด้วย LINE', 'Logging you in with LINE')));
+
+  /* ---- what the pages show ---- */
+  /* LINE's button: its green, its icon, its words. The icon and colours are LINE's and must not be changed. */
+  const ICON = 'M19.365 9.863c.349 0 .63.285.63.631 0 .345-.281.63-.63.63H17.61v1.125h1.755c.349 0 .63.283.63.63 0 .344-.281.629-.63.629h-2.386c-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63h2.386c.346 0 .627.285.627.63 0 .349-.281.63-.63.63H17.61v1.125h1.755zm-3.855 3.016c0 .27-.174.51-.432.596-.064.021-.133.031-.199.031-.211 0-.391-.09-.51-.25l-2.443-3.317v2.94c0 .344-.279.629-.631.629-.346 0-.626-.285-.626-.629V8.108c0-.27.173-.51.43-.595.06-.023.136-.033.194-.033.195 0 .375.104.495.254l2.462 3.33V8.108c0-.345.282-.63.63-.63.345 0 .63.285.63.63v4.771zm-5.741 0c0 .344-.282.629-.631.629-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63.346 0 .628.285.628.63v4.771zm-2.466.629H4.917c-.345 0-.63-.285-.63-.629V8.108c0-.345.285-.63.63-.63.348 0 .63.285.63.63v4.141h1.756c.348 0 .629.283.629.63 0 .344-.282.629-.629.629M24 10.314C24 4.943 18.615.572 12 .572S0 4.943 0 10.314c0 4.811 4.27 8.842 10.035 9.608.391.082.923.258 1.058.59.12.301.079.766.038 1.08l-.164 1.02c-.045.301-.24 1.186 1.049.645 1.291-.539 6.916-4.078 9.436-6.975C23.176 14.393 24 12.458 24 10.314';
+  function mark() {
+    const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg'), p = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+    s.setAttribute('viewBox', '0 0 24 24'); s.setAttribute('width', 26); s.setAttribute('height', 26); s.setAttribute('aria-hidden', 'true'); p.setAttribute('d', ICON); p.setAttribute('fill', 'currentColor'); s.appendChild(p);
+    return s;
+  }
+  function button(done) {
+    const err = h('p.field-err', { role: 'alert', hidden: true }), words = h('span', tr('ล็อกอินด้วย LINE', 'Log in with LINE'));
+    const b = h('button.line-btn', { type: 'button', onClick: go }, h('i', mark()), words);
+    const idle = () => { b.disabled = false; b.removeAttribute('aria-busy'); };
+    async function go() {
+      err.hidden = true; b.disabled = true; b.setAttribute('aria-busy', 'true');
+      try { if (await login()) done(); } catch (e) { console.warn('LINE login: ' + (e && e.message)); idle(); err.hidden = false; err.textContent = tr('เปิด LINE ไม่ได้ ลองอีกครั้ง หรือกรอกเองได้เลยค่ะ', 'LINE didn’t open. Try again, or fill it in yourself.'); }
+    }
+    /* Back from LINE's page brings this one out of memory, still waiting */
+    const again = (e) => { if (e.persisted) idle(); };
+    window.addEventListener('pageshow', again); LHF.router.onLeave(() => window.removeEventListener('pageshow', again));
+    return h('div.line-go', b, err);
+  }
+  function person(done) {
+    const m = me(), face = m.picture ? h('img', { src: m.picture, alt: '', width: 48, height: 48, referrerpolicy: 'no-referrer' }) : null;
+    if (face) face.addEventListener('error', () => face.replaceWith(blank()));
+    function blank() { return h('span.line-blank', { 'aria-hidden': 'true' }, Array.from(m.name)[0]); }
+    return h('div.line-me', face || blank(), h('div', h('b', m.name), h('span', tr('ล็อกอินด้วย LINE แล้ว', 'Logged in with LINE'))), h('button.tlink', { type: 'button', onClick: () => { logout(); done(); } }, tr('ออกจากระบบ', 'Log out')));
+  }
+  const what = () => tr('ร้านเห็นเฉพาะชื่อและรูปโปรไฟล์ LINE ไม่เห็นแชตหรือรายชื่อเพื่อน', 'We only get your LINE name and picture. We can’t see your chats or friends.');
+  return { on, me, remember, login, logout, returning, resume, failed, waiting, button, person, what, clean };
+})();
+
+;
+
 /* Source: /components/bag.js */
 /* ---- components/bag.js ---- */
 /* =====================================================================
@@ -3213,16 +3391,23 @@ LHF.cards = (function () {
 LHF.finder = (function () {
   const U = LHF.util, h = U.h, t = (k, p) => LHF.i18n.t(k, p), tr = (th, en) => (LHF.i18n.lang === 'th' ? th : en), pick = (o) => LHF.i18n.pick(o), ui = LHF.ui, E = LHF.engine, C = LHF.catalog;
   const settings = () => LHF.store.get('settings') || LHF.data.bookingDefaults;
-  const BUDGETS = [{ id: 'u1000', min: 0, max: 1000 }, { id: 'u1500', min: 1000, max: 1500 }, { id: 'u2500', min: 1500, max: 2500 }, { id: 'o2500', min: 2500, max: Infinity }];
+  /* the budget is a from–to on one scale. In the address: 500-1500, -1000 (up to), 2500- (and over) */
+  const SCALE = { min: 0, max: 3000, step: 100 }, OLD = { u1000: '-1000', u1500: '1000-1500', u2500: '1500-2500', o2500: '2500-' };
+  function budget(id) {
+    const m = /^(\d{0,5})-(\d{0,5})$/.exec(OLD[id] || id || ''); if (!m) return null;
+    const near = (v) => Math.round(v / SCALE.step) * SCALE.step, min = m[1] ? near(m[1]) : 0, max = m[2] && near(m[2]) < SCALE.max ? near(m[2]) : Infinity;
+    return min >= max || min >= SCALE.max || (min === 0 && max === Infinity) ? null : { min, max };
+  }
+  const budgetId = (min, max) => (min <= SCALE.min && max >= SCALE.max ? '' : (min > SCALE.min ? min : '') + '-' + (max < SCALE.max ? max : ''));
   const budgetLabel = (b) => { const f = LHF.i18n.fmtPrice; return b.min === 0 ? tr('ไม่เกิน ', 'Up to ') + f(b.max) : b.max === Infinity ? f(b.min) + tr(' ขึ้นไป', ' and over') : f(b.min).replace(/\.-$/, '') + '–' + f(b.max).replace(/^฿/, ''); };
   /* seasonal occasions show only while they can be ordered for, unless one is already chosen */
   const occasions = (keep) => C.occasions.filter((o) => o.id === keep || !(o.seasonal || o.id === 'valentine') || C.filter({ occasion: o.id }).some((p) => p.availability !== 'seasonal'));
   const earliest = (lead) => E.earliestDate(E.ctx(settings()), { leadDays: lead || 1 });
   const okOn = (p, date) => !date || E.dateStatus(date, E.ctx(settings()), null, { leadDays: p.leadDays || 1 }).ok;
-  const inBudget = (p, b) => { if (!b || LHF.cards.mode(p) !== 'buy') return true; const lo = p.tiers ? Math.min.apply(null, p.tiers.map((x) => x.price)) : p.price; return p.price > b.min && p.price <= b.max || (p.tiers && lo > b.min && lo <= b.max); };
+  const inBudget = (p, b) => { if (!b || LHF.cards.mode(p) !== 'buy') return true; const lo = p.tiers ? Math.min.apply(null, p.tiers.map((x) => x.price)) : p.price; return p.price >= b.min && p.price <= b.max || (p.tiers && lo >= b.min && lo <= b.max); };
   const range = (x) => (x.max ? LHF.i18n.fmtPrice(x.min).replace(/\.-$/, '') + '–' + LHF.i18n.fmtPrice(x.max).replace(/^฿/, '') : LHF.i18n.fmtPrice(x.min) + tr(' ขึ้นไป', '+'));
   function search(q) {
-    const b = BUDGETS.find((x) => x.id === q.budget), words = String(q.q || '').trim().toLowerCase().split(/\s+/).filter(Boolean);
+    const b = budget(q.budget), words = String(q.q || '').trim().toLowerCase().split(/\s+/).filter(Boolean);
     return C.filter({ occasion: q.occasion || '', category: q.type || '', color: q.colour || '' }).filter((p) => (p.availability !== 'seasonal' || q.occasion === p.season) && okOn(p, q.date) && inBudget(p, b) && words.every((w) => hay(p).includes(w)));
   }
   const hays = new Map();
@@ -3249,9 +3434,36 @@ LHF.finder = (function () {
     ui.sheet({ title, trigger, content, onClose: () => { if (!picked && back) back(); } });
   }
   const askOccasion = (v, fn, n) => ask(tr('โอกาส', 'Occasion'), v || '', [['', tr('ทุกโอกาส', 'Any occasion')]].concat(occasions(v).map((o) => [o.id, pick(o)])), fn, n);
-  const askBudget = (v, fn, n) => ask(tr('งบ', 'Budget'), v || '', [['', tr('ทุกราคา', 'Any price')]].concat(BUDGETS.map((b) => [b.id, budgetLabel(b)])), fn, n);
+  /* the budget: the same question, answered with a slider. The answer counts as soon as a handle rests,
+     so the page behind follows; fn must leave the question itself in place. */
+  const anyPrice = () => tr('ทุกราคา', 'Any price'), budgetText = (id) => { const b = budget(id); return b ? budgetLabel(b) : anyPrice(); };
+  function budgetSlider(v, fn, n, onText) {
+    const b = budget(v) || { min: SCALE.min, max: SCALE.max }, f = LHF.i18n.fmtPrice, found = h('span.rng-n', { role: 'status' });
+    let id = budgetId(b.min, Math.min(b.max, SCALE.max));
+    const tell = () => { const k = n(id); found.textContent = tr(k + ' แบบ', k + (k === 1 ? ' design' : ' designs')); onText(budgetText(id), id); };
+    const r = LHF.range(Object.assign({ lo: b.min, hi: Math.min(b.max, SCALE.max), labels: [tr('ราคาต่ำสุด', 'Lowest price'), tr('ราคาสูงสุด', 'Highest price')],
+      text: (x, i) => (i && x >= SCALE.max ? tr('ไม่จำกัด', 'No limit') : f(x)), onMove: (lo, hi) => { id = budgetId(lo, hi); tell(); }, onPick: () => fn(id) }, SCALE));
+    const ends = h('div.rng-ends', { 'aria-hidden': 'true' }, h('span', f(SCALE.min)), h('span', f(SCALE.max).replace(/\.-$/, '') + '+'));
+    return { el: [r.el, ends], found, tell, clear: () => r.set(SCALE.min, SCALE.max) };
+  }
+  function askBudget(v, fn, n) {
+    const text = h('span', budgetText(v)), btn = h('button.ask', { type: 'button', 'aria-haspopup': 'dialog', 'aria-expanded': 'false', class: budget(v) ? 'is-set' : '', onClick: open }, h('span.ask-k', tr('งบ', 'Budget')), h('span.ask-v', text, ui.icon('down', 18)));
+    function open() {
+      const shown = h('b.rng-v'), any = ui.btn(anyPrice(), { className: 'btn-sm', onClick: () => s.clear() });
+      const s = budgetSlider(v, (id) => { v = id; fn(id); }, n, (words, id) => { shown.textContent = text.textContent = words; btn.classList.toggle('is-set', !!id); any.disabled = !id; });
+      s.tell();
+      const pop = LHF.choose.panel(btn, h('div.rng-box', h('div.rng-top', shown, s.found), s.el, h('div.rng-acts', any, ui.btn(tr('ตกลง', 'Done'), { className: 'btn-sm btn-primary', onClick: () => pop.close() }))), { label: tr('งบ', 'Budget') });
+    }
+    return btn;
+  }
+  /* in the phone's filters there is room for the slider itself */
+  function budgetRow(v, fn, n) {
+    const shown = h('b.rng-v'), s = budgetSlider(v, fn, n, (words) => { shown.textContent = words; });
+    s.tell();
+    return h('div.ask.is-range', { role: 'group', 'aria-label': tr('งบ', 'Budget') }, h('span.ask-k', { 'aria-hidden': 'true' }, tr('งบ', 'Budget')), h('div.rng-top', shown, s.found), s.el);
+  }
   const askColour = (v, fn, n) => ask(tr('โทนสี', 'Colour'), v || '', [['', tr('ทุกสี', 'Any colour')]].concat(C.colors.map((c) => [c.id, pick(c)])), fn, n);
-  return { BUDGETS, budgetLabel, range, search, earliest, ask, askDate, askOccasion, askBudget, askColour, pickDate };
+  return { budget, budgetId, budgetText, budgetLabel, range, search, earliest, ask, askDate, askOccasion, askBudget, budgetRow, askColour, pickDate };
 })();
 
 ;
@@ -3282,10 +3494,17 @@ LHF.nav = (function () {
   }
   const logo = (onClick) => h('a.logo', { href: R.href('/'), 'aria-label': t('nav.home'), onClick }, h('img', { src: '/Little-House-Flower/img/logo-mark-192.webp', alt: '', width: 228, height: 192, draggable: 'false' }), h('span.word', { lang: 'en' }, 'Little House Flower'));
 
+  /* on a computer there is no menu: the account sits beside the bag, with the LINE picture once logged in */
+  function account() {
+    if (!LHF.line.on()) return null;
+    const m = LHF.line.me(), a = h('a.acct', { href: R.href('/account'), 'aria-label': t('nav.account'), title: t('nav.account') }, m && m.picture ? h('img', { src: m.picture, alt: '', width: 40, height: 40, referrerpolicy: 'no-referrer' }) : ui.icon('person', 22));
+    const i = a.querySelector('img'); if (i) i.addEventListener('error', () => i.replaceWith(ui.icon('person', 22)));
+    return a;
+  }
   function header() {
     return h('div.wrap', h('div.header-in', logo(),
       h('nav.nav-main', { 'aria-label': t('nav.main') }, LINKS.map((l) => h('a', { href: R.href(l.path), 'aria-current': mark(l) }, t(l.key)))),
-      h('div.header-right', langSwitch(), LHF.bag.button(),
+      h('div.header-right', langSwitch(), account(), LHF.bag.button(),
         h('button.menu-btn', { type: 'button', 'aria-label': t('nav.menu'), 'aria-expanded': 'false', onClick: openMenu }, ui.icon('menu', 22)))));
   }
 
@@ -3294,7 +3513,7 @@ LHF.nav = (function () {
     const row = (l) => h('a', { href: R.href(l.path), 'aria-current': mark(l), onClick: () => closeMenu() }, l.icon ? ui.icon(l.icon, 24) : null, h('span', t(l.key)));
     return [
       h('div.top', logo(() => closeMenu()), h('div.center', langSwitch(), h('button.close-x', { type: 'button', 'aria-label': t('nav.close'), onClick: () => closeMenu() }, ui.icon('close')))),
-      h('nav.menu-main', { 'aria-label': t('nav.main') }, LINKS.map(row)),
+      h('nav.menu-main', { 'aria-label': t('nav.main') }, LINKS.concat(LHF.line.on() ? { key: 'nav.account', path: '/account', icon: 'person' } : []).map(row)),
       h('nav.menu-more', { 'aria-label': t('more') }, MORE.map(row)),
       h('div.menu-foot', h('div', ui.openBadge(), h('span.muted', ' · ' + t('strip.hours'))),
         h('div.row-acts', ui.btn('LINE ' + S.lineId, { href: S.lineUrl, target: '_blank', icon: 'line', className: 'btn-primary' }), ui.btn(LHF.i18n.lang === 'en' ? S.phoneIntl : S.phoneDisplay, { href: 'tel:' + S.phoneTel, icon: 'phone' })),
@@ -3570,21 +3789,34 @@ LHF.viewer = (function () {
   function next() { if (!state) return; const p = state.posts[state.i]; if (p.images.length > 1 && state.slide < p.images.length - 1) { state.slide++; } else { state.i = (state.i + 1) % state.posts.length; state.slide = 0; } render(); refocus('.viewer-nav.next'); }
   function prev() { if (!state) return; const p = state.posts[state.i]; if (state.slide > 0) { state.slide--; } else { state.i = (state.i - 1 + state.posts.length) % state.posts.length; const q = state.posts[state.i]; state.slide = q.images.length - 1; } render(); refocus('.viewer-nav.prev'); }
 
+  /* the clip itself: the shop's own file, or Instagram's player inside this page */
+  function player(p, clip) {
+    const name = (LHF.i18n.lang === 'th' ? 'คลิป: ' : 'Clip: ') + pick(p.label);
+    if (clip === 'file') return h('video.clip-file', { src: p.video, poster: LHF.img.src(p.images[0]), controls: true, autoplay: true, playsinline: true, 'aria-label': name });
+    const f = h('iframe', { src: 'https://www.instagram.com/reel/' + encodeURIComponent(p.id) + '/embed/', title: name, allow: 'autoplay; encrypted-media; fullscreen; picture-in-picture', allowfullscreen: true, scrolling: 'no' }), box = h('div.ig-clip', h('i.line-spin', { 'aria-hidden': 'true' }), f);
+    f.addEventListener('load', () => box.classList.add('is-on'));
+    return box;
+  }
   function render() {
     const { posts, i, slide, root } = state;
     const p = posts[i];
     root.setAttribute('aria-label',t('ig.title')+' · '+pick(p.label));
     U.empty(root);
+    const clip = LHF.posts.clip(p), plays = clip === 'file' || clip === 'embed';
+    root.classList.toggle('is-clip', plays);
     root.appendChild(h('div.viewer-top', h('div.who', LHF.img.el('logo_sm', { alt: '' }), h('span', '@littlehouseflower · ', LHF.i18n.fmtDate(p.date, 'short'))), h('button.close-x', { type: 'button', 'aria-label': t('ig.close'), onClick: close }, ui.icon('close'))));
 
     const media = h('div.viewer-media');
     const key = p.images[slide] || p.images[0];
+    if (plays) media.appendChild(player(p, clip));
+    else {
     const photo=ui.mediaStatus(LHF.img.pic(key, { eager: true }));
     media.appendChild(photo);
     photo.querySelector('img.hi')?.addEventListener('error',()=>{
       media.appendChild(h('button.btn.viewer-retry',{type:'button',onClick:()=>{render();refocus('.close-x');}},LHF.i18n.lang==='th'?'ลองโหลดภาพอีกครั้ง':'Retry photograph'));
     },{once:true});
-    if (p.type === 'reel') media.appendChild(h('a.play', { href: p.url, target: '_blank', rel: 'noopener', 'aria-label': t('ig.reelOpen') }, ui.icon('play')));
+    if (clip === 'link') media.appendChild(h('a.play', { href: p.url, target: '_blank', rel: 'noopener', 'aria-label': t('ig.reelOpen') }, ui.icon('ig')));
+    }
     media.appendChild(h('button.viewer-nav.prev', { type: 'button', 'aria-label': t('ig.prev'), onClick: prev }, ui.icon('chevL')));
     media.appendChild(h('button.viewer-nav.next', { type: 'button', 'aria-label': t('ig.next'), onClick: next }, ui.icon('chevR')));
     /* swipe */
@@ -3599,12 +3831,12 @@ LHF.viewer = (function () {
     const side = h('div.viewer-side',
       h('div', h('div.h4', pick(p.label)), h('div.stats', p.views ? h('span', t('ig.views', { n: U.fmtNumber(p.views) })) : null, p.likes ? h('span', t('ig.likes', { n: U.fmtNumber(p.likes) })) : null, h('span', t('ig.of', { i: i + 1, n: posts.length })))),
       p.images.length > 1 ? h('div.dots', p.images.map((_, k) => h('i', { class: k === slide ? 'cur' : '' }))) : null,
-      h('div', h('div.tiny', { style: { color: '#A9A39A', marginBottom: '4px' } }, t('ig.caption')), cap, toggle),
+      h('div.cap-box', h('div.tiny', { style: { color: '#A9A39A', marginBottom: '4px' } }, t('ig.caption')), cap, toggle),
       h('div.acts',
         product && product.availability === 'available' ? ui.btn(t('ig.order'), { className: 'btn-primary', href: R.href('/flowers/' + product.slug), onClick: close }) : null,
         product && product.availability !== 'available' ? ui.btn(t('product.request'), { className: 'btn-primary', href: R.href('/flowers/' + product.slug), onClick: close }) : null,
         !product ? ui.btn(t('ig.similar'), { className: 'btn-primary', href: R.href('/custom', { ref: p.id }), onClick: close }) : null,
-        ui.btn(p.type === 'reel' ? t('ig.reelOpen') : t('ig.open'), { href: p.url, target: '_blank', icon: 'external' })));
+        plays ? null : ui.btn(p.type === 'reel' ? t('ig.reelOpen') : t('ig.open'), { href: p.url, target: '_blank', icon: 'external' })));
     root.appendChild(h('div.viewer-body', media, side));
     root.appendChild(h('div.viewer-bottom',
       h('span.viewer-keyboard-hint','← → · Esc'),
@@ -3633,8 +3865,11 @@ LHF.pages.home = function () {
   const of = (k) => (v) => F.search(Object.assign({}, q, { [k]: v })).length;
   const pickOne = (patch, i) => { Object.assign(q, patch); drawFinder(); asks.children[i].focus({ preventScroll: true }); };
   function drawFinder() {
+    U.empty(asks).append(F.askOccasion(q.occasion, (v) => pickOne({ occasion: v }, 0), of('occasion')), F.askDate(q.date, (v) => pickOne({ date: v }, 1)), F.askBudget(q.budget, (v) => { q.budget = v; drawGo(); }, of('budget')));
+    drawGo();
+  }
+  function drawGo() {
     const n = F.search(q).length;
-    U.empty(asks).append(F.askOccasion(q.occasion, (v) => pickOne({ occasion: v }, 0), of('occasion')), F.askDate(q.date, (v) => pickOne({ date: v }, 1)), F.askBudget(q.budget, (v) => pickOne({ budget: v }, 2), of('budget')));
     go.href = R.href('/flowers', { occasion: q.occasion, date: q.date, budget: q.budget });
     U.empty(go).append(n ? tr('ดูดอกไม้ ' + n + ' แบบ', 'See ' + n + (n === 1 ? ' design' : ' designs')) : tr('ดูตัวเลือกอื่น', 'See other options'), ui.icon('arrow', 18));
   }
@@ -3684,7 +3919,7 @@ LHF.pages.home = function () {
   ];
 
   /* the shop's own reels, opened in the same viewer as the work page */
-  const reels = LHF.posts.posts.filter((p) => p.type === 'reel'), work = ['reel_couple', 'reel_10k', 'reel_51k', 'reel_grad', 'reel_safe', 'reel_3k'].map((k) => reels.find((p) => p.images[0] === k)).filter(Boolean);
+  const reels = LHF.posts.posts.filter((p) => ['file', 'embed'].includes(LHF.posts.clip(p))), work = ['reel_couple', 'reel_10k', 'reel_safe', 'reel_3k', 'reel_51k', 'reel_grad', 'reel_19k', 'reel_love', 'reel_200roses'].map((k) => reels.find((p) => p.images[0] === k)).filter(Boolean).slice(0, 6);
   const page = h('div.home',
     h('div.wrap.hero2-wrap', hero, soonest),
     h('section.wrap.band', head(ready.length ? tr('พร้อมสั่ง ราคาชัดเจน', 'Ready to order, price included') : tr('แบบของร้าน', 'Our designs'), ready.length ? tr('ราคานี้ถึง ', 'Prices valid until ') + LHF.i18n.fmtDate(LHF.data.policies.priceValidUntil) + tr(' ยังไม่รวมค่าส่ง', ', delivery not included') : tr('บอกงบกับวันที่ แล้วร้านคิดราคาให้', 'Tell us your budget and day, and we will price it.')), products),
@@ -3711,37 +3946,41 @@ LHF.pages.flowers = function (params, query) {
   const s = {}; KEYS.forEach((k) => { s[k] = query[k] || ''; });
   /* links from before the redesign */
   s.type = s.type || query.category || ''; s.colour = s.colour || query.color || '';
-  if (!C.category(s.type)) s.type = ''; if (!C.occasion(s.occasion)) s.occasion = ''; if (!C.color(s.colour)) s.colour = ''; if (!F.BUDGETS.some((b) => b.id === s.budget)) s.budget = ''; if (!/^\d{4}-\d{2}-\d{2}$/.test(s.date) || s.date < LHF.time.today()) s.date = '';
+  if (!C.category(s.type)) s.type = ''; if (!C.occasion(s.occasion)) s.occasion = ''; if (!C.color(s.colour)) s.colour = ''; { const b = F.budget(s.budget); s.budget = b ? F.budgetId(b.min, b.max) : ''; } if (!/^\d{4}-\d{2}-\d{2}$/.test(s.date) || s.date < LHF.time.today()) s.date = '';
 
   const types = h('div.types', { role: 'group', 'aria-label': tr('ประเภท', 'Type') }), bar = h('div.filters'), results = h('div'), count = h('p.count', { role: 'status' });
   /* one button for the life of the page, so focus has somewhere to come back to when the sheet closes */
   const more = h('b.num'), filterBtn = h('button.btn.filter-btn', { type: 'button', onClick: () => openSheet(filterBtn) }, ui.icon('filter', 18), tr('ตัวกรอง', 'Filters'), more);
   const page = h('div.page.page-enter', h('div.wrap.shop', h('div.shop-head', h('h1.sh-t', tr('เลือกดอกไม้', 'Shop flowers'))), types, bar, results));
-  const set = (patch) => { Object.assign(s, patch); try { history.replaceState(history.state, '', R.href('/flowers', s)); } catch (e) { /* the page still filters */ } draw(); };
+  /* still: the questions stay as they are, because one of them is open and being answered (the budget's slider) */
+  const set = (patch, still) => { Object.assign(s, patch); try { history.replaceState(history.state, '', R.href('/flowers', s)); } catch (e) { /* the page still filters */ } draw(still); };
   const chosen = () => ['occasion', 'budget', 'colour', 'date', 'q'].filter((k) => s[k]).length;
   const reset = () => set({ type: '', occasion: '', budget: '', colour: '', date: '', q: '' });
   const of = (k) => (v) => F.search(Object.assign({}, s, { [k]: v })).length;
-  const asks = (fn, back) => [F.askOccasion(s.occasion, (v) => fn({ occasion: v }), of('occasion')), F.askDate(s.date, (v) => fn({ date: v }), 0, false, back), F.askBudget(s.budget, (v) => fn({ budget: v }), of('budget')), F.askColour(s.colour, (v) => fn({ colour: v }), of('colour'))];
+  const asks = (fn, back, budget) => [F.askOccasion(s.occasion, (v) => fn({ occasion: v }), of('occasion')), F.askDate(s.date, (v) => fn({ date: v }), 0, false, back), (budget || F.askBudget)(s.budget, (v) => fn({ budget: v }, true), of('budget')), F.askColour(s.colour, (v) => fn({ colour: v }), of('colour'))];
   /* what is narrowing the list, each with its own way off; on a phone the questions themselves are in the sheet */
-  const NAMES = { occasion: () => pick(C.occasion(s.occasion)), date: () => LHF.i18n.fmtDate(s.date, 'day'), budget: () => F.budgetLabel(F.BUDGETS.find((b) => b.id === s.budget)), colour: () => pick(C.color(s.colour)), q: () => '“' + s.q + '”' };
+  const NAMES = { occasion: () => pick(C.occasion(s.occasion)), date: () => LHF.i18n.fmtDate(s.date, 'day'), budget: () => F.budgetText(s.budget), colour: () => pick(C.color(s.colour)), q: () => '“' + s.q + '”' };
   const applied = () => { const on = Object.keys(NAMES).filter((k) => s[k]); return on.length ? h('div.applied', on.map((k) => h('button.chip', { type: 'button', 'aria-label': tr('เอาออก: ', 'Remove: ') + NAMES[k](), onClick: () => { set({ [k]: '' }); (bar.querySelector('.applied .chip') || filterBtn).focus({ preventScroll: true }); } }, NAMES[k](), ui.icon('close', 16)))) : null; };
   const nOf = (n) => tr(n + ' แบบ', n + (n === 1 ? ' design' : ' designs'));
 
   function openSheet(trigger) {
     const box = h('div.asks.is-stacked'), done = h('button.btn.btn-primary.btn-lg.btn-block', { type: 'button', onClick: () => ui.closeSheet() });
-    const redraw = (focusAt) => { U.empty(box).append(...asks((p) => { const i = Array.from(box.children).findIndex((x) => x.contains(document.activeElement)); set(p); if ('date' in p) { openSheet(trigger); return; } redraw(i); }, () => { if (R.parse(location.hash).path === '/flowers') openSheet(trigger); })); done.textContent = tr('ดู ', 'Show ') + nOf(F.search(s).length); if (focusAt > -1 && box.children[focusAt]) (box.children[focusAt]).focus(); };
+    const redraw = (focusAt) => { U.empty(box).append(...asks((p, still) => { const i = Array.from(box.children).findIndex((x) => x.contains(document.activeElement)); set(p); if (still) { tell(); return; } if ('date' in p) { openSheet(trigger); return; } redraw(i); }, () => { if (R.parse(location.hash).path === '/flowers') openSheet(trigger); }, F.budgetRow)); tell(); if (focusAt > -1 && box.children[focusAt]) (box.children[focusAt]).focus(); };
+    const tell = () => { done.textContent = tr('ดู ', 'Show ') + nOf(F.search(s).length); };
     redraw(-1);
     ui.sheet({ title: tr('ตัวกรอง', 'Filters'), trigger, content: h('div.stack', box, h('div.sheet-acts', ui.btn(tr('ล้างทั้งหมด', 'Clear all'), { onClick: () => { reset(); redraw(0); } }), done)) });
   }
 
-  function draw() {
+  let wide = null;
+  function draw(still) {
     const inTypes = types.contains(document.activeElement);
     const items = F.search(s), had = document.activeElement && bar.contains(document.activeElement) ? Array.from(bar.querySelectorAll('button,input')).indexOf(document.activeElement) : -1;
     U.empty(types).append(...[{ id: '', th: 'ทั้งหมด', en: 'All' }].concat(C.categories.filter((c) => c.id !== 'garland' || s.occasion === 'mothers' || s.type === 'garland')).map((c) => h('button.type', { type: 'button', 'aria-pressed': s.type === c.id, onClick: () => set({ type: c.id }) }, pick(c))));
     /* the chosen type stays in view, and keeps the keyboard */
     requestAnimationFrame(() => { const on = types.querySelector('[aria-pressed="true"]'); if (!on) return; const a = on.getBoundingClientRect(), b = types.getBoundingClientRect(); types.scrollLeft += a.left - b.left - (b.width - a.width) / 2; if (inTypes) on.focus({ preventScroll: true }); });
     const n = chosen();
-    U.empty(bar).append(h('div.asks.only-wide', asks(set)), filterBtn, n || s.type ? h('button.btn.btn-sm.clear', { type: 'button', onClick: reset }, ui.icon('close', 16), tr('ล้างตัวกรอง', 'Clear')) : '', count, applied() || '');
+    if (still === true && wide) while (wide.nextSibling) wide.nextSibling.remove(); else U.empty(bar).append(wide = h('div.asks.only-wide', asks(set)));
+    bar.append(filterBtn, n || s.type ? h('button.btn.btn-sm.clear', { type: 'button', onClick: reset }, ui.icon('close', 16), tr('ล้างตัวกรอง', 'Clear')) : '', count, applied() || '');
     more.textContent = n || ''; more.hidden = !n;
     if (had > -1) { const f = bar.querySelectorAll('button,input')[had]; if (f) f.focus({ preventScroll: true }); }
     count.textContent = nOf(items.length);
@@ -3923,7 +4162,7 @@ LHF.pages.instagram = function (params, query) {
 
   function items() { return P.byTag(filter); }
   /* each post goes to the shortest column, so the columns end together; more posts join the same columns */
-  const colsFor = () => (window.innerWidth >= 1100 ? 4 : window.innerWidth >= 720 ? 3 : 2);
+  const colsFor = () => (window.innerWidth >= 1800 ? 5 : window.innerWidth >= 1100 ? 4 : window.innerWidth >= 720 ? 3 : 2);
   let cols = 0, heights = [], placed = 0;
   function put(el, tall) { const k = heights.indexOf(Math.min(...heights)); grid.children[k].appendChild(el); heights[k] += tall + .04; }
   function render(add) {
@@ -3944,7 +4183,7 @@ LHF.pages.instagram = function (params, query) {
       }
       const key = p.images[0];
       const tile = h('button.mtile', { type: 'button', style: { '--ar': LHF.img.ratio(key) }, 'aria-label': pick(p.label), onClick: e => LHF.viewer.open(list, i, e.currentTarget) },
-        ui.mediaStatus(LHF.img.pic(key, { eager: i < 4 }),{nestedControl:true}), h('span.ov'), p.type === 'reel' ? h('span.clip-play', { 'aria-hidden': 'true' }, ui.icon('play')) : (p.images.length > 1 ? h('span.kind', ui.icon('copy')) : null),
+        ui.mediaStatus(LHF.img.pic(key, { eager: i < 4 }),{nestedControl:true}), h('span.ov'), p.type === 'reel' ? h('span.clip-play', { 'aria-hidden': 'true' }, ui.icon(LHF.posts.clip(p) === 'link' ? 'ig' : 'play')) : (p.images.length > 1 ? h('span.kind', ui.icon('copy')) : null),
         h('span.lab', pick(p.label), p.productId ? ' · ' + ui.priceLabel(LHF.catalog.byId(p.productId)) : ''));
       put(tile, 1 / LHF.img.ratio(key)); first = first || tile;
     });
@@ -4170,6 +4409,11 @@ LHF.trackSteps = function (b, opts) {
   return h('ol.steps2', { class: at < 0 ? 'is-unsent' : '' }, flow.map((s, i) => h('li', { class: i < at ? 'is-done' : i === at ? 'is-now' : '', 'aria-current': i === at ? 'step' : null },
     i === at ? LHF.butterfly.make(44) : h('i.steps2-dot'), h('div', h('b', O.label(s)), i < at ? h('span.sr-only', tr(' เสร็จแล้ว', ' done')) : null, h('p', i === at || opts.all ? O.about(s) : i === at + 1 && at > -1 ? O.about(s) : '')))));
 };
+/* the orders kept on this device, as a list that opens one */
+LHF.orderList = function (rows, open) {
+  const h = LHF.util.h, tr = (th, en) => (LHF.i18n.lang === 'th' ? th : en), O = LHF.orders;
+  return h('section.tk-recent', h('h2.h3', tr('ออเดอร์ในเครื่องนี้', 'Orders on this device')), h('ul', rows.map((b) => h('li', h('button', { type: 'button', onClick: () => open(b) }, h('b.num', b.ref), h('span', LHF.i18n.fmtDate(b.date, 'weekday')), h('span.muted', O.stage(b) ? O.label(O.stage(b)) : tr('ยังไม่ได้ส่ง', 'Not sent yet')), LHF.ui.icon('chevR', 18))))));
+};
 LHF.pages.track = function (params, query) {
   const U = LHF.util, h = U.h, t = (k, p) => LHF.i18n.t(k, p), tr = (th, en) => (LHF.i18n.lang === 'th' ? th : en), ui = LHF.ui, R = LHF.router, S = LHF.data.shop, O = LHF.orders;
   const out = h('div.tk-out'), recent = h('div');
@@ -4215,12 +4459,46 @@ LHF.pages.track = function (params, query) {
     return h('section.tk-guide', h('h2.h3', tr('ขั้นตอนของออเดอร์', 'The steps of an order')), tabs, box);
   }
   O.list().then((rows) => {
-    if (rows.length) recent.appendChild(h('section.tk-recent', h('h2.h3', tr('ออเดอร์ในเครื่องนี้', 'Orders on this device')), h('ul', rows.map((b) => h('li', h('button', { type: 'button', onClick: () => { input.value = b.ref; look(b.ref); } }, h('b.num', b.ref), h('span', LHF.i18n.fmtDate(b.date, 'weekday')), h('span.muted', O.stage(b) ? O.label(O.stage(b)) : tr('ยังไม่ได้ส่ง', 'Not sent yet')), ui.icon('chevR', 18)))))));
+    if (rows.length) recent.appendChild(LHF.orderList(rows, (b) => { input.value = b.ref; look(b.ref); }));
     recent.appendChild(guide());
     if (query.ref) look(query.ref);
   });
   /* a labelled example of any step, for checking the page: #/track?sample=out */
   if (query.sample) { const flow = Object.keys(O.FLOW).find((k) => O.FLOW[k].includes(query.sample) && (k === query.kind || !query.kind)) || 'delivery'; out.appendChild(order({ id: '-', ref: 'LH000000-DEMO', date: LHF.finder.earliest(), windowLabel: '12:00–15:00', fulfil: flow === 'pickup' ? 'pickup' : 'delivery', hasQuote: flow === 'quote' }, query.sample)); }
+  return page;
+};
+
+;
+
+/* Source: /pages/account.js */
+/* ---- pages/account.js ---- */
+/* =====================================================================
+   ACCOUNT — logged in with LINE: the name and phone the next order starts
+   with, and the orders made on this device.
+   ===================================================================== */
+LHF.pages.account = function () {
+  const U = LHF.util, h = U.h, t = (k, p) => LHF.i18n.t(k, p), tr = (th, en) => (LHF.i18n.lang === 'th' ? th : en), ui = LHF.ui, R = LHF.router, L = LHF.line;
+  const card = h('div.ac-card'), orders = h('div'), page = h('div.page.page-enter', h('div.wrap.ac', h('h1.sh-t', t('nav.account')), h('div.ac-cols', card, orders)));
+  function draw(focus) {
+    const m = L.me(); U.empty(card); if (focus) LHF.nav.mountAll();
+    if (!m) {
+      card.append(h('p.sh-s', tr('ล็อกอินครั้งเดียว ออเดอร์ครั้งต่อไปไม่ต้องกรอกชื่อและเบอร์โทรใหม่', 'Log in once and your next order starts with your name and phone number filled in.')), L.button(() => draw(true)), h('p.small.muted', L.what() + ' ', h('a.link', { href: R.href('/privacy') }, t('book.privacyLink'))));
+    } else {
+      const name = h('input.input', { maxlength: 120, autocomplete: 'name', value: m.orderName || m.name }), phone = h('input.input', { type: 'tel', inputmode: 'tel', maxlength: 24, autocomplete: 'tel', placeholder: '08x xxx xxxx', value: m.phone || '', 'aria-describedby': 'ac-err' });
+      const err = h('p.field-err', { id: 'ac-err', role: 'alert', hidden: true });
+      card.append(L.person(() => draw(true)), h('form.ac-form', { novalidate: true, onSubmit: (e) => {
+        e.preventDefault(); const bad = phone.value.trim() && !LHF.engine.isCustomerPhone(phone.value); err.hidden = !bad; phone.removeAttribute('aria-invalid');
+        if (bad) { phone.setAttribute('aria-invalid', 'true'); err.textContent = t('book.err.phone'); phone.focus(); return; }
+        L.remember({ orderName: L.clean(name.value) || m.name, phone: phone.value.trim() }); ui.toast(tr('บันทึกแล้ว', 'Saved'));
+      } }, h('h2.h3', tr('ใช้กับออเดอร์ครั้งต่อไป', 'For your next order')), h('label.field', h('span.label', t('book.who.name')), name), h('label.field', h('span.label', t('book.who.phone')), phone), err, h('button.btn', { type: 'submit' }, tr('บันทึก', 'Save'))),
+      h('p.small.muted', tr('เก็บไว้ในเครื่องนี้เท่านั้น 90 วันหลังเข้าใช้ครั้งล่าสุด และลบเมื่อออกจากระบบ', 'Kept on this device only, for 90 days after your last visit, and deleted when you log out.')));
+    }
+    if (focus) { const f = card.querySelector('button'); if (f) f.focus({ preventScroll: true }); }
+  }
+  draw(); LHF.nav.mountAll();
+  LHF.orders.list().then((rows) => {
+    orders.appendChild(rows.length ? LHF.orderList(rows, (b) => R.navigate('/track', { ref: b.ref })) : h('section.ac-none', h('h2.h3', tr('ออเดอร์ในเครื่องนี้', 'Orders on this device')), h('p.muted', tr('ยังไม่มีออเดอร์ในเครื่องนี้', 'No orders on this device yet.')), ui.btn(t('nav.flowers'), { href: R.href('/flowers'), iconRight: 'arrow' })));
+  });
   return page;
 };
 
@@ -4512,6 +4790,9 @@ LHF.pages.order = function (params, query) {
 
   /* ---------------- 4. who ---------------- */
   function stepWho() {
+    /* logged in with LINE: the name and phone from last time, unless something is typed already */
+    const L = LHF.line, me = L.me();
+    if (me) { const c = d.customer || {}, was = L.clean(c.name); save({ customer: Object.assign({}, c, { name: was || me.orderName || me.name, phone: c.phone || me.phone || '', line: me.name }) }); }
     const cu = d.customer || {}, re = d.recipient || {};
     const same = d.sameAsMe !== false && !(re.name && re.name !== cu.name);
     const nameIn = h('input.input', { value: cu.name || '', maxlength: 120, autocomplete: 'name', 'aria-required': 'true', onInput: (e) => save({ customer: Object.assign({}, d.customer, { name: e.target.value }) }) });
@@ -4525,7 +4806,9 @@ LHF.pages.order = function (params, query) {
     return h('div.book-sheet', h('h2.h2', t('book.who.title')),
       /* the privacy notice sits where the details are asked for */
       h('p.small.muted', t('book.who.privacy'), ' ', h('a.link', { href: R.href('/privacy') }, t('book.privacyLink'))),
-      h('h3.h4', t('book.who.you')), h('div.field-row', h('label.field', h('span.label', t('book.who.name')), nameIn), h('label.field', h('span.label', t('book.who.phone')), phoneIn, h('span.hint', t('book.who.phoneHint')))), h('label.field', h('span.label', t('book.who.line')), lineIn),
+      /* LINE's button first, because it fills in the fields under it */
+      L.on() && !me ? h('div.who-line', L.button(redo), h('p.small.muted', tr('เติมชื่อให้ และจำเบอร์โทรไว้สำหรับออเดอร์ครั้งต่อไป ', 'Fills in your name, and remembers your phone number for next time. ') + L.what())) : null,
+      h('h3.h4', t('book.who.you')), me ? L.person(() => { d = Object.assign({}, LHF.store.draft()); redo(); }) : null, h('div.field-row', h('label.field', h('span.label', t('book.who.name')), nameIn), h('label.field', h('span.label', t('book.who.phone')), phoneIn, h('span.hint', t('book.who.phoneHint')))), me ? null : h('label.field', h('span.label', t('book.who.line')), lineIn),
       h('h3.h4', { style: { marginTop: '8px' } }, t('book.who.recipient')), sameChk, recBox, d.fulfil === 'delivery' ? anon : null,
       nav({ onNext: () => {
         /* read the checkbox live — its state changes after this step was rendered */
@@ -4540,8 +4823,11 @@ LHF.pages.order = function (params, query) {
         fieldErr(rName, !isSame && v.recipientName && errMsg(v.recipientName)); fieldErr(rPhone, !isSame && v.recipientPhone && errMsg(v.recipientPhone));
         const bad = ['customerName', 'customerPhone'].some((k) => v[k]) || (!isSame && ['recipientName', 'recipientPhone'].some((k) => v[k]));
         if (bad) { focusFirstInvalid(); return; }
+        if (me) L.remember({ orderName: cust.name, phone: cust.phone });
         go('card');
       } }));
+    /* logged in or out: the same step again, with the keyboard back at its heading */
+    function redo() { LHF.nav.mountAll(); render(); }
   }
 
   /* ---------------- 5. card ---------------- */
@@ -4881,7 +5167,7 @@ LHF.pages.privacy = function () {
       sec('who', para('privacy.who.p')),
       sec('what', h('ol.dotlist', [1, 2, 3, 4].map((n) => h('li', h('span.n', '0' + n), h('span', t('privacy.what.' + n))))), para('privacy.what.photo')),
       sec('why', para('privacy.why.p')),
-      sec('where', para('privacy.where.p'), para('privacy.where.map')),
+      sec('where', para('privacy.where.p'), LHF.line.on() ? para('privacy.where.line') : null, para('privacy.where.clip'), para('privacy.where.map')),
       sec('device', para('privacy.device.p')),
       sec('keep', para('privacy.keep.p')),
       sec('rights', para('privacy.rights.p'), h('div.hero-ctas', ui.btn('LINE ' + S.lineId, { className: 'btn-primary', href: S.lineUrl, target: '_blank', icon: 'line' }), ui.btn(fill.phone, { href: 'tel:' + S.phoneTel, icon: 'phone' }))))));
@@ -5300,6 +5586,7 @@ LHF.logoIntro={LAND,STILL,LEAVE,END,artwork,painter,ease,replay:(mode='full')=>l
   R.add('/track', (p, q) => LHF.pages.track(p, q), { name: 'track', title: () => t('seo.track') });
   /* "sent" only for the booking this browser just sent; any other link gets a neutral title,
      since the page may have to say it cannot find the booking */
+  R.add('/account', () => (LHF.line.on() ? LHF.pages.account() : LHF.pages.notfound()), { name: 'account', title: () => (LHF.line.on() ? t('nav.account') : t('seo.notfound')) });
   R.add('/order/done/:id', (p) => LHF.pages.confirm(p), { name: 'done', title: (p) => { const b = LHF.store.get('lastOrder'); return b && b.id === p.id ? t('seo.done') : t('seo.booking'); } });
   R.add('/admin', (p, q) => LHF.util.h('div.wrap.section', LHF.util.h('h1.h1', 'Staff workspace'), LHF.util.h('a.btn.btn-primary', {href:window.LHF_SHARE_CONTEXT?.studioURL||'/Little-House-Flower/studio/'}, LHF.i18n.lang==='th'?'เปิดระบบจัดการร้าน':'Open staff workspace')), { name: 'admin', title: () => t('seo.admin'), noTransition: true });
   R.add('/privacy', () => LHF.pages.privacy(), { name: 'privacy', title: () => t('seo.privacy') });
@@ -5347,8 +5634,10 @@ LHF.logoIntro={LAND,STILL,LEAVE,END,artwork,painter,ease,replay:(mode='full')=>l
     LHF.footer.mount();
     LHF.store.set('settings', LHF.data.bookingDefaults);
     LHF.db.getSettings().then((s) => { LHF.store.set('settings', s); LHF.sink.start(); }).catch(() => LHF.sink.start());
-    R.start(U.qs('#main'));
-    if (LHF.localIntro) LHF.localIntro();
+    const begin = () => { R.start(U.qs('#main')); if (LHF.localIntro) LHF.localIntro(); };
+    /* back from LINE's own page: finish the login first, then open the page the person left */
+    if (LHF.line.returning()) { U.empty(U.qs('#main')).appendChild(LHF.line.waiting()); LHF.line.resume().then((ok) => { begin(); LHF.nav.mountAll(); if (!ok) LHF.line.failed(); }); }
+    else begin();
     /* keep every open-now badge honest (top strip, menu, /contact), minute by minute */
     setInterval(() => { U.qsa('span.open.is-open, span.open.is-soon, span.open.is-closed').forEach((el) => el.replaceWith(LHF.ui.openBadge())); }, 60000);
   }

@@ -10,6 +10,11 @@ LHF.trackSteps = function (b, opts) {
   return h('ol.steps2', { class: at < 0 ? 'is-unsent' : '' }, flow.map((s, i) => h('li', { class: i < at ? 'is-done' : i === at ? 'is-now' : '', 'aria-current': i === at ? 'step' : null },
     i === at ? LHF.butterfly.make(44) : h('i.steps2-dot'), h('div', h('b', O.label(s)), i < at ? h('span.sr-only', tr(' เสร็จแล้ว', ' done')) : null, h('p', i === at || opts.all ? O.about(s) : i === at + 1 && at > -1 ? O.about(s) : '')))));
 };
+/* the orders kept on this device, as a list that opens one */
+LHF.orderList = function (rows, open) {
+  const h = LHF.util.h, tr = (th, en) => (LHF.i18n.lang === 'th' ? th : en), O = LHF.orders;
+  return h('section.tk-recent', h('h2.h3', tr('ออเดอร์ในเครื่องนี้', 'Orders on this device')), h('ul', rows.map((b) => h('li', h('button', { type: 'button', onClick: () => open(b) }, h('b.num', b.ref), h('span', LHF.i18n.fmtDate(b.date, 'weekday')), h('span.muted', O.stage(b) ? O.label(O.stage(b)) : tr('ยังไม่ได้ส่ง', 'Not sent yet')), LHF.ui.icon('chevR', 18))))));
+};
 LHF.pages.track = function (params, query) {
   const U = LHF.util, h = U.h, t = (k, p) => LHF.i18n.t(k, p), tr = (th, en) => (LHF.i18n.lang === 'th' ? th : en), ui = LHF.ui, R = LHF.router, S = LHF.data.shop, O = LHF.orders;
   const out = h('div.tk-out'), recent = h('div');
@@ -55,7 +60,7 @@ LHF.pages.track = function (params, query) {
     return h('section.tk-guide', h('h2.h3', tr('ขั้นตอนของออเดอร์', 'The steps of an order')), tabs, box);
   }
   O.list().then((rows) => {
-    if (rows.length) recent.appendChild(h('section.tk-recent', h('h2.h3', tr('ออเดอร์ในเครื่องนี้', 'Orders on this device')), h('ul', rows.map((b) => h('li', h('button', { type: 'button', onClick: () => { input.value = b.ref; look(b.ref); } }, h('b.num', b.ref), h('span', LHF.i18n.fmtDate(b.date, 'weekday')), h('span.muted', O.stage(b) ? O.label(O.stage(b)) : tr('ยังไม่ได้ส่ง', 'Not sent yet')), ui.icon('chevR', 18)))))));
+    if (rows.length) recent.appendChild(LHF.orderList(rows, (b) => { input.value = b.ref; look(b.ref); }));
     recent.appendChild(guide());
     if (query.ref) look(query.ref);
   });

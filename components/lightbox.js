@@ -35,21 +35,34 @@ LHF.viewer = (function () {
   function next() { if (!state) return; const p = state.posts[state.i]; if (p.images.length > 1 && state.slide < p.images.length - 1) { state.slide++; } else { state.i = (state.i + 1) % state.posts.length; state.slide = 0; } render(); refocus('.viewer-nav.next'); }
   function prev() { if (!state) return; const p = state.posts[state.i]; if (state.slide > 0) { state.slide--; } else { state.i = (state.i - 1 + state.posts.length) % state.posts.length; const q = state.posts[state.i]; state.slide = q.images.length - 1; } render(); refocus('.viewer-nav.prev'); }
 
+  /* the clip itself: the shop's own file, or Instagram's player inside this page */
+  function player(p, clip) {
+    const name = (LHF.i18n.lang === 'th' ? 'คลิป: ' : 'Clip: ') + pick(p.label);
+    if (clip === 'file') return h('video.clip-file', { src: p.video, poster: LHF.img.src(p.images[0]), controls: true, autoplay: true, playsinline: true, 'aria-label': name });
+    const f = h('iframe', { src: 'https://www.instagram.com/reel/' + encodeURIComponent(p.id) + '/embed/', title: name, allow: 'autoplay; encrypted-media; fullscreen; picture-in-picture', allowfullscreen: true, scrolling: 'no' }), box = h('div.ig-clip', h('i.line-spin', { 'aria-hidden': 'true' }), f);
+    f.addEventListener('load', () => box.classList.add('is-on'));
+    return box;
+  }
   function render() {
     const { posts, i, slide, root } = state;
     const p = posts[i];
     root.setAttribute('aria-label',t('ig.title')+' · '+pick(p.label));
     U.empty(root);
+    const clip = LHF.posts.clip(p), plays = clip === 'file' || clip === 'embed';
+    root.classList.toggle('is-clip', plays);
     root.appendChild(h('div.viewer-top', h('div.who', LHF.img.el('logo_sm', { alt: '' }), h('span', '@littlehouseflower · ', LHF.i18n.fmtDate(p.date, 'short'))), h('button.close-x', { type: 'button', 'aria-label': t('ig.close'), onClick: close }, ui.icon('close'))));
 
     const media = h('div.viewer-media');
     const key = p.images[slide] || p.images[0];
+    if (plays) media.appendChild(player(p, clip));
+    else {
     const photo=ui.mediaStatus(LHF.img.pic(key, { eager: true }));
     media.appendChild(photo);
     photo.querySelector('img.hi')?.addEventListener('error',()=>{
       media.appendChild(h('button.btn.viewer-retry',{type:'button',onClick:()=>{render();refocus('.close-x');}},LHF.i18n.lang==='th'?'ลองโหลดภาพอีกครั้ง':'Retry photograph'));
     },{once:true});
-    if (p.type === 'reel') media.appendChild(h('a.play', { href: p.url, target: '_blank', rel: 'noopener', 'aria-label': t('ig.reelOpen') }, ui.icon('play')));
+    if (clip === 'link') media.appendChild(h('a.play', { href: p.url, target: '_blank', rel: 'noopener', 'aria-label': t('ig.reelOpen') }, ui.icon('ig')));
+    }
     media.appendChild(h('button.viewer-nav.prev', { type: 'button', 'aria-label': t('ig.prev'), onClick: prev }, ui.icon('chevL')));
     media.appendChild(h('button.viewer-nav.next', { type: 'button', 'aria-label': t('ig.next'), onClick: next }, ui.icon('chevR')));
     /* swipe */
@@ -64,12 +77,12 @@ LHF.viewer = (function () {
     const side = h('div.viewer-side',
       h('div', h('div.h4', pick(p.label)), h('div.stats', p.views ? h('span', t('ig.views', { n: U.fmtNumber(p.views) })) : null, p.likes ? h('span', t('ig.likes', { n: U.fmtNumber(p.likes) })) : null, h('span', t('ig.of', { i: i + 1, n: posts.length })))),
       p.images.length > 1 ? h('div.dots', p.images.map((_, k) => h('i', { class: k === slide ? 'cur' : '' }))) : null,
-      h('div', h('div.tiny', { style: { color: '#A9A39A', marginBottom: '4px' } }, t('ig.caption')), cap, toggle),
+      h('div.cap-box', h('div.tiny', { style: { color: '#A9A39A', marginBottom: '4px' } }, t('ig.caption')), cap, toggle),
       h('div.acts',
         product && product.availability === 'available' ? ui.btn(t('ig.order'), { className: 'btn-primary', href: R.href('/flowers/' + product.slug), onClick: close }) : null,
         product && product.availability !== 'available' ? ui.btn(t('product.request'), { className: 'btn-primary', href: R.href('/flowers/' + product.slug), onClick: close }) : null,
         !product ? ui.btn(t('ig.similar'), { className: 'btn-primary', href: R.href('/custom', { ref: p.id }), onClick: close }) : null,
-        ui.btn(p.type === 'reel' ? t('ig.reelOpen') : t('ig.open'), { href: p.url, target: '_blank', icon: 'external' })));
+        plays ? null : ui.btn(p.type === 'reel' ? t('ig.reelOpen') : t('ig.open'), { href: p.url, target: '_blank', icon: 'external' })));
     root.appendChild(h('div.viewer-body', media, side));
     root.appendChild(h('div.viewer-bottom',
       h('span.viewer-keyboard-hint','← → · Esc'),

@@ -139,7 +139,7 @@ LHF.choose = (function () {
     const outside = (e) => { if (!pop.contains(e.target) && !btn.contains(e.target)) self.close(true); }, key = (e) => { if (e.key === 'Escape') { e.stopPropagation(); self.close(); } }, left = (e) => { if (e.relatedTarget && !pop.contains(e.relatedTarget) && !btn.contains(e.relatedTarget)) self.close(true); }, again = (e) => { e.stopImmediatePropagation(); e.preventDefault(); self.close(); };
     const self = panel = { el: pop, close(stay) { if (panel !== self) return; panel = null; document.removeEventListener('pointerdown', outside, true); window.removeEventListener('scroll', place, true); window.removeEventListener('resize', place); btn.removeEventListener('click', again, true); pop.remove(); btn.setAttribute('aria-expanded', 'false'); if (!stay && btn.isConnected) btn.focus({ preventScroll: true }); } };
     document.addEventListener('pointerdown', outside, true); window.addEventListener('scroll', place, true); window.addEventListener('resize', place); btn.addEventListener('click', again, true); pop.addEventListener('keydown', key); pop.addEventListener('focusout', left);
-    place(); const f = pop.querySelector('[data-iso][tabindex="0"]') || pop.querySelector('button'); if (f) f.focus({ preventScroll: true });
+    place(); const f = pop.querySelector('[data-iso][tabindex="0"]') || pop.querySelector('input,button'); if (f) f.focus({ preventScroll: true });
     return self;
   };
   return create;

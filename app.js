@@ -23,6 +23,7 @@
   R.add('/track', (p, q) => LHF.pages.track(p, q), { name: 'track', title: () => t('seo.track') });
   /* "sent" only for the booking this browser just sent; any other link gets a neutral title,
      since the page may have to say it cannot find the booking */
+  R.add('/account', () => (LHF.line.on() ? LHF.pages.account() : LHF.pages.notfound()), { name: 'account', title: () => (LHF.line.on() ? t('nav.account') : t('seo.notfound')) });
   R.add('/order/done/:id', (p) => LHF.pages.confirm(p), { name: 'done', title: (p) => { const b = LHF.store.get('lastOrder'); return b && b.id === p.id ? t('seo.done') : t('seo.booking'); } });
   R.add('/admin', (p, q) => LHF.util.h('div.wrap.section', LHF.util.h('h1.h1', 'Staff workspace'), LHF.util.h('a.btn.btn-primary', {href:window.LHF_SHARE_CONTEXT?.studioURL||'/Little-House-Flower/studio/'}, LHF.i18n.lang==='th'?'เปิดระบบจัดการร้าน':'Open staff workspace')), { name: 'admin', title: () => t('seo.admin'), noTransition: true });
   R.add('/privacy', () => LHF.pages.privacy(), { name: 'privacy', title: () => t('seo.privacy') });
@@ -70,8 +71,10 @@
     LHF.footer.mount();
     LHF.store.set('settings', LHF.data.bookingDefaults);
     LHF.db.getSettings().then((s) => { LHF.store.set('settings', s); LHF.sink.start(); }).catch(() => LHF.sink.start());
-    R.start(U.qs('#main'));
-    if (LHF.localIntro) LHF.localIntro();
+    const begin = () => { R.start(U.qs('#main')); if (LHF.localIntro) LHF.localIntro(); };
+    /* back from LINE's own page: finish the login first, then open the page the person left */
+    if (LHF.line.returning()) { U.empty(U.qs('#main')).appendChild(LHF.line.waiting()); LHF.line.resume().then((ok) => { begin(); LHF.nav.mountAll(); if (!ok) LHF.line.failed(); }); }
+    else begin();
     /* keep every open-now badge honest (top strip, menu, /contact), minute by minute */
     setInterval(() => { U.qsa('span.open.is-open, span.open.is-soon, span.open.is-closed').forEach((el) => el.replaceWith(LHF.ui.openBadge())); }, 60000);
   }

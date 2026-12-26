@@ -52,6 +52,12 @@ LHF.data.policies = {
    summed. Put the shop's new prices and date above to bring them back. */
 LHF.data.pricesCurrent = LHF.i18n.shopNow().iso <= LHF.data.policies.priceValidUntil;
 
+/* Log in with LINE (core/line-login.js). Off while liffId is empty: no button, no account page, nothing asked of LINE.
+   To switch it on, the shop's LINE Login channel needs a LIFF app with `site` as its endpoint, the scopes openid and
+   profile, and the channel published; then its LIFF ID (public, not a secret) goes here. The channel must sit under
+   the same provider as the shop's Messaging API channel, or SPINE cannot match the person to their LINE chat. */
+LHF.data.lineLogin = { liffId: '', site: 'https://mpc0367.github.io/Little-House-Flower/', sdk: 'https://static.line-scdn.net/liff/edge/2/sdk.js' };
+
 /* The privacy notice at /privacy (PDPA). The controller is the shop; the date is
    shown on the page, so change it whenever the notice changes. */
 LHF.data.privacy = { updated: '2026-10-15', retentionMonths: 12 };

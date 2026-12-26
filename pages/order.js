@@ -283,6 +283,9 @@ LHF.pages.order = function (params, query) {
 
   /* ---------------- 4. who ---------------- */
   function stepWho() {
+    /* logged in with LINE: the name and phone from last time, unless something is typed already */
+    const L = LHF.line, me = L.me();
+    if (me) { const c = d.customer || {}, was = L.clean(c.name); save({ customer: Object.assign({}, c, { name: was || me.orderName || me.name, phone: c.phone || me.phone || '', line: me.name }) }); }
     const cu = d.customer || {}, re = d.recipient || {};
     const same = d.sameAsMe !== false && !(re.name && re.name !== cu.name);
     const nameIn = h('input.input', { value: cu.name || '', maxlength: 120, autocomplete: 'name', 'aria-required': 'true', onInput: (e) => save({ customer: Object.assign({}, d.customer, { name: e.target.value }) }) });
@@ -296,7 +299,9 @@ LHF.pages.order = function (params, query) {
     return h('div.book-sheet', h('h2.h2', t('book.who.title')),
       /* the privacy notice sits where the details are asked for */
       h('p.small.muted', t('book.who.privacy'), ' ', h('a.link', { href: R.href('/privacy') }, t('book.privacyLink'))),
-      h('h3.h4', t('book.who.you')), h('div.field-row', h('label.field', h('span.label', t('book.who.name')), nameIn), h('label.field', h('span.label', t('book.who.phone')), phoneIn, h('span.hint', t('book.who.phoneHint')))), h('label.field', h('span.label', t('book.who.line')), lineIn),
+      /* LINE's button first, because it fills in the fields under it */
+      L.on() && !me ? h('div.who-line', L.button(redo), h('p.small.muted', tr('เติมชื่อให้ และจำเบอร์โทรไว้สำหรับออเดอร์ครั้งต่อไป ', 'Fills in your name, and remembers your phone number for next time. ') + L.what())) : null,
+      h('h3.h4', t('book.who.you')), me ? L.person(() => { d = Object.assign({}, LHF.store.draft()); redo(); }) : null, h('div.field-row', h('label.field', h('span.label', t('book.who.name')), nameIn), h('label.field', h('span.label', t('book.who.phone')), phoneIn, h('span.hint', t('book.who.phoneHint')))), me ? null : h('label.field', h('span.label', t('book.who.line')), lineIn),
       h('h3.h4', { style: { marginTop: '8px' } }, t('book.who.recipient')), sameChk, recBox, d.fulfil === 'delivery' ? anon : null,
       nav({ onNext: () => {
         /* read the checkbox live — its state changes after this step was rendered */
@@ -311,8 +316,11 @@ LHF.pages.order = function (params, query) {
         fieldErr(rName, !isSame && v.recipientName && errMsg(v.recipientName)); fieldErr(rPhone, !isSame && v.recipientPhone && errMsg(v.recipientPhone));
         const bad = ['customerName', 'customerPhone'].some((k) => v[k]) || (!isSame && ['recipientName', 'recipientPhone'].some((k) => v[k]));
         if (bad) { focusFirstInvalid(); return; }
+        if (me) L.remember({ orderName: cust.name, phone: cust.phone });
         go('card');
       } }));
+    /* logged in or out: the same step again, with the keyboard back at its heading */
+    function redo() { LHF.nav.mountAll(); render(); }
   }
 
   /* ---------------- 5. card ---------------- */

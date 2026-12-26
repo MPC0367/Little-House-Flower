@@ -9,37 +9,41 @@ LHF.pages.flowers = function (params, query) {
   const s = {}; KEYS.forEach((k) => { s[k] = query[k] || ''; });
   /* links from before the redesign */
   s.type = s.type || query.category || ''; s.colour = s.colour || query.color || '';
-  if (!C.category(s.type)) s.type = ''; if (!C.occasion(s.occasion)) s.occasion = ''; if (!C.color(s.colour)) s.colour = ''; if (!F.BUDGETS.some((b) => b.id === s.budget)) s.budget = ''; if (!/^\d{4}-\d{2}-\d{2}$/.test(s.date) || s.date < LHF.time.today()) s.date = '';
+  if (!C.category(s.type)) s.type = ''; if (!C.occasion(s.occasion)) s.occasion = ''; if (!C.color(s.colour)) s.colour = ''; { const b = F.budget(s.budget); s.budget = b ? F.budgetId(b.min, b.max) : ''; } if (!/^\d{4}-\d{2}-\d{2}$/.test(s.date) || s.date < LHF.time.today()) s.date = '';
 
   const types = h('div.types', { role: 'group', 'aria-label': tr('ประเภท', 'Type') }), bar = h('div.filters'), results = h('div'), count = h('p.count', { role: 'status' });
   /* one button for the life of the page, so focus has somewhere to come back to when the sheet closes */
   const more = h('b.num'), filterBtn = h('button.btn.filter-btn', { type: 'button', onClick: () => openSheet(filterBtn) }, ui.icon('filter', 18), tr('ตัวกรอง', 'Filters'), more);
   const page = h('div.page.page-enter', h('div.wrap.shop', h('div.shop-head', h('h1.sh-t', tr('เลือกดอกไม้', 'Shop flowers'))), types, bar, results));
-  const set = (patch) => { Object.assign(s, patch); try { history.replaceState(history.state, '', R.href('/flowers', s)); } catch (e) { /* the page still filters */ } draw(); };
+  /* still: the questions stay as they are, because one of them is open and being answered (the budget's slider) */
+  const set = (patch, still) => { Object.assign(s, patch); try { history.replaceState(history.state, '', R.href('/flowers', s)); } catch (e) { /* the page still filters */ } draw(still); };
   const chosen = () => ['occasion', 'budget', 'colour', 'date', 'q'].filter((k) => s[k]).length;
   const reset = () => set({ type: '', occasion: '', budget: '', colour: '', date: '', q: '' });
   const of = (k) => (v) => F.search(Object.assign({}, s, { [k]: v })).length;
-  const asks = (fn, back) => [F.askOccasion(s.occasion, (v) => fn({ occasion: v }), of('occasion')), F.askDate(s.date, (v) => fn({ date: v }), 0, false, back), F.askBudget(s.budget, (v) => fn({ budget: v }), of('budget')), F.askColour(s.colour, (v) => fn({ colour: v }), of('colour'))];
+  const asks = (fn, back, budget) => [F.askOccasion(s.occasion, (v) => fn({ occasion: v }), of('occasion')), F.askDate(s.date, (v) => fn({ date: v }), 0, false, back), (budget || F.askBudget)(s.budget, (v) => fn({ budget: v }, true), of('budget')), F.askColour(s.colour, (v) => fn({ colour: v }), of('colour'))];
   /* what is narrowing the list, each with its own way off; on a phone the questions themselves are in the sheet */
-  const NAMES = { occasion: () => pick(C.occasion(s.occasion)), date: () => LHF.i18n.fmtDate(s.date, 'day'), budget: () => F.budgetLabel(F.BUDGETS.find((b) => b.id === s.budget)), colour: () => pick(C.color(s.colour)), q: () => '“' + s.q + '”' };
+  const NAMES = { occasion: () => pick(C.occasion(s.occasion)), date: () => LHF.i18n.fmtDate(s.date, 'day'), budget: () => F.budgetText(s.budget), colour: () => pick(C.color(s.colour)), q: () => '“' + s.q + '”' };
   const applied = () => { const on = Object.keys(NAMES).filter((k) => s[k]); return on.length ? h('div.applied', on.map((k) => h('button.chip', { type: 'button', 'aria-label': tr('เอาออก: ', 'Remove: ') + NAMES[k](), onClick: () => { set({ [k]: '' }); (bar.querySelector('.applied .chip') || filterBtn).focus({ preventScroll: true }); } }, NAMES[k](), ui.icon('close', 16)))) : null; };
   const nOf = (n) => tr(n + ' แบบ', n + (n === 1 ? ' design' : ' designs'));
 
   function openSheet(trigger) {
     const box = h('div.asks.is-stacked'), done = h('button.btn.btn-primary.btn-lg.btn-block', { type: 'button', onClick: () => ui.closeSheet() });
-    const redraw = (focusAt) => { U.empty(box).append(...asks((p) => { const i = Array.from(box.children).findIndex((x) => x.contains(document.activeElement)); set(p); if ('date' in p) { openSheet(trigger); return; } redraw(i); }, () => { if (R.parse(location.hash).path === '/flowers') openSheet(trigger); })); done.textContent = tr('ดู ', 'Show ') + nOf(F.search(s).length); if (focusAt > -1 && box.children[focusAt]) (box.children[focusAt]).focus(); };
+    const redraw = (focusAt) => { U.empty(box).append(...asks((p, still) => { const i = Array.from(box.children).findIndex((x) => x.contains(document.activeElement)); set(p); if (still) { tell(); return; } if ('date' in p) { openSheet(trigger); return; } redraw(i); }, () => { if (R.parse(location.hash).path === '/flowers') openSheet(trigger); }, F.budgetRow)); tell(); if (focusAt > -1 && box.children[focusAt]) (box.children[focusAt]).focus(); };
+    const tell = () => { done.textContent = tr('ดู ', 'Show ') + nOf(F.search(s).length); };
     redraw(-1);
     ui.sheet({ title: tr('ตัวกรอง', 'Filters'), trigger, content: h('div.stack', box, h('div.sheet-acts', ui.btn(tr('ล้างทั้งหมด', 'Clear all'), { onClick: () => { reset(); redraw(0); } }), done)) });
   }
 
-  function draw() {
+  let wide = null;
+  function draw(still) {
     const inTypes = types.contains(document.activeElement);
     const items = F.search(s), had = document.activeElement && bar.contains(document.activeElement) ? Array.from(bar.querySelectorAll('button,input')).indexOf(document.activeElement) : -1;
     U.empty(types).append(...[{ id: '', th: 'ทั้งหมด', en: 'All' }].concat(C.categories.filter((c) => c.id !== 'garland' || s.occasion === 'mothers' || s.type === 'garland')).map((c) => h('button.type', { type: 'button', 'aria-pressed': s.type === c.id, onClick: () => set({ type: c.id }) }, pick(c))));
     /* the chosen type stays in view, and keeps the keyboard */
     requestAnimationFrame(() => { const on = types.querySelector('[aria-pressed="true"]'); if (!on) return; const a = on.getBoundingClientRect(), b = types.getBoundingClientRect(); types.scrollLeft += a.left - b.left - (b.width - a.width) / 2; if (inTypes) on.focus({ preventScroll: true }); });
     const n = chosen();
-    U.empty(bar).append(h('div.asks.only-wide', asks(set)), filterBtn, n || s.type ? h('button.btn.btn-sm.clear', { type: 'button', onClick: reset }, ui.icon('close', 16), tr('ล้างตัวกรอง', 'Clear')) : '', count, applied() || '');
+    if (still === true && wide) while (wide.nextSibling) wide.nextSibling.remove(); else U.empty(bar).append(wide = h('div.asks.only-wide', asks(set)));
+    bar.append(filterBtn, n || s.type ? h('button.btn.btn-sm.clear', { type: 'button', onClick: reset }, ui.icon('close', 16), tr('ล้างตัวกรอง', 'Clear')) : '', count, applied() || '');
     more.textContent = n || ''; more.hidden = !n;
     if (had > -1) { const f = bar.querySelectorAll('button,input')[had]; if (f) f.focus({ preventScroll: true }); }
     count.textContent = nOf(items.length);
