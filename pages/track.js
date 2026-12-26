@@ -14,15 +14,23 @@ LHF.pages.track = function (params, query) {
   const U = LHF.util, h = U.h, t = (k, p) => LHF.i18n.t(k, p), tr = (th, en) => (LHF.i18n.lang === 'th' ? th : en), ui = LHF.ui, R = LHF.router, S = LHF.data.shop, O = LHF.orders;
   const out = h('div.tk-out'), recent = h('div');
   const input = h('input.input', { name: 'ref', autocomplete: 'off', autocapitalize: 'characters', spellcheck: 'false', placeholder: 'LH261226-ABCD', value: query.ref || '', 'aria-describedby': 'tk-hint' });
-  const form = h('form.tk-form', { onSubmit: (e) => { e.preventDefault(); look(input.value); } }, h('label.field', h('span.label', t('done.ref')), input), h('button.btn.btn-primary.btn-lg', { type: 'submit' }, tr('ดูออเดอร์', 'Find order')), h('p.small.muted', { id: 'tk-hint' }, tr('หมายเลขอยู่ในข้อความที่คุณส่งให้ร้านทาง LINE', 'The number is in the message you sent us on LINE.')));
-  const page = h('div.page.page-enter', h('div.wrap.tk', h('div.tk-head', h('h1.sh-t', t('nav.track')), form), h('div', out, recent)));
+  /* a number that cannot be right is answered at the field, not in a card elsewhere */
+  const bad = h('p.field-err', { id: 'tk-err', role: 'alert', hidden: true });
+  const field = h('label.field', h('span.label', t('done.ref')), input, h('span.hint', { id: 'tk-hint' }, tr('หมายเลขอยู่ในข้อความที่คุณส่งให้ร้านทาง LINE', 'The number is in the message you sent us on LINE.')));
+  const fail = (m) => { bad.hidden = !m; bad.textContent = m || ''; field.classList.toggle('is-error', !!m); if (m) input.setAttribute('aria-invalid', 'true'); else input.removeAttribute('aria-invalid'); };
+  input.setAttribute('aria-describedby', 'tk-hint tk-err'); input.addEventListener('input', () => fail(''));
+  const form = h('form.tk-form', { novalidate: true, onSubmit: (e) => { e.preventDefault(); look(input.value); } }, field, bad, h('button.btn.btn-primary.btn-lg', { type: 'submit' }, tr('ดูออเดอร์', 'Find order')));
+  /* where the number is: the last line of the message sent on LINE */
+  const where = h('div.tk-where', LHF.fig.make('line-number', form));
+  const page = h('div.page.page-enter', h('div.wrap.tk', h('div.tk-head', h('h1.sh-t', t('nav.track')), form, where), h('div', out, recent)));
 
   async function look(ref) {
-    ref = String(ref || '').trim(); U.empty(out);
-    if (!ref) { input.focus(); return; }
+    ref = String(ref || '').trim(); U.empty(out); fail('');
+    if (!ref) { fail(t('book.err.required')); input.focus(); return; }
     const b = await O.find(ref);
+    if (!b && !/^LH\d{6}-?[A-Z0-9]{4}$/i.test(ref.replace(/\s/g, ''))) { recent.hidden = false; where.hidden = false; fail(tr('หมายเลขออเดอร์ขึ้นต้นด้วย LH ตามด้วยตัวเลข 6 หลัก และตัวอักษรอีก 4 ตัว', 'Order numbers start with LH, then 6 digits and 4 more characters.')); input.focus(); return; }
     U.empty(out).appendChild(b ? order(b) : missing(ref));
-    recent.hidden = !!b;
+    recent.hidden = !!b; where.hidden = !!b;
     const f = out.querySelector('h2'); if (f) { f.tabIndex = -1; f.focus({ preventScroll: false }); }
   }
   function order(b, sample) {

@@ -12,7 +12,7 @@ LHF.pages.product = function (params) {
 
   /* pictures: the first is shown whole, never cropped */
   const big = h('div.pd-big'), stage = h('div.pd-pics', big);
-  const show = (key) => { U.empty(big); if (key) { const pic = LHF.img.pic(key, { eager: true, ratio: String(LHF.img.ratio(key)) }); big.appendChild(pic); } U.qsa('.pd-thumbs button', stage).forEach((b) => b.setAttribute('aria-pressed', b.dataset.key === key)); };
+  const show = (key) => { U.empty(big); if (key) { const pic = LHF.img.pic(key, { eager: true, ratio: String(LHF.img.ratio(key)), style: { '--ar': LHF.img.ratio(key) } }); big.appendChild(pic); } U.qsa('.pd-thumbs button', stage).forEach((b) => b.setAttribute('aria-pressed', b.dataset.key === key)); };
   if (pics.length > 1) stage.appendChild(h('div.pd-thumbs', pics.map((k, i) => h('button', { type: 'button', 'data-key': k, 'aria-label': t('product.photo', { i: i + 1, n: pics.length }), 'aria-pressed': i === 0, onClick: () => show(k) }, LHF.img.el(k, { alt: '' })))));
   show(pics[0]);
   if (mode === 'season') stage.appendChild(h('p.tone-cap', tr('โปสเตอร์ของเทศกาลปี 2569 ราคาในภาพสิ้นสุดแล้ว', 'Poster from the 2026 season. The prices in the picture have ended.')));
@@ -35,6 +35,13 @@ LHF.pages.product = function (params) {
     if (tiers) { const cur = p.tiers.filter((x) => qty >= x.min).pop(); tiers.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', Number(b.dataset.min) === cur.min)); }
     U.empty(stick).append(h('div', h('span.pd-stick-n', name), h('b.num', mode === 'buy' ? fmt(unit() * qty) : LHF.cards.price(p).textContent)), main());
   }
+  /* the day comes first with flowers: chosen here, it is already filled in when the order starts */
+  const dayBox = h('div.pd-day');
+  function drawDay() {
+    const d = LHF.store.draft().date, okay = d && E.dateStatus(d, E.ctx(settings), null, { leadDays: p.leadDays || 1 }).ok;
+    U.empty(dayBox).append(LHF.finder.askDate(okay ? d : '', (iso) => { LHF.store.setDraft({ date: iso || null, windowId: null, windowLabel: null }); drawDay(); dayBox.firstChild.focus({ preventScroll: true }); }, p.leadDays || 1, true));
+  }
+  if (mode === 'buy') drawDay();
   const buyRow = mode === 'buy' ? h('div.pd-buy', h('div.stepper.is-lg', { role: 'group', 'aria-label': t('product.qty') }, minus, out, plus), main()) : h('div.pd-buy', main());
 
   const facts = h('ul.pd-facts',
@@ -46,7 +53,7 @@ LHF.pages.product = function (params) {
     h('p.pd-cat', h('a', { href: R.href('/flowers', { type: p.category }) }, pick(C.category(p.category)))),
     h('h1.pd-t', ui.thaiWrap(name)), priceBox,
     mode === 'buy' && p.priceValidUntil ? h('p.small.muted', t('product.validTo', { date: LHF.i18n.fmtDate(p.priceValidUntil) })) : mode === 'quote' ? h('p.small.muted', tr('บอกงบกับวันที่ ร้านคิดราคาและตอบกลับทาง LINE', 'Tell us your budget and day. We reply with a price on LINE.')) : null,
-    tiers, buyRow,
+    tiers, mode === 'buy' ? dayBox : null, buyRow,
     mode === 'buy' && C.customisable(p) ? h('a.tlink', { href: quoteHref }, tr('อยากเปลี่ยนสีหรือขนาด ขอราคาแบบนี้', 'Want another colour or size? Ask for a quote'), ui.icon('arrow', 16)) : null,
     facts, details());
 
@@ -63,14 +70,15 @@ LHF.pages.product = function (params) {
     const k = 1.5, A = [21, 29.7], H = Math.max(size.h, 42) * k, W = (size.w + 14 + A[0]) * k, ns = 'http://www.w3.org/2000/svg', svg = document.createElementNS(ns, 'svg');
     svg.setAttribute('viewBox', '-1 -1 ' + (W + 2) + ' ' + (H + 2)); svg.setAttribute('aria-hidden', 'true');
     const w = size.w * k, hh = size.h * k, y = H - hh, ax = (size.w + 14) * k;
-    svg.innerHTML = '<path class="s-b" d="M' + w * .36 + ' ' + H + 'L' + w * .02 + ' ' + (y + hh * .34) + 'Q' + w * .1 + ' ' + y + ' ' + w * .5 + ' ' + y + 'T' + w * .98 + ' ' + (y + hh * .34) + 'L' + w * .64 + ' ' + H + 'Z"/><rect class="s-a" x="' + ax + '" y="' + (H - A[1] * k) + '" width="' + A[0] * k + '" height="' + A[1] * k + '" rx="1"/>';
+    const X = (n) => (w * n).toFixed(1), Y = (n) => (y + hh * n).toFixed(1);
+    svg.innerHTML = '<path class="s-f" d="M' + X(.12) + ' ' + Y(.42) + 'C' + X(.08) + ' ' + Y(.1) + ' ' + X(.3) + ' ' + Y(0) + ' ' + X(.5) + ' ' + Y(0) + 'S' + X(.92) + ' ' + Y(.1) + ' ' + X(.88) + ' ' + Y(.42) + 'Z"/><path class="s-w" d="M' + X(.02) + ' ' + Y(.3) + 'L' + X(.43) + ' ' + Y(.74) + 'L' + X(.33) + ' ' + Y(1) + 'H' + X(.67) + 'L' + X(.57) + ' ' + Y(.74) + 'L' + X(.98) + ' ' + Y(.3) + 'Q' + X(.74) + ' ' + Y(.52) + ' ' + X(.5) + ' ' + Y(.46) + 'Q' + X(.26) + ' ' + Y(.52) + ' ' + X(.02) + ' ' + Y(.3) + 'Z"/><path class="s-r" d="M' + X(.42) + ' ' + Y(.74) + 'H' + X(.58) + '"/><rect class="s-a" x="' + ax + '" y="' + (H - A[1] * k) + '" width="' + A[0] * k + '" height="' + A[1] * k + '" rx="1"/>';
     return h('figure.pd-scale', svg, h('figcaption', h('b', tr('กว้าง ', 'W ') + size.w + tr(' × สูง ', ' × H ') + size.h + ' ' + t('size.cm')), h('span.muted', tr('เทียบกับกระดาษ A4', 'next to a sheet of A4'))));
   }
   paint();
   const rel = C.related(p, 4);
   const page = h('div.page.page-enter.pd-page', h('div.wrap',
     h('nav.crumb', { 'aria-label': tr('ทางกลับ', 'Back') }, h('a.tlink', { href: R.href('/flowers'), onClick: (e) => { if (LHF.cameFromShop) { e.preventDefault(); history.back(); } } }, ui.icon('back', 16), t('product.back'))),
-    h('div.pd', stage, info),
+    h('div.pd', { style: { '--r': pics[0] ? LHF.img.ratio(pics[0]) : 1 } }, stage, info),
     rel.length ? h('section.band', h('div.sh', h('h2.sh-t', tr('ช่ออื่นที่ใกล้เคียง', 'Similar designs'))), LHF.cards.grid(rel, { eager: false })) : null), stick);
   /* the bar at the bottom of a phone shows only while the main button is out of sight */
   if ('IntersectionObserver' in window) { const io = new IntersectionObserver((es) => stick.classList.toggle('is-on', !es[0].isIntersecting), { rootMargin: '-70px 0px 0px' }); io.observe(buyRow); R.onLeave(() => io.disconnect()); }

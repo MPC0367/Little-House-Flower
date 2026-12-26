@@ -13,7 +13,7 @@ LHF.cards = (function () {
   const OCC = { wedding: 'look_bridal', congratulations: 'white_rose', love: 'red_crown', graduation: 'single_rose', mothers: 'look_garland', valentine: 'red_black' };
   const occasionPic = (o) => OCC[o.id] || o.image;
   const crop = (key) => CROP[key] || '50% 45%';
-  function flowersLine(p) { return (p.flowers || []).slice(0, 3).map((f) => pick(LHF.catalog.flower(f) || {})).filter(Boolean).join(' · '); }
+  function flowersLine(p) { return (p.flowers || []).slice(0, 3).map((f) => pick(LHF.catalog.flower(f) || {})).filter(Boolean).join('\u00a0· '); }
   function price(p) {
     const m = mode(p);
     if (m === 'buy') return h('span.fc-price', p.pricing === 'tiers' ? [LHF.i18n.fmtPrice(p.price), h('small', tr(' ต่อช่อ · ซื้อเยอะถูกลง', ' each · less for more'))] : LHF.i18n.fmtPrice(p.price));
@@ -25,7 +25,7 @@ LHF.cards = (function () {
     const media = h('div.fc-media', key ? ui.mediaStatus(LHF.img.pic(key, { eager: opts.eager, pos: crop(key) }), { nestedControl: true }) : null, isIllustration(p) ? h('span.fc-note', tr('ภาพตัวอย่าง', 'Illustration')) : null);
     return h('article.fc', { 'data-id': p.id }, media,
       mode(p) === 'buy' ? h('button.fc-add', { type: 'button', 'aria-label': t('product.reserve') + ': ' + name, title: t('product.reserve'), onClick: () => LHF.bag.add(p.id, 1, { from: media }) }, ui.icon('plus', 20)) : null,
-      h('div.fc-body', h('h3.fc-name', name), h('p.fc-meta', [p.size ? ui.sizeLabel(p) : '', flowersLine(p)].filter(Boolean).join(' · ')), price(p)),
+      h('div.fc-body', h('h3.fc-name', name), h('p.fc-meta', [p.size ? ui.sizeLabel(p) : '', flowersLine(p)].filter(Boolean).join('\u00a0· ')), price(p)),
       h('a.cover', { href: R.href('/flowers/' + p.slug), 'aria-label': name }));
   }
   const grid = (products, opts) => h('div.fc-grid', { 'data-reveal-group': true }, products.map((p, i) => card(p, Object.assign({ eager: i < 2 }, opts))));

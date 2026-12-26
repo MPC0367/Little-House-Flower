@@ -38,7 +38,7 @@ LHF.nav = (function () {
       h('nav.menu-main', { 'aria-label': t('nav.main') }, LINKS.map(row)),
       h('nav.menu-more', { 'aria-label': t('more') }, MORE.map(row)),
       h('div.menu-foot', h('div', ui.openBadge(), h('span.muted', ' · ' + t('strip.hours'))),
-        h('div.row-acts', ui.btn('LINE ' + S.lineId, { href: S.lineUrl, target: '_blank', icon: 'line', className: 'btn-primary' }), ui.btn(S.phoneDisplay, { href: 'tel:' + S.phoneTel, icon: 'phone' })),
+        h('div.row-acts', ui.btn('LINE ' + S.lineId, { href: S.lineUrl, target: '_blank', icon: 'line', className: 'btn-primary' }), ui.btn(LHF.i18n.lang === 'en' ? S.phoneIntl : S.phoneDisplay, { href: 'tel:' + S.phoneTel, icon: 'phone' })),
         h('div.socials', social('ig'), social('fb')))];
   }
   function openMenu(event) {
@@ -86,7 +86,7 @@ LHF.nav = (function () {
   function mountAll() {
     const head = U.qs('#header'), door = U.qs('#doorstep'), a = document.activeElement;
     const keepLang = a && a.closest && a.closest('#header .lang-switch') ? a.getAttribute('lang') : null;
-    U.empty(head).append(header(), h('div.scroll-line', { 'aria-hidden': 'true' }));
+    U.empty(head).append(header());
     U.empty(door).appendChild(doorstep()); door.setAttribute('aria-label', t('door.label'));
     const skip = U.qs('#skiplink'); if (skip) skip.setAttribute('href', '#main');
     if (menu) U.qsa('.menu-btn').forEach((b) => b.setAttribute('aria-expanded', 'true'));
@@ -96,7 +96,7 @@ LHF.nav = (function () {
 
   /* the header is clear at the top of a page and turns to glass once the page moves under it;
      a soft light follows the pointer across it, and nowhere else */
-  const onScroll = () => { const y = window.scrollY, max = document.documentElement.scrollHeight - innerHeight, head = U.qs('#header'); if (!head) return; head.classList.toggle('is-glass', y > 8); head.style.setProperty('--read', max > 40 ? U.clamp(y / max, 0, 1).toFixed(4) : 0); };
+  const onScroll = () => { const head = U.qs('#header'); if (head) head.classList.toggle('is-glass', window.scrollY > 8); };
   window.addEventListener('scroll', onScroll, { passive: true }); window.addEventListener('resize', onScroll, { passive: true }); R.after(() => requestAnimationFrame(onScroll));
   document.addEventListener('pointermove', (e) => { if (e.pointerType === 'touch') return; const g = e.target.closest && e.target.closest('.glass, #header'); if (!g) return; const r = g.getBoundingClientRect(); g.style.setProperty('--mx', (e.clientX - r.left).toFixed(0) + 'px'); g.style.setProperty('--my', (e.clientY - r.top).toFixed(0) + 'px'); }, { passive: true });
   return { mountAll, LINKS, MORE, social, closeMenu };

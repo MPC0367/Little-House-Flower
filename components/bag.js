@@ -116,9 +116,9 @@ LHF.bag = (function () {
       s.subtotal > 0 ? h('div', h('dt', t('book.review.subtotal')), h('dd.num', LHF.i18n.fmtPrice(s.subtotal))) : null,
       s.hasQuote ? h('div', h('dt', s.subtotal > 0 ? tr('รายการที่ขอราคา', 'Items to quote') : t('book.review.total')), h('dd', tr('ร้านแจ้งราคาทาง LINE', 'Priced for you on LINE'))) : null,
       h('div', h('dt', t('book.review.delivery')), h('dd', tr('ตามระยะทาง หรือมารับเองฟรี', 'By distance, or collect for free'))),
-      h('div', h('dt', tr('รับได้เร็วสุด', 'Earliest day')), h('dd', LHF.i18n.fmtDate(day, 'weekday'))));
+      d.date ? h('div', h('dt', t('book.step.when')), h('dd', LHF.i18n.fmtDate(d.date, 'weekday'))) : h('div', h('dt', tr('รับได้เร็วสุด', 'Earliest day')), h('dd', LHF.i18n.fmtDate(day, 'weekday'))));
   }
-  const empty = () => h('div.bag-empty', LHF.butterfly.make(84), h('p', t('heart.empty')), h('div.row-acts', ui.btn(t('nav.flowers'), { href: LHF.router.href('/flowers'), className: 'btn-primary', onClick: () => ui.closeSheet() }), ui.btn(t('nav.custom'), { href: LHF.router.href('/custom'), onClick: () => ui.closeSheet() })));
+  const empty = () => h('div.bag-empty', h('span.bag-wrap', LHF.fig.make('wrap'), LHF.butterfly.make(56)), h('p', t('heart.empty')), h('div.row-acts', ui.btn(t('nav.flowers'), { href: LHF.router.href('/flowers'), className: 'btn-primary', onClick: () => ui.closeSheet() }), ui.btn(t('nav.custom'), { href: LHF.router.href('/custom'), onClick: () => ui.closeSheet() })));
 
   function open(trigger) {
     U.empty(document.getElementById('toasts'));   // “Added” has said its piece, and would cover the button
@@ -127,8 +127,8 @@ LHF.bag = (function () {
       const had = body.contains(document.activeElement);
       U.empty(body);
       if (!count()) { body.appendChild(empty()); if (had) body.querySelector('a').focus({ preventScroll: true }); return; }
-      const sum = h('div', totals());
-      body.append(lines(() => { if (!count()) return draw(); U.empty(sum).appendChild(totals()); }), h('div.bag-foot', sum, h('p.tiny', tr('ร้านยืนยันคิวและยอดรวมกับคุณทาง LINE ก่อนชำระเงิน', 'We confirm the day and the total with you on LINE before you pay.')), ui.btn(tr('เลือกวันที่และสั่ง', 'Choose a day and order'), { href: LHF.router.href('/order', { step: 'when' }), className: 'btn-primary btn-lg btn-block', onClick: () => ui.closeSheet() })));
+      const sum = h('div', totals()), dated = LHF.store.draft().date;
+      body.append(lines(() => { if (!count()) return draw(); U.empty(sum).appendChild(totals()); }), h('div.bag-foot', sum, h('p.tiny', tr('ร้านยืนยันคิวและยอดรวมกับคุณทาง LINE ก่อนชำระเงิน', 'We confirm the day and the total with you on LINE before you pay.')), ui.btn(dated ? tr('ทำออเดอร์ต่อ', 'Continue your order') : tr('เลือกวันที่และสั่ง', 'Choose a day and order'), { href: LHF.router.href('/order', { step: dated ? 'review' : 'when' }), className: 'btn-primary btn-lg btn-block', onClick: () => ui.closeSheet() })));
     };
     draw();
     const s = ui.sheet({ title: t('heart.reserved'), content: body, trigger });

@@ -40,8 +40,7 @@ LHF.viewer = (function () {
     const p = posts[i];
     root.setAttribute('aria-label',t('ig.title')+' · '+pick(p.label));
     U.empty(root);
-    const bars = h('div.bars', posts.map((_, k) => h('i', { class: k < i ? 'done' : k === i ? 'cur' : '' })));
-    root.appendChild(h('div.viewer-top', h('div.who', LHF.img.el('logo_sm', { alt: '' }), h('span', '@littlehouseflower · ', LHF.i18n.fmtDate(p.date, 'short'))), bars, h('button.close-x', { type: 'button', 'aria-label': t('ig.close'), onClick: close }, ui.icon('close'))));
+    root.appendChild(h('div.viewer-top', h('div.who', LHF.img.el('logo_sm', { alt: '' }), h('span', '@littlehouseflower · ', LHF.i18n.fmtDate(p.date, 'short'))), h('button.close-x', { type: 'button', 'aria-label': t('ig.close'), onClick: close }, ui.icon('close'))));
 
     const media = h('div.viewer-media');
     const key = p.images[slide] || p.images[0];

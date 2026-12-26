@@ -31,30 +31,41 @@ LHF.pages.instagram = function (params, query) {
   wrap.appendChild(grid); wrap.appendChild(more);
 
   function items() { return P.byTag(filter); }
-  function render() {
-    const list = items();
-    U.empty(grid); U.empty(more);
-    const visible = list.slice(0, shown);
+  /* each post goes to the shortest column, so the columns end together; more posts join the same columns */
+  const colsFor = () => (window.innerWidth >= 1100 ? 4 : window.innerWidth >= 720 ? 3 : 2);
+  let cols = 0, heights = [], placed = 0;
+  function put(el, tall) { const k = heights.indexOf(Math.min(...heights)); grid.children[k].appendChild(el); heights[k] += tall + .04; }
+  function render(add) {
+    const list = items(), from = add ? placed : 0;
+    U.empty(more);
+    if (!add) { cols = colsFor(); heights = Array(cols).fill(0); U.empty(grid); grid.style.setProperty('--cols', cols); if (list.length) heights.forEach(() => grid.appendChild(h('div.masonry-col'))); }
+    const visible = list.slice(from, shown); placed = Math.min(shown, list.length);
+    let first = null;
     count.textContent=t('ig.count',{n:list.length});
     if(!list.length)grid.appendChild(h('div.empty',LHF.i18n.lang==='th'?'ยังไม่มีภาพในหมวดนี้':'No photographs in this selection yet.',ui.btn(LHF.i18n.lang==='th'?'ดูภาพทั้งหมด':'Show all photographs',{onClick:()=>{filter='all';shown=14;chips.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',c.dataset.filter==='all'));syncQuery();render();}})));
-    visible.forEach((p, i) => {
+    visible.forEach((p, j) => {
+      const i = from + j;
       const isQuote = p.type === 'reel' && !p.caption.startsWith('#') && /[ก-๙]/.test(p.caption.split('\n')[0]);
       if (isQuote && filter !== 'reel') {
-        grid.appendChild(h('button.mtile.quote', { type: 'button', onClick: e => LHF.viewer.open(list, i, e.currentTarget) }, ui.heartTag('sm'), h('span', p.caption.split('\n')[0]), h('small', '@littlehouseflower · ' + t('ig.reel') + (p.views ? ' · ' + U.fmtNumber(p.views) : ''))));
+        const quote = h('button.mtile.quote', { type: 'button', onClick: e => LHF.viewer.open(list, i, e.currentTarget) }, ui.heartTag('sm'), h('span', p.caption.split('\n')[0]), h('small', '@littlehouseflower · ' + t('ig.reel') + (p.views ? ' · ' + U.fmtNumber(p.views) : '')));
+        put(quote, cols === 2 ? 1.3 : .8); first = first || quote;
         return;
       }
       const key = p.images[0];
       const tile = h('button.mtile', { type: 'button', style: { '--ar': LHF.img.ratio(key) }, 'aria-label': pick(p.label), onClick: e => LHF.viewer.open(list, i, e.currentTarget) },
-        ui.mediaStatus(LHF.img.pic(key, { eager: i < 4 }),{nestedControl:true}), h('span.ov'), p.type === 'reel' ? h('span.kind', ui.icon('play')) : (p.images.length > 1 ? h('span.kind', ui.icon('copy')) : null),
+        ui.mediaStatus(LHF.img.pic(key, { eager: i < 4 }),{nestedControl:true}), h('span.ov'), p.type === 'reel' ? h('span.clip-play', { 'aria-hidden': 'true' }, ui.icon('play')) : (p.images.length > 1 ? h('span.kind', ui.icon('copy')) : null),
         h('span.lab', pick(p.label), p.productId ? ' · ' + ui.priceLabel(LHF.catalog.byId(p.productId)) : ''));
-      grid.appendChild(tile);
+      put(tile, 1 / LHF.img.ratio(key)); first = first || tile;
     });
     /* keyboard focus moves to the first new post instead of falling to the page */
-    if (list.length > shown) more.appendChild(ui.btn(t('ig.loadMore'), { onClick: () => { const before = grid.children.length; shown += 12; syncQuery(); render(); const first = grid.children[before]; if (first) first.focus(); } }));
+    if (list.length > shown) more.appendChild(ui.btn(t('ig.loadMore'), { onClick: () => { shown += 12; syncQuery(); const next = render(true); if (next) next.focus(); } }));
     more.appendChild(h('p.small.muted', t('ig.follow')));
     more.appendChild(h('div.socials', LHF.nav.social('ig'), LHF.nav.social('fb'), LHF.nav.social('line')));
+    return first;
   }
   render();
+  const onSize = () => { if (colsFor() !== cols) render(); };
+  window.addEventListener('resize', onSize); R.onLeave(() => window.removeEventListener('resize', onSize));
   if (query.post) { const list = items(); const idx = list.findIndex((p) => p.id === query.post); if (idx > -1) setTimeout(() => {if(page.isConnected)LHF.viewer.open(list, idx);}, 80); }
   return page;
 };

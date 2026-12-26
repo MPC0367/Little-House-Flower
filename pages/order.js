@@ -32,6 +32,8 @@ LHF.pages.order = function (params, query) {
   let step = STEPS.includes(query.step) && canEnter(query.step) ? query.step : firstIncomplete();
   if (query.step && query.step !== step) { try { history.replaceState(null, '', R.href('/order', { step })); } catch (e) { /* the address just stays */ } }
   let loadMap = {};
+  let side = null, mini = null;   // the summary beside the step, and its one line on a phone
+  const tr = (th, en) => (LHF.i18n.lang === 'th' ? th : en);
   let sending = false;
   let flash = '';   // a message for the top of the next step shown
   let errSeq = 0;
@@ -89,17 +91,31 @@ LHF.pages.order = function (params, query) {
     return 'review';
   }
   function canEnter(s) { return s === 'card' || STEPS.indexOf(s) <= STEPS.indexOf(firstIncomplete()); }
-  function save(patch) { d = Object.assign({}, d, patch); LHF.store.setDraft(d); }
+  function save(patch) { d = Object.assign({}, d, patch); LHF.store.setDraft(d); drawSum(); }
   function go(next) {
     if (!canEnter(next)) { next = firstIncomplete(); flash = flash || t('book.err.first'); }
     step = next; try { history.replaceState(null, '', R.href('/order', { step })); } catch (e) {} render(); window.scrollTo({ top: Math.max(0, sheet.getBoundingClientRect().top + window.scrollY - 90), behavior: U.reducedMotion() ? 'auto' : 'smooth' });
   }
-  /* the steps as a list a screen reader can read: where you are, and what is done */
+  /* what is being ordered, in view from the day to the card: beside the step on a wide screen, one line that
+     opens on a phone. The bag and the review show it themselves. */
+  function sumBody() {
+    const s = E.priceSummary(d), row = (img, name, meta, price) => h('li', img ? LHF.img.el(img, { alt: '' }) : h('span.thumb-empty'), h('div', h('b', name), h('span', meta)), h('span.num', price)), out = h('ul.sum-items');
+    if (E.hasBrief(d)) { const c = d.custom, l = c.look && LHF.looks.byId(c.look), p = c.fromProduct && C.byId(c.fromProduct); out.appendChild(row((l && l.image) || (p && p.image), t('custom.summary'), briefLine(c), '')); }
+    s.items.forEach((i) => out.appendChild(row(i.product.image, pick(i.product.name), i.qty > 1 ? i.qty + ' × ' + unitLabel(i) : i.kind === 'quote' ? t('price.quote') : '', i.kind === 'quote' ? '' : LHF.i18n.fmtPrice(i.line))));
+    const facts = [[t('book.step.when'), d.date ? LHF.i18n.fmtDate(d.date, 'weekday') + (d.windowLabel ? ' · ' + d.windowLabel.replace(/\s*–\s*/, '–') : '') : ''], [t('book.step.how'), d.fulfil ? t('book.how.' + d.fulfil) : '']].filter((x) => x[1]);
+    const totals = LHF.bag.totals(); if (d.date) { const early = totals.lastElementChild; if (early) early.remove(); }
+    return [out, facts.length ? h('dl.bag-sum.sum-facts', facts.map(([k, v]) => h('div', h('dt', k), h('dd', v)))) : null, totals];
+  }
+  function drawSum() {
+    if (side) U.empty(side).append(h('h2.h3', tr('สรุปออเดอร์', 'Your order so far')), ...sumBody().filter(Boolean));
+    if (mini) { const s = E.priceSummary(d), first = s.items[0], look = E.hasBrief(d) && d.custom.look && LHF.looks.byId(d.custom.look), img = (look && look.image) || (first && first.product.image), n = s.items.reduce((a, i) => a + i.qty, 0) + (E.hasBrief(d) ? 1 : 0), was = mini.open; U.empty(mini).append(h('summary', img ? LHF.img.el(img, { alt: '' }) : h('span.thumb-empty'), h('span', tr('ดอกไม้ ' + n + ' ชิ้น', n + (n === 1 ? ' piece' : ' pieces'))), h('b.num', s.subtotal > 0 ? LHF.i18n.fmtPrice(s.subtotal) : t('price.quote')), ui.icon('down', 20)), h('div', ...sumBody().filter(Boolean))); mini.open = was; }
+  }
+  /* the steps as a list a screen reader can read: where you are, and what is done. A finished one is a way back. */
   function progress() {
     const i = STEPS.indexOf(step);
     return h('div.book-progress',
       h('div.steps', { 'aria-hidden': 'true' }, STEPS.map((s, k) => h('div.step', { class: k < i ? 'done' : k === i ? 'cur' : '' }))),
-      h('ol.step-labels', { 'aria-label': t('book.progress') }, STEPS.map((s, k) => h('li', { class: k === i ? 'cur' : '', 'aria-current': k === i ? 'step' : null }, k < i ? h('span.sr-only', t('book.progress.done') + ' ') : null, t('book.step.' + s)))));
+      h('ol.step-labels', { 'aria-label': t('book.progress') }, STEPS.map((s, k) => h('li', { class: k === i ? 'cur' : k < i ? 'was' : '', 'aria-current': k === i ? 'step' : null }, k < i ? h('button', { type: 'button', onClick: () => go(s) }, ui.icon('check', 14), h('span.sr-only', t('book.progress.done') + ' '), t('book.step.' + s)) : t('book.step.' + s), k === i ? h('span.step-of', { 'aria-hidden': 'true' }, (k + 1) + ' / ' + STEPS.length) : null))));
   }
   function nav(opts) {
     const i = STEPS.indexOf(step);
@@ -110,7 +126,10 @@ LHF.pages.order = function (params, query) {
     body.appendChild(progress());
     const s = { what: stepWhat, when: stepWhen, how: stepHow, who: stepWho, card: stepCard, review: stepReview }[step]();
     if (flash) { s.insertBefore(h('div.notice.rose', { role: 'alert' }, flash), s.children[1] || null); flash = ''; }
-    body.appendChild(s);
+    const withSum = ['when', 'how', 'who', 'card'].includes(step);
+    side = withSum ? h('aside.sum', { 'aria-label': tr('สรุปออเดอร์', 'Your order so far') }) : null; mini = withSum ? h('details.sum-mini') : null;
+    drawSum();
+    body.appendChild(h('div.book-cols', { class: withSum ? '' : 'is-one' }, mini, s, side));
     ui.reveal(body);
     /* the control that was focused has just been removed — move focus to the new step */
     const head = body.querySelector('.book-sheet > h2');
@@ -136,7 +155,7 @@ LHF.pages.order = function (params, query) {
   function focusFirstInvalid() {
     const f = body.querySelector('[aria-invalid="true"]');
     if (!f) return;
-    const target = f.matches('input, select, textarea') ? f : f.querySelector('input:not([disabled])');
+    const target = f.matches('input, button, textarea') ? f : f.querySelector('input:not([disabled])');
     if (target) target.focus();
   }
   /* prices as the order may state them: exact, "from", or on request */
@@ -157,6 +176,7 @@ LHF.pages.order = function (params, query) {
       const lead = E.leadFor(d, settings);
       if (E.dateStatus(d.date, E.ctx(settings), null, { type: d.type, leadDays: lead }).ok) return;
       save({ date: null, windowId: null, windowLabel: null });
+      U.empty(sum).appendChild(LHF.bag.totals());
       leadNote.hidden = false; leadNote.textContent = t('book.what.dateDropped', { n: lead });
     };
     if (!(d.items || []).length && !E.hasBrief(d)) return h('div.book-sheet', h('h2.h2', t('book.what.title')), LHF.bag.empty());
@@ -194,7 +214,7 @@ LHF.pages.order = function (params, query) {
     /* day counts exist only where orders are shared (inside the artifact) */
     LHF.db.ready.then((b) => { if (b !== 'artifact') return; LHF.db.loadMap(c.today, c.horizon).then((m) => { loadMap = m; cal = LHF.calendar.create(calOpts(cal.value || d.date)); U.empty(holder).appendChild(cal.el); }).catch(() => {}); });
     const err = h('div.notice.rose', { hidden: true, role: 'alert' }, t('book.err.day'));
-    return h('div.book-sheet', h('h2.h2', t('book.when.title')), err, box, nav({ onNext: () => {
+    return h('div.book-sheet', h('h2.h2', t('book.when.title')), box, err, nav({ onNext: () => {
       if (!d.date) { err.hidden = false; return; }
       /* the order may have changed since the day was picked (a longer-lead bouquet) */
       if (!E.dateStatus(d.date, E.ctx(settings), loadMap[d.date], { type: d.type, leadDays: E.leadFor(d, settings) }).ok) { save({ date: null, windowId: null, windowLabel: null }); flash = t('book.err.stale'); render(); return; }
@@ -215,7 +235,7 @@ LHF.pages.order = function (params, query) {
       U.empty(winBox);
       if (!d.fulfil) return;
       E.windowsFor(d.date, d.fulfil, c, loadMap[d.date]).forEach((w) => {
-        const lab = h('label.window', { class: (w.ok ? '' : 'is-off') + (d.windowId === w.id ? ' is-on' : '') }, h('input', { type: 'radio', name: 'window', value: w.id, disabled: !w.ok, checked: d.windowId === w.id, onChange: () => { save({ windowId: w.id, windowLabel: w.start + '–' + w.end }); winBox.querySelectorAll('.window').forEach((x) => x.classList.toggle('is-on', x === lab)); fieldErr(winBox, ''); } }), h('span', w.start + ' – ' + w.end), h('span.sub', w.gone ? t('book.when.windowGone') : w.full ? t('book.when.windowFull') : (LHF.db.sharedCapacity && w.remaining != null && w.remaining <= 2 ? t('book.when.low', { n: w.remaining }) : '')));
+        const lab = h('label.window', { class: (w.ok ? '' : 'is-off') + (d.windowId === w.id ? ' is-on' : '') }, h('input', { type: 'radio', name: 'window', value: w.id, disabled: !w.ok, checked: d.windowId === w.id, onChange: () => { save({ windowId: w.id, windowLabel: w.start + '–' + w.end }); winBox.querySelectorAll('.window').forEach((x) => x.classList.toggle('is-on', x === lab)); fieldErr(winBox, ''); } }), h('span', w.start + '–' + w.end), h('span.sub', w.gone ? t('book.when.windowGone') : w.full ? t('book.when.windowFull') : (LHF.db.sharedCapacity && w.remaining != null && w.remaining <= 2 ? t('book.when.low', { n: w.remaining }) : '')));
         winBox.appendChild(lab);
       });
     }
@@ -224,22 +244,23 @@ LHF.pages.order = function (params, query) {
       fulfilCards.appendChild(lab);
     });
     const a = d.address || {};
-    const provSel = h('select.select', { 'aria-required': 'true', onChange: (e) => { save({ address: Object.assign({}, d.address, { province: e.target.value, district: '' }) }); renderDistricts(); fieldErr(provSel, ''); } }, h('option', { value: '' }, t('book.how.province')), LHF.data.delivery.provinces.map((p) => h('option', { value: p.id, selected: a.province === p.id }, pick(p))));
-    const distWrap = h('label.field', h('span.label', t('book.how.district')));
+    const chooseOne = LHF.i18n.lang === 'th' ? 'เลือก' : 'Choose';
+    const provSel = LHF.choose({ value: a.province, label: t('book.how.province'), prompt: chooseOne, attrs: { 'aria-required': 'true' }, options: LHF.data.delivery.provinces.map((p) => [p.id, pick(p)]), onPick: (v) => { save({ address: Object.assign({}, d.address, { province: v, district: '' }) }); renderDistricts(); } });
+    const distWrap = h('div.field', h('span.label', { 'aria-hidden': 'true' }, t('book.how.district')));
     const distCtl = () => distWrap.querySelector('.input, .select');
     function renderDistricts() {
       const prov = LHF.data.delivery.provinces.find((p) => p.id === (d.address || {}).province);
       const old = distCtl(); if (old) old.remove();
       fieldErr(distWrap, '');
-      if (prov && prov.districts.length) distWrap.appendChild(h('select.select', { 'aria-required': 'true', onChange: (e) => save({ address: Object.assign({}, d.address, { district: e.target.value }) }) }, h('option', { value: '' }, t('book.how.district')), prov.districts.map((x) => h('option', { value: x, selected: (d.address || {}).district === x }, x))));
-      else distWrap.appendChild(h('input.input', { maxlength: 80, 'aria-required': 'true', placeholder: t('book.how.district'), value: (d.address || {}).district || '', onInput: (e) => save({ address: Object.assign({}, d.address, { district: e.target.value }) }) }));
+      if (prov && prov.districts.length) distWrap.appendChild(LHF.choose({ value: (d.address || {}).district, label: t('book.how.district'), prompt: chooseOne, attrs: { 'aria-required': 'true' }, options: prov.districts.map((x) => [x, x]), onPick: (v) => save({ address: Object.assign({}, d.address, { district: v }) }) }));
+      else distWrap.appendChild(h('input.input', { maxlength: 80, 'aria-required': 'true', 'aria-label': t('book.how.district'), value: (d.address || {}).district || '', onInput: (e) => save({ address: Object.assign({}, d.address, { district: e.target.value }) }) }));
     }
     renderDistricts();
     const addrIn = h('textarea.textarea', { rows: 2, maxlength: 500, 'aria-required': 'true', placeholder: t('book.how.addressPh'), onInput: (e) => save({ address: Object.assign({}, d.address, { line: e.target.value }) }) });
     addrIn.value = a.line || '';
     const addr = h('div.stack', { hidden: d.fulfil !== 'delivery' },
       h('label.field', h('span.label', t('book.how.address')), addrIn),
-      h('div.field-row', h('label.field', h('span.label', t('book.how.province')), provSel), distWrap),
+      h('div.field-row', h('div.field', h('span.label', { 'aria-hidden': 'true' }, t('book.how.province')), provSel), distWrap),
       h('label.field', h('span.label', t('book.how.landmark')), h('input.input', { maxlength: 200, value: a.note || '', onInput: (e) => save({ address: Object.assign({}, d.address, { note: e.target.value }) }) })),
       h('div.notice', ui.icon('map', 18), h('span', t('home.dist.fee'))));
     renderWindows();
@@ -316,13 +337,15 @@ LHF.pages.order = function (params, query) {
     const sum = E.priceSummary(d);
     const brief = E.hasBrief(d);
     /* consent is asked for every order: never ticked in advance, never stored */
-    const consentIn = h('input', { type: 'checkbox' });
+    const consentIn = h('input', { type: 'checkbox', 'aria-describedby': 'review-err', onChange: () => { err.hidden = true; consentIn.removeAttribute('aria-invalid'); } });
     const consent = h('div.stack', { style: { display: 'grid', gap: '6px' } }, h('label.check', consentIn, h('span.box', ui.icon('check')), h('span', t('book.review.consent'))), h('p.tiny', h('a.link', { href: R.href('/privacy') }, t('book.privacyLink'))));
     /* honeypot: hidden from people and from assistive technology; a form-filling
        bot fills it in, and its value travels as the top-level `hp` for the script */
     const hp = h('input', { type: 'text', name: 'website', tabindex: -1, autocomplete: 'off' });
     const trap = h('div.sr-only', { 'aria-hidden': 'true' }, hp);
-    const err = h('div.notice.rose', { hidden: true, role: 'alert' });
+    /* said just above the button that was pressed, never a screen away from it */
+    const err = h('div.notice.rose', { id: 'review-err', hidden: true, role: 'alert' });
+    const showErr = () => { err.hidden = false; err.scrollIntoView({ block: 'nearest', behavior: U.reducedMotion() ? 'auto' : 'smooth' }); };
     const submitLabel = h('span', t('book.review.submit'));
     const submitBtn = h('button.btn.btn-primary.btn-lg', { type: 'button', onClick: submit }, submitLabel, ui.icon('arrow', 18));
     const editLink = (s) => h('a.edit', { href: R.href('/order', { step: s }), onClick: (e) => { e.preventDefault(); go(s); } }, t('book.edit'));
@@ -334,21 +357,23 @@ LHF.pages.order = function (params, query) {
     const rows = h('div.book-summary',
       h('div.row', h('span.k', t('book.step.what'), editLink('what')), h('span', whatText)),
       d.colourNote ? h('div.row', h('span.k', t('book.sum.colour')), h('span', d.colourNote)) : null,
-      h('div.row', h('span.k', t('book.step.when'), editLink('when')), h('span', d.date ? LHF.i18n.fmtDate(d.date, 'weekday') + ' · ' + (d.windowLabel || '') : '—')),
-      h('div.row', h('span.k', t('book.step.how'), editLink('how')), h('span', (d.fulfil ? t('book.how.' + d.fulfil) : '—') + (d.fulfil === 'delivery' && d.address ? ' · ' + [addr.line, addr.district, pick((LHF.data.delivery.provinces.find((p) => p.id === addr.province) || {}))].filter(Boolean).join(' ') : ''))),
-      h('div.row', h('span.k', t('book.step.who'), editLink('who')), h('span', cust.name ? cust.name + ' · ' + E.fmtPhone(cust.phone) + (rec.name && rec.name !== cust.name ? ' → ' + rec.name : '') : '—')),
+      h('div.row', h('span.k', t('book.step.when'), editLink('when')), h('span', d.date ? [LHF.i18n.fmtDate(d.date, 'weekday') + (d.windowLabel ? ' · ' : ''), d.windowLabel ? h('span.nb', d.windowLabel) : ''] : '—')),
+      h('div.row', h('span.k', t('book.step.how'), editLink('how')), h('span', (d.fulfil ? t('book.how.' + d.fulfil) : '—') + (d.fulfil === 'delivery' && d.address ? ' · ' + [addr.line, addr.district, pick((LHF.data.delivery.provinces.find((p) => p.id === addr.province) || {}))].filter(Boolean).join(' ') + (addr.note ? ' (' + addr.note + ')' : '') : ''))),
+      h('div.row', h('span.k', t('book.who.you'), editLink('who')), h('span', cust.name ? cust.name + ' · ' + E.fmtPhone(cust.phone) + (cust.line ? ' · LINE ' + cust.line : '') : '—')),
+      h('div.row', h('span.k', t('book.who.recipient'), editLink('who')), h('span', rec.name && (d.sameAsMe === false || rec.name !== cust.name) ? rec.name + ' · ' + E.fmtPhone(rec.phone) : t('book.who.sameAsMe'))),
+      d.fulfil === 'delivery' && d.anonymous ? h('div.row', h('span.k', t('book.who.anon')), h('span', ui.icon('check', 18))) : null,
       brief ? h('div.row', h('span.k', t('custom.step.budget')), h('span', d.custom.budgetCustom ? fmt(d.custom.budgetCustom) : (function () { const tr = (settings.budgetTiers || []).find((x) => x.id === d.custom.budgetTier); return tr ? (tr.max ? fmt(tr.min) + ' – ' + fmt(tr.max) : fmt(tr.min) + '+') : ''; })())) : null,
       sum.subtotal > 0 ? h('div.row', h('span.k', t('book.review.subtotal')), h('span.price.price-sm', sum.items.every((i) => i.kind === 'firm') ? fmt(sum.subtotal) : t('book.review.fromTotal', { price: fmt(sum.subtotal) }))) : null,
       h('div.row', h('span.k', t('book.review.delivery')), h('span.small', d.fulfil === 'delivery' ? t('book.review.deliveryNote') : t('book.review.pickupNote'))),
       sum.hasQuote ? h('div.row', h('span.k', t('book.review.total')), h('span', { style: { textAlign: 'right' } }, LHF.sink.totalLabel({ hasQuote: true, subtotal: sum.subtotal }))) : h('div.row.total', h('span.k', t('book.review.total')), h('span.price.price-md', (sum.priceFrom ? t('book.review.fromTotal', { price: fmt(sum.subtotal) }) : fmt(sum.subtotal)) + delivery)),
       sum.priceFrom ? h('div.row', h('span.k', ''), h('span.small', t('book.review.fromNote'))) : null);
-    const cardPrev = h('div.card-paper.review-receipt', ui.heartTag('sm'), h('div.tiny', t('done.card')), h('div.hand', (d.card && d.card.message) || '—'), h('div.tiny', t('book.card.sub')));
+    const cardPrev = h('div.card-paper.review-receipt', ui.heartTag('sm'), h('div.tiny', t('done.card'), ' ', editLink('card')), h('div.hand', (d.card && d.card.message) || '—'), h('div.tiny', t('book.card.sub')));
     const notes = h('div.stack', { style: { display: 'grid', gap: '10px' } },
       brief && d.custom.hasReference ? h('div.notice', ui.icon('line', 18), h('span', t('book.review.photo'))) : null,
       h('p.small.muted', t('book.review.policy')),
       /* the shop's review promo, mentioned, not a line that changes this order's total */
       h('p.tiny', t('book.review.review5')));
-    return h('div.book-sheet', { 'aria-busy': 'false' }, h('h2.h2', t('book.review.title')), h('p.lede', t('book.review.sub')), err, h('div.review-grid', rows, cardPrev), brief ? LHF.designSnapshot(d.custom) : null, notes, consent, trap, h('div.book-nav', ui.btn(t('book.back'), { onClick: () => go('card'), icon: 'back' }), h('span.spacer'), submitBtn));
+    return h('div.book-sheet', { 'aria-busy': 'false' }, h('h2.h2', t('book.review.title')), h('p.lede', t('book.review.sub')), h('div.review-grid', rows, cardPrev), brief ? LHF.designSnapshot(d.custom) : null, notes, consent, err, trap, h('div.book-nav', ui.btn(t('book.back'), { onClick: () => go('card'), icon: 'back' }), h('span.spacer'), submitBtn));
 
     function setBusy(on) {
       submitBtn.disabled = on;
@@ -360,13 +385,15 @@ LHF.pages.order = function (params, query) {
       if (sending) return;
       err.hidden = true;
       if (hp.value) return;
-      if (!consentIn.checked) { err.hidden = false; err.textContent = t('book.err.consent'); consentIn.focus(); return; }
+      if (!consentIn.checked) { err.textContent = t('book.err.consent'); consentIn.setAttribute('aria-invalid', 'true'); consentIn.focus({ preventScroll: true }); showErr(); return; }
       const v = E.validate(Object.assign({}, d, { consent: true }));
       if (Object.keys(v).length) {
-        err.hidden = false;
         const LABELS = { type: t('book.step.what'), items: t('book.step.what'), budget: t('custom.step.budget'), date: t('book.step.when'), fulfil: t('book.step.how'), windowId: t('book.when.window'), customerName: t('book.who.name'), customerPhone: t('book.who.phone'), recipientName: t('book.who.rName'), recipientPhone: t('book.who.rPhone'), addressLine: t('book.how.address'), district: t('book.how.district'), province: t('book.how.province'), cardMessage: t('book.step.card') };
         const names = Array.from(new Set(Object.keys(v).map((k) => LABELS[k]).filter(Boolean)));
         err.textContent = t('book.err.check') + (names.length ? ' ' + names.join(', ') : '');
+        const AT = { type: 'what', items: 'what', budget: 'what', date: 'when', fulfil: 'how', windowId: 'how', addressLine: 'how', district: 'how', province: 'how', customerName: 'who', customerPhone: 'who', recipientName: 'who', recipientPhone: 'who', cardMessage: 'card' }, to = AT[Object.keys(v)[0]];
+        if (to) err.append(' ', ui.btn(t('book.edit'), { className: 'btn-sm', onClick: () => go(to) }));
+        showErr();
         return;
       }
       /* the day is checked again on the shop's clock at the moment of sending: a

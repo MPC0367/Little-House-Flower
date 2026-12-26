@@ -214,7 +214,7 @@ LHF.ui = (function () {
   }
   function sizeLabel(p) {
     if (!p.size) return '';
-    return 'W' + p.size.w + ' × H' + p.size.h + ' ' + t('size.cm');
+    return 'W ' + p.size.w + ' × H ' + p.size.h + ' ' + t('size.cm');
   }
   function leadLabel(p) {
     if (p.leadDays >= 3) return t('lead.handmade');

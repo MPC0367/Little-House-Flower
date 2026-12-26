@@ -2,7 +2,7 @@
 :root{--text-secondary:#5b4a42;--state-error:#9b1622;--state-success:#4d604c;--focus-boundary:#5e6e5c}
 /* Text and actionable boundaries are stronger; decorative rules retain the paper palette. */
 :root{--ink-3:#75665e;--control-boundary:#796e65}
-.btn-line,.chip:not([aria-pressed=true]):not(.is-on),.radio-card:not(.is-on),.counter,.upload-drop,.cal-nav button:not(:disabled),.window:not(.is-on):not(:disabled),.close-x,.lang-switch,.seg,.socials a,.mini-card,.starters button,.choice:not([aria-pressed=true]),.recipe-card,.finish-swatches button:not(:disabled){border-color:var(--control-boundary)}
+.btn-line,.chip:not([aria-pressed=true]):not(.is-on),.counter,.upload-drop,.close-x,.lang-switch,.seg,.socials a,.mini-card,.starters button,.choice:not([aria-pressed=true]),.recipe-card,.finish-swatches button:not(:disabled){border-color:var(--control-boundary)}
 .lang-switch button+button{border-left-color:var(--control-boundary)}
 .lang-switch button[aria-pressed=true]{box-shadow:inset 0 -3px var(--ink)}
 .radio-card.is-on .mark{background:var(--ink);border-color:var(--ink)}

@@ -21,23 +21,28 @@ LHF.finder = (function () {
   const hays = new Map();
   function hay(p) { if (!hays.has(p.id)) hays.set(p.id, [p.name.th, p.name.en, ...(p.flowers || []).flatMap((f) => { const x = C.flower(f) || {}; return [x.th, x.en]; }), ...(p.colors || []).flatMap((c) => { const x = C.color(c) || {}; return [x.th, x.en]; })].join(' ').toLowerCase()); return hays.get(p.id); }
 
-  /* a labelled select that looks like one of the three questions */
-  function ask(label, value, options, onPick) {
-    const sel = h('select', { onChange: (e) => onPick(e.target.value) }, options.map(([v, text]) => h('option', { value: v, selected: v === value }, text)));
-    return h('label.ask', { class: value ? 'is-set' : '' }, h('span.ask-k', label), h('span.ask-v', sel, ui.icon('down', 18)));
+  /* one of the three questions: its name above, the answer below, and the shop's own list */
+  function ask(label, value, options, onPick, count) {
+    const name = h('span.ask-k', { 'aria-hidden': 'true' }, label);
+    return LHF.choose({ value, options, onPick, count, label: name, cls: 'ask' + (value ? ' is-set' : ''), build: (text) => [name, h('span.ask-v', text, ui.icon('down', 18))] });
   }
-  function askDate(value, onPick) {
-    const btn = h('button.ask', { type: 'button', class: value ? 'is-set' : '', onClick: () => pickDate(value, onPick, btn) }, h('span.ask-k', tr('ต้องการวันที่', 'Needed on')), h('span.ask-v', h('span', value ? LHF.i18n.fmtDate(value, 'weekday') : tr('วันไหนก็ได้', 'Any day')), ui.icon('calendar', 18)));
+  /* back: what to do when the calendar is closed without a choice (the phone's filters open again) */
+  function askDate(value, onPick, lead, full, back) {
+    const btn = h('button.ask', { type: 'button', 'aria-haspopup': 'dialog', 'aria-expanded': 'false', class: value ? 'is-set' : '', onClick: () => pickDate(value, onPick, btn, lead, back) }, h('span.ask-k', tr('ต้องการวันที่', 'Needed on')), h('span.ask-v', h('span', value ? LHF.i18n.fmtDate(value, full ? 'weekday' : 'day') : tr('วันไหนก็ได้', 'Any day')), ui.icon('calendar', 18)));
     return btn;
   }
-  function pickDate(value, onPick, trigger, lead) {
+  /* the calendar opens under its question, like the lists beside it; on a phone it is a sheet */
+  const roomy = () => window.innerWidth >= 1024;
+  function pickDate(value, onPick, trigger, lead, back) {
+    let picked = false, shut = () => { picked = true; ui.closeSheet(); };
     const note = h('p.small.muted', { 'aria-live': 'polite' }, tr('รับได้เร็วสุด ', 'Earliest day: ') + LHF.i18n.fmtDate(earliest(lead), 'weekday') + tr(' ร้านยืนยันคิวอีกครั้งทาง LINE', '. We confirm the day on LINE.'));
-    const cal = LHF.calendar.create({ settings: settings(), loadMap: {}, value: value || null, type: 'product', leadDays: lead || 1, showLoad: false, onSelect: (iso) => { ui.closeSheet(); onPick(iso); }, onBlocked: (iso, st) => { note.textContent = st.reason === 'today' ? t('book.when.today') : st.reason === 'past' ? t('cal.past') : st.reason === 'horizon' ? t('cal.horizon') : tr('วันนั้นเตรียมไม่ทัน เร็วสุดคือ ', 'Too soon to prepare. The earliest is ') + LHF.i18n.fmtDate(earliest(lead), 'weekday'); } });
-    ui.sheet({ title: tr('ต้องการดอกไม้วันไหน', 'When do you need them?'), trigger, content: h('div.stack', cal.el, note, value ? ui.btn(tr('ไม่ระบุวัน', 'Any day'), { onClick: () => { ui.closeSheet(); onPick(''); } }) : null) });
+    const cal = LHF.calendar.create({ settings: settings(), loadMap: {}, value: value || null, type: 'product', leadDays: lead || 1, showLoad: false, onSelect: (iso) => { shut(); onPick(iso); }, onBlocked: (iso, st) => { note.textContent = st.reason === 'today' ? t('book.when.today') : st.reason === 'past' ? t('cal.past') : st.reason === 'horizon' ? t('cal.horizon') : tr('วันนั้นเตรียมไม่ทัน เร็วสุดคือ ', 'Too soon to prepare. The earliest is ') + LHF.i18n.fmtDate(earliest(lead), 'weekday'); } });
+    const title = tr('ต้องการดอกไม้วันไหน', 'When do you need them?'), content = h('div.stack', cal.el, note, value ? ui.btn(tr('ไม่ระบุวัน', 'Any day'), { className: 'btn-sm', onClick: () => { shut(); onPick(''); } }) : null);
+    if (roomy() && trigger && !trigger.closest('.sheet-overlay')) { const pop = LHF.choose.panel(trigger, content, { label: title }); shut = () => pop.close(); return; }
+    ui.sheet({ title, trigger, content, onClose: () => { if (!picked && back) back(); } });
   }
-  const askOccasion = (v, fn) => ask(tr('โอกาส', 'Occasion'), v || '', [['', tr('ทุกโอกาส', 'Any occasion')]].concat(occasions(v).map((o) => [o.id, pick(o)])), fn);
-  const askBudget = (v, fn) => ask(tr('งบ', 'Budget'), v || '', [['', tr('ทุกราคา', 'Any price')]].concat(BUDGETS.map((b) => [b.id, budgetLabel(b)])), fn);
-  const askType = (v, fn) => ask(tr('ประเภท', 'Type'), v || '', [['', tr('ทุกประเภท', 'Any type')]].concat(C.categories.map((c) => [c.id, pick(c)])), fn);
-  const askColour = (v, fn) => ask(tr('โทนสี', 'Colour'), v || '', [['', tr('ทุกสี', 'Any colour')]].concat(C.colors.map((c) => [c.id, pick(c)])), fn);
-  return { BUDGETS, budgetLabel, range, search, earliest, ask, askDate, askOccasion, askBudget, askType, askColour, pickDate };
+  const askOccasion = (v, fn, n) => ask(tr('โอกาส', 'Occasion'), v || '', [['', tr('ทุกโอกาส', 'Any occasion')]].concat(occasions(v).map((o) => [o.id, pick(o)])), fn, n);
+  const askBudget = (v, fn, n) => ask(tr('งบ', 'Budget'), v || '', [['', tr('ทุกราคา', 'Any price')]].concat(BUDGETS.map((b) => [b.id, budgetLabel(b)])), fn, n);
+  const askColour = (v, fn, n) => ask(tr('โทนสี', 'Colour'), v || '', [['', tr('ทุกสี', 'Any colour')]].concat(C.colors.map((c) => [c.id, pick(c)])), fn, n);
+  return { BUDGETS, budgetLabel, range, search, earliest, ask, askDate, askOccasion, askBudget, askColour, pickDate };
 })();

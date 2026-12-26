@@ -5,7 +5,7 @@
    not been sent; it never says the shop has seen it.
    ===================================================================== */
 LHF.pages.confirm = function (params) {
-  const U = LHF.util, h = U.h, t = (k, p) => LHF.i18n.t(k, p), ui = LHF.ui, R = LHF.router, pick = (o) => LHF.i18n.pick(o), S = LHF.data.shop, E = LHF.engine, I = LHF.i18n, O = LHF.orders, tr = (th, en) => (I.lang === 'th' ? th : en);
+  const U = LHF.util, h = U.h, t = (k, p) => LHF.i18n.t(k, p), ui = LHF.ui, R = LHF.router, pick = (o) => LHF.i18n.pick(o), S = LHF.data.shop, phone = LHF.i18n.lang === 'en' ? S.phoneIntl : S.phoneDisplay, E = LHF.engine, I = LHF.i18n, O = LHF.orders, tr = (th, en) => (I.lang === 'th' ? th : en);
   const page = h('div.page.page-enter', h('div.wrap.done-wrap'));
   const wrap = page.firstChild;
   const holder = h('div.done', h('p.muted', '…'));
@@ -51,13 +51,14 @@ LHF.pages.confirm = function (params) {
         b.colourNote ? h('div.row', h('span.k', t('book.sum.colour')), h('span', b.colourNote)) : null,
         h('div.row', h('span.k', t('book.step.when')), h('span', I.fmtDate(b.date, 'weekday'), b.windowLabel ? h('span.nb', ' · ' + b.windowLabel) : '')),
         h('div.row', h('span.k', t('book.step.how')), h('span', b.fulfil ? t('book.how.' + b.fulfil) : '—')),
-        b.fulfil === 'delivery' && a ? h('div.row', h('span.k', t('book.review.address')), h('span', [a.line, a.district].filter(Boolean).join(' '))) : null,
+        b.fulfil === 'delivery' && a ? h('div.row', h('span.k', t('book.review.address')), h('span', [a.line, a.district, pick(LHF.data.delivery.provinces.find((p) => p.id === a.province) || {})].filter(Boolean).join(' ') + (a.note ? ' (' + a.note + ')' : ''))) : null,
         cu && cu.name ? h('div.row', h('span.k', t('book.who.you')), h('span', cu.name + ' · ' + E.fmtPhone(cu.phone))) : null,
+        cu && b.recipient && b.recipient.name && b.recipient.name !== cu.name ? h('div.row', h('span.k', t('book.who.recipient')), h('span', b.recipient.name + ' · ' + E.fmtPhone(b.recipient.phone))) : null,
         h('div.row.total', h('span.k', t('book.review.total')), h(firm || b.priceFrom ? 'span.price.price-md' : 'span.small', LHF.sink.totalLabel(b))),
         h('div.row', h('span.k', t('book.review.delivery')), h('span.small', b.fulfil === 'delivery' ? t('book.review.deliveryNote') : t('book.review.pickupNote')))),
       b.card && b.card.message ? h('div', { style: { marginTop: '14px' } }, h('div.tiny', t('done.card')), h('div.hand', { style: { fontSize: '22px' } }, b.card.message)) : null,
       /* on paper the footer is gone: the receipt carries the way back to the shop */
-      h('p.tiny.receipt-contact', 'LINE ' + S.lineId + ' · ' + S.phoneDisplay));
+      h('p.tiny.receipt-contact', 'LINE ' + S.lineId + ' · ' + phone));
   }
 
   /* A confirmation link opened on another phone (or after 30 days): the details
@@ -70,7 +71,7 @@ LHF.pages.confirm = function (params) {
       refHint ? h('p.done-ref', h('span', t('done.ref')), h('b.num', refHint)) : null,
       h('div.done-go',
         ui.btn(t('done.elsewhere.line'), { className: 'btn-primary btn-lg', icon: 'line', href: refHint ? LHF.sink.lineUrl(t('done.ref') + ' ' + refHint) : S.lineUrl, target: '_blank' }),
-        ui.btn(S.phoneDisplay, { icon: 'phone', className: 'btn-lg', href: 'tel:' + S.phoneTel, attrs: { 'aria-label': t('done.call', { phone: S.phoneDisplay }) } }))));
+        ui.btn(phone, { icon: 'phone', className: 'btn-lg', href: 'tel:' + S.phoneTel, attrs: { 'aria-label': t('done.call', { phone }) } }))));
   }
 
   /* Copy for real: the clipboard API, else a selected textarea — and the toast

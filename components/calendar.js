@@ -109,9 +109,10 @@ LHF.calendar = (function () {
       });
       const s = opts.settings || {};
       const lg = h('div.cal-legend',
-        h('span', h('i', { style: { background: 'var(--paper)', border: '1px solid var(--line)' } }), t('avail.available')),
-        opts.showLoad ? h('span', h('i', { style: { background: 'var(--rose)' } }), t('book.when.low', { n: '≤' + E.lowAt(Number(s.maxOrdersPerDay)) })) : null,
-        h('span', h('i', { style: { background: 'var(--heart)' } }), t('cal.selected')));
+        h('span', h('i.k-ok'), t('avail.available')),
+        opts.showLoad ? h('span', h('i.k-low'), t('book.when.low', { n: '≤' + E.lowAt(Number(s.maxOrdersPerDay)) })) : null,
+        h('span', h('i.k-sel'), t('cal.selected')),
+        prev.disabled ? h('span', h('i.k-today'), LHF.i18n.lang === 'th' ? 'วันนี้' : 'Today') : null);
       grid.replaceWith(g); grid = g;
       legend.replaceWith(lg); legend = lg;
     }

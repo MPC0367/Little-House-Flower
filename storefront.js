@@ -1,7 +1,7 @@
 /* Generated storefront. Edit the ordered source files, then npm run build. */
 
 /* Source: /data/images.js */
-window.__LHF_IMAGES={"logo_sm":{"file":"fb_profile_logo_720__160.jpg","w":160,"h":160,"alt_en":"Little House Flower monogram","alt_th":"โลโก้ Little House Flower","src":"/Little-House-Flower/img/fb_profile_logo_720__160.webp"},"cover_collage":{"file":"fb_cover_collage_960__960.jpg","lqip":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEASABIAAD/2wBDABALDA4MChAODQ4SERATGCgaGBYWGDEjJR0oOjM9PDkzODdASFxOQERXRTc4UG1RV19iZ2hnPk1xeXBkeFxlZ2P/2wBDARESEhgVGC8aGi9jQjhCY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2P/wAARCAAQABgDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwDpLrVDDckCPO08jfgYH4VmRahcXMv2jEkUQYsGIO3aO5rSn0iGeZpHkky3JGRUNzZwx2aWI8x8LgNvwfxqehS30Kqa3cPIXhCywK5V3C5KkL29cnmiqt19p07bCTBb2xz8y43SdO3UnGBRS1NeRH//2Q==","w":960,"h":647,"alt_en":"Customers holding Little House Flower bouquets: sunflowers, white roses, red roses, a proposal set-up","alt_th":"ลูกค้าถือช่อดอกไม้จาก Little House Flower ทานตะวัน กุหลาบขาว กุหลาบแดง และเซ็ตขอแต่งงาน","src":"/Little-House-Flower/img/fb_cover_collage_960__960.webp","srcset":"/Little-House-Flower/img/fb_cover_collage_960__960-640w.webp 640w, img/fb_cover_collage_960__960.webp 960w"},"white_rose":{"file":"hr_p05_whiterose_1090__1200.jpg","lqip":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEASABIAAD/2wBDABALDA4MChAODQ4SERATGCgaGBYWGDEjJR0oOjM9PDkzODdASFxOQERXRTc4UG1RV19iZ2hnPk1xeXBkeFxlZ2P/2wBDARESEhgVGC8aGi9jQjhCY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2P/wAARCAAYABIDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwCGKaP7WtsT+9YbgMcY+tav2B9vO386raNHatK0skW6RSd2Cc7Rz0HufxrXjcSB18nYwxgqeCPb8QfyqVqJ6HPPbEO3A6+tFWJM+Y3Pc0VN0BDpJzNLtVXDuq89uDzXTyyLFabU4IQAsTycUUVq1pcm+tjnMM3zY680UUVlYo//2Q==","w":900,"h":1200,"alt_en":"Florist holding a large white rose bouquet with eucalyptus in a white layered foam wrap","alt_th":"ช่อกุหลาบขาวช่อใหญ่แซมยูคาลิปตัส ห่อโฟมชั้นสีขาว ถือโดยช่างจัดดอกไม้","src":"/Little-House-Flower/img/hr_p05_whiterose_1090__1200.webp","srcset":"/Little-House-Flower/img/hr_p05_whiterose_1090__1200-640w.webp 640w, img/hr_p05_whiterose_1090__1200.webp 900w"},"red_crown":{"file":"hr_p06_redrose_basket_2290__1200.jpg","lqip":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEASABIAAD/2wBDABALDA4MChAODQ4SERATGCgaGBYWGDEjJR0oOjM9PDkzODdASFxOQERXRTc4UG1RV19iZ2hnPk1xeXBkeFxlZ2P/2wBDARESEhgVGC8aGi9jQjhCY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2P/wAARCAAYABgDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwCd9YhiTc4ZQMD7uahXxGgl2tayBQeTwTj6Vz+pIzOJWyQOgyR9Kha8GPMclmY4OTyPrUxbaudFOnTbam7HfRTpcWqzxg7HGRuGDRXK6A11LBcypLKiM3y+h4/pRUuok7Gapt7GheaQLqAovDHlecc1ljw7cicq0O5WTG5W6GiiueFRx0OjlTdzqrGxS0tUgUDCjnByM96KKKe+pJ//2Q==","w":1200,"h":1200,"alt_en":"Dozens of red roses in a glossy black wrap with a LOVE IS ETERNAL ribbon and a small crystal crown","alt_th":"กุหลาบแดงหลายสิบดอกห่อกระดาษดำเงา ริบบิ้น LOVE IS ETERNAL และมงกุฎเล็ก","src":"/Little-House-Flower/img/hr_p06_redrose_basket_2290__1200.webp","srcset":"/Little-House-Flower/img/hr_p06_redrose_basket_2290__1200-640w.webp 640w, img/hr_p06_redrose_basket_2290__1200.webp 1200w"},"lily_lisianthus":{"file":"hr_p07_lily_lisianthus_1790__1200.jpg","lqip":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEASABIAAD/2wBDABALDA4MChAODQ4SERATGCgaGBYWGDEjJR0oOjM9PDkzODdASFxOQERXRTc4UG1RV19iZ2hnPk1xeXBkeFxlZ2P/2wBDARESEhgVGC8aGi9jQjhCY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2P/wAARCAAYABIDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwB8dgwiB4AxyTVS8iFtjziE3Yxnvmt5Ldbm3hkUDKJ8wY9eO1YOsRP5LI7MVTao45ZiwOOe3J/KoElcgMPPSip8iiiwG/Yzb7ZScAjjrWPrsg+aQMGw6kkc9jRRWkdiXuUBeLj/AFb/AJCiiisudm3Ij//Z","w":900,"h":1200,"alt_en":"Florist holding an oversized white lily and lisianthus bouquet with a handwritten card","alt_th":"ช่อลิลลี่และลิเซียนทัสสีขาวช่อใหญ่ พร้อมการ์ดเขียนมือ","src":"/Little-House-Flower/img/hr_p07_lily_lisianthus_1790__1200.webp","srcset":"/Little-House-Flower/img/hr_p07_lily_lisianthus_1790__1200-640w.webp 640w, img/hr_p07_lily_lisianthus_1790__1200.webp 900w"},"single_rose":{"file":"hr_p08_single_rose_250__1200.jpg","lqip":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEASABIAAD/2wBDABALDA4MChAODQ4SERATGCgaGBYWGDEjJR0oOjM9PDkzODdASFxOQERXRTc4UG1RV19iZ2hnPk1xeXBkeFxlZ2P/2wBDARESEhgVGC8aGi9jQjhCY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2P/wAARCAAYABUDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwDTuxtniiIGGYA1y2vJ5LLvAVjn5Q2cDtXW6hbvJMAA4WEjdtPJyOOnb1NZevOltojyT/NceWsZXqA2fvfzoaBbHElQWO7NFaFp9mt7ZGuYWlklG7/dHailcqx6BfXJE0FzajzC6EPGepUdDj1ByPxrOu7YzWFzNK3mBlaQDHUkcD8OlFFU9SVpG5ysVwuwCe33MABlTjNFFFIZ/9k=","w":1041,"h":1200,"alt_en":"Three single red rose bouquets in clear wrap with Congrats handwritten and burgundy ribbon","alt_th":"ช่อกุหลาบดอกเดียวสามช่อ ห่อใสเขียนคำว่า Congrats ผูกริบบิ้นแดงเข้ม","src":"/Little-House-Flower/img/hr_p08_single_rose_250__1200.webp","srcset":"/Little-House-Flower/img/hr_p08_single_rose_250__1200-640w.webp 640w, img/hr_p08_single_rose_250__1200.webp 1041w"},"kitty":{"file":"hr_p09_kitty_2690__1200.jpg","lqip":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEASABIAAD/2wBDABALDA4MChAODQ4SERATGCgaGBYWGDEjJR0oOjM9PDkzODdASFxOQERXRTc4UG1RV19iZ2hnPk1xeXBkeFxlZ2P/2wBDARESEhgVGC8aGi9jQjhCY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2P/wAARCAAYABMDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwDRQ77xFxn5Wx+lN8xLa9WAKwWQZKnp+H9frVVp7f7YYp5Wj8yMhSrEZ5GQSOgwKfO8LX9jbxBl2yYBA+XaR0B70FWXLc38jAwOMUU02s+fluAB2G2ikKxy1rYtq88gjl2bEU59QSe1XZ7U2bWas5d4p41JwenI69KKKOgkzpj1ooopgf/Z","w":960,"h":1200,"alt_en":"Mirror selfie holding a handmade Kitty-shaped bouquet of white carnations with a pink rose bow","alt_th":"ช่อคิตตี้แฮนด์เมด คาร์เนชั่นขาว โบว์กุหลาบชมพู ถ่ายหน้ากระจก","src":"/Little-House-Flower/img/hr_p09_kitty_2690__1200.webp","srcset":"/Little-House-Flower/img/hr_p09_kitty_2690__1200-640w.webp 640w, img/hr_p09_kitty_2690__1200.webp 960w"},"red_black":{"file":"hr_p10_redblack_990__1200.jpg","lqip":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEASABIAAD/2wBDABALDA4MChAODQ4SERATGCgaGBYWGDEjJR0oOjM9PDkzODdASFxOQERXRTc4UG1RV19iZ2hnPk1xeXBkeFxlZ2P/2wBDARESEhgVGC8aGi9jQjhCY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2P/wAARCAAYABgDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwB0mpNDfsXdkUNnBBxt71o/8JNp2FDPIpZsHKfd9zWNqemXQdvLYthDKSTkkjtWMJJCu8FgQNwGMFv/AK/NFy4RT3dj0eCeOeIPDIkiHoyEEUVmeHrSSw0qKKXaGYlyoXBXPY+pFFBBXmuFstWgtC7yM6gk4ztye5qkRP8A8JeJ0t3MIIXcF4xjBNFFSi1oa/29WlcA8gmiiinF3Jasf//Z","w":1200,"h":1200,"alt_en":"Nine red roses with wax flower in a matte black wrap and burgundy ribbon, in the studio","alt_th":"กุหลาบแดงเก้าดอกแซมดอกแว็กซ์ ห่อดำด้าน ริบบิ้นแดงเข้ม ถ่ายในสตูดิโอ","src":"/Little-House-Flower/img/hr_p10_redblack_990__1200.webp","srcset":"/Little-House-Flower/img/hr_p10_redblack_990__1200-640w.webp 640w, img/hr_p10_redblack_990__1200.webp 1200w"},"box_congrats":{"file":"hr_p11_box_congrats_1490__1200.jpg","lqip":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEASABIAAD/2wBDABALDA4MChAODQ4SERATGCgaGBYWGDEjJR0oOjM9PDkzODdASFxOQERXRTc4UG1RV19iZ2hnPk1xeXBkeFxlZ2P/2wBDARESEhgVGC8aGi9jQjhCY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2P/wAARCAAYABIDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwCo7x2+0yZAZgowM8mtOK0Zh0rNuUIvbVsfLHJufntiuj05BMo4TBBI28gj61InoiidN5PFFa7QLuPyjrRTEc5emFpYyrq2cjGfauj0W0jtrPMf/LT5j9aKKpaxuKWkrEzt87fWiiikB//Z","w":900,"h":1200,"alt_en":"Florist holding a hat-box arrangement of white lily, gerbera, blue carnation and baby's breath with a Congratulations pick","alt_th":"กล่องดอกไม้ ลิลลี่ขาว เยอบีร่า คาร์เนชั่นฟ้า ยิปโซ พร้อมป้าย Congratulations","src":"/Little-House-Flower/img/hr_p11_box_congrats_1490__1200.webp","srcset":"/Little-House-Flower/img/hr_p11_box_congrats_1490__1200-640w.webp 640w, img/hr_p11_box_congrats_1490__1200.webp 900w"},"mothers_garlands":{"file":"hr_p01a_mothersday_2026__1200.jpg","lqip":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEASABIAAD/2wBDABALDA4MChAODQ4SERATGCgaGBYWGDEjJR0oOjM9PDkzODdASFxOQERXRTc4UG1RV19iZ2hnPk1xeXBkeFxlZ2P/2wBDARESEhgVGC8aGi9jQjhCY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2P/wAARCAAYABMDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwDZ0rURNK8YRY2YlsH1rU3s3933rlbLzbTV5EC5VXWN37jcv8q2NQjuCUjg84qASxjOD0OBx70IRp/lRVXTHf8As63+0ZMuwbi3XNFMDNi8mW3mu5IFEpkHKsTnGApI9cVpCXZOYzgMyl/wHFFFZp3VynuUorpfKXDDp60UUVQj/9k=","w":960,"h":1200,"alt_en":"Mother's Day jasmine garlands on pleated paper pedestals, some in presentation boxes","alt_th":"พวงมาลัยมะลิวันแม่บนแท่นกระดาษพลีท บางแบบอยู่ในกล่อง","src":"/Little-House-Flower/img/hr_p01a_mothersday_2026__1200.webp","srcset":"/Little-House-Flower/img/hr_p01a_mothersday_2026__1200-640w.webp 640w, img/hr_p01a_mothersday_2026__1200.webp 960w"},"mothers_blue":{"file":"hr_p01b_mothersday_2026_b__1200.jpg","lqip":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEASABIAAD/2wBDABALDA4MChAODQ4SERATGCgaGBYWGDEjJR0oOjM9PDkzODdASFxOQERXRTc4UG1RV19iZ2hnPk1xeXBkeFxlZ2P/2wBDARESEhgVGC8aGi9jQjhCY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2P/wAARCAAYABMDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwDbj1CMat9nJ5xtw33frWkJA3K+WR9Kwb3TpJb+K4ifPzAkN2+mPpU+p3U9uGW2blVYnam75uMA/nQI0yNxzgDPpRTYyfLTcRnAzRQMz5o5VsRLHLvuA4ALcA898VYWRoZZCAQpj3g5785GP89aKKm4ykNQAUAcjAooorJzdzRRVj//2Q==","w":960,"h":1200,"alt_en":"Mother's Day collection in blue and white: hydrangea bouquet, lily bouquet, flower bag with garland, boxed garland","alt_th":"คอลเลกชันวันแม่โทนฟ้าขาว ช่อไฮเดรนเยีย ช่อลิลลี่ กระเป๋าดอกไม้พร้อมมาลัย และมาลัยในกล่อง","src":"/Little-House-Flower/img/hr_p01b_mothersday_2026_b__1200.webp","srcset":"/Little-House-Flower/img/hr_p01b_mothersday_2026_b__1200-640w.webp 640w, img/hr_p01b_mothersday_2026_b__1200.webp 960w"},"promo_bouquets":{"file":"hr_p02a_june_promo__1200.jpg","lqip":"data:image/jpeg;base64,/9j/2wBDAA0JCgsKCA0LCgsODg0PEyAVExISEyccHhcgLikxMC4pLSwzOko+MzZGNywtQFdBRkxOUlNSMj5aYVpQYEpRUk//2wBDAQ4ODhMREyYVFSZPNS01T09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT0//wAARCAAYABYDASIAAhEBAxEB/8QAGQABAAMBAQAAAAAAAAAAAAAAAAIFBgED/8QAJhAAAgEDAwIHAQAAAAAAAAAAAQIDAAQRBRIxIUEGExRRYYGR0f/EABcBAAMBAAAAAAAAAAAAAAAAAAADBAL/xAAbEQADAQADAQAAAAAAAAAAAAABAhEAAxJBIv/aAAwDAQACEQMRAD8Au9O1LzvDsCOjROzFRtXORu6ff8qYmkRJkeRY7kDcqkhmPyv5+1mbK7e1kWGZmFsWyCOYz7j4Perr0byoFjfdIWDNK43HHbae3TpS17NThyqGHR16T1VvbmEhhk5ckDsKV73WmS3MYR0XkElTjgYHSlJZCxp1fHyqqzVEtg86pnci5BLDn6rT7o/LVYlYFefalKoX5WD3RNHenzdWVlGGLClKVi5k3//Z","w":430,"h":460,"alt_en":"A pastel bouquet of gerbera, carnation and chamomile in white and mint wrap with a Congratulations pick","alt_th":"ช่อเยอบีร่า คาร์เนชั่น และคาโมมายล์โทนพาสเทล ห่อขาวกับเขียวมิ้นต์ พร้อมป้าย Congratulations","src":"/Little-House-Flower/img/hr_p02a_june_promo__1200-crop.jpg"},"bouquet_890":{"file":"hr_p02b_june_promo_b__1200.jpg","lqip":"data:image/jpeg;base64,/9j/2wBDAA0JCgsKCA0LCgsODg0PEyAVExISEyccHhcgLikxMC4pLSwzOko+MzZGNywtQFdBRkxOUlNSMj5aYVpQYEpRUk//2wBDAQ4ODhMREyYVFSZPNS01T09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT0//wAARCAAYABUDASIAAhEBAxEB/8QAGQABAQADAQAAAAAAAAAAAAAAAAUCAwQG/8QAJxAAAgEEAgAEBwAAAAAAAAAAAQIDAAQRIQVRBhIxQRQiMkJhgaH/xAAWAQEBAQAAAAAAAAAAAAAAAAAAAQL/xAAaEQADAQADAAAAAAAAAAAAAAAAAREhAjFR/9oADAMBAAIRAxEAPwDv47kBLApVGGgDn7T+eqszvFHYq830nOSBmovH8Yyo8sSyMh+RvQBt/wBxitsl58PYCK3tnmyxGFOtmp7WRrMPOX8aCUBZGkGzltN6+9K5ryWRrgh45LdlGGVlBJPdKQ0V+H8RTR8NKbpkMkAYRMx2dZGvfBNZeHr0Dh4BcucGVi2M5I82z+uqUpE8YsJl9JecpfStbr5IozhQrHBHe+8UpStcVhH2f//Z","w":768,"h":880,"alt_en":"Four 50 × 50 cm bouquets of gerbera and carnation in pastel and iridescent wraps","alt_th":"ช่อดอกไม้ขนาด 50 × 50 ซม. สี่แบบ เยอบีร่าและคาร์เนชั่น ห่อพาสเทลและกระดาษรุ้ง","src":"/Little-House-Flower/img/hr_p02b_june_promo_b__1200-crop.webp"},"basket_boxset":{"file":"hr_p03a_vase_basket_2025__1200.jpg","lqip":"data:image/jpeg;base64,/9j/2wBDAA0JCgsKCA0LCgsODg0PEyAVExISEyccHhcgLikxMC4pLSwzOko+MzZGNywtQFdBRkxOUlNSMj5aYVpQYEpRUk//2wBDAQ4ODhMREyYVFSZPNS01T09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT0//wAARCAAVABgDASIAAhEBAxEB/8QAFwABAQEBAAAAAAAAAAAAAAAAAAIEBf/EACUQAAIBBAEDBAMAAAAAAAAAAAECAwAEESEFEiJxEzFRYTKB8P/EABgBAAMBAQAAAAAAAAAAAAAAAAEDBAAC/8QAHREAAgICAwEAAAAAAAAAAAAAAAECEQMxUXGB8P/aAAwDAQACEQMRAD8A4ltxYfJHag92P9s/VdKDhrVpjCJrjrVeoyCPEfgE1SyCLj4njPyGbH4tnR81Upka8lglgSK2ZC0UqP3yHGdL+zrVQZ5zTS11X3g6CTsynhCk8ZnJETbLBt+Po0rXacjDcsIA07J6RVutcZONEjGsYpWePJOTu1XAYzSWrNsjgr0FFK/FSoijQqsK4YDIyaUq+hDJugsarFEoRAvsKUpQOkf/2Q==","w":712,"h":630,"alt_en":"A white hat box of sunflowers, chamomile, baby's breath and eucalyptus, with a second box behind","alt_th":"กล่องดอกไม้สีขาว ทานตะวัน คาโมมายล์ ยิปโซ และยูคาลิปตัส มีอีกกล่องวางอยู่ด้านหลัง","src":"/Little-House-Flower/img/hr_p03a_vase_basket_2025__1200-crop.webp"},"flowers_basket":{"file":"hr_p03b_vase_basket_2025_b__1200.jpg","lqip":"data:image/jpeg;base64,/9j/2wBDAA0JCgsKCA0LCgsODg0PEyAVExISEyccHhcgLikxMC4pLSwzOko+MzZGNywtQFdBRkxOUlNSMj5aYVpQYEpRUk//2wBDAQ4ODhMREyYVFSZPNS01T09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT0//wAARCAAYABQDASIAAhEBAxEB/8QAGAABAQEBAQAAAAAAAAAAAAAAAAQCBQP/xAAjEAACAQMDBAMAAAAAAAAAAAABAgMABBESEyEiMUFhFFFx/8QAFgEBAQEAAAAAAAAAAAAAAAAAAQAC/8QAGREBAQADAQAAAAAAAAAAAAAAAAECEiEx/9oADAMBAAIRAxEAPwDsX98LZEYnCmVVc/Sk4NTjdnmvUlZdMbaUyM5B45JqaVYb9GimZ1UnOoxkqAO591TGqIZUcRySyqCsiAjV+A9zxmsZZyJzLm023VY5JFGnkBvNKpv0gEykXKHUgPRgilM70tS2twbXZVNxFHSrH3nvW5bq/wDixQCKOCRF4YnJTxkAeqUo1nqlecNrDHEFKKx8llyTSlKi/9k=","w":580,"h":680,"alt_en":"A wicker basket of white roses, lisianthus, green carnations and baby's breath with a burlap Flowers tag","alt_th":"กระเช้าสานกุหลาบขาว ลิเซียนทัส คาร์เนชั่นเขียว และยิปโซ ป้ายผ้า Flowers","src":"/Little-House-Flower/img/hr_p03b_vase_basket_2025_b__1200-crop.webp"},"wreath":{"file":"fb_post_wreath_541__640.jpg","lqip":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEASABIAAD/2wBDABALDA4MChAODQ4SERATGCgaGBYWGDEjJR0oOjM9PDkzODdASFxOQERXRTc4UG1RV19iZ2hnPk1xeXBkeFxlZ2P/2wBDARESEhgVGC8aGi9jQjhCY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2P/wAARCAAYAA4DASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwCWCPBHHA64HQVcSMlCVkGM8YA6UWMEclqJXkbafmHPFN+xfMSl9wf4Wi6flU8si04dSn4fvdlr5MwZFB/dufuken51tEMeQImHuKKKUZMJRSP/2Q==","w":361,"h":640,"alt_en":"Fresh-flower funeral wreath in pink, peach and lilac with a white ribbon banner","alt_th":"พวงหรีดดอกไม้สดโทนชมพู พีช ม่วงอ่อน พร้อมป้ายผ้าขาว","src":"/Little-House-Flower/img/fb_post_wreath_541__640.webp"},"reel_wreath":{"file":"p04_reel_DcyEtTyTQek_20260902__640.jpg","lqip":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEASABIAAD/2wBDABALDA4MChAODQ4SERATGCgaGBYWGDEjJR0oOjM9PDkzODdASFxOQERXRTc4UG1RV19iZ2hnPk1xeXBkeFxlZ2P/2wBDARESEhgVGC8aGi9jQjhCY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2P/wAARCAAYAA4DASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwCaFUCBmfYD0bGamZhEuZXTbxh+mTU9jeJPbIsbosqjBRmK/wBOaZfanHA5jSJJmXbvJbgE54z+FL5j07HK29zdwrtikygJwrgMB9M9KtRSSuDLJHHKXwfmXp7AUUVlexra+h//2Q==","w":361,"h":640,"alt_en":"Reel cover: fresh-flower wreath","alt_th":"ปกรีล พวงหรีดดอกไม้สด","src":"/Little-House-Flower/img/p04_reel_DcyEtTyTQek_20260902__640.webp"},"reel_distance":{"file":"p12_reel_DcuWiZ_zFiV_20260831__640.jpg","lqip":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEASABIAAD/2wBDABALDA4MChAODQ4SERATGCgaGBYWGDEjJR0oOjM9PDkzODdASFxOQERXRTc4UG1RV19iZ2hnPk1xeXBkeFxlZ2P/2wBDARESEhgVGC8aGi9jQjhCY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2P/wAARCAAYAA4DASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwCVYL6WIJMJY0z8pccfrTzp92FwtwpUHGVUf402WSW2jCNcySjBLSPkkk/nUlpchBvY7FIwCeMn8amy6CUSCIxRZTzndickffJqhLN/pEzylx8+wBucAf8A66KKe+hV7H//2Q==","w":360,"h":640,"alt_en":"Reel cover: a surprise bouquet delivery at the door","alt_th":"ปกรีล เซอร์ไพรส์ช่อดอกไม้หน้าประตู","src":"/Little-House-Flower/img/p12_reel_DcuWiZ_zFiV_20260831__640.webp"},"reel_love":{"file":"reel_DOsFPMCE7up_208k_love__640.jpg","lqip":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEASABIAAD/2wBDABALDA4MChAODQ4SERATGCgaGBYWGDEjJR0oOjM9PDkzODdASFxOQERXRTc4UG1RV19iZ2hnPk1xeXBkeFxlZ2P/2wBDARESEhgVGC8aGi9jQjhCY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2P/wAARCAAYAA4DASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwDh0TIp+FUkEc1Z0tY3lCSHIY/dGM+3Wo7lVMp+YZ74FFylFy2J7WWxaL97CY5UIZZUyT+Iz0qpeRCGYqGySc4x0ooqeodD/9k=","w":360,"h":640,"alt_en":"Reel cover: red roses in a car at night with a love note","alt_th":"ปกรีล กุหลาบแดงในรถยามค่ำพร้อมข้อความความรัก","src":"/Little-House-Flower/img/reel_DOsFPMCE7up_208k_love__640.webp"},"reel_grad":{"file":"reel_DcdzhZETI9S_61k_grad__640.jpg","lqip":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEASABIAAD/2wBDABALDA4MChAODQ4SERATGCgaGBYWGDEjJR0oOjM9PDkzODdASFxOQERXRTc4UG1RV19iZ2hnPk1xeXBkeFxlZ2P/2wBDARESEhgVGC8aGi9jQjhCY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2P/wAARCAAYAA4DASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwDJ0jwebmD7VqM5tos8oPvAY6k9qll8M6PkSRam7QtwDxwfTOK1bm5MV1EftbKBEVEQx1PfmsPV7i38tUaBQgbOVP3mxycf1rNSbNHFIrajrNnqEkMsqTiSMYyMcj86pPfwOAMSADp0ooq7Ihts/9k=","w":361,"h":640,"alt_en":"Reel cover: red roses and baby's breath close-up","alt_th":"ปกรีล กุหลาบแดงและยิปโซระยะใกล้","src":"/Little-House-Flower/img/reel_DcdzhZETI9S_61k_grad__640.webp"},"reel_51k":{"file":"reel_DcqRhU5TT4h_51k__640.jpg","lqip":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEASABIAAD/2wBDABALDA4MChAODQ4SERATGCgaGBYWGDEjJR0oOjM9PDkzODdASFxOQERXRTc4UG1RV19iZ2hnPk1xeXBkeFxlZ2P/2wBDARESEhgVGC8aGi9jQjhCY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2P/wAARCAAYAA4DASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwDI+yzOzFYyQSGGO/BHFaFtYBbcLJgvnJx2pZp/sygIUQBx80bgsxPTjp1qwY5Rjz9pkxyV4BqI6Du2c1DqQM250j24xgr1rVXXl2/MeaKKdhn/2Q==","w":361,"h":640,"alt_en":"Reel cover: white lilies in a vase by the door","alt_th":"ปกรีล ลิลลี่ขาวในแจกัน วางริมประตู","src":"/Little-House-Flower/img/reel_DcqRhU5TT4h_51k__640.webp"},"reel_200roses":{"file":"reel_DSbPkOPkxA3_200roses__640.jpg","lqip":"data:image/jpeg;base64,/9j/2wBDAA0JCgsKCA0LCgsODg0PEyAVExISEyccHhcgLikxMC4pLSwzOko+MzZGNywtQFdBRkxOUlNSMj5aYVpQYEpRUk//2wBDAQ4ODhMREyYVFSZPNS01T09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT0//wAARCAAXABgDASIAAhEBAxEB/8QAGAABAAMBAAAAAAAAAAAAAAAAAAMEBQb/xAAmEAACAQMDBAEFAAAAAAAAAAABAgMABBEFEjEGEyFBFCNRcYGR/8QAFwEAAwEAAAAAAAAAAAAAAAAAAAEDAv/EABgRAQEBAQEAAAAAAAAAAAAAAAEAEQIh/9oADAMBAAIRAxEAPwDE0/p35mnwyx3SLK7FjtG7aAOPHBzjNSW/RmpPIjvJCmT5cSEkU0Q3NtqUMdtKEWRjuVuCcfb2cV20TyLcxKSOyw8qB5/OaWVeOk8LjuttMNjZ2lzHIw3HszgcSEDIY48euKVZ6itbm+a4guZpZO3L9JRJtVcE+sef3StDSXXatbKY5UkQ4dDlSPRrXS+uzbxRh1zHy5GS3PP9pSlA40bgsdzEkn2aUpRF/9k=","w":320,"h":300,"alt_en":"A 200-rose bouquet in white wrap with red ribbons, delivered to the door","alt_th":"ช่อกุหลาบแดง 200 ดอก ห่อกระดาษขาว ผูกริบบิ้นแดง ส่งถึงหน้าประตู","src":"/Little-House-Flower/img/reel_DSbPkOPkxA3_200roses__640-crop.webp"},"reel_19k":{"file":"reel_DcnY8owzYaa_19k__640.jpg","lqip":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEASABIAAD/2wBDABALDA4MChAODQ4SERATGCgaGBYWGDEjJR0oOjM9PDkzODdASFxOQERXRTc4UG1RV19iZ2hnPk1xeXBkeFxlZ2P/2wBDARESEhgVGC8aGi9jQjhCY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2P/wAARCAAYAA4DASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwCSayC28c6FfnXcUzkr+PeqZXircGp3C2yRMgBHHykE4x2yMdajXUMoCFiZwSrenX/9dS1F9S1zx3RjC5kVn2rHtzndIdxH0PakW7hiAB3HIyQOcE/WiinyoOZs/9k=","w":361,"h":640,"alt_en":"Reel cover: a couple on a riverside terrace, one holding a bouquet","alt_th":"ปกรีล คู่รักบนระเบียงริมแม่น้ำ ถือช่อดอกไม้","src":"/Little-House-Flower/img/reel_DcnY8owzYaa_19k__640.webp"},"reel_10k":{"file":"reel_Dch0UGrTIbN_10k__640.jpg","lqip":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEASABIAAD/2wBDABALDA4MChAODQ4SERATGCgaGBYWGDEjJR0oOjM9PDkzODdASFxOQERXRTc4UG1RV19iZ2hnPk1xeXBkeFxlZ2P/2wBDARESEhgVGC8aGi9jQjhCY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2P/wAARCAAYAA4DASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwBmt6lrkNu8sNtGsK/edHEhUepA6VV0OW/1C0Lpqil1OGjfgr6duRWpLczSRxxxsMEBWXucj3471ial4day8qRbecJIPvW2Tg+hB/nUxd0VJJbF+0eZbwQX0qjzf9TKowrD+hHpW5ie1CiOUz4G3JOMUUU2kTds/9k=","w":361,"h":640,"alt_en":"Reel cover: a pink rose and chamomile bouquet on a car seat, with a handwritten card","alt_th":"ปกรีล ช่อกุหลาบชมพูแซมคาโมมายล์ วางบนเบาะรถ พร้อมการ์ดเขียนมือ","src":"/Little-House-Flower/img/reel_Dch0UGrTIbN_10k__640.webp"},"reel_3k":{"file":"reel_DcsGtHXTHIl_3k__640.jpg","lqip":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEASABIAAD/2wBDABALDA4MChAODQ4SERATGCgaGBYWGDEjJR0oOjM9PDkzODdASFxOQERXRTc4UG1RV19iZ2hnPk1xeXBkeFxlZ2P/2wBDARESEhgVGC8aGi9jQjhCY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2P/wAARCAAYAA4DASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwC9ZW/72B5PMQSBsbWK9vY1qCGJY1UZwoAFcskiyLEdznywRtDcnPXr+FS6fAk9gGvd0j7253kY56cGlGS6DnBrc528mkV4miYg8hsdxitWycfZtyyspzgkHr1oorKTsjeCuf/Z","w":361,"h":640,"alt_en":"Reel cover: a graduate and a friend by the river with a sunflower bouquet","alt_th":"ปกรีล บัณฑิตกับเพื่อนริมแม่น้ำ พร้อมช่อทานตะวัน","src":"/Little-House-Flower/img/reel_DcsGtHXTHIl_3k__640.webp"},"reel_safe":{"file":"reel_DckdCAFT44J_safe__640.jpg","lqip":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEASABIAAD/2wBDABALDA4MChAODQ4SERATGCgaGBYWGDEjJR0oOjM9PDkzODdASFxOQERXRTc4UG1RV19iZ2hnPk1xeXBkeFxlZ2P/2wBDARESEhgVGC8aGi9jQjhCY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2P/wAARCAAYAA4DASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwDnbHRLaa7aK4eVVBx8pGR9a04/DOlSyyRxSXjmLG4grgEjOMkda6mZcW5MEcIwwyFVcDP1HWiaytWRGnRFcgbscc4oQWsc9/wm9oJNwtW69Sgzj8+vWqd14os7lRujuSQc4JGB+tFFJq407H//2Q==","w":361,"h":640,"alt_en":"Reel cover: a bouquet shaped like a white dog's face, made of baby's breath with white roses","alt_th":"ปกรีล ช่อดอกไม้รูปหน้าน้องหมาสีขาว ทำจากยิปโซ แซมกุหลาบขาว","src":"/Little-House-Flower/img/reel_DckdCAFT44J_safe__640.webp"},"reel_couple":{"file":"reel_DcNK6PDTe9G_couple__640.jpg","lqip":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEASABIAAD/2wBDABALDA4MChAODQ4SERATGCgaGBYWGDEjJR0oOjM9PDkzODdASFxOQERXRTc4UG1RV19iZ2hnPk1xeXBkeFxlZ2P/2wBDARESEhgVGC8aGi9jQjhCY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2P/wAARCAAYAA4DASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwDJsbSJLp4CZBIVyu1RyO+QRwauHSYVwTHcdODu61Jo8ayafHcIweaVmDsDkqAfujP4VsRu8BCjAUqCTnofSs20mWqbaOV0y8awieKCNJUY7iJG2hTjg1YS/uL6ISMIkGcbQCQffNFFWkTzO1j/2Q==","w":361,"h":640,"alt_en":"Reel cover: a pink and white rose bouquet with pearl strands, in a car","alt_th":"ปกรีล ช่อกุหลาบชมพูและขาว ประดับสายมุก วางในรถ","src":"/Little-House-Flower/img/reel_DcNK6PDTe9G_couple__640.webp"},"hl_basket_vase":{"file":"hl01_basket_vase__150.jpg","w":150,"h":150,"alt_en":"Highlight cover: baskets and vases","alt_th":"ปกไฮไลต์ กระเช้าและแจกัน","src":"/Little-House-Flower/img/hl01_basket_vase__150.webp"},"hl_money":{"file":"hl02_money__150.jpg","w":150,"h":150,"alt_en":"Highlight cover: banknotes fanned behind a bouquet of peach roses","alt_th":"ปกไฮไลต์ ธนบัตรคลี่เป็นพัดหลังช่อกุหลาบสีพีช","src":"/Little-House-Flower/img/hl02_money__150.webp"},"hl_wedding":{"file":"hl03_wedding__150.jpg","w":150,"h":150,"alt_en":"Highlight cover: wedding bouquets","alt_th":"ปกไฮไลต์ ช่อดอกไม้งานแต่ง","src":"/Little-House-Flower/img/hl03_wedding__150.webp"},"hl_meaning":{"file":"hl04_meaning__150.jpg","w":150,"h":150,"alt_en":"Highlight cover: flower meanings","alt_th":"ปกไฮไลต์ ความหมายดอกไม้","src":"/Little-House-Flower/img/hl04_meaning__150.webp"},"hl_moneybouquet":{"file":"hl05_moneybouquet__150.jpg","w":150,"h":150,"alt_en":"Highlight cover: a large banknote bouquet with red roses","alt_th":"ปกไฮไลต์ ช่อธนบัตรช่อใหญ่กับกุหลาบแดง","src":"/Little-House-Flower/img/hl05_moneybouquet__150.webp"},"hl_pro_october":{"file":"hl06_pro_october__150.jpg","w":150,"h":150,"alt_en":"Highlight cover: October promotion","alt_th":"ปกไฮไลต์ โปรตุลาคม","src":"/Little-House-Flower/img/hl06_pro_october__150.webp"},"hl_pro_august":{"file":"hl09_pro_august__150.jpg","w":150,"h":150,"alt_en":"Highlight cover: August promotion","alt_th":"ปกไฮไลต์ โปรสิงหาคม","src":"/Little-House-Flower/img/hl09_pro_august__150.webp"},"hl_mothersday":{"file":"hl10_mothersday__150.jpg","w":150,"h":150,"alt_en":"Highlight cover: Mother's Day promotion","alt_th":"ปกไฮไลต์ โปรวันแม่","src":"/Little-House-Flower/img/hl10_mothersday__150.webp"}};
+window.__LHF_IMAGES={"logo_sm":{"file":"fb_profile_logo_720__160.jpg","w":160,"h":160,"alt_en":"Little House Flower monogram","alt_th":"โลโก้ Little House Flower","src":"/Little-House-Flower/img/fb_profile_logo_720__160.webp"},"cover_collage":{"file":"fb_cover_collage_960__960.jpg","lqip":"data:image/webp;base64,UklGRpgAAABXRUJQVlA4IIwAAAAwBACdASoUAA0APu1iqU2ppaOiMAgBMB2JQBOgBC2UwIWQ1XYyEaGCtAAA/usnIR0VnbPL4cOBxLViT0JNG7By6mouh9xArOlaVAXI4HYpe+RRr7wMGda0Dnnvhhk7DrntqbLtEbx7wplOB2IaCxyh/Wn1NdS4TNx+Ug/aGlqk6mnsiWwuG/8lGQPAAA==","w":1200,"h":809,"alt_en":"Customers holding Little House Flower bouquets: sunflowers, white roses, red roses, a proposal set-up","alt_th":"ลูกค้าถือช่อดอกไม้จาก Little House Flower ทานตะวัน กุหลาบขาว กุหลาบแดง และเซ็ตขอแต่งงาน","src":"/Little-House-Flower/img/fb_cover_collage_960__960.webp","srcset":"/Little-House-Flower/img/fb_cover_collage_960__960-640w.webp 640w, img/fb_cover_collage_960__960.webp 1200w"},"white_rose":{"file":"hr_p05_whiterose_1090__1200.jpg","lqip":"data:image/webp;base64,UklGRqwAAABXRUJQVlA4IKAAAABwBQCdASoUABsAPu1kqk2ppaQiMAgBMB2JYwC84Bmj/6a85n6D/+uMaZL8++Zlm756Pt8AAP0QT6sw8X6avV7Tk1lF7OZzFzX4fcrtLv8qc2W3u9daZZg38IlLRuhdNtnYg+RmIwzxviPj/uWga8bPEFt/VpW2dL0bpDBfU8Aal4Ymjlqx7Nw8CDBmv0H2qwyw4me1q6UPLMUk78C1AAAA","w":1500,"h":2000,"alt_en":"Florist holding a large white rose bouquet with eucalyptus in a white layered foam wrap","alt_th":"ช่อกุหลาบขาวช่อใหญ่แซมยูคาลิปตัส ห่อโฟมชั้นสีขาว ถือโดยช่างจัดดอกไม้","src":"/Little-House-Flower/img/hr_p05_whiterose_1090__1200.webp","srcset":"/Little-House-Flower/img/hr_p05_whiterose_1090__1200-640w.webp 640w, img/hr_p05_whiterose_1090__1200.webp 900w, img/hr_p05_whiterose_1090__2000.webp 1500w"},"red_crown":{"file":"hr_p06_redrose_basket_2290__1200.jpg","lqip":"data:image/webp;base64,UklGRqoAAABXRUJQVlA4IJ4AAAAwBQCdASoUABQAPu1qq1EppaOiqAqpMB2JaAC/avZ7KBT4NFAI92EFZyv2FE/E1TqgAAD+sGF7YgsqN4OTXeNdKW/qOB9sQhBHtAvKIl0vnuaiAfiylWFvBUZxkt2J4COAyCdVFMqOsttYmVOZTK3WTkZ//GTcZZ1IDHFUFuFHNH/WRYy3+RnCk9RvkWZuO52s+tV+PkJ2TAZkUqQUAA==","w":2000,"h":2000,"alt_en":"Dozens of red roses in a glossy black wrap with a LOVE IS ETERNAL ribbon and a small crystal crown","alt_th":"กุหลาบแดงหลายสิบดอกห่อกระดาษดำเงา ริบบิ้น LOVE IS ETERNAL และมงกุฎเล็ก","src":"/Little-House-Flower/img/hr_p06_redrose_basket_2290__1200.webp","srcset":"/Little-House-Flower/img/hr_p06_redrose_basket_2290__1200-640w.webp 640w, img/hr_p06_redrose_basket_2290__1200.webp 1200w, img/hr_p06_redrose_basket_2290__2000.webp 2000w"},"lily_lisianthus":{"file":"hr_p07_lily_lisianthus_1790__1200.jpg","lqip":"data:image/webp;base64,UklGRqwAAABXRUJQVlA4IKAAAABwBQCdASoUABsAPu1eqk2ppKQiMBgMATAdiWQAuwALGrTH5gAqFJ8XYQ/Mj1s14CTVpk3AAP2WhRYUaXE0FcxA3pfZpf9WKMOcMFdyK4Jdd6eB481CHh/gKFTMUmjDUD2KP7w7f+q92cvlibZyQdK54JjKvtsfkssmhlZMyXcIWH58UDuLZc+gYbi64RRk33rZOdoGXkeezk/c6+vqweAA","w":1500,"h":2000,"alt_en":"Florist holding an oversized white lily and lisianthus bouquet with a handwritten card","alt_th":"ช่อลิลลี่และลิเซียนทัสสีขาวช่อใหญ่ พร้อมการ์ดเขียนมือ","src":"/Little-House-Flower/img/hr_p07_lily_lisianthus_1790__1200.webp","srcset":"/Little-House-Flower/img/hr_p07_lily_lisianthus_1790__1200-640w.webp 640w, img/hr_p07_lily_lisianthus_1790__1200.webp 900w, img/hr_p07_lily_lisianthus_1790__2000.webp 1500w"},"single_rose":{"file":"hr_p08_single_rose_250__1200.jpg","lqip":"data:image/webp;base64,UklGRsoAAABXRUJQVlA4IL4AAAAwBQCdASoUABcAPu1qrVEppaQiqAqpMB2JZQDLpYzuUmbVGdZtYAc39VJR/4ZqjE/DgAD+rs00hu0uWnwdGExd1XyloTi5k9Xy0h4lN5b05+LdjlzOO87B2sZCHqsBzqh8uMOtZdeW1raAy/hEm7mkMjq0G6iVeEkHl6KKhoCRgxqmCQBB+2Tc5i/7jMz/WWx2Mf4kUEkYIYaYh6L4QdKzbWzV2Or31BSkPY8vZ0O6RZ9ttJIgoayZeqYWgAAA","w":1735,"h":2000,"alt_en":"Three single red rose bouquets in clear wrap with Congrats handwritten and burgundy ribbon","alt_th":"ช่อกุหลาบดอกเดียวสามช่อ ห่อใสเขียนคำว่า Congrats ผูกริบบิ้นแดงเข้ม","src":"/Little-House-Flower/img/hr_p08_single_rose_250__1200.webp","srcset":"/Little-House-Flower/img/hr_p08_single_rose_250__1200-640w.webp 640w, img/hr_p08_single_rose_250__1200.webp 1041w, img/hr_p08_single_rose_250__2000.webp 1735w"},"kitty":{"file":"hr_p09_kitty_2690__1200.jpg","lqip":"data:image/webp;base64,UklGRsgAAABXRUJQVlA4ILwAAAAQBQCdASoUABkAPu1grFAppKQisBgIATAdiWUAzFmMvD82DL+NP92rN1fQWOqajPgAAP6MfLyKLSOTdvX8WNOx8r0t+DkLdbP+OCl+6fCtwRHi5c51KbcJriYvIMduJsDS/FCtWjc7Wfb00wX/7FKJ9qtmy/Y06pdCJteOIqabu9Q+FSS2xCHD8mJcrRThnlv/nm4vxS7SKgJHGJjXpGnMY9sfPrxjUAzpcm/cPuzLpRSp2x4yFrT/nWgAAA==","w":1600,"h":2000,"alt_en":"Mirror selfie holding a handmade Kitty-shaped bouquet of white carnations with a pink rose bow","alt_th":"ช่อคิตตี้แฮนด์เมด คาร์เนชั่นขาว โบว์กุหลาบชมพู ถ่ายหน้ากระจก","src":"/Little-House-Flower/img/hr_p09_kitty_2690__1200.webp","srcset":"/Little-House-Flower/img/hr_p09_kitty_2690__1200-640w.webp 640w, img/hr_p09_kitty_2690__1200.webp 960w, img/hr_p09_kitty_2690__2000.webp 1600w"},"red_black":{"file":"hr_p10_redblack_990__1200.jpg","lqip":"data:image/webp;base64,UklGRrQAAABXRUJQVlA4IKgAAACQBQCdASoUABQAPu1ur1IppiQiqAgBMB2JYwDIXYyUd/+4NnzhMkSbXWw5GKwh3mr/X/1UAAD5BrAGdsOBsfgpvNdfiH7gIhYAAFg86c6zxZVr/zmQ4LZ6KVJG+3QvcoAwUbqpoG+Iz9ZUTFTsQ63jLu9PK4Hlfa8uPE3OUxnwRLPvrbI0lXRynIBBDJu+OF+q1IPIiW+9vR+Qu7E7W4l7uzZ+LvznTAA=","w":2000,"h":2000,"alt_en":"Nine red roses with wax flower in a matte black wrap and burgundy ribbon, in the studio","alt_th":"กุหลาบแดงเก้าดอกแซมดอกแว็กซ์ ห่อดำด้าน ริบบิ้นแดงเข้ม ถ่ายในสตูดิโอ","src":"/Little-House-Flower/img/hr_p10_redblack_990__1200.webp","srcset":"/Little-House-Flower/img/hr_p10_redblack_990__1200-640w.webp 640w, img/hr_p10_redblack_990__1200.webp 1200w, img/hr_p10_redblack_990__2000.webp 2000w"},"box_congrats":{"file":"hr_p11_box_congrats_1490__1200.jpg","lqip":"data:image/webp;base64,UklGRpYAAABXRUJQVlA4IIoAAACQBACdASoUABsAPuVipk2pJaOiMAwBIByJZQDBzBdRJJDZGTCosWs40HcgJwAA/hP+0IzTuSeR015T5omsXrkB5FnaBWAYGipc1Vm/KJ0j2p+YZINg9E6AmwWUODCXqGazLgDnguw53FXp24DSPhHchM4EoOD35qdALIpTWCZcwNj8slPjVwewAAA=","w":1500,"h":2000,"alt_en":"Florist holding a hat-box arrangement of white lily, gerbera, blue carnation and baby's breath with a Congratulations pick","alt_th":"กล่องดอกไม้ ลิลลี่ขาว เยอบีร่า คาร์เนชั่นฟ้า ยิปโซ พร้อมป้าย Congratulations","src":"/Little-House-Flower/img/hr_p11_box_congrats_1490__1200.webp","srcset":"/Little-House-Flower/img/hr_p11_box_congrats_1490__1200-640w.webp 640w, img/hr_p11_box_congrats_1490__1200.webp 900w, img/hr_p11_box_congrats_1490__2000.webp 1500w"},"mothers_garlands":{"file":"hr_p01a_mothersday_2026__1200.jpg","lqip":"data:image/webp;base64,UklGRrwAAABXRUJQVlA4ILAAAAAwBQCdASoUABkAPu1qrVCppaQiqAqpMB2JZwAD5njyPiuyYCKwt/v1WkpFS7oO8N57gAD+jhglHXbJ4UjklKodBHXGrFTyTES2Vdn3c4+WSQ9c54tCFXqDImGsFIyIqhN+iOdqBzcG9FC1pI9+qi8b4UPaJGI4RiGxImSDbK47xB39M+oVtetz5DO6x2REy+bhSLApyoZGdMKennisPzY33BqxBmiE6g9LPs5DlqgAAA==","w":1600,"h":2000,"alt_en":"Mother's Day jasmine garlands on pleated paper pedestals, some in presentation boxes","alt_th":"พวงมาลัยมะลิวันแม่บนแท่นกระดาษพลีท บางแบบอยู่ในกล่อง","src":"/Little-House-Flower/img/hr_p01a_mothersday_2026__1200.webp","srcset":"/Little-House-Flower/img/hr_p01a_mothersday_2026__1200-640w.webp 640w, img/hr_p01a_mothersday_2026__1200.webp 960w, img/hr_p01a_mothersday_2026__2000.webp 1600w"},"mothers_blue":{"file":"hr_p01b_mothersday_2026_b__1200.jpg","lqip":"data:image/webp;base64,UklGRsIAAABXRUJQVlA4ILYAAAAQBQCdASoUABkAPu1qr1CppaQiqAqpMB2JZQDKAA93IWqZn7s+5A+Aotgn2sulwyQwAP7Vv+rjq8giA9qXp9GSocdeGRM8ozvVw4T4mmuqRt5BMOLNpelHOdFyJ03FG/LwGo3Gz6en/xO7qU0ee1PqzEbvlS8dDTBEm6bqOH2cHfDnOTDj7lCjb1NNCVAL1BBrH4AbAmdb8880KZG0CII8U/v7GcRKXMHzkMuE1M7GMWKMY4AAAA==","w":1600,"h":2000,"alt_en":"Mother's Day collection in blue and white: hydrangea bouquet, lily bouquet, flower bag with garland, boxed garland","alt_th":"คอลเลกชันวันแม่โทนฟ้าขาว ช่อไฮเดรนเยีย ช่อลิลลี่ กระเป๋าดอกไม้พร้อมมาลัย และมาลัยในกล่อง","src":"/Little-House-Flower/img/hr_p01b_mothersday_2026_b__1200.webp","srcset":"/Little-House-Flower/img/hr_p01b_mothersday_2026_b__1200-640w.webp 640w, img/hr_p01b_mothersday_2026_b__1200.webp 960w, img/hr_p01b_mothersday_2026_b__2000.webp 1600w"},"promo_bouquets":{"file":"hr_p02a_june_promo__1200.jpg","lqip":"data:image/webp;base64,UklGRs4AAABXRUJQVlA4IMIAAACwBQCdASoUABUAPu1oqU+ppiOiKA1RMB2JZACdMt1zG0h0uGTbjFDVvXE+oHJeUR9wf3AASgAA/rg8CS9CXi8x8X1YHi20uxwU7wkt8SPrRCI3393XXjvp2md6fhpgA22sJJlgbFAo70EbhOfo8nIF3+sTWvYl3/aZTHDtEpS6bktOX++RVJJzUV2lr47amQOUlED8MGMWrMzt+JQsJPMMcteN2r5saI2Pkd7CKb/8/Fen8SL0tpwnp0uksytciwAAAA==","w":1122,"h":1200,"alt_en":"A pastel bouquet of gerbera, carnation and chamomile in white and mint wrap with a Congratulations pick","alt_th":"ช่อเยอบีร่า คาร์เนชั่น และคาโมมายล์โทนพาสเทล ห่อขาวกับเขียวมิ้นต์ พร้อมป้าย Congratulations","src":"/Little-House-Flower/img/hr_p02a_june_promo__1200-crop.webp","srcset":"/Little-House-Flower/img/hr_p02a_june_promo__1200-crop-640w.webp 640w, img/hr_p02a_june_promo__1200-crop.webp 1122w"},"bouquet_890":{"file":"hr_p02b_june_promo_b__1200.jpg","lqip":"data:image/webp;base64,UklGRtgAAABXRUJQVlA4IMwAAACQBQCdASoUABcAPu1srFEppaQiqAqpMB2JZQC+wYx2ZlgErv/piUELguMYi7E64uG0AHQ3gAD99zba4KkHvlaMa8xgOYmCgBQWZRLlzDB1vnuPjpZ/9DkoticUswyUFWNfyU+6CoAnU1LT5F532vSr+b9VvHH+KPiqy8ZBhqrYy8Xj+bi8T36mhJ6vnncMilrM+8YwGgcP+bHuQcyTWr8VneQk/hM8KxgHXIaB23YWi5yiQhoYkqdfbdM8ntuwAQn4foiPQ0MyLiUtAAA=","w":1745,"h":2000,"alt_en":"Four 50 × 50 cm bouquets of gerbera and carnation in pastel and iridescent wraps","alt_th":"ช่อดอกไม้ขนาด 50 × 50 ซม. สี่แบบ เยอบีร่าและคาร์เนชั่น ห่อพาสเทลและกระดาษรุ้ง","src":"/Little-House-Flower/img/hr_p02b_june_promo_b__1200-crop.webp","srcset":"/Little-House-Flower/img/hr_p02b_june_promo_b__1200-crop-640w.webp 640w, img/hr_p02b_june_promo_b__1200-crop.webp 1047w, img/hr_p02b_june_promo_b__2000-crop.webp 1745w"},"basket_boxset":{"file":"hr_p03a_vase_basket_2025__1200.jpg","lqip":"data:image/webp;base64,UklGRswAAABXRUJQVlA4IMAAAAAwBQCdASoUABIAPu1qrlCppaQiqAqpMB2JagC0+f/2SyRHwUqN8Ouz/llOYCO3XaMkwAD+2nWcQ2vAjSf+7WI5NjaG13FNrFewWsyB3F/YP1Z853W/eSvtiPRvq+8o9BXL7KoRt1Jl6ZFiPrVrobZavPLy2yG2Pvmq/nosK8oy9+W3+gH9YwY2YN72VZffiqSpHLE52RYEUOn/wHR3boRdqZhk2STZ5MUPg+kzVWyPUwxdKWM7HS+/4PSYM5EQAAA=","w":2000,"h":1770,"alt_en":"A white hat box of sunflowers, chamomile, baby's breath and eucalyptus, with a second box behind","alt_th":"กล่องดอกไม้สีขาว ทานตะวัน คาโมมายล์ ยิปโซ และยูคาลิปตัส มีอีกกล่องวางอยู่ด้านหลัง","src":"/Little-House-Flower/img/hr_p03a_vase_basket_2025__1200-crop.webp","srcset":"/Little-House-Flower/img/hr_p03a_vase_basket_2025__1200-crop-640w.webp 640w, img/hr_p03a_vase_basket_2025__1200-crop.webp 1200w, img/hr_p03a_vase_basket_2025__2000-crop.webp 2000w"},"flowers_basket":{"file":"hr_p03b_vase_basket_2025_b__1200.jpg","lqip":"data:image/webp;base64,UklGRtIAAABXRUJQVlA4IMYAAABQBQCdASoUABcAPu1qrFEppaQiqAqpMB2JQBl0u4FwskpgN//a5cLeFVkx5Sd69pS2NAAA/tOGQIosUdv/bbuD1LY/XyyQ0CFXURhuq7FE+6DLETuyH3WqU+b6QElPGCUm0tjnBf6Z60si8itbjv4S0w+juG4EQB4diZX40NDRWkM8ialdcbLuKEJeUPvmbuRyI99BxN5yPv+mAnppu6+0zVxL0LA53BoaZalR7FvcZQXsnAl3FRu6oSz47raokYScu0AAAAA=","w":1706,"h":2000,"alt_en":"A wicker basket of white roses, lisianthus, green carnations and baby's breath with a burlap Flowers tag","alt_th":"กระเช้าสานกุหลาบขาว ลิเซียนทัส คาร์เนชั่นเขียว และยิปโซ ป้ายผ้า Flowers","src":"/Little-House-Flower/img/hr_p03b_vase_basket_2025_b__1200-crop.webp","srcset":"/Little-House-Flower/img/hr_p03b_vase_basket_2025_b__1200-crop-640w.webp 640w, img/hr_p03b_vase_basket_2025_b__1200-crop.webp 1024w, img/hr_p03b_vase_basket_2025_b__2000-crop.webp 1706w"},"wreath":{"file":"fb_post_wreath_541__640.jpg","lqip":"data:image/webp;base64,UklGRugAAABXRUJQVlA4INwAAAAQBgCdASoUACMAPulgqk2pJaQiKq35IB0JYgC2NQzBE2/dHzPbH78S35TiMX5kB5AUCScBfaXFHYAAyo+P8BFD2Cnd0TPwQUOpa3R8bvkzqShL5yA79xGNXaO5ZzhcAgjrO93XdgUHUjoyaFxv5n4d0VVCtmxxGAEHAA4ISFHoRAjn8hX5VRmbeObD9Gry8OR8t8elKlMW4BbG75MprYvJDoN+ZS0s+ClrKx09QJBqIXHphNi4BBrImaTrULEaniabHEqTTvtfxcBPpXZ2Wt9QdWqSD6Vwd4PVAAAA","w":1083,"h":1920,"alt_en":"Fresh-flower funeral wreath in pink, peach and lilac with a white ribbon banner","alt_th":"พวงหรีดดอกไม้สดโทนชมพู พีช ม่วงอ่อน พร้อมป้ายผ้าขาว","src":"/Little-House-Flower/img/fb_post_wreath_541__640.webp","srcset":"/Little-House-Flower/img/fb_post_wreath_541__640.webp 640w, img/fb_post_wreath_541__1080.webp 1083w"},"reel_wreath":{"file":"p04_reel_DcyEtTyTQek_20260902__640.jpg","lqip":"data:image/webp;base64,UklGRvgAAABXRUJQVlA4IOwAAACQBgCdASoUACMAPu1sqVAppiOiqrgMATAdiUAYAajUGWJ84uqmMHfXh+pC3rcNNHmhMUE60kl4fmZEpUyAAM0Onv5G06hfINsIPcaqyuZE8f076eK32gpUpgXPlI8DmjFOTI+X8xHpmz1ZEywlonxucKH7Aq6ntaXAQgvsbMMCKmqkFL1EaD7CZf9tNaLJWD06CuakeLaWf/CX6gtVH44mI7W098q+fwhzg1BLLyruXmLx1kX17iWt6Y5HwqNpbWLhaNjnl+DtL+4BMXT0LsNidkqR9rHQc55DTZGclQCn4KSdoAhwFOoaAFqAAA==","w":1083,"h":1920,"alt_en":"Reel cover: fresh-flower wreath","alt_th":"ปกรีล พวงหรีดดอกไม้สด","src":"/Little-House-Flower/img/p04_reel_DcyEtTyTQek_20260902__640.webp","srcset":"/Little-House-Flower/img/p04_reel_DcyEtTyTQek_20260902__640.webp 640w, img/p04_reel_DcyEtTyTQek_20260902__1080.webp 1083w"},"reel_distance":{"file":"p12_reel_DcuWiZ_zFiV_20260831__640.jpg","lqip":"data:image/webp;base64,UklGRhgBAABXRUJQVlA4IAwBAADQBgCdASoUACQAPu1srVCppaQiqqgBMB2JYwC91bLcYAUau/TC/3825Uxj25bHsEGp1KmFtM8m5n/bCvdH4kAA+OTVHBSskEfgoJ2b0kFGWiAv1lJ2ySiWlqcrH11H65ug5T1NfTnrINxZ/JFgsz1Qk2LNWyPw0zjIFSxGhDFx3wiF7AzWqVAMu2bJ/p1IZfGVjmZG90/dfFVqVGJxhrXASACKtrDWFLj471tRq9Owmhjl2OS8jquWIdhY9SeEQH6DntfZpxvu16VNcvbm7JQg+K0ZS4vgnEJc0+QkwDgR0N/gl9ig9TdXEg6OOcKKRjlNaaClvxNMLg4/Ij30wf46VjZT+eRjbB8FwzAA","w":1080,"h":1920,"alt_en":"Reel cover: a surprise bouquet delivery at the door","alt_th":"ปกรีล เซอร์ไพรส์ช่อดอกไม้หน้าประตู","src":"/Little-House-Flower/img/p12_reel_DcuWiZ_zFiV_20260831__640.webp","srcset":"/Little-House-Flower/img/p12_reel_DcuWiZ_zFiV_20260831__640.webp 640w, img/p12_reel_DcuWiZ_zFiV_20260831__1080.webp 1080w"},"reel_love":{"file":"reel_DOsFPMCE7up_208k_love__640.jpg","lqip":"data:image/webp;base64,UklGRs4AAABXRUJQVlA4IMIAAADQBQCdASoUACQAPu1qqlCppiOipW5hMB2JYgDJTETbNWKAQaD62QF/J5SCEof60B5pczqBT1PQAP74SP+wIKo6nYMtzb5jWSsuvu2ZgX2BTMEMFwpkZJ/PQRFtKnTg+Du2NQYNKOToJcJGFbvT8Q6tp6ypoVnXSmyQzjnkiHryNiuQK4AKwDT5JEbdwh+B26zPJ1L0+08n/Jv82J/5BcFq6GEK0T84Eokx2BagdeN3pq7KxddlXz2Tq8hDiQAJxsfAAA==","w":1080,"h":1920,"alt_en":"Reel cover: red roses in a car at night with a love note","alt_th":"ปกรีล กุหลาบแดงในรถยามค่ำพร้อมข้อความความรัก","src":"/Little-House-Flower/img/reel_DOsFPMCE7up_208k_love__640.webp","srcset":"/Little-House-Flower/img/reel_DOsFPMCE7up_208k_love__640.webp 640w, img/reel_DOsFPMCE7up_208k_love__1080.webp 1080w"},"reel_grad":{"file":"reel_DcdzhZETI9S_61k_grad__640.jpg","lqip":"data:image/webp;base64,UklGRvgAAABXRUJQVlA4IOwAAAAQBgCdASoUABoAPu1qrVCppaQiqAqpMB2JYwCsAYwId/W8uU3DK/zGOA5nPjRzpwX5A0E88+h7rQAA/vGBrqlObIeAMUvLCYcnc+TJ/52V6fk4HP2M2ZOGhNTZSZ/E9rLeTEpgxMsyXZljBMrpt7tPL86IUUxUD+diqK6+bS3UUxcOa4xAnnzifkLJSL5T4UPIwi3nGdiVECJC/VTLqi8R1TOJROrY+A/7C+m4uZVsaSpHfe4gg4ziRPFmO2ur0cEJr2Jdh/flENmeq2m08MlQlCmqqwc1BSBo3ikmXx8wYlozozey2PmH6IgAAA==","w":910,"h":1200,"alt_en":"Reel cover: red roses and baby's breath close-up","alt_th":"ปกรีล กุหลาบแดงและยิปโซระยะใกล้","src":"/Little-House-Flower/img/reel_DcdzhZETI9S_61k_grad__640.webp","srcset":"/Little-House-Flower/img/reel_DcdzhZETI9S_61k_grad__640.webp 640w, img/reel_DcdzhZETI9S_61k_grad__1080.webp 910w"},"reel_51k":{"file":"reel_DcqRhU5TT4h_51k__640.jpg","lqip":"data:image/webp;base64,UklGRtAAAABXRUJQVlA4IMQAAADwBQCdASoUACMAPu1urVCppqQiqqgBMB2JYwC7AdwAfBbMY3g3cYhdsERa+5vLEYzLvAr7cSUUQAD+qkP1OZRUc1OYnBN6F8AxdYugZdh/Cq3ZLYHC3BI8ll7zLYCX75eY7YL8ur6LuXdFgBB2YODQsaDDLnOb67ELDFnFe9R5W4Ecly+VbxfA2bHVzBpDnSWBmRSd46768XsnELjg+/4xP7g0g2SzpuY3M+BPNNFxPUUT76Cz4Han9h71oKAtz0Zk8gAA","w":1083,"h":1920,"alt_en":"Reel cover: white lilies in a vase by the door","alt_th":"ปกรีล ลิลลี่ขาวในแจกัน วางริมประตู","src":"/Little-House-Flower/img/reel_DcqRhU5TT4h_51k__640.webp","srcset":"/Little-House-Flower/img/reel_DcqRhU5TT4h_51k__640.webp 640w, img/reel_DcqRhU5TT4h_51k__1080.webp 1083w"},"reel_200roses":{"file":"reel_DSbPkOPkxA3_200roses__640.jpg","lqip":"data:image/webp;base64,UklGRqAAAABXRUJQVlA4IJQAAABQBQCdASoUABMAPu1oqVAppaOiqA1RMB2JZQDNhdwLf6LyfgCIDEbadasOhXm7+QBuxgAA/t3/RdK/dj19GeAzpMldaNi3Mg/FsjDIIUdANV1CczAjEyzwiYFPLmuucHdLRj6d0lRK2QvpyT9Ra93oX/iOmIjYlUceoLvJw9UlHHPw3GmddQlLEIC3kQ0HoCiAAAAA","w":960,"h":900,"alt_en":"A 200-rose bouquet in white wrap with red ribbons, delivered to the door","alt_th":"ช่อกุหลาบแดง 200 ดอก ห่อกระดาษขาว ผูกริบบิ้นแดง ส่งถึงหน้าประตู","src":"/Little-House-Flower/img/reel_DSbPkOPkxA3_200roses__640-crop.webp","srcset":"/Little-House-Flower/img/reel_DSbPkOPkxA3_200roses__640-crop.webp 640w, img/reel_DSbPkOPkxA3_200roses__1080-crop.webp 960w"},"reel_19k":{"file":"reel_DcnY8owzYaa_19k__640.jpg","lqip":"data:image/webp;base64,UklGRgYBAABXRUJQVlA4IPoAAABwBgCdASoUACMAPu1wr1MppiQipWmZMB2JYgCsM8GAo/8PJuwgNHrgyqtAvAKEZvpZLibwv8qNHAKJ4eAAzHzT8q51U2skF+v5/oMVS9SYiOucExuBebeVwisLLLQPcmnT53tLO8rsjZiYLOM9/TczybsT2LoxiE+D9G0trhx4L3sVNSULcJHUwVwlWGNDz+0cjbVQfqwkTYZXVT4vr0Orpww3Jwr774WTHas6CvCwT6fXTyB4w84px0eAoFfpIVecpMCrflZkXHMrXZINs8eIMEHLURoNMlxwOVApbMd+ag1IAj+uLpq7HcogZCSwwUABd4ct4mgssAAA","w":1083,"h":1920,"alt_en":"Reel cover: a couple on a riverside terrace, one holding a bouquet","alt_th":"ปกรีล คู่รักบนระเบียงริมแม่น้ำ ถือช่อดอกไม้","src":"/Little-House-Flower/img/reel_DcnY8owzYaa_19k__640.webp","srcset":"/Little-House-Flower/img/reel_DcnY8owzYaa_19k__640.webp 640w, img/reel_DcnY8owzYaa_19k__1080.webp 1083w"},"reel_10k":{"file":"reel_Dch0UGrTIbN_10k__640.jpg","lqip":"data:image/webp;base64,UklGRg4BAABXRUJQVlA4IAIBAADQBgCdASoUACMAPu10rlGppyQiqrgIATAdiWMAygQIDlwoBefet4cTyUFywusswpuD5Y4P4yQni+TSN9c7dgAA/t9gBh/MpDcR0YLnUQbY7tyQ3Lgw+kKFvgaWJNIt+Fs9r8g8jPs+gyZr91LUIZejg3sMGjVjK2qCw4g4ch/KNBv9+hvvy2+yQwJ4iOpgoatRBoePWU8knihTpoH9JtnYib+kxsl9XgkKyPdvBGbTMG7053d8eAlW/AtIZVk6wTLxv4XFgSIhNJE7L4MSC5urFjwARacwHRt0e1pF3M0PxU6wR6qeNUA5vL2BiT0iR8mQFn3GLi5DNLb95ikikPAAAAA=","w":1083,"h":1920,"alt_en":"Reel cover: a pink rose and chamomile bouquet on a car seat, with a handwritten card","alt_th":"ปกรีล ช่อกุหลาบชมพูแซมคาโมมายล์ วางบนเบาะรถ พร้อมการ์ดเขียนมือ","src":"/Little-House-Flower/img/reel_Dch0UGrTIbN_10k__640.webp","srcset":"/Little-House-Flower/img/reel_Dch0UGrTIbN_10k__640.webp 640w, img/reel_Dch0UGrTIbN_10k__1080.webp 1083w"},"reel_3k":{"file":"reel_DcsGtHXTHIl_3k__640.jpg","lqip":"data:image/webp;base64,UklGRvYAAABXRUJQVlA4IOoAAADwBQCdASoUACMAPu1ur1IppiQiqrgIATAdiUAVxDaIKf7kawbNoU1z2/+x7RpUSl6Zpn7kiu+nEAD2+jzO7CZWnyCl4GUq15crNxlhCDqSBh6mRczqrXZ7UsCJOzSnKdHcphRuvhdrcpcv9LE7LVdG5KelczrdOxNuB1mTFGg1xLdzQMhfXpO1dxz5jVYVEjXM1y2SyZ4ccMjZ0iU62jiOYWIqnf59ybjoLk1SOJFLxZYN98HkcT4nuBmwsqXWwkTHbXBmZsDsVgaxJB6OqZbNrmN6Nn1v7IYd/8ZCqsev+K87ZkCGyFKzsAA=","w":1083,"h":1920,"alt_en":"Reel cover: a graduate and a friend by the river with a sunflower bouquet","alt_th":"ปกรีล บัณฑิตกับเพื่อนริมแม่น้ำ พร้อมช่อทานตะวัน","src":"/Little-House-Flower/img/reel_DcsGtHXTHIl_3k__640.webp","srcset":"/Little-House-Flower/img/reel_DcsGtHXTHIl_3k__640.webp 640w, img/reel_DcsGtHXTHIl_3k__1080.webp 1083w"},"reel_safe":{"file":"reel_DckdCAFT44J_safe__640.jpg","lqip":"data:image/webp;base64,UklGRvIAAABXRUJQVlA4IOYAAACwBQCdASoUABoAPu1krE+ppSQiMBgIATAdiWMAvVsuk5+DQRH4jCL4X8ETE7oxlhegYjjZivAA/uTmKH0rcBIsKz/WfWcbTEqWbrqyVvsOE4efIt89Xgue6J1aKQJaoyBvmeMHfvCeOUCPicHS61jujTjKQdPIJjJKPhyyUfhtDmz6cHoo9ztZtY/RWpmnvZ/TotB8LyhxFmxxMN7qLlIBw5jgeWOggdyJT0+YvTE4M4gX4dNS654pDZRGVd8ofmL7pIKv+LqwO/NGMyV4gPFmmPAzWl5QW1eCPati0rkOP1ryPKCAAA==","w":910,"h":1200,"alt_en":"Reel cover: a bouquet shaped like a white dog's face, made of baby's breath with white roses","alt_th":"ปกรีล ช่อดอกไม้รูปหน้าน้องหมาสีขาว ทำจากยิปโซ แซมกุหลาบขาว","src":"/Little-House-Flower/img/reel_DckdCAFT44J_safe__640.webp","srcset":"/Little-House-Flower/img/reel_DckdCAFT44J_safe__640.webp 640w, img/reel_DckdCAFT44J_safe__1080.webp 910w"},"reel_couple":{"file":"reel_DcNK6PDTe9G_couple__640.jpg","lqip":"data:image/webp;base64,UklGRhwBAABXRUJQVlA4IBABAADwBQCdASoUACMAPu1mqFAppSOiqqoBMB2JQBdgZgAN80cHGMrLqV83jr8qcazh0OPHB9IpTPDCCAD+6TGzIJBuLfJPIVe8QUbRPfJHQKPLv6UH/x2S0NGx/ju+RNI1y4N6V4lmrbwOyTCCZEFT/DE9Y56lBLvHeR+7QDVZoqIt+L+QYv2sBmFZAG5Dk3y0JSzNyMn3cDZi6t8f1/AVPO/cuMFF01PTqQ+nzhlG9WMe4IXqF0re8p3e59KbazjLVawwCd/P14jCnQFJMVN08L6fVu7OmGgGC8a+4pcZO9kLRkuT8wai8of3X5F/u1lqfZ4eHb3HSN+6D2dqxQVLgS6czJ1YIB8zZI3cv4I5yYJUAA==","w":1083,"h":1920,"alt_en":"Reel cover: a pink and white rose bouquet with pearl strands, in a car","alt_th":"ปกรีล ช่อกุหลาบชมพูและขาว ประดับสายมุก วางในรถ","src":"/Little-House-Flower/img/reel_DcNK6PDTe9G_couple__640.webp","srcset":"/Little-House-Flower/img/reel_DcNK6PDTe9G_couple__640.webp 640w, img/reel_DcNK6PDTe9G_couple__1080.webp 1083w"},"hl_basket_vase":{"file":"hl01_basket_vase__150.jpg","w":450,"h":450,"alt_en":"Highlight cover: baskets and vases","alt_th":"ปกไฮไลต์ กระเช้าและแจกัน","src":"/Little-House-Flower/img/hl01_basket_vase__150.webp"},"hl_money":{"file":"hl02_money__150.jpg","w":450,"h":450,"alt_en":"Highlight cover: banknotes fanned behind a bouquet of peach roses","alt_th":"ปกไฮไลต์ ธนบัตรคลี่เป็นพัดหลังช่อกุหลาบสีพีช","src":"/Little-House-Flower/img/hl02_money__150.webp"},"hl_wedding":{"file":"hl03_wedding__150.jpg","w":450,"h":450,"alt_en":"Highlight cover: wedding bouquets","alt_th":"ปกไฮไลต์ ช่อดอกไม้งานแต่ง","src":"/Little-House-Flower/img/hl03_wedding__150.webp"},"hl_meaning":{"file":"hl04_meaning__150.jpg","w":450,"h":450,"alt_en":"Highlight cover: flower meanings","alt_th":"ปกไฮไลต์ ความหมายดอกไม้","src":"/Little-House-Flower/img/hl04_meaning__150.webp"},"hl_moneybouquet":{"file":"hl05_moneybouquet__150.jpg","w":450,"h":450,"alt_en":"Highlight cover: a large banknote bouquet with red roses","alt_th":"ปกไฮไลต์ ช่อธนบัตรช่อใหญ่กับกุหลาบแดง","src":"/Little-House-Flower/img/hl05_moneybouquet__150.webp"},"hl_pro_october":{"file":"hl06_pro_october__150.jpg","w":450,"h":450,"alt_en":"Highlight cover: October promotion","alt_th":"ปกไฮไลต์ โปรตุลาคม","src":"/Little-House-Flower/img/hl06_pro_october__150.webp"},"hl_pro_august":{"file":"hl09_pro_august__150.jpg","w":450,"h":450,"alt_en":"Highlight cover: August promotion","alt_th":"ปกไฮไลต์ โปรสิงหาคม","src":"/Little-House-Flower/img/hl09_pro_august__150.webp"},"hl_mothersday":{"file":"hl10_mothersday__150.jpg","w":450,"h":450,"alt_en":"Highlight cover: Mother's Day promotion","alt_th":"ปกไฮไลต์ โปรวันแม่","src":"/Little-House-Flower/img/hl10_mothersday__150.webp"}};
 window.__LHF_SHEET={enabled:false,endpoint:"",secret:""};
 
 ;
@@ -201,14 +201,15 @@ LHF.i18n = (function () {
   const EN_DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
   const EN_DAYS_MIN = ['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa'];
 
-  /* fmtDate('2026-09-05', 'long'|'short'|'weekday', lang?) — Thai shows Buddhist year */
+  /* fmtDate('2026-09-05', 'long'|'short'|'weekday'|'day', lang?) — Thai shows Buddhist year */
   function fmtDate(isoStr, style, lang) {
     if (!isoStr) return '';
     const d = U.parseISO(isoStr);
     const th = (lang || state.lang) === 'th';
     const y = th ? d.getFullYear() + 543 : d.getFullYear();
     const M = th ? TH_MONTHS : EN_MONTHS, Ms = th ? TH_MONTHS_SHORT : EN_MONTHS_SHORT, D = th ? TH_DAYS : EN_DAYS;
-    if (style === 'short') return th ? d.getDate() + ' ' + Ms[d.getMonth()] + ' ' + String(y).slice(-2) : Ms[d.getMonth()] + ' ' + d.getDate() + ', ' + y;
+    if (style === 'short') return th ? d.getDate() + ' ' + Ms[d.getMonth()] + ' ' + String(y).slice(-2) : d.getDate() + ' ' + Ms[d.getMonth()] + ' ' + y;
+    if (style === 'day') return th ? TH_DAYS_MIN[d.getDay()] + '. ' + d.getDate() + ' ' + Ms[d.getMonth()] : D[d.getDay()].slice(0, 3) + ' ' + d.getDate() + ' ' + Ms[d.getMonth()];
     if (style === 'weekday') return th ? 'วัน' + D[d.getDay()] + 'ที่ ' + d.getDate() + ' ' + M[d.getMonth()] + ' ' + y : D[d.getDay()] + ', ' + d.getDate() + ' ' + M[d.getMonth()] + ' ' + y;
     return th ? d.getDate() + ' ' + M[d.getMonth()] + ' ' + y : d.getDate() + ' ' + M[d.getMonth()] + ' ' + y;
   }
@@ -402,6 +403,7 @@ LHF.router = (function () {
     const prev = current;
     /* the same entry drawn again (a language switch): no scroll, no focus move */
     const rerender = !!prev && (prev.entry ? prev.entry === entryId() : prev.hash === location.hash);
+    if (LHF.choose) LHF.choose.close();
     if (!rerender) closeOverlays();
     runLeave();
     if (prev && prev.entry) scrollMemory.set(prev.entry, window.scrollY);
@@ -1268,8 +1270,8 @@ LHF.data.strings = {
   'book.when.windowGone': { th: 'เลยเวลาแล้ว', en: 'Too late' },
   'book.when.windowFull': { th: 'เต็ม', en: 'Full' },
   'book.when.highDemand': { th: 'ช่วงนี้คิวแน่น', en: 'Busy period' },
-  'book.how.title': { th: 'รับเองหรือให้ร้านส่งคะ', en: 'Pick up, or shall we deliver?' },
-  'book.how.pickup': { th: 'มารับเองที่ร้าน', en: 'Pick up at the shop' },
+  'book.how.title': { th: 'รับเองหรือให้ร้านส่งคะ', en: 'Collect, or shall we deliver?' },
+  'book.how.pickup': { th: 'มารับเองที่ร้าน', en: 'Collect from the shop' },
   'book.how.pickupSub': { th: 'โซนรัตนาธิเบศร์ นนทบุรี ทางร้านส่งพิกัดให้ทาง LINE ค่ะ', en: 'Rattanathibet zone, Nonthaburi. We send the pin on LINE.' },
   'book.how.delivery': { th: 'ให้ร้านส่ง', en: 'Deliver it' },
   'book.how.deliverySub': { th: 'Lalamove คิดตามระยะทาง ทางร้านแจ้งยอดค่าส่งทาง LINE ค่ะ', en: 'Lalamove, charged by distance. We confirm the fee on LINE.' },
@@ -1303,7 +1305,7 @@ LHF.data.strings = {
   'book.review.subtotal': { th: 'รวมค่าดอกไม้', en: 'Flowers' },
   'book.review.delivery': { th: 'ค่าส่ง', en: 'Delivery' },
   'book.review.deliveryNote': { th: 'คิดตามระยะทาง Lalamove แจ้งยอดทาง LINE', en: 'By distance via Lalamove, confirmed on LINE' },
-  'book.review.pickupNote': { th: 'มารับเอง — ไม่มีค่าส่ง', en: 'Pick-up — no delivery fee' },
+  'book.review.pickupNote': { th: 'มารับเอง — ไม่มีค่าส่ง', en: 'Collect, no delivery fee' },
   'book.review.quoteNote': { th: 'ทางร้านคิดราคาตามชนิดดอกไม้ และแจ้งราคาทาง LINE ค่ะ', en: 'Priced by flower type and confirmed on LINE.' },
   'book.review.review5': { th: 'ร้านมีโปรรีวิวรับส่วนลด 5% สอบถามเงื่อนไขกับร้านได้ค่ะ', en: 'We run a review promo for 5% off. Ask us for the conditions.' },
   'book.review.consent': { th: 'ยินยอมให้ร้านใช้ชื่อ เบอร์โทร และที่อยู่ที่กรอกไว้ เพื่อจัดเตรียมและส่งคำจองนี้ และติดต่อคุณและผู้รับเกี่ยวกับคำจองนี้ค่ะ', en: 'I agree that the shop may use the names, phone numbers and address given here to prepare and deliver this order, and to contact me and the recipient about it.' },
@@ -1442,12 +1444,12 @@ LHF.data.strings = {
 
   /* --- visit / contact --- */
   'visit.title': { th: 'ติดต่อร้าน', en: 'Contact' },
-  'visit.sub': { th: 'สั่งสินค้าทาง LINE หรือโทร ร้านอยู่โซนรัตนาธิเบศร์ นนทบุรี มารับเองได้ค่ะ', en: 'Order on LINE or by phone. The shop is in the Rattanathibet zone, Nonthaburi. Pick-up welcome.' },
+  'visit.sub': { th: 'สั่งสินค้าทาง LINE หรือโทร ร้านอยู่โซนรัตนาธิเบศร์ นนทบุรี มารับเองได้ค่ะ', en: 'Order on LINE or by phone. The shop is in the Rattanathibet zone, Nonthaburi. You can collect.' },
   'visit.hours': { th: 'เวลาทำการ', en: 'Hours' },
   'visit.hoursVal': { th: 'ทุกวัน 08.00–20.00 น.', en: 'Every day, 08.00–20.00' },
   'visit.zone': { th: 'ที่ตั้ง', en: 'Location' },
   'visit.zoneVal': { th: 'โซนรัตนาธิเบศร์ อำเภอเมืองนนทบุรี นนทบุรี 11000', en: 'Rattanathibet zone, Mueang Nonthaburi, Nonthaburi 11000' },
-  'visit.pickup': { th: 'มารับเอง', en: 'Pick-up' },
+  'visit.pickup': { th: 'มารับเอง', en: 'Collect' },
   'visit.pickupVal': { th: 'นัดเวลาตอนสำรองคิว ทางร้านส่งพิกัดให้ทาง LINE', en: 'Arranged when you reserve; we send the pin on LINE' },
   'visit.delivery': { th: 'จัดส่ง', en: 'Delivery' },
   'visit.deliveryVal': { th: 'นนทบุรีและกรุงเทพฯ · Lalamove คิดตามระยะทาง', en: 'Nonthaburi and Bangkok · Lalamove, by distance' },
@@ -1914,7 +1916,9 @@ LHF.catalog = (function () {
    list below) and add one line here.
    ===================================================================== */
 (function () {
-  const pic = (name, w, h, th, en) => ({ w, h, alt_th: th, alt_en: en, src: '/Little-House-Flower/img/' + name + '-1200.webp', srcset: '/Little-House-Flower/img/' + name + '-640.webp 640w, img/' + name + '-1200.webp 1200w' });
+  /* the first, tiny version of each, shown while the picture arrives */
+  const SOFT = {"concept-red-roses-cream":"data:image/webp;base64,UklGRoQAAABXRUJQVlA4IHgAAABQBACdASoUABQAPu1qrVCppaQiqAqpMB2JYwCxH0LBqBY+6ZSNr4RJElgAAP7qj9RhV6cGD8OJ66Ywhs0etdTd6MOxVyQ6Hz5cwlXNIWrbflhsDrOa3EAUlzHBknHME77NBRKAbAIhUrxDgBZhI2TpMzaBbNSAAAA=","concepts/florist-bouquet":"data:image/webp;base64,UklGRoYAAABXRUJQVlA4IHoAAADwBACdASoUABQAPu1qqlEppaOiqAqpMB2JZQC3uA9o/TI2cYiqEPeKRU2QvlORkAAA/udBRY7juV26VKfcZj8GOzQeB3NLV22ioHnwS8lt0ArTMC0Sl6G66RjIxVr6KtAl1vhxaH5CTxRXHLjl0wQiQTARYbMAMoAAAA==","concepts/blue-white-box":"data:image/webp;base64,UklGRooAAABXRUJQVlA4IH4AAABQBACdASoUABQAPu1mqk8ppaOiKA1RMB2JZQDA3A+CTaTy3hmq5HjBpbXYAP7e7H3kC4qHs3wzFXrYCgojgbSjEu9v4jz43WJ8F5Z454jDKWM5saKyNxL0Ka+pZtSYpt0imFM+7kkBK7P9RJSt56+gabu6OZxpkGEwYF0AAAA=","concepts/bridal-white":"data:image/webp;base64,UklGRpIAAABXRUJQVlA4IIYAAACQBACdASoUABQAPu1oqVAppaOiqA1RMB2JZQDBzA06gys5zBJP6Xca95ay0AAA/udAqgXI3zhZycTboN5kuNcApJmlgDQ4WBXmRxLCyF9qw0y53VkTanTVZOyLEBowJYii4pAjqYy+mVgAOpUBxmdf+X2pklazmAWzZGS/WdCyTpbWvZqAAA==","concepts/jasmine-garland":"data:image/webp;base64,UklGRlgAAABXRUJQVlA4IEwAAABwAwCdASoUABQAPu1krE+ppSQjMBgIATAdiWUAuKgXNCCLcIAA/u6f6fYfzF7MUkQTEP5ur2Hecs4nX5J9cqGyOwQDT+tXwVRQAAAA","concepts/money-rose":"data:image/webp;base64,UklGRqoAAABXRUJQVlA4IJ4AAACwBACdASoUABQAPu1qqFAppaOjKA1RMB2JYwC/OYv+ZE7HkB8yttiHVjrl3wEAAP7e7H3OKKil/DD3FUD9pSXQYku3dWR/xQ6H6oWFkAFHGn4ylsAE4B67g4XHM/B7KW3TOyzXNJrwlpkorlfG9Tucg6Nwntce7LngrTozVrxofg4YT6a9pQZpj/uzIkY3fhhznZsVD9fcO0pnyAAAAA==","concepts/pastel-wreath":"data:image/webp;base64,UklGRoQAAABXRUJQVlA4IHgAAABQBACdASoUABQAPu1qq1EppaOiqAqpMB2JYwCw7BBWY/kDL1txAjvHYwYwAP7Tlm3/Rjv7HwYUS0TiVrRwWaYS7A/ByA1RLz1Bk7VeaNVzvRF7KyUPJYcteslaJFsunE8plnCQGXWK3/PhfuCMkdhYNsrV2gtvwAA=","concepts/white-green-basket":"data:image/webp;base64,UklGRp4AAABXRUJQVlA4IJIAAADQBACdASoUABQAPu1ur1IppiQiqAgBMB2JZQDG9YvWcDy6AaIddTVQUM9mtRlwAAD+6nr8ILXePWXltrc9uFErCb207IKnICduN3prgxPOmyKjjRBXWuW6mzkVo0IhnyomfM5fztDdg59ILOpc1nOc57N8JDMZetB2y5ZOBEWrKk0Q8uhZWEgGZAPBYkNKZLqAAA=="};
+  const pic = (name, w, h, th, en) => ({ w, h, alt_th: th, alt_en: en, src: '/Little-House-Flower/img/' + name + '-1200.webp', lqip: SOFT[name], srcset: '/Little-House-Flower/img/' + name + '-640.webp 640w, img/' + name + '-1200.webp 1200w, img/' + name + '-2000.webp 2000w' });
   Object.assign(window.__LHF_IMAGES, {
     look_red_cream: pic('concept-red-roses-cream', 1200, 1200, 'ภาพตัวอย่าง: ช่อกุหลาบแดงในกระดาษครีม', 'Illustration: red roses in cream paper'),
     look_pink: pic('concepts/florist-bouquet', 1200, 1200, 'ภาพตัวอย่าง: ช่อกุหลาบชมพูและไลเซนทัสขาว', 'Illustration: pink roses and white lisianthus'),
@@ -2465,7 +2469,7 @@ LHF.ui = (function () {
   }
   function sizeLabel(p) {
     if (!p.size) return '';
-    return 'W' + p.size.w + ' × H' + p.size.h + ' ' + t('size.cm');
+    return 'W ' + p.size.w + ' × H ' + p.size.h + ' ' + t('size.cm');
   }
   function leadLabel(p) {
     if (p.leadDays >= 3) return t('lead.handmade');
@@ -2499,6 +2503,329 @@ LHF.ui = (function () {
   if (window.MutationObserver) new MutationObserver(() => { markLang(document); markDecor(document); }).observe(document.body, { childList: true, subtree: true });
 
   return { icon, heartTag, head, link, btn, thaiWrap, phrases, sheet, closeSheet, toast, reveal, openState, openBadge, priceLabel, sizeLabel, leadLabel, lineHref, markLang, mediaStatus };
+})();
+
+;
+
+/* Source: /components/choose.js */
+/* ---- components/choose.js ---- */
+/* =====================================================================
+   choose — the shop's own drop-down. It replaces every browser <select>,
+   whose open list cannot be styled. One button and one list, on phone and
+   desktop alike: arrows, Home/End, typing, Enter, Escape and Tab work as
+   they do on a select, and a screen reader hears a combo box.
+
+     LHF.choose({ value, options: [[value, text, disabled?]], onPick, label, prompt, count, cls, attrs, build })
+       label  words, or the element that already shows them, for assistive tech
+       count  (value) → how many designs that answer leads to, shown beside it
+       prompt shown on the button while nothing is chosen (then no row is ticked)
+       build  (textNode) → the button's children, when it is more than text + arrow
+   Returns the button. button.value is the chosen value; it fires "change".
+   ===================================================================== */
+LHF.choose = (function () {
+  const U = LHF.util, h = U.h;
+  let seq = 0, open = null;
+  const plain = (s) => String(s).trim().toLocaleLowerCase();
+
+  function create(o) {
+    const id = 'choose-' + (++seq), text = h('span.choose-t');
+    const find = (v) => o.options.findIndex(([x]) => x === v);
+    let at = find(o.value == null ? '' : o.value), typed = '', typedAt = 0;
+    const btn = h('button.choose', Object.assign({ type: 'button', class: o.cls || 'select', role: 'combobox', 'aria-haspopup': 'listbox', 'aria-expanded': 'false', 'aria-controls': id }, typeof o.label === 'string' ? { 'aria-label': o.label } : {}, o.attrs || {}),
+      o.build ? o.build(text) : [text, LHF.ui.icon('down', 18)]);
+    if (o.label && o.label.nodeType) { o.label.id = o.label.id || id + '-k'; btn.setAttribute('aria-labelledby', o.label.id); }
+
+    if (at < 0 && !o.prompt) at = 0;
+    function show() {
+      const [v, label] = o.options[at] || ['', o.prompt];
+      btn.value = v; text.textContent = label; btn.classList.toggle('is-unset', v === '');
+    }
+    show();
+
+    function choose(i, stay) {
+      const changed = i !== at;
+      at = i; show(); close(stay);
+      if (!changed) return;
+      /* "change" first: a field's error message leaves before the page draws itself again */
+      btn.dispatchEvent(new Event('change', { bubbles: true }));
+      if (o.onPick) o.onPick(btn.value);
+    }
+
+    /* the first match after the current one, so pressing a letter again moves on */
+    function type(ch) {
+      const now = Date.now(), again = now - typedAt < 700 ? typed + ch : ch, from = open ? open.active : at, n = o.options.length;
+      typed = again; typedAt = now;
+      const same = again.length > 1 && [...again].every((c) => c === again[0]), want = plain(same ? again[0] : again), step = again.length === 1 || same ? 1 : 0;
+      for (let k = 0; k < n; k++) { const i = (Math.max(0, from) + (from < 0 ? 0 : step) + k) % n; if (!o.options[i][2] && plain(o.options[i][1]).startsWith(want)) return i; }
+      return -1;
+    }
+
+    btn.addEventListener('click', () => { if (open && open.btn === btn) close(); else show_(); });
+    btn.addEventListener('keydown', (e) => {
+      const up = open && open.btn === btn, letter = e.key.length === 1 && e.key !== ' ' && !e.ctrlKey && !e.metaKey && !e.altKey;
+      if (!up) {
+        if (['ArrowDown', 'ArrowUp', 'Home', 'End', 'Enter', ' '].includes(e.key)) { e.preventDefault(); show_(e.key === 'Home' ? 0 : e.key === 'End' ? o.options.length - 1 : at); }
+        else if (letter) { e.preventDefault(); const i = type(e.key); show_(i < 0 ? at : i); }
+        return;
+      }
+      const last = o.options.length - 1, move = { ArrowDown: 1, ArrowUp: -1, PageDown: 8, PageUp: -8 }[e.key];
+      if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); close(); }
+      else if (e.key === 'Enter' || e.key === ' ' || (e.key === 'ArrowUp' && e.altKey)) { e.preventDefault(); choose(open.active); }
+      else if (e.key === 'Tab') choose(open.active, true);
+      else if (move) { e.preventDefault(); mark(U.clamp(open.active + move, 0, last), Math.sign(move)); }
+      else if (e.key === 'Home' || e.key === 'End') { e.preventDefault(); mark(e.key === 'Home' ? 0 : last, e.key === 'Home' ? 1 : -1); }
+      else if (letter) { e.preventDefault(); const i = type(e.key); if (i >= 0) mark(i, 1); }
+    });
+    btn.addEventListener('blur', () => { if (open && open.btn === btn) close(true); });
+
+    function show_(first) {
+      create.close();
+      if (btn.disabled || !btn.isConnected) return;
+      const list = h('ul.choose-list', { id, role: 'listbox', 'aria-label': btn.getAttribute('aria-label') || (o.label && o.label.textContent) || null }, o.options.map(([v, label, off], i) => h('li.choose-o', {
+        id: id + '-' + i, role: 'option', 'aria-selected': i === at, 'aria-disabled': off ? 'true' : null,
+        /* the button keeps the focus the whole time */
+        onMousedown: (e) => e.preventDefault(), onPointermove: () => { if (open && open.active !== i) mark(i, 0); }, onClick: (e) => { e.preventDefault(); if (!off) choose(i); },
+      }, h('span', label), o.count ? countOf(v) : null, LHF.ui.icon('check', 18))));
+      const pop = h('div.choose-pop', list);
+      /* beside the sheet that holds the button, never inside the part of it that scrolls */
+      (btn.closest('.sheet-overlay') || document.body).appendChild(pop);
+      open = { btn, pop, list, active: -1, close: null };
+      btn.setAttribute('aria-expanded', 'true');
+      if (document.activeElement !== btn) btn.focus({ preventScroll: true });
+      place(true); mark(Math.max(0, first == null ? at : first), 1);
+      const outside = (e) => { if (!pop.contains(e.target) && !btn.contains(e.target)) close(true); };
+      let raf = 0;
+      const follow = (e) => { if (e && e.type === 'scroll' && pop.contains(e.target)) return; cancelAnimationFrame(raf); raf = requestAnimationFrame(() => open && open.btn === btn && place()); };
+      document.addEventListener('pointerdown', outside, true); window.addEventListener('scroll', follow, true); window.addEventListener('resize', follow);
+      open.close = () => { cancelAnimationFrame(raf); document.removeEventListener('pointerdown', outside, true); window.removeEventListener('scroll', follow, true); window.removeEventListener('resize', follow); };
+    }
+
+    /* how many designs an answer leads to, where the page can say */
+    function countOf(v) { const n = o.count(v); return h('span.choose-n', { class: n ? '' : 'is-none', 'aria-label': LHF.i18n.lang === 'th' ? n + ' แบบ' : n + (n === 1 ? ' design' : ' designs') }, String(n)); }
+
+    function mark(i, dir) {
+      const n = o.options.length, rows = open.list.children;
+      while (dir && o.options[i] && o.options[i][2]) i += dir;
+      if (i < 0 || i >= n) return;
+      if (rows[open.active]) rows[open.active].classList.remove('is-at');
+      open.active = i; rows[i].classList.add('is-at'); btn.setAttribute('aria-activedescendant', rows[i].id);
+      if (!dir) return;
+      const l = open.list, r = rows[i];
+      if (r.offsetTop < l.scrollTop + 6) l.scrollTop = r.offsetTop - 6;
+      else if (r.offsetTop + r.offsetHeight > l.scrollTop + l.clientHeight - 6) l.scrollTop = r.offsetTop + r.offsetHeight - l.clientHeight + 6;
+    }
+
+    /* under the button, or over it when there is more room there; words line up with the button's words */
+    function place(first) {
+      const { pop, list } = open, r = btn.getBoundingClientRect(), vw = document.documentElement.clientWidth, vh = window.innerHeight, gap = 6, edge = 10;
+      if (r.bottom < 0 || r.top > vh) { close(true); return; }
+      if (first) pop.style.setProperty('--in', Math.max(8, Math.round(text.getBoundingClientRect().left - r.left) - 6) + 'px');
+      const below = vh - r.bottom - gap - edge, above = r.top - gap - edge, need = Math.min(list.scrollHeight + 2, 420), up = below < Math.min(need, 260) && above > below;
+      const width = Math.min(Math.max(r.width, 200), vw - edge * 2);
+      list.style.maxHeight = Math.max(132, Math.min(need, up ? above : below)) + 'px';
+      Object.assign(pop.style, { width: width + 'px', left: U.clamp(r.left, edge, vw - edge - width) + 'px', top: up ? 'auto' : r.bottom + gap + 'px', bottom: up ? vh - r.top + gap + 'px' : 'auto' });
+      pop.classList.toggle('is-up', up);
+    }
+    return btn;
+  }
+
+  function close(stay) {
+    if (!open) return;
+    const { btn, pop, close: off } = open; open = null;
+    if (off) off();
+    pop.remove(); btn.setAttribute('aria-expanded', 'false'); btn.removeAttribute('aria-activedescendant');
+    if (!stay && btn.isConnected) btn.focus({ preventScroll: true });
+  }
+  create.close = () => { close(true); if (panel) panel.close(true); };
+
+  /* LHF.choose.panel(button, content): anything larger than a list (the calendar) in the same panel, under the
+     button that asked for it. It closes on Escape, a press elsewhere, or when the keyboard leaves it. */
+  let panel = null;
+  create.panel = function (btn, content, o) {
+    create.close(); o = o || {};
+    const pop = h('div.choose-pop.is-panel', { role: 'dialog', 'aria-label': o.label || null }, content), body = btn.closest('.sheet-overlay') || document.body;
+    body.appendChild(pop); btn.setAttribute('aria-expanded', 'true');
+    const place = () => { const r = btn.getBoundingClientRect(), vw = document.documentElement.clientWidth, w = pop.offsetWidth, hh = pop.offsetHeight, below = window.innerHeight - r.bottom - 16, up = below < hh && r.top > below + 40; if (r.bottom < 0 || r.top > window.innerHeight) return self.close(true); Object.assign(pop.style, { left: U.clamp(r.left, 12, vw - 12 - w) + 'px', top: up ? 'auto' : Math.min(r.bottom + 6, Math.max(12, window.innerHeight - hh - 12)) + 'px', bottom: up ? window.innerHeight - r.top + 6 + 'px' : 'auto' }); pop.classList.toggle('is-up', up); };
+    const outside = (e) => { if (!pop.contains(e.target) && !btn.contains(e.target)) self.close(true); }, key = (e) => { if (e.key === 'Escape') { e.stopPropagation(); self.close(); } }, left = (e) => { if (e.relatedTarget && !pop.contains(e.relatedTarget) && !btn.contains(e.relatedTarget)) self.close(true); }, again = (e) => { e.stopImmediatePropagation(); e.preventDefault(); self.close(); };
+    const self = panel = { el: pop, close(stay) { if (panel !== self) return; panel = null; document.removeEventListener('pointerdown', outside, true); window.removeEventListener('scroll', place, true); window.removeEventListener('resize', place); btn.removeEventListener('click', again, true); pop.remove(); btn.setAttribute('aria-expanded', 'false'); if (!stay && btn.isConnected) btn.focus({ preventScroll: true }); } };
+    document.addEventListener('pointerdown', outside, true); window.addEventListener('scroll', place, true); window.addEventListener('resize', place); btn.addEventListener('click', again, true); pop.addEventListener('keydown', key); pop.addEventListener('focusout', left);
+    place(); const f = pop.querySelector('[data-iso][tabindex="0"]') || pop.querySelector('button'); if (f) f.focus({ preventScroll: true });
+    return self;
+  };
+  return create;
+})();
+
+;
+
+/* Source: /components/figures.js */
+/* ---- components/figures.js ---- */
+/* =====================================================================
+   figures — thin line drawings that answer the pointer, used only where
+   there is no photograph: the four steps of an order, an empty bag, the
+   not-found page and "where is my order number".
+     LHF.fig.make('bouquet' | 'line' | 'line-number' | 'day' | 'door' | 'door-bare' | 'wrap', host)
+   host: the element whose pointer is followed (the drawing itself if none).
+   Every shape is a solid seen from above at an angle; it is painted back to
+   front, so a near one hides a far one. One stroke is burgundy at a time.
+   Nothing loops: a drawing moves when it is pointed at, once when a phone
+   scrolls to it, and sleeps the rest of the time.
+   ===================================================================== */
+LHF.fig = (function () {
+  const U = LHF.util, NS = 'http://www.w3.org/2000/svg', Q = Math.SQRT1_2, TAU = Math.PI * 2;
+
+  /* ---- geometry: x runs down to the right, y down to the left, z up ---- */
+  const cam = (ox, oy, s) => { const p = (x, y, z) => [ox + s * (x - y) * Q, oy + s * ((x + y) * Q / 2 - z * .866)]; p.ground = (sx, sy, z) => { const X = (sx - ox) / s / Q, Y = ((sy - oy) / s + .866 * z) * 2 / Q; return [(X + Y) / 2, (Y - X) / 2]; }; return p; };
+  const ring = (cx, cy, z, r, a0, a1, n) => { const o = []; n = n || 36; a0 = a0 || 0; a1 = a1 == null ? TAU : a1; for (let i = 0; i <= n; i++) { const a = a0 + (a1 - a0) * i / n; o.push([cx + Math.cos(a) * r, cy + Math.sin(a) * r, z]); } return o; };
+  const slab = (cx, cy, z, w, d, r) => { const o = []; [[1, 1, 0], [-1, 1, 1], [-1, -1, 2], [1, -1, 3]].forEach(([sx, sy, k]) => { for (let i = 0; i <= 5; i++) { const a = (k + i / 5) * Math.PI / 2; o.push([cx + sx * (w / 2 - r) + Math.cos(a) * r, cy + sy * (d / 2 - r) + Math.sin(a) * r, z]); } }); return o; };
+  const at = (p, pts) => pts.map((v) => p(v[0], v[1], v[2]));
+  function hull(pts) {
+    const s = pts.slice().sort((a, b) => a[0] - b[0] || a[1] - b[1]), x = (o, a, b) => (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0]), half = (l) => { const h = []; l.forEach((q) => { while (h.length > 1 && x(h[h.length - 2], h[h.length - 1], q) <= 0) h.pop(); h.push(q); }); h.pop(); return h; };
+    return half(s).concat(half(s.reverse()));
+  }
+  const path = (pts, open) => 'M' + pts.map((q) => q[0].toFixed(1) + ' ' + q[1].toFixed(1)).join('L') + (open ? '' : 'Z');
+  /* a solid between two outlines: its silhouette, then one quiet edge */
+  const solid = (p, low, high, cls) => [[path(hull(at(p, low).concat(at(p, high)))), 'sil ' + (cls || '')], [path(at(p, high)), 'lo nf']];
+  const near = (d, r) => { const t = U.clamp(1 - d / r, 0, 1); return t * t * (3 - 2 * t); };
+
+  /* ---- the bouquet, whole or as an empty wrap; also small, on the doorstep ---- */
+  const HEADS = [[0, -21], [-19, -9], [19, -11], [-1, 0], [-18, 13], [19, 10], [1, 21]].map(([a, b]) => [(a + b) * Q, (b - a) * Q]).sort((a, b) => a[0] + a[1] - b[0] - b[1]);
+  const REST = [5, 1, 3, 8, 0, 2, 1];
+  function bouquet(p, bx, by, bz, k, lifts, lean, bright, small) {
+    const g = (x, y, z) => p(bx + (x + lean * z / 60) * k, by + (y - lean * z / 60) * k, bz + z * k), out = [];
+    /* the rim is cut paper: it dips and rises five times round */
+    const rim = (a) => { const r = 35 + 2.6 * Math.cos(5 * a + .6); return [Math.cos(a) * r, Math.sin(a) * r, 59 + 5 * Math.cos(5 * a + .6)]; };
+    const F0 = -Math.PI / 4, arc = (f, a0, a1, n) => Array.from({ length: n + 1 }, (_, i) => f(a0 + (a1 - a0) * i / n)), neck = (a) => [Math.cos(a) * 6.5, Math.sin(a) * 6.5, 19];
+    const back = at(g, arc(rim, F0, F0 + TAU, 60));
+    out.push([path(hull(at(g, ring(0, 0, 0, 15)).concat(at(g, ring(0, 0, 18.6, 6.3))))), 'sil'], [path(back), 'sil']);
+    /* a rose from slightly above: five outer petals, two that wrap the heart, and the heart's own turn */
+    if (lifts) HEADS.forEach(([x, y], i) => {
+      const o = g(x, y, 58 + lifts[i]), R = 11.4 * k * p.s, turn = i * 1.9, dot = (a, r, dy) => [o[0] + Math.cos(a) * r * R, o[1] + (Math.sin(a) * r * .92 + (dy || 0)) * R], arc2 = (a0, a1, r0, r1, n, dy) => Array.from({ length: n + 1 }, (_, j) => dot(a0 + (a1 - a0) * j / n, r0 + (r1 - r0) * j / n, dy));
+      out.push([path(Array.from({ length: 60 }, (_, j) => { const a = j * TAU / 60; return dot(a, .9 + .13 * Math.abs(Math.cos(2.5 * a + turn))); })), 'sil']);
+      if (small) { out.push([path(arc2(turn, turn + 5, .5, .16, 14, -.06), true), 'nf']); return; }
+      out.push([path(arc2(turn + .5, turn + 2.9, .93, .62, 14), true), 'nf'], [path(arc2(turn + 2.6, turn + 5, .93, .62, 14), true), 'nf'], [path(arc2(turn + 4.6, turn + 6.9, .93, .62, 14), true), 'nf']);
+      out.push([path(arc2(turn, turn + 9.4, .56, .1, 40, -.05), true), 'nf']);
+    });
+    /* the near half of the paper stands in front of the flowers */
+    out.push([path(at(g, arc(rim, F0, F0 + Math.PI, 34).concat(arc(neck, F0 + Math.PI, F0, 12)))), 'sil']);
+    [.62, 1.5, 2.36].forEach((a) => out.push([path(at(g, [rim(F0 + a), neck(F0 + a * .8 + .3)]), true), 'lo nf']));
+    /* ribbon: a band and a bow */
+    const c = g(4.6, 4.6, 18), u = k * p.s, hi = bright ? 'hi' : 'sil', b = (x, y) => (c[0] + x * u).toFixed(1) + ' ' + (c[1] + y * u).toFixed(1);
+    out.push([path(at(g, ring(0, 0, 18, 7, F0, F0 + Math.PI, 14)).concat(at(g, ring(0, 0, 21.5, 7, F0 + Math.PI, F0, 14)))), hi]);
+    out.push(['M' + b(0, 0) + 'C' + b(-3, 6) + ' ' + b(-6, 13) + ' ' + b(-8, 19) + 'M' + b(0, 0) + 'C' + b(2, 7) + ' ' + b(4, 13) + ' ' + b(9, 17), hi + ' nf']);
+    out.push(['M' + b(0, 0) + 'C' + b(-5, -8) + ' ' + b(-15, -8) + ' ' + b(-13, -1) + 'C' + b(-12, 4) + ' ' + b(-4, 3) + ' ' + b(0, 0) + 'C' + b(5, -7) + ' ' + b(15, -6) + ' ' + b(13, 1) + 'C' + b(11, 5) + ' ' + b(4, 3) + ' ' + b(0, 0) + 'Z', hi]);
+    return out;
+  }
+  const view = (ox, oy, s) => { const p = cam(ox, oy, s); p.s = s; return p; };
+
+  /* ---- each drawing: how it stands, what the pointer asks of it, how it is painted ---- */
+  const FIGS = {
+    bouquet() {
+      const p = view(200, 276, 2.95), rest = REST.concat(0);
+      return { rest, aim(x, y) { const d = HEADS.map(([a, b]) => { const q = p(a, b, 62); return Math.hypot(q[0] - x, q[1] - y); }); return REST.map((r, i) => r * .4 + 15 * near(d[i], 118)).concat(U.clamp((x - 200) / 40, -4, 4)); }, draw: (v) => bouquet(p, 0, 0, 0, 1, v, v[7], true) };
+    },
+    wrap() {
+      const p = view(200, 272, 2.95);
+      return { rest: [0], aim: (x) => [U.clamp((x - 200) / 26, -6, 6)], draw: (v) => bouquet(p, 0, 0, 0, 1, null, v[0], false) };
+    },
+    line(o) {
+      const p = view(176, 198, 2.36), number = o && o.number, X = -4, Y = 6;
+      return {
+        rest: [.3], aim(x, y) { return [U.clamp(((x - 130) + (190 - y)) / 230, 0, 1)]; },
+        draw(v) {
+          const t = v[0], my = Y + 22 - t * 74, mz = 9 + t * 34, out = solid(p, slab(X, Y, 0, 66, 122, 10), slab(X, Y, 6, 66, 122, 10));
+          out.push([path(at(p, slab(X, Y, 6, 57, 106, 6))), 'lo nf']);
+          /* two messages already there, and the round key that sends */
+          out.push([path(at(p, slab(X - 8, Y - 38, 6, 34, 13, 5))), 'lo nf'], [path(at(p, slab(X + 9, Y - 20, 6, 30, 13, 5))), 'lo nf']);
+          out.push(...solid(p, ring(X + 18, Y + 44, 6, 6.5), ring(X + 18, Y + 44, 9, 6.5)));
+          /* its place on the glass, then the message itself */
+          out.push([path(at(p, slab(X, Y + 22, 6, 44, 24, 5))), 'lo nf dash']);
+          out.push(...solid(p, slab(X, my, mz, 50, 31, 5), slab(X, my, mz + 3.4, 50, 31, 5), number ? '' : 'hi'));
+          const row = (dy, a, b, cls) => out.push([path(at(p, [[X + a, my + dy, mz + 3.4], [X + b, my + dy, mz + 3.4]]), true), 'nf dots ' + (cls || '')]);
+          row(-8, -18, 14); row(0, -18, 18);
+          if (number) { row(8, -19, -15, 'hi'); row(8, -9, 4, 'hi'); row(8, 10, 19, 'hi'); } else row(8, -18, 4);
+          return out;
+        },
+      };
+    },
+    day() {
+      const p = view(200, 172, 2.24), cells = []; for (let r = 0; r < 3; r++) for (let c = 0; c < 7; c++) cells.push([(c - 3) * 17.4, (r - 1) * 17.4 + 5, c, r]);
+      const rest = cells.map((q) => (q[3] === 1 && q[2] === 4 ? 11 : q[3] === 0 && q[2] < 2 ? -2 : 0));
+      return {
+        rest, bright: rest.map((r) => r > 9), aim(x, y) { const [gx, gy] = p.ground(x, y, 6), d = cells.map((q) => Math.hypot(q[0] - gx, q[1] - gy)), m = Math.min(...d); this.bright = m < 40 ? d.map((k) => k === m) : rest.map((r) => r > 9); return m < 40 ? d.map((k) => (k === m ? 12 : 4.5 * near(k, 30))) : rest; },
+        draw(v) {
+          const out = solid(p, slab(0, 0, 0, 130, 70, 7), slab(0, 0, 4, 130, 70, 7)), loop = (x) => Array.from({ length: 15 }, (_, i) => { const a = Math.PI * (i / 14) * 1.25 - .4; return [x, -31 - Math.cos(a) * 5, 5 + Math.sin(a) * 9]; });
+          [-38, 38].forEach((x) => out.push([path(at(p, loop(x)), true), 'nf sil'], [path(at(p, loop(x + 5)), true), 'nf sil']));
+          cells.map((q, i) => [q, i]).sort((a, b) => a[0][0] + a[0][1] - b[0][0] - b[0][1]).forEach(([q, i]) => { const top = 4 + Math.max(.6, 3 + v[i]); out.push(...solid(p, slab(q[0], q[1], 4, 13.4, 13.4, 2.6), slab(q[0], q[1], top, 13.4, 13.4, 2.6), this.bright[i] ? 'hi' : '')); });
+          return out;
+        },
+      };
+    },
+    door(o) {
+      const p = view(210, 236, 2.04), bare = o && o.bare, L = -20, R = 22, H = 82;
+      return {
+        rest: [.16], aim(x, y) { const q = p(1, 0, 40); return [.16 + .84 * near(Math.hypot(q[0] - x, (q[1] - y) * .8), 190)]; },
+        draw(v) {
+          const t = v[0], a = (12 + t * 70) * Math.PI / 180, w = R - L, box = (x0, x1, y0, y1, z0, z1, cls) => { const f = (y) => at(p, [[x0, y, z0], [x1, y, z0], [x1, y, z1], [x0, y, z1]]); return [[path(hull(f(y0).concat(f(y1)))), 'sil ' + (cls || '')], [path(f(y1)), 'lo nf']]; };
+          const out = box(-46, 48, -7, 0, 0, 104);
+          out.push([path(at(p, [[L, 0, 0], [R, 0, 0], [R, 0, H], [L, 0, H]])), 'sil']);
+          /* the door opens inwards, seen through its own opening */
+          const e = [L + Math.cos(a) * w, -Math.sin(a) * w], leaf = (z0, z1, k0, k1) => at(p, [[L + (e[0] - L) * k0, e[1] * k0, z0], [L + (e[0] - L) * k1, e[1] * k1, z0], [L + (e[0] - L) * k1, e[1] * k1, z1], [L + (e[0] - L) * k0, e[1] * k0, z1]]);
+          out.push([path(leaf(0, H, 0, 1)), 'clip ' + (bare ? 'hi' : 'sil')], [path(leaf(12, 34, .2, .8)), 'clip lo nf'], [path(leaf(42, 72, .2, .8)), 'clip lo nf']);
+          const kn = p(L + (e[0] - L) * .9, e[1] * .9, 38); out.push([path(Array.from({ length: 12 }, (_, i) => [kn[0] + Math.cos(i * TAU / 12) * 2.4, kn[1] + Math.sin(i * TAU / 12) * 2.8])), 'clip']);
+          out.push(...solid(p, slab(1, 21, -9, 64, 42, 4), slab(1, 21, 0, 64, 42, 4)));
+          if (!bare) out.push(...bouquet(p, 3, 27 - t * 14, 0, .5, REST, 0, true, true));
+          return out;
+        },
+        clip: () => path(at(p, [[L, 0, 0], [R, 0, 0], [R, 0, H], [L, 0, H]])),
+      };
+    },
+  };
+  FIGS['line-number'] = () => FIGS.line({ number: true });
+  FIGS['door-bare'] = () => FIGS.door({ bare: true });
+
+  /* ---- one clock for every drawing: springs to where the pointer asks, then sleep ---- */
+  const awake = new Set(); let raf = 0, last = 0, seq = 0;
+  const wake = (f) => { awake.add(f); if (!raf) { last = 0; raf = requestAnimationFrame(tick); } };
+  function tick(now) {
+    const dt = Math.min(.05, last ? (now - last) / 1000 : 1 / 60); last = now;
+    awake.forEach((f) => { if (!f.el.isConnected || !f.step(dt)) awake.delete(f); });
+    raf = awake.size ? requestAnimationFrame(tick) : 0;
+  }
+
+  function make(name, host) {
+    const fig = FIGS[name](), svg = document.createElementNS(NS, 'svg'), el = U.h('span.fig', { 'aria-hidden': 'true' }), paths = [];
+    svg.setAttribute('viewBox', '0 0 400 320'); svg.setAttribute('focusable', 'false');
+    if (fig.clip) { const id = 'fig-clip-' + (++seq), c = document.createElementNS(NS, 'clipPath'), q = document.createElementNS(NS, 'path'); c.id = id; q.setAttribute('d', fig.clip()); c.appendChild(q); svg.appendChild(c); fig.id = id; }
+    el.appendChild(svg);
+    const v = fig.rest.slice(), vel = v.map(() => 0); let to = fig.rest.slice(), seen = false, timer;
+    function paint() {
+      fig.draw(v).forEach(([d, cls], i) => {
+        let q = paths[i]; if (!q) { q = paths[i] = document.createElementNS(NS, 'path'); svg.appendChild(q); }
+        q.setAttribute('d', d); if (q._c !== cls) { q._c = cls; q.setAttribute('class', cls.trim()); if (/\bclip\b/.test(cls)) q.setAttribute('clip-path', 'url(#' + fig.id + ')'); }
+      });
+    }
+    const self = {
+      el, step(dt) {
+        let moving = false; const n = Math.max(1, Math.ceil(dt * 240)), k = dt / n;
+        for (let s = 0; s < n; s++) for (let i = 0; i < v.length; i++) { vel[i] += (-110 * (v[i] - to[i]) - 17 * vel[i]) * k; v[i] += vel[i] * k; }
+        for (let i = 0; i < v.length; i++) if (Math.abs(v[i] - to[i]) > .004 || Math.abs(vel[i]) > .02) moving = true;
+        if (!moving) for (let i = 0; i < v.length; i++) { v[i] = to[i]; vel[i] = 0; }
+        paint(); return moving;
+      },
+    };
+    const go = (t) => { to = t; if (U.reducedMotion()) { t.forEach((x, i) => { v[i] = x; vel[i] = 0; }); paint(); } else wake(self); };
+    const home = () => { fig.bright = fig.bright && fig.rest.map((r) => r > 9); go(fig.rest); };
+    const point = (e) => { const r = svg.getBoundingClientRect(); if (r.width) go(fig.aim((e.clientX - r.left) / r.width * 400, (e.clientY - r.top) / r.height * 320)); };
+    const target = host || el;
+    target.addEventListener('pointermove', (e) => { if (e.pointerType !== 'touch') point(e); }, { passive: true });
+    target.addEventListener('pointerleave', home);
+    target.addEventListener('pointerdown', (e) => { if (e.pointerType === 'touch') { clearTimeout(timer); point(e); timer = setTimeout(home, 1400); } }, { passive: true });
+    paint();
+    /* on a phone it answers once, by itself, when it comes into view */
+    if (U.isTouch() && !U.reducedMotion() && window.IntersectionObserver) U.onVisible(el, () => { if (seen) return; seen = true; timer = setTimeout(() => { go(fig.aim(name === 'day' ? 150 : 236, 130)); timer = setTimeout(home, 1500); }, 260); }, { threshold: .7, rootMargin: '0px' });
+    return el;
+  }
+  return { make, names: Object.keys(FIGS) };
 })();
 
 ;
@@ -2814,9 +3141,9 @@ LHF.bag = (function () {
       s.subtotal > 0 ? h('div', h('dt', t('book.review.subtotal')), h('dd.num', LHF.i18n.fmtPrice(s.subtotal))) : null,
       s.hasQuote ? h('div', h('dt', s.subtotal > 0 ? tr('รายการที่ขอราคา', 'Items to quote') : t('book.review.total')), h('dd', tr('ร้านแจ้งราคาทาง LINE', 'Priced for you on LINE'))) : null,
       h('div', h('dt', t('book.review.delivery')), h('dd', tr('ตามระยะทาง หรือมารับเองฟรี', 'By distance, or collect for free'))),
-      h('div', h('dt', tr('รับได้เร็วสุด', 'Earliest day')), h('dd', LHF.i18n.fmtDate(day, 'weekday'))));
+      d.date ? h('div', h('dt', t('book.step.when')), h('dd', LHF.i18n.fmtDate(d.date, 'weekday'))) : h('div', h('dt', tr('รับได้เร็วสุด', 'Earliest day')), h('dd', LHF.i18n.fmtDate(day, 'weekday'))));
   }
-  const empty = () => h('div.bag-empty', LHF.butterfly.make(84), h('p', t('heart.empty')), h('div.row-acts', ui.btn(t('nav.flowers'), { href: LHF.router.href('/flowers'), className: 'btn-primary', onClick: () => ui.closeSheet() }), ui.btn(t('nav.custom'), { href: LHF.router.href('/custom'), onClick: () => ui.closeSheet() })));
+  const empty = () => h('div.bag-empty', h('span.bag-wrap', LHF.fig.make('wrap'), LHF.butterfly.make(56)), h('p', t('heart.empty')), h('div.row-acts', ui.btn(t('nav.flowers'), { href: LHF.router.href('/flowers'), className: 'btn-primary', onClick: () => ui.closeSheet() }), ui.btn(t('nav.custom'), { href: LHF.router.href('/custom'), onClick: () => ui.closeSheet() })));
 
   function open(trigger) {
     U.empty(document.getElementById('toasts'));   // “Added” has said its piece, and would cover the button
@@ -2825,8 +3152,8 @@ LHF.bag = (function () {
       const had = body.contains(document.activeElement);
       U.empty(body);
       if (!count()) { body.appendChild(empty()); if (had) body.querySelector('a').focus({ preventScroll: true }); return; }
-      const sum = h('div', totals());
-      body.append(lines(() => { if (!count()) return draw(); U.empty(sum).appendChild(totals()); }), h('div.bag-foot', sum, h('p.tiny', tr('ร้านยืนยันคิวและยอดรวมกับคุณทาง LINE ก่อนชำระเงิน', 'We confirm the day and the total with you on LINE before you pay.')), ui.btn(tr('เลือกวันที่และสั่ง', 'Choose a day and order'), { href: LHF.router.href('/order', { step: 'when' }), className: 'btn-primary btn-lg btn-block', onClick: () => ui.closeSheet() })));
+      const sum = h('div', totals()), dated = LHF.store.draft().date;
+      body.append(lines(() => { if (!count()) return draw(); U.empty(sum).appendChild(totals()); }), h('div.bag-foot', sum, h('p.tiny', tr('ร้านยืนยันคิวและยอดรวมกับคุณทาง LINE ก่อนชำระเงิน', 'We confirm the day and the total with you on LINE before you pay.')), ui.btn(dated ? tr('ทำออเดอร์ต่อ', 'Continue your order') : tr('เลือกวันที่และสั่ง', 'Choose a day and order'), { href: LHF.router.href('/order', { step: dated ? 'review' : 'when' }), className: 'btn-primary btn-lg btn-block', onClick: () => ui.closeSheet() })));
     };
     draw();
     const s = ui.sheet({ title: t('heart.reserved'), content: body, trigger });
@@ -2856,7 +3183,7 @@ LHF.cards = (function () {
   const OCC = { wedding: 'look_bridal', congratulations: 'white_rose', love: 'red_crown', graduation: 'single_rose', mothers: 'look_garland', valentine: 'red_black' };
   const occasionPic = (o) => OCC[o.id] || o.image;
   const crop = (key) => CROP[key] || '50% 45%';
-  function flowersLine(p) { return (p.flowers || []).slice(0, 3).map((f) => pick(LHF.catalog.flower(f) || {})).filter(Boolean).join(' · '); }
+  function flowersLine(p) { return (p.flowers || []).slice(0, 3).map((f) => pick(LHF.catalog.flower(f) || {})).filter(Boolean).join('\u00a0· '); }
   function price(p) {
     const m = mode(p);
     if (m === 'buy') return h('span.fc-price', p.pricing === 'tiers' ? [LHF.i18n.fmtPrice(p.price), h('small', tr(' ต่อช่อ · ซื้อเยอะถูกลง', ' each · less for more'))] : LHF.i18n.fmtPrice(p.price));
@@ -2868,7 +3195,7 @@ LHF.cards = (function () {
     const media = h('div.fc-media', key ? ui.mediaStatus(LHF.img.pic(key, { eager: opts.eager, pos: crop(key) }), { nestedControl: true }) : null, isIllustration(p) ? h('span.fc-note', tr('ภาพตัวอย่าง', 'Illustration')) : null);
     return h('article.fc', { 'data-id': p.id }, media,
       mode(p) === 'buy' ? h('button.fc-add', { type: 'button', 'aria-label': t('product.reserve') + ': ' + name, title: t('product.reserve'), onClick: () => LHF.bag.add(p.id, 1, { from: media }) }, ui.icon('plus', 20)) : null,
-      h('div.fc-body', h('h3.fc-name', name), h('p.fc-meta', [p.size ? ui.sizeLabel(p) : '', flowersLine(p)].filter(Boolean).join(' · ')), price(p)),
+      h('div.fc-body', h('h3.fc-name', name), h('p.fc-meta', [p.size ? ui.sizeLabel(p) : '', flowersLine(p)].filter(Boolean).join('\u00a0· ')), price(p)),
       h('a.cover', { href: R.href('/flowers/' + p.slug), 'aria-label': name }));
   }
   const grid = (products, opts) => h('div.fc-grid', { 'data-reveal-group': true }, products.map((p, i) => card(p, Object.assign({ eager: i < 2 }, opts))));
@@ -2901,25 +3228,30 @@ LHF.finder = (function () {
   const hays = new Map();
   function hay(p) { if (!hays.has(p.id)) hays.set(p.id, [p.name.th, p.name.en, ...(p.flowers || []).flatMap((f) => { const x = C.flower(f) || {}; return [x.th, x.en]; }), ...(p.colors || []).flatMap((c) => { const x = C.color(c) || {}; return [x.th, x.en]; })].join(' ').toLowerCase()); return hays.get(p.id); }
 
-  /* a labelled select that looks like one of the three questions */
-  function ask(label, value, options, onPick) {
-    const sel = h('select', { onChange: (e) => onPick(e.target.value) }, options.map(([v, text]) => h('option', { value: v, selected: v === value }, text)));
-    return h('label.ask', { class: value ? 'is-set' : '' }, h('span.ask-k', label), h('span.ask-v', sel, ui.icon('down', 18)));
+  /* one of the three questions: its name above, the answer below, and the shop's own list */
+  function ask(label, value, options, onPick, count) {
+    const name = h('span.ask-k', { 'aria-hidden': 'true' }, label);
+    return LHF.choose({ value, options, onPick, count, label: name, cls: 'ask' + (value ? ' is-set' : ''), build: (text) => [name, h('span.ask-v', text, ui.icon('down', 18))] });
   }
-  function askDate(value, onPick) {
-    const btn = h('button.ask', { type: 'button', class: value ? 'is-set' : '', onClick: () => pickDate(value, onPick, btn) }, h('span.ask-k', tr('ต้องการวันที่', 'Needed on')), h('span.ask-v', h('span', value ? LHF.i18n.fmtDate(value, 'weekday') : tr('วันไหนก็ได้', 'Any day')), ui.icon('calendar', 18)));
+  /* back: what to do when the calendar is closed without a choice (the phone's filters open again) */
+  function askDate(value, onPick, lead, full, back) {
+    const btn = h('button.ask', { type: 'button', 'aria-haspopup': 'dialog', 'aria-expanded': 'false', class: value ? 'is-set' : '', onClick: () => pickDate(value, onPick, btn, lead, back) }, h('span.ask-k', tr('ต้องการวันที่', 'Needed on')), h('span.ask-v', h('span', value ? LHF.i18n.fmtDate(value, full ? 'weekday' : 'day') : tr('วันไหนก็ได้', 'Any day')), ui.icon('calendar', 18)));
     return btn;
   }
-  function pickDate(value, onPick, trigger, lead) {
+  /* the calendar opens under its question, like the lists beside it; on a phone it is a sheet */
+  const roomy = () => window.innerWidth >= 1024;
+  function pickDate(value, onPick, trigger, lead, back) {
+    let picked = false, shut = () => { picked = true; ui.closeSheet(); };
     const note = h('p.small.muted', { 'aria-live': 'polite' }, tr('รับได้เร็วสุด ', 'Earliest day: ') + LHF.i18n.fmtDate(earliest(lead), 'weekday') + tr(' ร้านยืนยันคิวอีกครั้งทาง LINE', '. We confirm the day on LINE.'));
-    const cal = LHF.calendar.create({ settings: settings(), loadMap: {}, value: value || null, type: 'product', leadDays: lead || 1, showLoad: false, onSelect: (iso) => { ui.closeSheet(); onPick(iso); }, onBlocked: (iso, st) => { note.textContent = st.reason === 'today' ? t('book.when.today') : st.reason === 'past' ? t('cal.past') : st.reason === 'horizon' ? t('cal.horizon') : tr('วันนั้นเตรียมไม่ทัน เร็วสุดคือ ', 'Too soon to prepare. The earliest is ') + LHF.i18n.fmtDate(earliest(lead), 'weekday'); } });
-    ui.sheet({ title: tr('ต้องการดอกไม้วันไหน', 'When do you need them?'), trigger, content: h('div.stack', cal.el, note, value ? ui.btn(tr('ไม่ระบุวัน', 'Any day'), { onClick: () => { ui.closeSheet(); onPick(''); } }) : null) });
+    const cal = LHF.calendar.create({ settings: settings(), loadMap: {}, value: value || null, type: 'product', leadDays: lead || 1, showLoad: false, onSelect: (iso) => { shut(); onPick(iso); }, onBlocked: (iso, st) => { note.textContent = st.reason === 'today' ? t('book.when.today') : st.reason === 'past' ? t('cal.past') : st.reason === 'horizon' ? t('cal.horizon') : tr('วันนั้นเตรียมไม่ทัน เร็วสุดคือ ', 'Too soon to prepare. The earliest is ') + LHF.i18n.fmtDate(earliest(lead), 'weekday'); } });
+    const title = tr('ต้องการดอกไม้วันไหน', 'When do you need them?'), content = h('div.stack', cal.el, note, value ? ui.btn(tr('ไม่ระบุวัน', 'Any day'), { className: 'btn-sm', onClick: () => { shut(); onPick(''); } }) : null);
+    if (roomy() && trigger && !trigger.closest('.sheet-overlay')) { const pop = LHF.choose.panel(trigger, content, { label: title }); shut = () => pop.close(); return; }
+    ui.sheet({ title, trigger, content, onClose: () => { if (!picked && back) back(); } });
   }
-  const askOccasion = (v, fn) => ask(tr('โอกาส', 'Occasion'), v || '', [['', tr('ทุกโอกาส', 'Any occasion')]].concat(occasions(v).map((o) => [o.id, pick(o)])), fn);
-  const askBudget = (v, fn) => ask(tr('งบ', 'Budget'), v || '', [['', tr('ทุกราคา', 'Any price')]].concat(BUDGETS.map((b) => [b.id, budgetLabel(b)])), fn);
-  const askType = (v, fn) => ask(tr('ประเภท', 'Type'), v || '', [['', tr('ทุกประเภท', 'Any type')]].concat(C.categories.map((c) => [c.id, pick(c)])), fn);
-  const askColour = (v, fn) => ask(tr('โทนสี', 'Colour'), v || '', [['', tr('ทุกสี', 'Any colour')]].concat(C.colors.map((c) => [c.id, pick(c)])), fn);
-  return { BUDGETS, budgetLabel, range, search, earliest, ask, askDate, askOccasion, askBudget, askType, askColour, pickDate };
+  const askOccasion = (v, fn, n) => ask(tr('โอกาส', 'Occasion'), v || '', [['', tr('ทุกโอกาส', 'Any occasion')]].concat(occasions(v).map((o) => [o.id, pick(o)])), fn, n);
+  const askBudget = (v, fn, n) => ask(tr('งบ', 'Budget'), v || '', [['', tr('ทุกราคา', 'Any price')]].concat(BUDGETS.map((b) => [b.id, budgetLabel(b)])), fn, n);
+  const askColour = (v, fn, n) => ask(tr('โทนสี', 'Colour'), v || '', [['', tr('ทุกสี', 'Any colour')]].concat(C.colors.map((c) => [c.id, pick(c)])), fn, n);
+  return { BUDGETS, budgetLabel, range, search, earliest, ask, askDate, askOccasion, askBudget, askColour, pickDate };
 })();
 
 ;
@@ -2965,7 +3297,7 @@ LHF.nav = (function () {
       h('nav.menu-main', { 'aria-label': t('nav.main') }, LINKS.map(row)),
       h('nav.menu-more', { 'aria-label': t('more') }, MORE.map(row)),
       h('div.menu-foot', h('div', ui.openBadge(), h('span.muted', ' · ' + t('strip.hours'))),
-        h('div.row-acts', ui.btn('LINE ' + S.lineId, { href: S.lineUrl, target: '_blank', icon: 'line', className: 'btn-primary' }), ui.btn(S.phoneDisplay, { href: 'tel:' + S.phoneTel, icon: 'phone' })),
+        h('div.row-acts', ui.btn('LINE ' + S.lineId, { href: S.lineUrl, target: '_blank', icon: 'line', className: 'btn-primary' }), ui.btn(LHF.i18n.lang === 'en' ? S.phoneIntl : S.phoneDisplay, { href: 'tel:' + S.phoneTel, icon: 'phone' })),
         h('div.socials', social('ig'), social('fb')))];
   }
   function openMenu(event) {
@@ -3013,7 +3345,7 @@ LHF.nav = (function () {
   function mountAll() {
     const head = U.qs('#header'), door = U.qs('#doorstep'), a = document.activeElement;
     const keepLang = a && a.closest && a.closest('#header .lang-switch') ? a.getAttribute('lang') : null;
-    U.empty(head).append(header(), h('div.scroll-line', { 'aria-hidden': 'true' }));
+    U.empty(head).append(header());
     U.empty(door).appendChild(doorstep()); door.setAttribute('aria-label', t('door.label'));
     const skip = U.qs('#skiplink'); if (skip) skip.setAttribute('href', '#main');
     if (menu) U.qsa('.menu-btn').forEach((b) => b.setAttribute('aria-expanded', 'true'));
@@ -3023,7 +3355,7 @@ LHF.nav = (function () {
 
   /* the header is clear at the top of a page and turns to glass once the page moves under it;
      a soft light follows the pointer across it, and nowhere else */
-  const onScroll = () => { const y = window.scrollY, max = document.documentElement.scrollHeight - innerHeight, head = U.qs('#header'); if (!head) return; head.classList.toggle('is-glass', y > 8); head.style.setProperty('--read', max > 40 ? U.clamp(y / max, 0, 1).toFixed(4) : 0); };
+  const onScroll = () => { const head = U.qs('#header'); if (head) head.classList.toggle('is-glass', window.scrollY > 8); };
   window.addEventListener('scroll', onScroll, { passive: true }); window.addEventListener('resize', onScroll, { passive: true }); R.after(() => requestAnimationFrame(onScroll));
   document.addEventListener('pointermove', (e) => { if (e.pointerType === 'touch') return; const g = e.target.closest && e.target.closest('.glass, #header'); if (!g) return; const r = g.getBoundingClientRect(); g.style.setProperty('--mx', (e.clientX - r.left).toFixed(0) + 'px'); g.style.setProperty('--my', (e.clientY - r.top).toFixed(0) + 'px'); }, { passive: true });
   return { mountAll, LINKS, MORE, social, closeMenu };
@@ -3175,9 +3507,10 @@ LHF.calendar = (function () {
       });
       const s = opts.settings || {};
       const lg = h('div.cal-legend',
-        h('span', h('i', { style: { background: 'var(--paper)', border: '1px solid var(--line)' } }), t('avail.available')),
-        opts.showLoad ? h('span', h('i', { style: { background: 'var(--rose)' } }), t('book.when.low', { n: '≤' + E.lowAt(Number(s.maxOrdersPerDay)) })) : null,
-        h('span', h('i', { style: { background: 'var(--heart)' } }), t('cal.selected')));
+        h('span', h('i.k-ok'), t('avail.available')),
+        opts.showLoad ? h('span', h('i.k-low'), t('book.when.low', { n: '≤' + E.lowAt(Number(s.maxOrdersPerDay)) })) : null,
+        h('span', h('i.k-sel'), t('cal.selected')),
+        prev.disabled ? h('span', h('i.k-today'), LHF.i18n.lang === 'th' ? 'วันนี้' : 'Today') : null);
       grid.replaceWith(g); grid = g;
       legend.replaceWith(lg); legend = lg;
     }
@@ -3242,8 +3575,7 @@ LHF.viewer = (function () {
     const p = posts[i];
     root.setAttribute('aria-label',t('ig.title')+' · '+pick(p.label));
     U.empty(root);
-    const bars = h('div.bars', posts.map((_, k) => h('i', { class: k < i ? 'done' : k === i ? 'cur' : '' })));
-    root.appendChild(h('div.viewer-top', h('div.who', LHF.img.el('logo_sm', { alt: '' }), h('span', '@littlehouseflower · ', LHF.i18n.fmtDate(p.date, 'short'))), bars, h('button.close-x', { type: 'button', 'aria-label': t('ig.close'), onClick: close }, ui.icon('close'))));
+    root.appendChild(h('div.viewer-top', h('div.who', LHF.img.el('logo_sm', { alt: '' }), h('span', '@littlehouseflower · ', LHF.i18n.fmtDate(p.date, 'short'))), h('button.close-x', { type: 'button', 'aria-label': t('ig.close'), onClick: close }, ui.icon('close'))));
 
     const media = h('div.viewer-media');
     const key = p.images[slide] || p.images[0];
@@ -3298,9 +3630,11 @@ LHF.pages.home = function () {
   const lead = C.byId('red-black'), q = { occasion: '', date: '', budget: '' };
   const go = h('a.btn.btn-primary.btn-lg', { href: '#/flowers' });
   const asks = h('div.asks');
+  const of = (k) => (v) => F.search(Object.assign({}, q, { [k]: v })).length;
+  const pickOne = (patch, i) => { Object.assign(q, patch); drawFinder(); asks.children[i].focus({ preventScroll: true }); };
   function drawFinder() {
     const n = F.search(q).length;
-    U.empty(asks).append(F.askOccasion(q.occasion, (v) => { q.occasion = v; drawFinder(); }), F.askDate(q.date, (v) => { q.date = v; drawFinder(); }), F.askBudget(q.budget, (v) => { q.budget = v; drawFinder(); }));
+    U.empty(asks).append(F.askOccasion(q.occasion, (v) => pickOne({ occasion: v }, 0), of('occasion')), F.askDate(q.date, (v) => pickOne({ date: v }, 1)), F.askBudget(q.budget, (v) => pickOne({ budget: v }, 2), of('budget')));
     go.href = R.href('/flowers', { occasion: q.occasion, date: q.date, budget: q.budget });
     U.empty(go).append(n ? tr('ดูดอกไม้ ' + n + ' แบบ', 'See ' + n + (n === 1 ? ' design' : ' designs')) : tr('ดูตัวเลือกอื่น', 'See other options'), ui.icon('arrow', 18));
   }
@@ -3356,8 +3690,8 @@ LHF.pages.home = function () {
     h('section.wrap.band', head(ready.length ? tr('พร้อมสั่ง ราคาชัดเจน', 'Ready to order, price included') : tr('แบบของร้าน', 'Our designs'), ready.length ? tr('ราคานี้ถึง ', 'Prices valid until ') + LHF.i18n.fmtDate(LHF.data.policies.priceValidUntil) + tr(' ยังไม่รวมค่าส่ง', ', delivery not included') : tr('บอกงบกับวันที่ แล้วร้านคิดราคาให้', 'Tell us your budget and day, and we will price it.')), products),
     h('section.wrap.band', head(tr('ให้ในโอกาสไหน', 'What is the occasion?')), h('div.occ-pick', list, stage)),
     h('section.band.build', h('div.wrap.build-in', h('div.build-text', h('h2.sh-t', tr([h('span.phrase', 'มีโทนในใจ'), ' ', h('span.phrase', 'ให้ร้านจัดให้')], 'Have a tone in mind? We’ll make it.')), h('p.sh-s', tr('เลือกภาพที่ใกล้เคียง บอกงบ แล้วร้านเสนอราคากลับทาง LINE เปลี่ยนสีกระดาษและริบบิ้นได้', 'Pick the picture closest to it and tell us your budget. We reply with a price on LINE. Paper and ribbon colours can change.')), toneRow, h('div.row-acts', toneGo)), h('div.build-pic', tonePic, toneCap))),
-    h('section.wrap.band', head(tr('สั่งแล้วเป็นยังไงต่อ', 'What happens after you order')), h('ol.how', { 'data-reveal-group': true }, steps.map(([a, b]) => h('li', h('h3', a), h('p', b))))),
-    h('section.band', h('div.wrap', head(tr('จากมือร้านถึงมือผู้รับ', 'Made here, held there'), null, ui.link(R.href('/instagram'), tr('ดูผลงานทั้งหมด', 'See all our work')))), h('div.work', { role: 'group', 'aria-label': tr('คลิปผลงานของร้าน', 'Clips of our work') }, work.map((p, i) => h('button.work-i', { type: 'button', 'aria-label': tr('ดูคลิป: ', 'Watch: ') + pick(p.label), onClick: (e) => LHF.viewer.open(work, i, e.currentTarget) }, LHF.img.pic(p.images[0], { ratio: '3/4', decorative: true }))))),
+    h('section.wrap.band', head(tr('สั่งแล้วเป็นยังไงต่อ', 'What happens after you order')), h('ol.how', { 'data-reveal-group': true }, steps.map(([a, b], i) => { const li = h('li', h('h3', a), h('p', b)); li.prepend(LHF.fig.make(['bouquet', 'line', 'day', 'door'][i], li)); return li; }))),
+    h('section.band', h('div.wrap', head(tr('จากมือร้านถึงมือผู้รับ', 'Made here, held there'), null, ui.link(R.href('/instagram'), tr('ดูผลงานทั้งหมด', 'See all our work')))), h('div.work', { role: 'group', 'aria-label': tr('คลิปผลงานของร้าน', 'Clips of our work') }, work.map((p, i) => h('button.work-i', { type: 'button', 'aria-label': tr('ดูคลิป: ', 'Watch: ') + pick(p.label), onClick: (e) => LHF.viewer.open(work, i, e.currentTarget) }, LHF.img.pic(p.images[0], { ratio: '3/4', decorative: true }), h('span.clip-play', { 'aria-hidden': 'true' }, ui.icon('play')))))),
     h('section.wrap.band', h('div.visit', h('div', h('h2.sh-t', tr('แวะมาที่ร้าน', 'Come by the shop')), h('p.sh-s', pick(S.address)), h('p.visit-open', ui.openBadge(), h('span', t('strip.hours'))), h('div.row-acts', ui.btn(tr('เปิดแผนที่', 'Open the map'), { href: S.mapsUrl, target: '_blank', icon: 'map', className: 'btn-primary' }), ui.btn(tr('ทัก LINE', 'Message on LINE'), { href: S.lineUrl, target: '_blank', icon: 'line' }))),
       h('dl.visit-facts', h('div', h('dt', tr('มารับเอง', 'Collect')), h('dd', tr('ไม่มีค่าส่ง เลือกช่วงเวลาได้ตอนสั่ง', 'No fee. Choose a time when you order.'))), h('div', h('dt', tr('ให้ร้านส่ง', 'Delivery')), h('dd', tr('นนทบุรีและกรุงเทพฯ ด้วย Lalamove คิดตามระยะทาง', 'Nonthaburi and Bangkok by Lalamove, charged by distance.'))), h('div', h('dt', tr('ด่วนวันนี้', 'Needed today')), h('dd', tr('ทัก LINE หรือโทรถามคิวก่อน ใช้เวลา 3–4 ชั่วโมง', 'Ask on LINE or call first. Allow 3–4 hours.')))))));
   return page;
@@ -3386,23 +3720,30 @@ LHF.pages.flowers = function (params, query) {
   const set = (patch) => { Object.assign(s, patch); try { history.replaceState(history.state, '', R.href('/flowers', s)); } catch (e) { /* the page still filters */ } draw(); };
   const chosen = () => ['occasion', 'budget', 'colour', 'date', 'q'].filter((k) => s[k]).length;
   const reset = () => set({ type: '', occasion: '', budget: '', colour: '', date: '', q: '' });
-  const asks = (fn) => [F.askOccasion(s.occasion, (v) => fn({ occasion: v })), F.askDate(s.date, (v) => fn({ date: v })), F.askBudget(s.budget, (v) => fn({ budget: v })), F.askColour(s.colour, (v) => fn({ colour: v }))];
+  const of = (k) => (v) => F.search(Object.assign({}, s, { [k]: v })).length;
+  const asks = (fn, back) => [F.askOccasion(s.occasion, (v) => fn({ occasion: v }), of('occasion')), F.askDate(s.date, (v) => fn({ date: v }), 0, false, back), F.askBudget(s.budget, (v) => fn({ budget: v }), of('budget')), F.askColour(s.colour, (v) => fn({ colour: v }), of('colour'))];
+  /* what is narrowing the list, each with its own way off; on a phone the questions themselves are in the sheet */
+  const NAMES = { occasion: () => pick(C.occasion(s.occasion)), date: () => LHF.i18n.fmtDate(s.date, 'day'), budget: () => F.budgetLabel(F.BUDGETS.find((b) => b.id === s.budget)), colour: () => pick(C.color(s.colour)), q: () => '“' + s.q + '”' };
+  const applied = () => { const on = Object.keys(NAMES).filter((k) => s[k]); return on.length ? h('div.applied', on.map((k) => h('button.chip', { type: 'button', 'aria-label': tr('เอาออก: ', 'Remove: ') + NAMES[k](), onClick: () => { set({ [k]: '' }); (bar.querySelector('.applied .chip') || filterBtn).focus({ preventScroll: true }); } }, NAMES[k](), ui.icon('close', 16)))) : null; };
   const nOf = (n) => tr(n + ' แบบ', n + (n === 1 ? ' design' : ' designs'));
 
   function openSheet(trigger) {
     const box = h('div.asks.is-stacked'), done = h('button.btn.btn-primary.btn-lg.btn-block', { type: 'button', onClick: () => ui.closeSheet() });
-    const redraw = (focusAt) => { U.empty(box).append(...asks((p) => { const i = Array.from(box.children).findIndex((x) => x.contains(document.activeElement)); set(p); if ('date' in p) { openSheet(trigger); return; } redraw(i); })); done.textContent = tr('ดู ', 'Show ') + nOf(F.search(s).length); if (focusAt > -1 && box.children[focusAt]) (box.children[focusAt].querySelector('select') || box.children[focusAt]).focus(); };
+    const redraw = (focusAt) => { U.empty(box).append(...asks((p) => { const i = Array.from(box.children).findIndex((x) => x.contains(document.activeElement)); set(p); if ('date' in p) { openSheet(trigger); return; } redraw(i); }, () => { if (R.parse(location.hash).path === '/flowers') openSheet(trigger); })); done.textContent = tr('ดู ', 'Show ') + nOf(F.search(s).length); if (focusAt > -1 && box.children[focusAt]) (box.children[focusAt]).focus(); };
     redraw(-1);
     ui.sheet({ title: tr('ตัวกรอง', 'Filters'), trigger, content: h('div.stack', box, h('div.sheet-acts', ui.btn(tr('ล้างทั้งหมด', 'Clear all'), { onClick: () => { reset(); redraw(0); } }), done)) });
   }
 
   function draw() {
-    const items = F.search(s), had = document.activeElement && bar.contains(document.activeElement) ? Array.from(bar.querySelectorAll('select,button,input')).indexOf(document.activeElement) : -1;
+    const inTypes = types.contains(document.activeElement);
+    const items = F.search(s), had = document.activeElement && bar.contains(document.activeElement) ? Array.from(bar.querySelectorAll('button,input')).indexOf(document.activeElement) : -1;
     U.empty(types).append(...[{ id: '', th: 'ทั้งหมด', en: 'All' }].concat(C.categories.filter((c) => c.id !== 'garland' || s.occasion === 'mothers' || s.type === 'garland')).map((c) => h('button.type', { type: 'button', 'aria-pressed': s.type === c.id, onClick: () => set({ type: c.id }) }, pick(c))));
+    /* the chosen type stays in view, and keeps the keyboard */
+    requestAnimationFrame(() => { const on = types.querySelector('[aria-pressed="true"]'); if (!on) return; const a = on.getBoundingClientRect(), b = types.getBoundingClientRect(); types.scrollLeft += a.left - b.left - (b.width - a.width) / 2; if (inTypes) on.focus({ preventScroll: true }); });
     const n = chosen();
-    U.empty(bar).append(h('div.asks.only-wide', asks(set)), filterBtn, count, n || s.type ? h('button.tlink.clear', { type: 'button', onClick: reset }, tr('ล้างตัวกรอง', 'Clear')) : '');
+    U.empty(bar).append(h('div.asks.only-wide', asks(set)), filterBtn, n || s.type ? h('button.btn.btn-sm.clear', { type: 'button', onClick: reset }, ui.icon('close', 16), tr('ล้างตัวกรอง', 'Clear')) : '', count, applied() || '');
     more.textContent = n || ''; more.hidden = !n;
-    if (had > -1) { const f = bar.querySelectorAll('select,button,input')[had]; if (f) f.focus({ preventScroll: true }); }
+    if (had > -1) { const f = bar.querySelectorAll('button,input')[had]; if (f) f.focus({ preventScroll: true }); }
     count.textContent = nOf(items.length);
     U.empty(results);
     const buy = items.filter((p) => LHF.cards.mode(p) === 'buy').sort((a, b) => a.order - b.order), ask = items.filter((p) => LHF.cards.mode(p) !== 'buy').sort((a, b) => a.order - b.order);
@@ -3442,7 +3783,7 @@ LHF.pages.product = function (params) {
 
   /* pictures: the first is shown whole, never cropped */
   const big = h('div.pd-big'), stage = h('div.pd-pics', big);
-  const show = (key) => { U.empty(big); if (key) { const pic = LHF.img.pic(key, { eager: true, ratio: String(LHF.img.ratio(key)) }); big.appendChild(pic); } U.qsa('.pd-thumbs button', stage).forEach((b) => b.setAttribute('aria-pressed', b.dataset.key === key)); };
+  const show = (key) => { U.empty(big); if (key) { const pic = LHF.img.pic(key, { eager: true, ratio: String(LHF.img.ratio(key)), style: { '--ar': LHF.img.ratio(key) } }); big.appendChild(pic); } U.qsa('.pd-thumbs button', stage).forEach((b) => b.setAttribute('aria-pressed', b.dataset.key === key)); };
   if (pics.length > 1) stage.appendChild(h('div.pd-thumbs', pics.map((k, i) => h('button', { type: 'button', 'data-key': k, 'aria-label': t('product.photo', { i: i + 1, n: pics.length }), 'aria-pressed': i === 0, onClick: () => show(k) }, LHF.img.el(k, { alt: '' })))));
   show(pics[0]);
   if (mode === 'season') stage.appendChild(h('p.tone-cap', tr('โปสเตอร์ของเทศกาลปี 2569 ราคาในภาพสิ้นสุดแล้ว', 'Poster from the 2026 season. The prices in the picture have ended.')));
@@ -3465,6 +3806,13 @@ LHF.pages.product = function (params) {
     if (tiers) { const cur = p.tiers.filter((x) => qty >= x.min).pop(); tiers.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', Number(b.dataset.min) === cur.min)); }
     U.empty(stick).append(h('div', h('span.pd-stick-n', name), h('b.num', mode === 'buy' ? fmt(unit() * qty) : LHF.cards.price(p).textContent)), main());
   }
+  /* the day comes first with flowers: chosen here, it is already filled in when the order starts */
+  const dayBox = h('div.pd-day');
+  function drawDay() {
+    const d = LHF.store.draft().date, okay = d && E.dateStatus(d, E.ctx(settings), null, { leadDays: p.leadDays || 1 }).ok;
+    U.empty(dayBox).append(LHF.finder.askDate(okay ? d : '', (iso) => { LHF.store.setDraft({ date: iso || null, windowId: null, windowLabel: null }); drawDay(); dayBox.firstChild.focus({ preventScroll: true }); }, p.leadDays || 1, true));
+  }
+  if (mode === 'buy') drawDay();
   const buyRow = mode === 'buy' ? h('div.pd-buy', h('div.stepper.is-lg', { role: 'group', 'aria-label': t('product.qty') }, minus, out, plus), main()) : h('div.pd-buy', main());
 
   const facts = h('ul.pd-facts',
@@ -3476,7 +3824,7 @@ LHF.pages.product = function (params) {
     h('p.pd-cat', h('a', { href: R.href('/flowers', { type: p.category }) }, pick(C.category(p.category)))),
     h('h1.pd-t', ui.thaiWrap(name)), priceBox,
     mode === 'buy' && p.priceValidUntil ? h('p.small.muted', t('product.validTo', { date: LHF.i18n.fmtDate(p.priceValidUntil) })) : mode === 'quote' ? h('p.small.muted', tr('บอกงบกับวันที่ ร้านคิดราคาและตอบกลับทาง LINE', 'Tell us your budget and day. We reply with a price on LINE.')) : null,
-    tiers, buyRow,
+    tiers, mode === 'buy' ? dayBox : null, buyRow,
     mode === 'buy' && C.customisable(p) ? h('a.tlink', { href: quoteHref }, tr('อยากเปลี่ยนสีหรือขนาด ขอราคาแบบนี้', 'Want another colour or size? Ask for a quote'), ui.icon('arrow', 16)) : null,
     facts, details());
 
@@ -3493,14 +3841,15 @@ LHF.pages.product = function (params) {
     const k = 1.5, A = [21, 29.7], H = Math.max(size.h, 42) * k, W = (size.w + 14 + A[0]) * k, ns = 'http://www.w3.org/2000/svg', svg = document.createElementNS(ns, 'svg');
     svg.setAttribute('viewBox', '-1 -1 ' + (W + 2) + ' ' + (H + 2)); svg.setAttribute('aria-hidden', 'true');
     const w = size.w * k, hh = size.h * k, y = H - hh, ax = (size.w + 14) * k;
-    svg.innerHTML = '<path class="s-b" d="M' + w * .36 + ' ' + H + 'L' + w * .02 + ' ' + (y + hh * .34) + 'Q' + w * .1 + ' ' + y + ' ' + w * .5 + ' ' + y + 'T' + w * .98 + ' ' + (y + hh * .34) + 'L' + w * .64 + ' ' + H + 'Z"/><rect class="s-a" x="' + ax + '" y="' + (H - A[1] * k) + '" width="' + A[0] * k + '" height="' + A[1] * k + '" rx="1"/>';
+    const X = (n) => (w * n).toFixed(1), Y = (n) => (y + hh * n).toFixed(1);
+    svg.innerHTML = '<path class="s-f" d="M' + X(.12) + ' ' + Y(.42) + 'C' + X(.08) + ' ' + Y(.1) + ' ' + X(.3) + ' ' + Y(0) + ' ' + X(.5) + ' ' + Y(0) + 'S' + X(.92) + ' ' + Y(.1) + ' ' + X(.88) + ' ' + Y(.42) + 'Z"/><path class="s-w" d="M' + X(.02) + ' ' + Y(.3) + 'L' + X(.43) + ' ' + Y(.74) + 'L' + X(.33) + ' ' + Y(1) + 'H' + X(.67) + 'L' + X(.57) + ' ' + Y(.74) + 'L' + X(.98) + ' ' + Y(.3) + 'Q' + X(.74) + ' ' + Y(.52) + ' ' + X(.5) + ' ' + Y(.46) + 'Q' + X(.26) + ' ' + Y(.52) + ' ' + X(.02) + ' ' + Y(.3) + 'Z"/><path class="s-r" d="M' + X(.42) + ' ' + Y(.74) + 'H' + X(.58) + '"/><rect class="s-a" x="' + ax + '" y="' + (H - A[1] * k) + '" width="' + A[0] * k + '" height="' + A[1] * k + '" rx="1"/>';
     return h('figure.pd-scale', svg, h('figcaption', h('b', tr('กว้าง ', 'W ') + size.w + tr(' × สูง ', ' × H ') + size.h + ' ' + t('size.cm')), h('span.muted', tr('เทียบกับกระดาษ A4', 'next to a sheet of A4'))));
   }
   paint();
   const rel = C.related(p, 4);
   const page = h('div.page.page-enter.pd-page', h('div.wrap',
     h('nav.crumb', { 'aria-label': tr('ทางกลับ', 'Back') }, h('a.tlink', { href: R.href('/flowers'), onClick: (e) => { if (LHF.cameFromShop) { e.preventDefault(); history.back(); } } }, ui.icon('back', 16), t('product.back'))),
-    h('div.pd', stage, info),
+    h('div.pd', { style: { '--r': pics[0] ? LHF.img.ratio(pics[0]) : 1 } }, stage, info),
     rel.length ? h('section.band', h('div.sh', h('h2.sh-t', tr('ช่ออื่นที่ใกล้เคียง', 'Similar designs'))), LHF.cards.grid(rel, { eager: false })) : null), stick);
   /* the bar at the bottom of a phone shows only while the main button is out of sight */
   if ('IntersectionObserver' in window) { const io = new IntersectionObserver((es) => stick.classList.toggle('is-on', !es[0].isIntersecting), { rootMargin: '-70px 0px 0px' }); io.observe(buyRow); R.onLeave(() => io.disconnect()); }
@@ -3573,30 +3922,41 @@ LHF.pages.instagram = function (params, query) {
   wrap.appendChild(grid); wrap.appendChild(more);
 
   function items() { return P.byTag(filter); }
-  function render() {
-    const list = items();
-    U.empty(grid); U.empty(more);
-    const visible = list.slice(0, shown);
+  /* each post goes to the shortest column, so the columns end together; more posts join the same columns */
+  const colsFor = () => (window.innerWidth >= 1100 ? 4 : window.innerWidth >= 720 ? 3 : 2);
+  let cols = 0, heights = [], placed = 0;
+  function put(el, tall) { const k = heights.indexOf(Math.min(...heights)); grid.children[k].appendChild(el); heights[k] += tall + .04; }
+  function render(add) {
+    const list = items(), from = add ? placed : 0;
+    U.empty(more);
+    if (!add) { cols = colsFor(); heights = Array(cols).fill(0); U.empty(grid); grid.style.setProperty('--cols', cols); if (list.length) heights.forEach(() => grid.appendChild(h('div.masonry-col'))); }
+    const visible = list.slice(from, shown); placed = Math.min(shown, list.length);
+    let first = null;
     count.textContent=t('ig.count',{n:list.length});
     if(!list.length)grid.appendChild(h('div.empty',LHF.i18n.lang==='th'?'ยังไม่มีภาพในหมวดนี้':'No photographs in this selection yet.',ui.btn(LHF.i18n.lang==='th'?'ดูภาพทั้งหมด':'Show all photographs',{onClick:()=>{filter='all';shown=14;chips.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',c.dataset.filter==='all'));syncQuery();render();}})));
-    visible.forEach((p, i) => {
+    visible.forEach((p, j) => {
+      const i = from + j;
       const isQuote = p.type === 'reel' && !p.caption.startsWith('#') && /[ก-๙]/.test(p.caption.split('\n')[0]);
       if (isQuote && filter !== 'reel') {
-        grid.appendChild(h('button.mtile.quote', { type: 'button', onClick: e => LHF.viewer.open(list, i, e.currentTarget) }, ui.heartTag('sm'), h('span', p.caption.split('\n')[0]), h('small', '@littlehouseflower · ' + t('ig.reel') + (p.views ? ' · ' + U.fmtNumber(p.views) : ''))));
+        const quote = h('button.mtile.quote', { type: 'button', onClick: e => LHF.viewer.open(list, i, e.currentTarget) }, ui.heartTag('sm'), h('span', p.caption.split('\n')[0]), h('small', '@littlehouseflower · ' + t('ig.reel') + (p.views ? ' · ' + U.fmtNumber(p.views) : '')));
+        put(quote, cols === 2 ? 1.3 : .8); first = first || quote;
         return;
       }
       const key = p.images[0];
       const tile = h('button.mtile', { type: 'button', style: { '--ar': LHF.img.ratio(key) }, 'aria-label': pick(p.label), onClick: e => LHF.viewer.open(list, i, e.currentTarget) },
-        ui.mediaStatus(LHF.img.pic(key, { eager: i < 4 }),{nestedControl:true}), h('span.ov'), p.type === 'reel' ? h('span.kind', ui.icon('play')) : (p.images.length > 1 ? h('span.kind', ui.icon('copy')) : null),
+        ui.mediaStatus(LHF.img.pic(key, { eager: i < 4 }),{nestedControl:true}), h('span.ov'), p.type === 'reel' ? h('span.clip-play', { 'aria-hidden': 'true' }, ui.icon('play')) : (p.images.length > 1 ? h('span.kind', ui.icon('copy')) : null),
         h('span.lab', pick(p.label), p.productId ? ' · ' + ui.priceLabel(LHF.catalog.byId(p.productId)) : ''));
-      grid.appendChild(tile);
+      put(tile, 1 / LHF.img.ratio(key)); first = first || tile;
     });
     /* keyboard focus moves to the first new post instead of falling to the page */
-    if (list.length > shown) more.appendChild(ui.btn(t('ig.loadMore'), { onClick: () => { const before = grid.children.length; shown += 12; syncQuery(); render(); const first = grid.children[before]; if (first) first.focus(); } }));
+    if (list.length > shown) more.appendChild(ui.btn(t('ig.loadMore'), { onClick: () => { shown += 12; syncQuery(); const next = render(true); if (next) next.focus(); } }));
     more.appendChild(h('p.small.muted', t('ig.follow')));
     more.appendChild(h('div.socials', LHF.nav.social('ig'), LHF.nav.social('fb'), LHF.nav.social('line')));
+    return first;
   }
   render();
+  const onSize = () => { if (colsFor() !== cols) render(); };
+  window.addEventListener('resize', onSize); R.onLeave(() => window.removeEventListener('resize', onSize));
   if (query.post) { const list = items(); const idx = list.findIndex((p) => p.id === query.post); if (idx > -1) setTimeout(() => {if(page.isConnected)LHF.viewer.open(list, idx);}, 80); }
   return page;
 };
@@ -3613,7 +3973,7 @@ LHF.pages.story = function () {
   const quotes = LHF.posts.posts.filter((p) => p.type === 'reel' && !p.caption.startsWith('#') && /[ก-๙]/.test(p.caption.split('\n')[0])).slice(0, 3);
   return h('div.page.page-enter',
     h('div.wrap.plain', h('div.oc-hero.is-tall',
-      h('div', h('h1.sh-t', t('story.title')), h('p.sh-s', t('story.p1')), h('p', t('story.p2')), h('div.row-acts', ui.btn(t('nav.flowers'), { className: 'btn-primary btn-lg', href: R.href('/flowers') }), ui.btn(t('nav.instagram'), { className: 'btn-lg', href: R.href('/instagram') }))),
+      h('div', h('h1.sh-t', t('story.title')), h('p.sh-s', t('story.p1')), h('p.sh-s', t('story.p2')), h('div.row-acts', ui.btn(t('nav.flowers'), { className: 'btn-primary btn-lg', href: R.href('/flowers') }), ui.btn(t('nav.instagram'), { className: 'btn-lg', href: R.href('/instagram') }))),
       LHF.img.pic('red_crown', { eager: true, pos: '50% 40%' })),
     h('section.band', h('div.sh', h('h2.sh-t', t('story.materials'))), h('ul.with', [['red_black', 'story.m1'], ['kitty', 'story.m2'], ['box_congrats', 'story.m3'], ['promo_bouquets', 'story.m4']].map(([k, s]) => h('li', LHF.img.pic(k, { decorative: true, pos: LHF.cards.crop(k) }), h('p', t(s)))))),
     h('section.band', h('div.sh', h('h2.sh-t', t('story.voice'))), h('div.voices', quotes.map((q) => h('a', { href: q.url, target: '_blank', rel: 'noopener' }, h('span', q.caption.split('\n')[0]), h('small', LHF.i18n.fmtDate(q.date, 'short') + ' · Instagram')))))));
@@ -3643,8 +4003,8 @@ LHF.pages.visit = function () {
           row(t('visit.pickup'), t('visit.pickupVal')),
           row(t('visit.delivery'), t('visit.deliveryVal')),
           row(t('visit.social'), h('div.socials', LHF.nav.social('ig'), LHF.nav.social('fb'), LHF.nav.social('line')))),
-        h('div.notice.rose', ui.icon('phone', 18), h('span', t('visit.urgent'))),
-        h('div.contact-actions', ui.btn('LINE ' + S.lineId, { className: 'btn-primary', href: S.lineUrl, target: '_blank', icon: 'line' }), ui.btn(phone, { href: 'tel:' + S.phoneTel, icon: 'phone' }), ui.btn(t('nav.reserve'), { href: R.href('/order'), icon: 'flower' }), ui.btn(t('visit.map'), { href: S.mapsUrl, target: '_blank', icon: 'map' })),
+        h('div.notice', ui.icon('line', 18), h('span', t('visit.urgent'))),
+        h('div.contact-actions', ui.btn('LINE ' + S.lineId, { className: 'btn-primary', href: S.lineUrl, target: '_blank', icon: 'line' }), ui.btn(phone, { href: 'tel:' + S.phoneTel, icon: 'phone' })),
         h('section', ui.head({ title: t('terms.title'), sub: t('terms.sub'), titleClass: 'h3' }),
           h('dl.contact-list', row(t('terms.pay'), t('terms.payVal')), row(t('terms.fee'), t('terms.feeVal')), row(t('terms.change'), t('terms.changeVal')), row(t('terms.season'), t('terms.seasonVal'))))),
       mapFigure())));
@@ -3765,16 +4125,16 @@ LHF.pages.custom = function (params, query) {
   function drawChips() { U.empty(chips).append(...flowers.map(([id, f]) => { const on = c.flowers.includes(id); return h('button.chip2', { type: 'button', 'aria-pressed': on, disabled: !on && c.flowers.length >= 4, onClick: (e) => { keep({ flowers: on ? c.flowers.filter((x) => x !== id) : c.flowers.concat(id) }); const i = Array.from(chips.children).indexOf(e.currentTarget); drawChips(); chips.children[i].focus({ preventScroll: true }); } }, pick(f)); })); }
 
   const tiers = LHF.data.bookingDefaults.budgetTiers, budget = h('div.ds-budget', { role: 'radiogroup', 'aria-labelledby': 'ds-b' }), err = h('p.field-err', { role: 'alert', hidden: true });
-  function drawBudget() { U.empty(budget).append(...tiers.map((x) => { const on = c.budgetTier === x.id; return h('label.pick', { class: on ? 'is-on' : '' }, h('input', { type: 'radio', name: 'budget', value: x.id, checked: on, onChange: () => { keep({ budgetTier: x.id, budgetCustom: '' }); err.hidden = true; U.qsa('.pick', budget).forEach((y) => y.classList.toggle('is-on', y.querySelector('input').checked)); } }), LHF.finder.range(x)); })); }
+  function drawBudget() { U.empty(budget).append(...tiers.map((x) => { const on = c.budgetTier === x.id; return h('label.pick', { class: on ? 'is-on' : '' }, h('input', { type: 'radio', name: 'budget', value: x.id, checked: on, onChange: () => { keep({ budgetTier: x.id, budgetCustom: '' }); err.hidden = true; budget.classList.remove('is-error'); budget.removeAttribute('aria-invalid'); U.qsa('.pick', budget).forEach((y) => y.classList.toggle('is-on', y.querySelector('input').checked)); } }), LHF.finder.range(x)); })); }
   const feel = h('input.input', { maxlength: 120, value: c.feel, placeholder: tr('เช่น กระดาษขาว ริบบิ้นแดงเข้ม', 'e.g. white paper, dark red ribbon'), onInput: (e) => keep({ feel: e.target.value }) });
   const notes = h('textarea.textarea', { rows: 3, maxlength: 400, placeholder: c.style === 'wreath' ? tr('ชื่อผู้วายชนม์ วัด ศาลา เวลาสวด และข้อความบนป้าย', 'Name of the deceased, temple, sala, prayer time and the ribbon wording') : tr('เช่น ช่อสูงไม่เกิน 60 ซม. ไม่เอาดอกไม้กลิ่นแรง', 'e.g. no taller than 60 cm, nothing strongly scented'), onInput: (e) => keep({ notes: e.target.value }) });
   notes.value = c.notes;
-  const occ = h('select.select', { onChange: (e) => keep({ occasion: e.target.value }) }, h('option', { value: '' }, tr('ไม่ระบุ', 'Not sure yet')), C.occasions.map((o) => h('option', { value: o.id, selected: c.occasion === o.id }, pick(o))));
+  const occ = LHF.choose({ value: c.occasion, label: tr('โอกาส', 'Occasion'), options: [['', tr('ไม่ระบุ', 'Not sure yet')]].concat(C.occasions.map((o) => [o.id, pick(o)])), onPick: (v) => keep({ occasion: v }) });
   const ref = h('label.check', h('input', { type: 'checkbox', checked: c.hasReference, onChange: (e) => keep({ hasReference: e.target.checked }) }), h('span.box', ui.icon('check')), h('span', tr('มีรูปตัวอย่าง จะส่งให้ร้านในแชต LINE', 'I have a reference photo and will send it in the LINE chat')));
 
   const submit = h('button.btn.btn-primary.btn-lg', { type: 'button', onClick: done }, ui.icon('bag', 20), inBag() ? tr('บันทึกการแก้ไข', 'Save changes') : tr('ใส่ตะกร้าเพื่อขอราคา', 'Add to bag for a quote'));
   function done() {
-    if (!c.budgetTier) { err.hidden = false; err.textContent = tr('เลือกงบก่อนนะคะ ร้านจะได้จัดให้พอดี', 'Choose a budget so we can design to it.'); const f = budget.querySelector('input'); f.focus(); budget.scrollIntoView({ block: 'center', behavior: U.reducedMotion() ? 'auto' : 'smooth' }); return; }
+    if (!c.budgetTier) { err.hidden = false; err.textContent = tr('เลือกงบก่อนนะคะ ร้านจะได้จัดให้พอดี', 'Choose a budget so we can design to it.'); budget.classList.add('is-error'); budget.setAttribute('aria-invalid', 'true'); const f = budget.querySelector('input'); f.focus(); budget.scrollIntoView({ block: 'center', behavior: U.reducedMotion() ? 'auto' : 'smooth' }); return; }
     const d = LHF.store.draft();
     LHF.store.setDraft({ type: 'custom', items: d.items || [], custom: Object.assign({}, c, { ready: true }) });
     const btn = Array.from(U.qsa('.bag-btn')).find((b) => b.offsetParent !== null), look = K.byId(c.look), m = look && LHF.img.meta(look.image);
@@ -3791,7 +4151,7 @@ LHF.pages.custom = function (params, query) {
       h('div', h('h1.sh-t', t('nav.custom')), h('p.sh-s', tr('เลือกภาพที่ใกล้ใจ บอกงบ แล้วร้านเสนอราคาทาง LINE ยังไม่มีค่าใช้จ่าย', 'Choose the picture closest to what you want and set a budget. We send a price on LINE. Nothing to pay yet.'))),
       part('ds-a', tr('เลือกแบบ', 'Choose a design'), shapes, tones),
       part('ds-b', tr('งบต่อชิ้น', 'Budget for each piece'), budget, err),
-      part('ds-c', tr('อยากให้ปรับตรงไหน', 'What should we change?'), h('p.small.muted', tr('ไม่บังคับ ภาพด้านบนไม่เปลี่ยนตาม แต่ร้านอ่านทุกข้อ', 'Optional. The picture won’t change, but the florist reads everything.')), h('label.field', h('span.label', tr('สีกระดาษ ริบบิ้น หรือดอกไม้', 'Paper, ribbon or flower colours')), feel), h('div.field', h('span.label', tr('ดอกไม้ที่อยากได้ (เลือกได้ 4 ชนิด)', 'Flowers you would like (up to 4)')), chips), h('div.field-row', h('label.field', h('span.label', tr('โอกาส', 'Occasion')), occ)), h('label.field', h('span.label', tr('ถึงร้าน', 'Note to the florist')), notes), ref),
+      part('ds-c', tr('อยากให้ปรับตรงไหน', 'What should we change?'), h('p.small.muted', tr('ไม่บังคับ ภาพด้านบนไม่เปลี่ยนตาม แต่ร้านอ่านทุกข้อ', 'Optional. The picture won’t change, but the florist reads everything.')), h('label.field', h('span.label', tr('สีกระดาษ ริบบิ้น หรือดอกไม้', 'Paper, ribbon or flower colours')), feel), h('div.field', h('span.label', tr('ดอกไม้ที่อยากได้ (เลือกได้ 4 ชนิด)', 'Flowers you would like (up to 4)')), chips), h('div.field-row', h('div.field', h('span.label', { 'aria-hidden': 'true' }, tr('โอกาส', 'Occasion')), occ)), h('label.field', h('span.label', tr('ถึงร้าน', 'Note to the florist')), notes), ref),
       h('div.ds-go', submit, h('a.tlink', { href: LHF.data.shop.lineUrl, target: '_blank', rel: 'noopener' }, ui.icon('line', 18), tr('คุยกับร้านก่อน', 'Talk to the shop first'))))));
 };
 
@@ -3814,15 +4174,23 @@ LHF.pages.track = function (params, query) {
   const U = LHF.util, h = U.h, t = (k, p) => LHF.i18n.t(k, p), tr = (th, en) => (LHF.i18n.lang === 'th' ? th : en), ui = LHF.ui, R = LHF.router, S = LHF.data.shop, O = LHF.orders;
   const out = h('div.tk-out'), recent = h('div');
   const input = h('input.input', { name: 'ref', autocomplete: 'off', autocapitalize: 'characters', spellcheck: 'false', placeholder: 'LH261226-ABCD', value: query.ref || '', 'aria-describedby': 'tk-hint' });
-  const form = h('form.tk-form', { onSubmit: (e) => { e.preventDefault(); look(input.value); } }, h('label.field', h('span.label', t('done.ref')), input), h('button.btn.btn-primary.btn-lg', { type: 'submit' }, tr('ดูออเดอร์', 'Find order')), h('p.small.muted', { id: 'tk-hint' }, tr('หมายเลขอยู่ในข้อความที่คุณส่งให้ร้านทาง LINE', 'The number is in the message you sent us on LINE.')));
-  const page = h('div.page.page-enter', h('div.wrap.tk', h('div.tk-head', h('h1.sh-t', t('nav.track')), form), h('div', out, recent)));
+  /* a number that cannot be right is answered at the field, not in a card elsewhere */
+  const bad = h('p.field-err', { id: 'tk-err', role: 'alert', hidden: true });
+  const field = h('label.field', h('span.label', t('done.ref')), input, h('span.hint', { id: 'tk-hint' }, tr('หมายเลขอยู่ในข้อความที่คุณส่งให้ร้านทาง LINE', 'The number is in the message you sent us on LINE.')));
+  const fail = (m) => { bad.hidden = !m; bad.textContent = m || ''; field.classList.toggle('is-error', !!m); if (m) input.setAttribute('aria-invalid', 'true'); else input.removeAttribute('aria-invalid'); };
+  input.setAttribute('aria-describedby', 'tk-hint tk-err'); input.addEventListener('input', () => fail(''));
+  const form = h('form.tk-form', { novalidate: true, onSubmit: (e) => { e.preventDefault(); look(input.value); } }, field, bad, h('button.btn.btn-primary.btn-lg', { type: 'submit' }, tr('ดูออเดอร์', 'Find order')));
+  /* where the number is: the last line of the message sent on LINE */
+  const where = h('div.tk-where', LHF.fig.make('line-number', form));
+  const page = h('div.page.page-enter', h('div.wrap.tk', h('div.tk-head', h('h1.sh-t', t('nav.track')), form, where), h('div', out, recent)));
 
   async function look(ref) {
-    ref = String(ref || '').trim(); U.empty(out);
-    if (!ref) { input.focus(); return; }
+    ref = String(ref || '').trim(); U.empty(out); fail('');
+    if (!ref) { fail(t('book.err.required')); input.focus(); return; }
     const b = await O.find(ref);
+    if (!b && !/^LH\d{6}-?[A-Z0-9]{4}$/i.test(ref.replace(/\s/g, ''))) { recent.hidden = false; where.hidden = false; fail(tr('หมายเลขออเดอร์ขึ้นต้นด้วย LH ตามด้วยตัวเลข 6 หลัก และตัวอักษรอีก 4 ตัว', 'Order numbers start with LH, then 6 digits and 4 more characters.')); input.focus(); return; }
     U.empty(out).appendChild(b ? order(b) : missing(ref));
-    recent.hidden = !!b;
+    recent.hidden = !!b; where.hidden = !!b;
     const f = out.querySelector('h2'); if (f) { f.tabIndex = -1; f.focus({ preventScroll: false }); }
   }
   function order(b, sample) {
@@ -3893,6 +4261,8 @@ LHF.pages.order = function (params, query) {
   let step = STEPS.includes(query.step) && canEnter(query.step) ? query.step : firstIncomplete();
   if (query.step && query.step !== step) { try { history.replaceState(null, '', R.href('/order', { step })); } catch (e) { /* the address just stays */ } }
   let loadMap = {};
+  let side = null, mini = null;   // the summary beside the step, and its one line on a phone
+  const tr = (th, en) => (LHF.i18n.lang === 'th' ? th : en);
   let sending = false;
   let flash = '';   // a message for the top of the next step shown
   let errSeq = 0;
@@ -3950,17 +4320,31 @@ LHF.pages.order = function (params, query) {
     return 'review';
   }
   function canEnter(s) { return s === 'card' || STEPS.indexOf(s) <= STEPS.indexOf(firstIncomplete()); }
-  function save(patch) { d = Object.assign({}, d, patch); LHF.store.setDraft(d); }
+  function save(patch) { d = Object.assign({}, d, patch); LHF.store.setDraft(d); drawSum(); }
   function go(next) {
     if (!canEnter(next)) { next = firstIncomplete(); flash = flash || t('book.err.first'); }
     step = next; try { history.replaceState(null, '', R.href('/order', { step })); } catch (e) {} render(); window.scrollTo({ top: Math.max(0, sheet.getBoundingClientRect().top + window.scrollY - 90), behavior: U.reducedMotion() ? 'auto' : 'smooth' });
   }
-  /* the steps as a list a screen reader can read: where you are, and what is done */
+  /* what is being ordered, in view from the day to the card: beside the step on a wide screen, one line that
+     opens on a phone. The bag and the review show it themselves. */
+  function sumBody() {
+    const s = E.priceSummary(d), row = (img, name, meta, price) => h('li', img ? LHF.img.el(img, { alt: '' }) : h('span.thumb-empty'), h('div', h('b', name), h('span', meta)), h('span.num', price)), out = h('ul.sum-items');
+    if (E.hasBrief(d)) { const c = d.custom, l = c.look && LHF.looks.byId(c.look), p = c.fromProduct && C.byId(c.fromProduct); out.appendChild(row((l && l.image) || (p && p.image), t('custom.summary'), briefLine(c), '')); }
+    s.items.forEach((i) => out.appendChild(row(i.product.image, pick(i.product.name), i.qty > 1 ? i.qty + ' × ' + unitLabel(i) : i.kind === 'quote' ? t('price.quote') : '', i.kind === 'quote' ? '' : LHF.i18n.fmtPrice(i.line))));
+    const facts = [[t('book.step.when'), d.date ? LHF.i18n.fmtDate(d.date, 'weekday') + (d.windowLabel ? ' · ' + d.windowLabel.replace(/\s*–\s*/, '–') : '') : ''], [t('book.step.how'), d.fulfil ? t('book.how.' + d.fulfil) : '']].filter((x) => x[1]);
+    const totals = LHF.bag.totals(); if (d.date) { const early = totals.lastElementChild; if (early) early.remove(); }
+    return [out, facts.length ? h('dl.bag-sum.sum-facts', facts.map(([k, v]) => h('div', h('dt', k), h('dd', v)))) : null, totals];
+  }
+  function drawSum() {
+    if (side) U.empty(side).append(h('h2.h3', tr('สรุปออเดอร์', 'Your order so far')), ...sumBody().filter(Boolean));
+    if (mini) { const s = E.priceSummary(d), first = s.items[0], look = E.hasBrief(d) && d.custom.look && LHF.looks.byId(d.custom.look), img = (look && look.image) || (first && first.product.image), n = s.items.reduce((a, i) => a + i.qty, 0) + (E.hasBrief(d) ? 1 : 0), was = mini.open; U.empty(mini).append(h('summary', img ? LHF.img.el(img, { alt: '' }) : h('span.thumb-empty'), h('span', tr('ดอกไม้ ' + n + ' ชิ้น', n + (n === 1 ? ' piece' : ' pieces'))), h('b.num', s.subtotal > 0 ? LHF.i18n.fmtPrice(s.subtotal) : t('price.quote')), ui.icon('down', 20)), h('div', ...sumBody().filter(Boolean))); mini.open = was; }
+  }
+  /* the steps as a list a screen reader can read: where you are, and what is done. A finished one is a way back. */
   function progress() {
     const i = STEPS.indexOf(step);
     return h('div.book-progress',
       h('div.steps', { 'aria-hidden': 'true' }, STEPS.map((s, k) => h('div.step', { class: k < i ? 'done' : k === i ? 'cur' : '' }))),
-      h('ol.step-labels', { 'aria-label': t('book.progress') }, STEPS.map((s, k) => h('li', { class: k === i ? 'cur' : '', 'aria-current': k === i ? 'step' : null }, k < i ? h('span.sr-only', t('book.progress.done') + ' ') : null, t('book.step.' + s)))));
+      h('ol.step-labels', { 'aria-label': t('book.progress') }, STEPS.map((s, k) => h('li', { class: k === i ? 'cur' : k < i ? 'was' : '', 'aria-current': k === i ? 'step' : null }, k < i ? h('button', { type: 'button', onClick: () => go(s) }, ui.icon('check', 14), h('span.sr-only', t('book.progress.done') + ' '), t('book.step.' + s)) : t('book.step.' + s), k === i ? h('span.step-of', { 'aria-hidden': 'true' }, (k + 1) + ' / ' + STEPS.length) : null))));
   }
   function nav(opts) {
     const i = STEPS.indexOf(step);
@@ -3971,7 +4355,10 @@ LHF.pages.order = function (params, query) {
     body.appendChild(progress());
     const s = { what: stepWhat, when: stepWhen, how: stepHow, who: stepWho, card: stepCard, review: stepReview }[step]();
     if (flash) { s.insertBefore(h('div.notice.rose', { role: 'alert' }, flash), s.children[1] || null); flash = ''; }
-    body.appendChild(s);
+    const withSum = ['when', 'how', 'who', 'card'].includes(step);
+    side = withSum ? h('aside.sum', { 'aria-label': tr('สรุปออเดอร์', 'Your order so far') }) : null; mini = withSum ? h('details.sum-mini') : null;
+    drawSum();
+    body.appendChild(h('div.book-cols', { class: withSum ? '' : 'is-one' }, mini, s, side));
     ui.reveal(body);
     /* the control that was focused has just been removed — move focus to the new step */
     const head = body.querySelector('.book-sheet > h2');
@@ -3997,7 +4384,7 @@ LHF.pages.order = function (params, query) {
   function focusFirstInvalid() {
     const f = body.querySelector('[aria-invalid="true"]');
     if (!f) return;
-    const target = f.matches('input, select, textarea') ? f : f.querySelector('input:not([disabled])');
+    const target = f.matches('input, button, textarea') ? f : f.querySelector('input:not([disabled])');
     if (target) target.focus();
   }
   /* prices as the order may state them: exact, "from", or on request */
@@ -4018,6 +4405,7 @@ LHF.pages.order = function (params, query) {
       const lead = E.leadFor(d, settings);
       if (E.dateStatus(d.date, E.ctx(settings), null, { type: d.type, leadDays: lead }).ok) return;
       save({ date: null, windowId: null, windowLabel: null });
+      U.empty(sum).appendChild(LHF.bag.totals());
       leadNote.hidden = false; leadNote.textContent = t('book.what.dateDropped', { n: lead });
     };
     if (!(d.items || []).length && !E.hasBrief(d)) return h('div.book-sheet', h('h2.h2', t('book.what.title')), LHF.bag.empty());
@@ -4055,7 +4443,7 @@ LHF.pages.order = function (params, query) {
     /* day counts exist only where orders are shared (inside the artifact) */
     LHF.db.ready.then((b) => { if (b !== 'artifact') return; LHF.db.loadMap(c.today, c.horizon).then((m) => { loadMap = m; cal = LHF.calendar.create(calOpts(cal.value || d.date)); U.empty(holder).appendChild(cal.el); }).catch(() => {}); });
     const err = h('div.notice.rose', { hidden: true, role: 'alert' }, t('book.err.day'));
-    return h('div.book-sheet', h('h2.h2', t('book.when.title')), err, box, nav({ onNext: () => {
+    return h('div.book-sheet', h('h2.h2', t('book.when.title')), box, err, nav({ onNext: () => {
       if (!d.date) { err.hidden = false; return; }
       /* the order may have changed since the day was picked (a longer-lead bouquet) */
       if (!E.dateStatus(d.date, E.ctx(settings), loadMap[d.date], { type: d.type, leadDays: E.leadFor(d, settings) }).ok) { save({ date: null, windowId: null, windowLabel: null }); flash = t('book.err.stale'); render(); return; }
@@ -4076,7 +4464,7 @@ LHF.pages.order = function (params, query) {
       U.empty(winBox);
       if (!d.fulfil) return;
       E.windowsFor(d.date, d.fulfil, c, loadMap[d.date]).forEach((w) => {
-        const lab = h('label.window', { class: (w.ok ? '' : 'is-off') + (d.windowId === w.id ? ' is-on' : '') }, h('input', { type: 'radio', name: 'window', value: w.id, disabled: !w.ok, checked: d.windowId === w.id, onChange: () => { save({ windowId: w.id, windowLabel: w.start + '–' + w.end }); winBox.querySelectorAll('.window').forEach((x) => x.classList.toggle('is-on', x === lab)); fieldErr(winBox, ''); } }), h('span', w.start + ' – ' + w.end), h('span.sub', w.gone ? t('book.when.windowGone') : w.full ? t('book.when.windowFull') : (LHF.db.sharedCapacity && w.remaining != null && w.remaining <= 2 ? t('book.when.low', { n: w.remaining }) : '')));
+        const lab = h('label.window', { class: (w.ok ? '' : 'is-off') + (d.windowId === w.id ? ' is-on' : '') }, h('input', { type: 'radio', name: 'window', value: w.id, disabled: !w.ok, checked: d.windowId === w.id, onChange: () => { save({ windowId: w.id, windowLabel: w.start + '–' + w.end }); winBox.querySelectorAll('.window').forEach((x) => x.classList.toggle('is-on', x === lab)); fieldErr(winBox, ''); } }), h('span', w.start + '–' + w.end), h('span.sub', w.gone ? t('book.when.windowGone') : w.full ? t('book.when.windowFull') : (LHF.db.sharedCapacity && w.remaining != null && w.remaining <= 2 ? t('book.when.low', { n: w.remaining }) : '')));
         winBox.appendChild(lab);
       });
     }
@@ -4085,22 +4473,23 @@ LHF.pages.order = function (params, query) {
       fulfilCards.appendChild(lab);
     });
     const a = d.address || {};
-    const provSel = h('select.select', { 'aria-required': 'true', onChange: (e) => { save({ address: Object.assign({}, d.address, { province: e.target.value, district: '' }) }); renderDistricts(); fieldErr(provSel, ''); } }, h('option', { value: '' }, t('book.how.province')), LHF.data.delivery.provinces.map((p) => h('option', { value: p.id, selected: a.province === p.id }, pick(p))));
-    const distWrap = h('label.field', h('span.label', t('book.how.district')));
+    const chooseOne = LHF.i18n.lang === 'th' ? 'เลือก' : 'Choose';
+    const provSel = LHF.choose({ value: a.province, label: t('book.how.province'), prompt: chooseOne, attrs: { 'aria-required': 'true' }, options: LHF.data.delivery.provinces.map((p) => [p.id, pick(p)]), onPick: (v) => { save({ address: Object.assign({}, d.address, { province: v, district: '' }) }); renderDistricts(); } });
+    const distWrap = h('div.field', h('span.label', { 'aria-hidden': 'true' }, t('book.how.district')));
     const distCtl = () => distWrap.querySelector('.input, .select');
     function renderDistricts() {
       const prov = LHF.data.delivery.provinces.find((p) => p.id === (d.address || {}).province);
       const old = distCtl(); if (old) old.remove();
       fieldErr(distWrap, '');
-      if (prov && prov.districts.length) distWrap.appendChild(h('select.select', { 'aria-required': 'true', onChange: (e) => save({ address: Object.assign({}, d.address, { district: e.target.value }) }) }, h('option', { value: '' }, t('book.how.district')), prov.districts.map((x) => h('option', { value: x, selected: (d.address || {}).district === x }, x))));
-      else distWrap.appendChild(h('input.input', { maxlength: 80, 'aria-required': 'true', placeholder: t('book.how.district'), value: (d.address || {}).district || '', onInput: (e) => save({ address: Object.assign({}, d.address, { district: e.target.value }) }) }));
+      if (prov && prov.districts.length) distWrap.appendChild(LHF.choose({ value: (d.address || {}).district, label: t('book.how.district'), prompt: chooseOne, attrs: { 'aria-required': 'true' }, options: prov.districts.map((x) => [x, x]), onPick: (v) => save({ address: Object.assign({}, d.address, { district: v }) }) }));
+      else distWrap.appendChild(h('input.input', { maxlength: 80, 'aria-required': 'true', 'aria-label': t('book.how.district'), value: (d.address || {}).district || '', onInput: (e) => save({ address: Object.assign({}, d.address, { district: e.target.value }) }) }));
     }
     renderDistricts();
     const addrIn = h('textarea.textarea', { rows: 2, maxlength: 500, 'aria-required': 'true', placeholder: t('book.how.addressPh'), onInput: (e) => save({ address: Object.assign({}, d.address, { line: e.target.value }) }) });
     addrIn.value = a.line || '';
     const addr = h('div.stack', { hidden: d.fulfil !== 'delivery' },
       h('label.field', h('span.label', t('book.how.address')), addrIn),
-      h('div.field-row', h('label.field', h('span.label', t('book.how.province')), provSel), distWrap),
+      h('div.field-row', h('div.field', h('span.label', { 'aria-hidden': 'true' }, t('book.how.province')), provSel), distWrap),
       h('label.field', h('span.label', t('book.how.landmark')), h('input.input', { maxlength: 200, value: a.note || '', onInput: (e) => save({ address: Object.assign({}, d.address, { note: e.target.value }) }) })),
       h('div.notice', ui.icon('map', 18), h('span', t('home.dist.fee'))));
     renderWindows();
@@ -4177,13 +4566,15 @@ LHF.pages.order = function (params, query) {
     const sum = E.priceSummary(d);
     const brief = E.hasBrief(d);
     /* consent is asked for every order: never ticked in advance, never stored */
-    const consentIn = h('input', { type: 'checkbox' });
+    const consentIn = h('input', { type: 'checkbox', 'aria-describedby': 'review-err', onChange: () => { err.hidden = true; consentIn.removeAttribute('aria-invalid'); } });
     const consent = h('div.stack', { style: { display: 'grid', gap: '6px' } }, h('label.check', consentIn, h('span.box', ui.icon('check')), h('span', t('book.review.consent'))), h('p.tiny', h('a.link', { href: R.href('/privacy') }, t('book.privacyLink'))));
     /* honeypot: hidden from people and from assistive technology; a form-filling
        bot fills it in, and its value travels as the top-level `hp` for the script */
     const hp = h('input', { type: 'text', name: 'website', tabindex: -1, autocomplete: 'off' });
     const trap = h('div.sr-only', { 'aria-hidden': 'true' }, hp);
-    const err = h('div.notice.rose', { hidden: true, role: 'alert' });
+    /* said just above the button that was pressed, never a screen away from it */
+    const err = h('div.notice.rose', { id: 'review-err', hidden: true, role: 'alert' });
+    const showErr = () => { err.hidden = false; err.scrollIntoView({ block: 'nearest', behavior: U.reducedMotion() ? 'auto' : 'smooth' }); };
     const submitLabel = h('span', t('book.review.submit'));
     const submitBtn = h('button.btn.btn-primary.btn-lg', { type: 'button', onClick: submit }, submitLabel, ui.icon('arrow', 18));
     const editLink = (s) => h('a.edit', { href: R.href('/order', { step: s }), onClick: (e) => { e.preventDefault(); go(s); } }, t('book.edit'));
@@ -4195,21 +4586,23 @@ LHF.pages.order = function (params, query) {
     const rows = h('div.book-summary',
       h('div.row', h('span.k', t('book.step.what'), editLink('what')), h('span', whatText)),
       d.colourNote ? h('div.row', h('span.k', t('book.sum.colour')), h('span', d.colourNote)) : null,
-      h('div.row', h('span.k', t('book.step.when'), editLink('when')), h('span', d.date ? LHF.i18n.fmtDate(d.date, 'weekday') + ' · ' + (d.windowLabel || '') : '—')),
-      h('div.row', h('span.k', t('book.step.how'), editLink('how')), h('span', (d.fulfil ? t('book.how.' + d.fulfil) : '—') + (d.fulfil === 'delivery' && d.address ? ' · ' + [addr.line, addr.district, pick((LHF.data.delivery.provinces.find((p) => p.id === addr.province) || {}))].filter(Boolean).join(' ') : ''))),
-      h('div.row', h('span.k', t('book.step.who'), editLink('who')), h('span', cust.name ? cust.name + ' · ' + E.fmtPhone(cust.phone) + (rec.name && rec.name !== cust.name ? ' → ' + rec.name : '') : '—')),
+      h('div.row', h('span.k', t('book.step.when'), editLink('when')), h('span', d.date ? [LHF.i18n.fmtDate(d.date, 'weekday') + (d.windowLabel ? ' · ' : ''), d.windowLabel ? h('span.nb', d.windowLabel) : ''] : '—')),
+      h('div.row', h('span.k', t('book.step.how'), editLink('how')), h('span', (d.fulfil ? t('book.how.' + d.fulfil) : '—') + (d.fulfil === 'delivery' && d.address ? ' · ' + [addr.line, addr.district, pick((LHF.data.delivery.provinces.find((p) => p.id === addr.province) || {}))].filter(Boolean).join(' ') + (addr.note ? ' (' + addr.note + ')' : '') : ''))),
+      h('div.row', h('span.k', t('book.who.you'), editLink('who')), h('span', cust.name ? cust.name + ' · ' + E.fmtPhone(cust.phone) + (cust.line ? ' · LINE ' + cust.line : '') : '—')),
+      h('div.row', h('span.k', t('book.who.recipient'), editLink('who')), h('span', rec.name && (d.sameAsMe === false || rec.name !== cust.name) ? rec.name + ' · ' + E.fmtPhone(rec.phone) : t('book.who.sameAsMe'))),
+      d.fulfil === 'delivery' && d.anonymous ? h('div.row', h('span.k', t('book.who.anon')), h('span', ui.icon('check', 18))) : null,
       brief ? h('div.row', h('span.k', t('custom.step.budget')), h('span', d.custom.budgetCustom ? fmt(d.custom.budgetCustom) : (function () { const tr = (settings.budgetTiers || []).find((x) => x.id === d.custom.budgetTier); return tr ? (tr.max ? fmt(tr.min) + ' – ' + fmt(tr.max) : fmt(tr.min) + '+') : ''; })())) : null,
       sum.subtotal > 0 ? h('div.row', h('span.k', t('book.review.subtotal')), h('span.price.price-sm', sum.items.every((i) => i.kind === 'firm') ? fmt(sum.subtotal) : t('book.review.fromTotal', { price: fmt(sum.subtotal) }))) : null,
       h('div.row', h('span.k', t('book.review.delivery')), h('span.small', d.fulfil === 'delivery' ? t('book.review.deliveryNote') : t('book.review.pickupNote'))),
       sum.hasQuote ? h('div.row', h('span.k', t('book.review.total')), h('span', { style: { textAlign: 'right' } }, LHF.sink.totalLabel({ hasQuote: true, subtotal: sum.subtotal }))) : h('div.row.total', h('span.k', t('book.review.total')), h('span.price.price-md', (sum.priceFrom ? t('book.review.fromTotal', { price: fmt(sum.subtotal) }) : fmt(sum.subtotal)) + delivery)),
       sum.priceFrom ? h('div.row', h('span.k', ''), h('span.small', t('book.review.fromNote'))) : null);
-    const cardPrev = h('div.card-paper.review-receipt', ui.heartTag('sm'), h('div.tiny', t('done.card')), h('div.hand', (d.card && d.card.message) || '—'), h('div.tiny', t('book.card.sub')));
+    const cardPrev = h('div.card-paper.review-receipt', ui.heartTag('sm'), h('div.tiny', t('done.card'), ' ', editLink('card')), h('div.hand', (d.card && d.card.message) || '—'), h('div.tiny', t('book.card.sub')));
     const notes = h('div.stack', { style: { display: 'grid', gap: '10px' } },
       brief && d.custom.hasReference ? h('div.notice', ui.icon('line', 18), h('span', t('book.review.photo'))) : null,
       h('p.small.muted', t('book.review.policy')),
       /* the shop's review promo, mentioned, not a line that changes this order's total */
       h('p.tiny', t('book.review.review5')));
-    return h('div.book-sheet', { 'aria-busy': 'false' }, h('h2.h2', t('book.review.title')), h('p.lede', t('book.review.sub')), err, h('div.review-grid', rows, cardPrev), brief ? LHF.designSnapshot(d.custom) : null, notes, consent, trap, h('div.book-nav', ui.btn(t('book.back'), { onClick: () => go('card'), icon: 'back' }), h('span.spacer'), submitBtn));
+    return h('div.book-sheet', { 'aria-busy': 'false' }, h('h2.h2', t('book.review.title')), h('p.lede', t('book.review.sub')), h('div.review-grid', rows, cardPrev), brief ? LHF.designSnapshot(d.custom) : null, notes, consent, err, trap, h('div.book-nav', ui.btn(t('book.back'), { onClick: () => go('card'), icon: 'back' }), h('span.spacer'), submitBtn));
 
     function setBusy(on) {
       submitBtn.disabled = on;
@@ -4221,13 +4614,15 @@ LHF.pages.order = function (params, query) {
       if (sending) return;
       err.hidden = true;
       if (hp.value) return;
-      if (!consentIn.checked) { err.hidden = false; err.textContent = t('book.err.consent'); consentIn.focus(); return; }
+      if (!consentIn.checked) { err.textContent = t('book.err.consent'); consentIn.setAttribute('aria-invalid', 'true'); consentIn.focus({ preventScroll: true }); showErr(); return; }
       const v = E.validate(Object.assign({}, d, { consent: true }));
       if (Object.keys(v).length) {
-        err.hidden = false;
         const LABELS = { type: t('book.step.what'), items: t('book.step.what'), budget: t('custom.step.budget'), date: t('book.step.when'), fulfil: t('book.step.how'), windowId: t('book.when.window'), customerName: t('book.who.name'), customerPhone: t('book.who.phone'), recipientName: t('book.who.rName'), recipientPhone: t('book.who.rPhone'), addressLine: t('book.how.address'), district: t('book.how.district'), province: t('book.how.province'), cardMessage: t('book.step.card') };
         const names = Array.from(new Set(Object.keys(v).map((k) => LABELS[k]).filter(Boolean)));
         err.textContent = t('book.err.check') + (names.length ? ' ' + names.join(', ') : '');
+        const AT = { type: 'what', items: 'what', budget: 'what', date: 'when', fulfil: 'how', windowId: 'how', addressLine: 'how', district: 'how', province: 'how', customerName: 'who', customerPhone: 'who', recipientName: 'who', recipientPhone: 'who', cardMessage: 'card' }, to = AT[Object.keys(v)[0]];
+        if (to) err.append(' ', ui.btn(t('book.edit'), { className: 'btn-sm', onClick: () => go(to) }));
+        showErr();
         return;
       }
       /* the day is checked again on the shop's clock at the moment of sending: a
@@ -4295,7 +4690,7 @@ LHF.pages.order = function (params, query) {
    not been sent; it never says the shop has seen it.
    ===================================================================== */
 LHF.pages.confirm = function (params) {
-  const U = LHF.util, h = U.h, t = (k, p) => LHF.i18n.t(k, p), ui = LHF.ui, R = LHF.router, pick = (o) => LHF.i18n.pick(o), S = LHF.data.shop, E = LHF.engine, I = LHF.i18n, O = LHF.orders, tr = (th, en) => (I.lang === 'th' ? th : en);
+  const U = LHF.util, h = U.h, t = (k, p) => LHF.i18n.t(k, p), ui = LHF.ui, R = LHF.router, pick = (o) => LHF.i18n.pick(o), S = LHF.data.shop, phone = LHF.i18n.lang === 'en' ? S.phoneIntl : S.phoneDisplay, E = LHF.engine, I = LHF.i18n, O = LHF.orders, tr = (th, en) => (I.lang === 'th' ? th : en);
   const page = h('div.page.page-enter', h('div.wrap.done-wrap'));
   const wrap = page.firstChild;
   const holder = h('div.done', h('p.muted', '…'));
@@ -4341,13 +4736,14 @@ LHF.pages.confirm = function (params) {
         b.colourNote ? h('div.row', h('span.k', t('book.sum.colour')), h('span', b.colourNote)) : null,
         h('div.row', h('span.k', t('book.step.when')), h('span', I.fmtDate(b.date, 'weekday'), b.windowLabel ? h('span.nb', ' · ' + b.windowLabel) : '')),
         h('div.row', h('span.k', t('book.step.how')), h('span', b.fulfil ? t('book.how.' + b.fulfil) : '—')),
-        b.fulfil === 'delivery' && a ? h('div.row', h('span.k', t('book.review.address')), h('span', [a.line, a.district].filter(Boolean).join(' '))) : null,
+        b.fulfil === 'delivery' && a ? h('div.row', h('span.k', t('book.review.address')), h('span', [a.line, a.district, pick(LHF.data.delivery.provinces.find((p) => p.id === a.province) || {})].filter(Boolean).join(' ') + (a.note ? ' (' + a.note + ')' : ''))) : null,
         cu && cu.name ? h('div.row', h('span.k', t('book.who.you')), h('span', cu.name + ' · ' + E.fmtPhone(cu.phone))) : null,
+        cu && b.recipient && b.recipient.name && b.recipient.name !== cu.name ? h('div.row', h('span.k', t('book.who.recipient')), h('span', b.recipient.name + ' · ' + E.fmtPhone(b.recipient.phone))) : null,
         h('div.row.total', h('span.k', t('book.review.total')), h(firm || b.priceFrom ? 'span.price.price-md' : 'span.small', LHF.sink.totalLabel(b))),
         h('div.row', h('span.k', t('book.review.delivery')), h('span.small', b.fulfil === 'delivery' ? t('book.review.deliveryNote') : t('book.review.pickupNote')))),
       b.card && b.card.message ? h('div', { style: { marginTop: '14px' } }, h('div.tiny', t('done.card')), h('div.hand', { style: { fontSize: '22px' } }, b.card.message)) : null,
       /* on paper the footer is gone: the receipt carries the way back to the shop */
-      h('p.tiny.receipt-contact', 'LINE ' + S.lineId + ' · ' + S.phoneDisplay));
+      h('p.tiny.receipt-contact', 'LINE ' + S.lineId + ' · ' + phone));
   }
 
   /* A confirmation link opened on another phone (or after 30 days): the details
@@ -4360,7 +4756,7 @@ LHF.pages.confirm = function (params) {
       refHint ? h('p.done-ref', h('span', t('done.ref')), h('b.num', refHint)) : null,
       h('div.done-go',
         ui.btn(t('done.elsewhere.line'), { className: 'btn-primary btn-lg', icon: 'line', href: refHint ? LHF.sink.lineUrl(t('done.ref') + ' ' + refHint) : S.lineUrl, target: '_blank' }),
-        ui.btn(S.phoneDisplay, { icon: 'phone', className: 'btn-lg', href: 'tel:' + S.phoneTel, attrs: { 'aria-label': t('done.call', { phone: S.phoneDisplay }) } }))));
+        ui.btn(phone, { icon: 'phone', className: 'btn-lg', href: 'tel:' + S.phoneTel, attrs: { 'aria-label': t('done.call', { phone }) } }))));
   }
 
   /* Copy for real: the clipboard API, else a selected textarea — and the toast
@@ -4458,7 +4854,7 @@ LHF.pages.meanings = function () {
   renderLookup();
   const page = h('div.page.page-enter',
     h('div.wrap.section-tight', ui.head({ eyebrow: t('home.meaning.eyebrow'), title: t('mean.title'), sub: t('mean.sub'), level: 'h1', titleClass: 'h1' }),
-      h('div.lookup', { style: { maxWidth: '640px' } }, h('label.label',{for:'meaning-message'}, t('mean.lookupTitle')), h('div.card-paper.card-input', ui.heartTag('sm'), ta), help, counter, status, results, noMatch)),
+      h('div.lookup', { style: { maxWidth: '640px' } }, h('label.label',{for:'meaning-message'}, t('mean.lookupTitle')), h('div.card-paper.card-input', ui.heartTag('sm'), ta, counter), help, status, results, noMatch)),
     h('section.section.meaning-band', h('div.wrap', h('div.entries', { 'data-reveal-group': true }, entries.map((e) => h('article.entry', { class: e.id === 'black_wrap' ? 'dark' : '' },
       h('div.entry-head', h('span.headword', e.flower.en, h('span.n', 'n.')), h('span.entry-th', e.flower.th)),
       h('p.entry-def', pick(e.flower.meaning)),
@@ -4493,10 +4889,10 @@ LHF.pages.privacy = function () {
 
 LHF.pages.notfound = function () {
   const h = LHF.util.h, t = (k) => LHF.i18n.t(k), ui = LHF.ui, R = LHF.router;
-  return h('div.page.page-enter', h('div.wrap.section', h('div.final', ui.heartTag('lg'), h('h1.h1', t('notfound.title')), h('p.lede', t('notfound.sub')),
+  return h('div.page.page-enter', h('div.wrap.section', h('div.final.has-fig', h('div.final-text', h('h1.h1', t('notfound.title')), h('p.lede', t('notfound.sub')),
     /* a broken link still leads somewhere useful: home, every flower, or the shop itself */
     h('div.hero-ctas', ui.btn(t('notfound.home'), { className: 'btn-primary', href: R.href('/') }), ui.btn(t('notfound.flowers'), { href: R.href('/flowers') }),
-      ui.btn('LINE ' + LHF.data.shop.lineId, { href: LHF.data.shop.lineUrl, target: '_blank', icon: 'line' }), ui.btn(LHF.data.shop.phoneDisplay, { href: 'tel:' + LHF.data.shop.phoneTel, icon: 'phone' })))));
+      ui.btn('LINE ' + LHF.data.shop.lineId, { href: LHF.data.shop.lineUrl, target: '_blank', icon: 'line' }), ui.btn(LHF.i18n.lang === 'en' ? LHF.data.shop.phoneIntl : LHF.data.shop.phoneDisplay, { href: 'tel:' + LHF.data.shop.phoneTel, icon: 'phone' }))), LHF.fig.make('door-bare'))));
 };
 LHF.pages.error = function (e) {
   const h = LHF.util.h, t = (k) => LHF.i18n.t(k), ui = LHF.ui, R = LHF.router;
@@ -4887,6 +5283,8 @@ LHF.logoIntro={LAND,STILL,LEAVE,END,artwork,painter,ease,replay:(mode='full')=>l
   const U = LHF.util, R = LHF.router, t = (k) => LHF.i18n.t(k);
 
   /* routes */
+  /* iPhones show a pressed state only on pages that listen for touches */
+  document.addEventListener('touchstart', () => {}, { passive: true });
   R.add('/', () => LHF.pages.home(), { name: 'home', title: () => t('seo.home') });
   R.add('/flowers', (p, q) => LHF.pages.flowers(p, q), { name: 'flowers', title: () => t('seo.flowers') });
   /* an unknown slug renders the not-found page, so it gets the not-found title too */

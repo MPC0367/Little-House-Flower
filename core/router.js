@@ -95,6 +95,7 @@ LHF.router = (function () {
     const prev = current;
     /* the same entry drawn again (a language switch): no scroll, no focus move */
     const rerender = !!prev && (prev.entry ? prev.entry === entryId() : prev.hash === location.hash);
+    if (LHF.choose) LHF.choose.close();
     if (!rerender) closeOverlays();
     runLeave();
     if (prev && prev.entry) scrollMemory.set(prev.entry, window.scrollY);

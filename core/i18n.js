@@ -49,14 +49,15 @@ LHF.i18n = (function () {
   const EN_DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
   const EN_DAYS_MIN = ['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa'];
 
-  /* fmtDate('2026-09-05', 'long'|'short'|'weekday', lang?) — Thai shows Buddhist year */
+  /* fmtDate('2026-09-05', 'long'|'short'|'weekday'|'day', lang?) — Thai shows Buddhist year */
   function fmtDate(isoStr, style, lang) {
     if (!isoStr) return '';
     const d = U.parseISO(isoStr);
     const th = (lang || state.lang) === 'th';
     const y = th ? d.getFullYear() + 543 : d.getFullYear();
     const M = th ? TH_MONTHS : EN_MONTHS, Ms = th ? TH_MONTHS_SHORT : EN_MONTHS_SHORT, D = th ? TH_DAYS : EN_DAYS;
-    if (style === 'short') return th ? d.getDate() + ' ' + Ms[d.getMonth()] + ' ' + String(y).slice(-2) : Ms[d.getMonth()] + ' ' + d.getDate() + ', ' + y;
+    if (style === 'short') return th ? d.getDate() + ' ' + Ms[d.getMonth()] + ' ' + String(y).slice(-2) : d.getDate() + ' ' + Ms[d.getMonth()] + ' ' + y;
+    if (style === 'day') return th ? TH_DAYS_MIN[d.getDay()] + '. ' + d.getDate() + ' ' + Ms[d.getMonth()] : D[d.getDay()].slice(0, 3) + ' ' + d.getDate() + ' ' + Ms[d.getMonth()];
     if (style === 'weekday') return th ? 'วัน' + D[d.getDay()] + 'ที่ ' + d.getDate() + ' ' + M[d.getMonth()] + ' ' + y : D[d.getDay()] + ', ' + d.getDate() + ' ' + M[d.getMonth()] + ' ' + y;
     return th ? d.getDate() + ' ' + M[d.getMonth()] + ' ' + y : d.getDate() + ' ' + M[d.getMonth()] + ' ' + y;
   }

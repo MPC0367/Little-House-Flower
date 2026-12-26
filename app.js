@@ -6,6 +6,8 @@
   const U = LHF.util, R = LHF.router, t = (k) => LHF.i18n.t(k);
 
   /* routes */
+  /* iPhones show a pressed state only on pages that listen for touches */
+  document.addEventListener('touchstart', () => {}, { passive: true });
   R.add('/', () => LHF.pages.home(), { name: 'home', title: () => t('seo.home') });
   R.add('/flowers', (p, q) => LHF.pages.flowers(p, q), { name: 'flowers', title: () => t('seo.flowers') });
   /* an unknown slug renders the not-found page, so it gets the not-found title too */

@@ -24,7 +24,7 @@ LHF.pages.meanings = function () {
   renderLookup();
   const page = h('div.page.page-enter',
     h('div.wrap.section-tight', ui.head({ eyebrow: t('home.meaning.eyebrow'), title: t('mean.title'), sub: t('mean.sub'), level: 'h1', titleClass: 'h1' }),
-      h('div.lookup', { style: { maxWidth: '640px' } }, h('label.label',{for:'meaning-message'}, t('mean.lookupTitle')), h('div.card-paper.card-input', ui.heartTag('sm'), ta), help, counter, status, results, noMatch)),
+      h('div.lookup', { style: { maxWidth: '640px' } }, h('label.label',{for:'meaning-message'}, t('mean.lookupTitle')), h('div.card-paper.card-input', ui.heartTag('sm'), ta, counter), help, status, results, noMatch)),
     h('section.section.meaning-band', h('div.wrap', h('div.entries', { 'data-reveal-group': true }, entries.map((e) => h('article.entry', { class: e.id === 'black_wrap' ? 'dark' : '' },
       h('div.entry-head', h('span.headword', e.flower.en, h('span.n', 'n.')), h('span.entry-th', e.flower.th)),
       h('p.entry-def', pick(e.flower.meaning)),
@@ -59,10 +59,10 @@ LHF.pages.privacy = function () {
 
 LHF.pages.notfound = function () {
   const h = LHF.util.h, t = (k) => LHF.i18n.t(k), ui = LHF.ui, R = LHF.router;
-  return h('div.page.page-enter', h('div.wrap.section', h('div.final', ui.heartTag('lg'), h('h1.h1', t('notfound.title')), h('p.lede', t('notfound.sub')),
+  return h('div.page.page-enter', h('div.wrap.section', h('div.final.has-fig', h('div.final-text', h('h1.h1', t('notfound.title')), h('p.lede', t('notfound.sub')),
     /* a broken link still leads somewhere useful: home, every flower, or the shop itself */
     h('div.hero-ctas', ui.btn(t('notfound.home'), { className: 'btn-primary', href: R.href('/') }), ui.btn(t('notfound.flowers'), { href: R.href('/flowers') }),
-      ui.btn('LINE ' + LHF.data.shop.lineId, { href: LHF.data.shop.lineUrl, target: '_blank', icon: 'line' }), ui.btn(LHF.data.shop.phoneDisplay, { href: 'tel:' + LHF.data.shop.phoneTel, icon: 'phone' })))));
+      ui.btn('LINE ' + LHF.data.shop.lineId, { href: LHF.data.shop.lineUrl, target: '_blank', icon: 'line' }), ui.btn(LHF.i18n.lang === 'en' ? LHF.data.shop.phoneIntl : LHF.data.shop.phoneDisplay, { href: 'tel:' + LHF.data.shop.phoneTel, icon: 'phone' }))), LHF.fig.make('door-bare'))));
 };
 LHF.pages.error = function (e) {
   const h = LHF.util.h, t = (k) => LHF.i18n.t(k), ui = LHF.ui, R = LHF.router;
