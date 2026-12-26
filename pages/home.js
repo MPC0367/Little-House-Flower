@@ -35,13 +35,13 @@ LHF.pages.home = function () {
 
   /* ---- flowers that can be ordered now ---- */
   const ready = C.products.filter((p) => LHF.cards.mode(p) === 'buy').sort((a, b) => a.order - b.order);
-  const shown = ready.length ? ready : C.featured();
-  const rest = C.filter({}).length - ready.length;
+  const shown = (ready.length ? ready : C.featured()).slice(0, 7);
+  const rest = C.filter({}).length - shown.length;
   const products = LHF.cards.grid(shown);
-  if (ready.length && rest > 0) products.appendChild(h('a.fc-more', { href: R.href('/flowers') }, h('b', '+' + rest), h('span', tr('แบบที่ร้านคิดราคาให้ เช่น กระเช้า พวงหรีด ช่อเจ้าสาว', 'more designs priced for you: baskets, wreaths, bridal bouquets')), h('span.tlink', tr('ดูทั้งหมด', 'See them all'), ui.icon('arrow', 16))));
+  if (ready.length && rest > 0) products.appendChild(h('a.fc-more', { href: R.href('/flowers') }, h('b', '+' + rest), h('span', tr('แบบอื่นๆ ทั้งช่อดอกไม้ แจกัน กระเช้า และพวงหรีด', 'more designs: bouquets, vases, baskets and wreaths')), h('span.tlink', tr('ดูทั้งหมด', 'See them all'), ui.icon('arrow', 16))));
 
   /* ---- occasions: the name you point at brings its photograph ---- */
-  const occ = F.search ? C.occasions.filter((o) => !['valentine', 'mothers'].includes(o.id)) : [];
+  const occ = F.search ? C.occasions.filter((o) => !o.seasonal && o.id !== 'valentine') : [];
   const stage = h('div.occ-stage', { 'aria-hidden': 'true' }, occ.map((o, i) => { const key = LHF.cards.occasionPic(o); const p = LHF.img.pic(key, { decorative: true, pos: LHF.cards.crop(key) }); p.classList.toggle('is-on', i === 0); return p; }));
   const list = h('ul.occ-names', occ.map((o, i) => { const key = LHF.cards.occasionPic(o); const show = () => { Array.from(stage.children).forEach((x, k) => x.classList.toggle('is-on', k === i)); Array.from(list.children).forEach((x, k) => x.classList.toggle('is-on', k === i)); }; return h('li', { class: i === 0 ? 'is-on' : '' }, h('a', { href: R.href('/occasions/' + o.id), onPointerenter: show, onFocus: show }, h('span.occ-thumb', LHF.img.pic(key, { decorative: true, pos: LHF.cards.crop(key) })), h('span.occ-n', pick(o)), ui.icon('arrow', 22))); }));
 

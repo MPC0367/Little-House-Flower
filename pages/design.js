@@ -36,7 +36,7 @@ LHF.pages.custom = function (params, query) {
   }
   function tile(l, on) { return h('button.ds-look', { type: 'button', 'aria-pressed': on, onClick: (e) => { if (l.id) { keep({ look: l.id, fromProduct: '' }); } drawLooks(); showPic(); const b = U.qs('.ds-look[aria-pressed="true"]', tones); if (b) b.focus({ preventScroll: true }); } }, LHF.img.el(l.image, { alt: '' }), h('span', pick(l))); }
 
-  const flowers = Object.entries(C.flowers).filter(([id]) => !['banknotes', 'soap_rose'].includes(id));
+  const flowers = Object.entries(C.flowers).filter(([id, f]) => !f.more && !['banknotes', 'soap_rose'].includes(id));
   const chips = h('div.ds-chips', { role: 'group', 'aria-label': tr('ดอกไม้ที่อยากได้', 'Flowers you would like') });
   function drawChips() { U.empty(chips).append(...flowers.map(([id, f]) => { const on = c.flowers.includes(id); return h('button.chip2', { type: 'button', 'aria-pressed': on, disabled: !on && c.flowers.length >= 4, onClick: (e) => { keep({ flowers: on ? c.flowers.filter((x) => x !== id) : c.flowers.concat(id) }); const i = Array.from(chips.children).indexOf(e.currentTarget); drawChips(); chips.children[i].focus({ preventScroll: true }); } }, pick(f)); })); }
 

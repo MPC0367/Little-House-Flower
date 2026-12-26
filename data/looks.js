@@ -40,7 +40,7 @@
     { id: 'white-rose', shape: 'bouquet', image: 'white_rose', real: true, product: 'white-rose', th: 'กุหลาบขาว', en: 'White roses', swatch: ['#F8F7F2', '#7C8C74'], tone: 'white' },
     { id: 'white-lily', shape: 'bouquet', image: 'lily_lisianthus', real: true, product: 'lily-lisianthus', th: 'ลิลลี่ขาว', en: 'White lilies', swatch: ['#FBFAF4', '#A9B88B'], tone: 'white' },
     { id: 'pink', shape: 'bouquet', image: 'look_pink', real: false, th: 'ชมพูขาว', en: 'Pink and white', swatch: ['#E9A3AE', '#FBF6F0'], tone: 'pink' },
-    { id: 'pastel', shape: 'bouquet', image: 'promo_bouquets', real: true, product: 'bouquet-890', th: 'พาสเทลรวม', en: 'Mixed pastels', swatch: ['#F3B7C2', '#C9B6E4'], tone: 'pastel' },
+    { id: 'pastel', shape: 'bouquet', image: 'promo_bouquets', real: true, product: null, th: 'พาสเทลรวม', en: 'Mixed pastels', swatch: ['#F3B7C2', '#C9B6E4'], tone: 'pastel' },
     { id: 'kitty', shape: 'bouquet', image: 'kitty', real: true, product: 'kitty', th: 'ช่อตัวการ์ตูน', en: 'Character bouquet', swatch: ['#F6C6D0', '#D81E6A'], tone: 'pink' },
     { id: 'box-blue', shape: 'box', image: 'box_congrats', real: true, product: 'box-congratulations', th: 'ฟ้าขาว', en: 'Blue and white', swatch: ['#8FB4DB', '#FBFAF6'], tone: 'blue' },
     { id: 'box-sun', shape: 'box', image: 'basket_boxset', real: true, product: 'basket-boxset', th: 'ทานตะวัน', en: 'Sunflowers', swatch: ['#F0B21C', '#FBFAF6'], tone: 'yellow' },

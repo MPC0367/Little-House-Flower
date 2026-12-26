@@ -34,6 +34,7 @@ LHF.pages.flowers = function (params, query) {
     ui.sheet({ title: tr('ตัวกรอง', 'Filters'), trigger, content: h('div.stack', box, h('div.sheet-acts', ui.btn(tr('ล้างทั้งหมด', 'Clear all'), { onClick: () => { reset(); redraw(0); } }), done)) });
   }
 
+  const PART = 24, open = {};
   let wide = null;
   function draw(still) {
     const inTypes = types.contains(document.activeElement);
@@ -55,8 +56,11 @@ LHF.pages.flowers = function (params, query) {
     ui.reveal(results);
   }
   function group(id, title, sub, items, eager) {
-    const g = LHF.cards.grid(items, eager ? {} : { eager: false });
-    return h('section.shop-group', { 'aria-labelledby': 'g-' + id }, h('div.shop-group-h', h('h2', { id: 'g-' + id }, title), h('p', sub)), g);
+    /* a long list opens in parts, so the page stays quick; the part already open stays open while filters change */
+    const n = open[id] || PART, g = LHF.cards.grid(items.slice(0, n), eager ? {} : { eager: false });
+    const more = items.length > n ? h('div.shop-more', h('button.btn.btn-lg', { type: 'button', onClick: () => { open[id] = n + PART * 2; const at = g.children.length; const fresh = group(id, title, sub, items, eager); sec.replaceWith(fresh); ui.reveal(fresh); const c = fresh.querySelectorAll('.fc .cover')[at]; if (c) c.focus({ preventScroll: true }); } }, tr('ดูเพิ่ม ', 'Show more '), h('span.num', '(' + (items.length - n) + ')'))) : null;
+    const sec = h('section.shop-group', { 'aria-labelledby': 'g-' + id }, h('div.shop-group-h', h('h2', { id: 'g-' + id }, title), h('p', sub)), g, more);
+    return sec;
   }
   /* nothing matches: say which choice to loosen, and offer to make it */
   function none() {

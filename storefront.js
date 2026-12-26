@@ -1,7 +1,7 @@
 /* Generated storefront. Edit the ordered source files, then npm run build. */
 
 /* Source: /data/images.js */
-window.__LHF_IMAGES={"logo_sm":{"file":"fb_profile_logo_720__160.jpg","w":160,"h":160,"alt_en":"Little House Flower monogram","alt_th":"โลโก้ Little House Flower","src":"/Little-House-Flower/img/fb_profile_logo_720__160.webp"},"cover_collage":{"file":"fb_cover_collage_960__960.jpg","lqip":"data:image/webp;base64,UklGRpgAAABXRUJQVlA4IIwAAAAwBACdASoUAA0APu1iqU2ppaOiMAgBMB2JQBOgBC2UwIWQ1XYyEaGCtAAA/usnIR0VnbPL4cOBxLViT0JNG7By6mouh9xArOlaVAXI4HYpe+RRr7wMGda0Dnnvhhk7DrntqbLtEbx7wplOB2IaCxyh/Wn1NdS4TNx+Ug/aGlqk6mnsiWwuG/8lGQPAAA==","w":1200,"h":809,"alt_en":"Customers holding Little House Flower bouquets: sunflowers, white roses, red roses, a proposal set-up","alt_th":"ลูกค้าถือช่อดอกไม้จาก Little House Flower ทานตะวัน กุหลาบขาว กุหลาบแดง และเซ็ตขอแต่งงาน","src":"/Little-House-Flower/img/fb_cover_collage_960__960.webp","srcset":"/Little-House-Flower/img/fb_cover_collage_960__960-640w.webp 640w, img/fb_cover_collage_960__960.webp 1200w"},"white_rose":{"file":"hr_p05_whiterose_1090__1200.jpg","lqip":"data:image/webp;base64,UklGRqwAAABXRUJQVlA4IKAAAABwBQCdASoUABsAPu1kqk2ppaQiMAgBMB2JYwC84Bmj/6a85n6D/+uMaZL8++Zlm756Pt8AAP0QT6sw8X6avV7Tk1lF7OZzFzX4fcrtLv8qc2W3u9daZZg38IlLRuhdNtnYg+RmIwzxviPj/uWga8bPEFt/VpW2dL0bpDBfU8Aal4Ymjlqx7Nw8CDBmv0H2qwyw4me1q6UPLMUk78C1AAAA","w":1500,"h":2000,"alt_en":"Florist holding a large white rose bouquet with eucalyptus in a white layered foam wrap","alt_th":"ช่อกุหลาบขาวช่อใหญ่แซมยูคาลิปตัส ห่อโฟมชั้นสีขาว ถือโดยช่างจัดดอกไม้","src":"/Little-House-Flower/img/hr_p05_whiterose_1090__1200.webp","srcset":"/Little-House-Flower/img/hr_p05_whiterose_1090__1200-640w.webp 640w, img/hr_p05_whiterose_1090__1200.webp 900w, img/hr_p05_whiterose_1090__2000.webp 1500w"},"red_crown":{"file":"hr_p06_redrose_basket_2290__1200.jpg","lqip":"data:image/webp;base64,UklGRqoAAABXRUJQVlA4IJ4AAAAwBQCdASoUABQAPu1qq1EppaOiqAqpMB2JaAC/avZ7KBT4NFAI92EFZyv2FE/E1TqgAAD+sGF7YgsqN4OTXeNdKW/qOB9sQhBHtAvKIl0vnuaiAfiylWFvBUZxkt2J4COAyCdVFMqOsttYmVOZTK3WTkZ//GTcZZ1IDHFUFuFHNH/WRYy3+RnCk9RvkWZuO52s+tV+PkJ2TAZkUqQUAA==","w":2000,"h":2000,"alt_en":"Dozens of red roses in a glossy black wrap with a LOVE IS ETERNAL ribbon and a small crystal crown","alt_th":"กุหลาบแดงหลายสิบดอกห่อกระดาษดำเงา ริบบิ้น LOVE IS ETERNAL และมงกุฎเล็ก","src":"/Little-House-Flower/img/hr_p06_redrose_basket_2290__1200.webp","srcset":"/Little-House-Flower/img/hr_p06_redrose_basket_2290__1200-640w.webp 640w, img/hr_p06_redrose_basket_2290__1200.webp 1200w, img/hr_p06_redrose_basket_2290__2000.webp 2000w"},"lily_lisianthus":{"file":"hr_p07_lily_lisianthus_1790__1200.jpg","lqip":"data:image/webp;base64,UklGRqwAAABXRUJQVlA4IKAAAABwBQCdASoUABsAPu1eqk2ppKQiMBgMATAdiWQAuwALGrTH5gAqFJ8XYQ/Mj1s14CTVpk3AAP2WhRYUaXE0FcxA3pfZpf9WKMOcMFdyK4Jdd6eB481CHh/gKFTMUmjDUD2KP7w7f+q92cvlibZyQdK54JjKvtsfkssmhlZMyXcIWH58UDuLZc+gYbi64RRk33rZOdoGXkeezk/c6+vqweAA","w":1500,"h":2000,"alt_en":"Florist holding an oversized white lily and lisianthus bouquet with a handwritten card","alt_th":"ช่อลิลลี่และลิเซียนทัสสีขาวช่อใหญ่ พร้อมการ์ดเขียนมือ","src":"/Little-House-Flower/img/hr_p07_lily_lisianthus_1790__1200.webp","srcset":"/Little-House-Flower/img/hr_p07_lily_lisianthus_1790__1200-640w.webp 640w, img/hr_p07_lily_lisianthus_1790__1200.webp 900w, img/hr_p07_lily_lisianthus_1790__2000.webp 1500w"},"single_rose":{"file":"hr_p08_single_rose_250__1200.jpg","lqip":"data:image/webp;base64,UklGRsoAAABXRUJQVlA4IL4AAAAwBQCdASoUABcAPu1qrVEppaQiqAqpMB2JZQDLpYzuUmbVGdZtYAc39VJR/4ZqjE/DgAD+rs00hu0uWnwdGExd1XyloTi5k9Xy0h4lN5b05+LdjlzOO87B2sZCHqsBzqh8uMOtZdeW1raAy/hEm7mkMjq0G6iVeEkHl6KKhoCRgxqmCQBB+2Tc5i/7jMz/WWx2Mf4kUEkYIYaYh6L4QdKzbWzV2Or31BSkPY8vZ0O6RZ9ttJIgoayZeqYWgAAA","w":1735,"h":2000,"alt_en":"Three single red rose bouquets in clear wrap with Congrats handwritten and burgundy ribbon","alt_th":"ช่อกุหลาบดอกเดียวสามช่อ ห่อใสเขียนคำว่า Congrats ผูกริบบิ้นแดงเข้ม","src":"/Little-House-Flower/img/hr_p08_single_rose_250__1200.webp","srcset":"/Little-House-Flower/img/hr_p08_single_rose_250__1200-640w.webp 640w, img/hr_p08_single_rose_250__1200.webp 1041w, img/hr_p08_single_rose_250__2000.webp 1735w"},"kitty":{"file":"hr_p09_kitty_2690__1200.jpg","lqip":"data:image/webp;base64,UklGRsgAAABXRUJQVlA4ILwAAAAQBQCdASoUABkAPu1grFAppKQisBgIATAdiWUAzFmMvD82DL+NP92rN1fQWOqajPgAAP6MfLyKLSOTdvX8WNOx8r0t+DkLdbP+OCl+6fCtwRHi5c51KbcJriYvIMduJsDS/FCtWjc7Wfb00wX/7FKJ9qtmy/Y06pdCJteOIqabu9Q+FSS2xCHD8mJcrRThnlv/nm4vxS7SKgJHGJjXpGnMY9sfPrxjUAzpcm/cPuzLpRSp2x4yFrT/nWgAAA==","w":1600,"h":2000,"alt_en":"Mirror selfie holding a handmade Kitty-shaped bouquet of white carnations with a pink rose bow","alt_th":"ช่อคิตตี้แฮนด์เมด คาร์เนชั่นขาว โบว์กุหลาบชมพู ถ่ายหน้ากระจก","src":"/Little-House-Flower/img/hr_p09_kitty_2690__1200.webp","srcset":"/Little-House-Flower/img/hr_p09_kitty_2690__1200-640w.webp 640w, img/hr_p09_kitty_2690__1200.webp 960w, img/hr_p09_kitty_2690__2000.webp 1600w"},"red_black":{"file":"hr_p10_redblack_990__1200.jpg","lqip":"data:image/webp;base64,UklGRrQAAABXRUJQVlA4IKgAAACQBQCdASoUABQAPu1ur1IppiQiqAgBMB2JYwDIXYyUd/+4NnzhMkSbXWw5GKwh3mr/X/1UAAD5BrAGdsOBsfgpvNdfiH7gIhYAAFg86c6zxZVr/zmQ4LZ6KVJG+3QvcoAwUbqpoG+Iz9ZUTFTsQ63jLu9PK4Hlfa8uPE3OUxnwRLPvrbI0lXRynIBBDJu+OF+q1IPIiW+9vR+Qu7E7W4l7uzZ+LvznTAA=","w":2000,"h":2000,"alt_en":"Nine red roses with wax flower in a matte black wrap and burgundy ribbon, in the studio","alt_th":"กุหลาบแดงเก้าดอกแซมดอกแว็กซ์ ห่อดำด้าน ริบบิ้นแดงเข้ม ถ่ายในสตูดิโอ","src":"/Little-House-Flower/img/hr_p10_redblack_990__1200.webp","srcset":"/Little-House-Flower/img/hr_p10_redblack_990__1200-640w.webp 640w, img/hr_p10_redblack_990__1200.webp 1200w, img/hr_p10_redblack_990__2000.webp 2000w"},"box_congrats":{"file":"hr_p11_box_congrats_1490__1200.jpg","lqip":"data:image/webp;base64,UklGRpYAAABXRUJQVlA4IIoAAACQBACdASoUABsAPuVipk2pJaOiMAwBIByJZQDBzBdRJJDZGTCosWs40HcgJwAA/hP+0IzTuSeR015T5omsXrkB5FnaBWAYGipc1Vm/KJ0j2p+YZINg9E6AmwWUODCXqGazLgDnguw53FXp24DSPhHchM4EoOD35qdALIpTWCZcwNj8slPjVwewAAA=","w":1500,"h":2000,"alt_en":"Florist holding a hat-box arrangement of white lily, gerbera, blue carnation and baby's breath with a Congratulations pick","alt_th":"กล่องดอกไม้ ลิลลี่ขาว เยอบีร่า คาร์เนชั่นฟ้า ยิปโซ พร้อมป้าย Congratulations","src":"/Little-House-Flower/img/hr_p11_box_congrats_1490__1200.webp","srcset":"/Little-House-Flower/img/hr_p11_box_congrats_1490__1200-640w.webp 640w, img/hr_p11_box_congrats_1490__1200.webp 900w, img/hr_p11_box_congrats_1490__2000.webp 1500w"},"mothers_garlands":{"file":"hr_p01a_mothersday_2026__1200.jpg","lqip":"data:image/webp;base64,UklGRrwAAABXRUJQVlA4ILAAAAAwBQCdASoUABkAPu1qrVCppaQiqAqpMB2JZwAD5njyPiuyYCKwt/v1WkpFS7oO8N57gAD+jhglHXbJ4UjklKodBHXGrFTyTES2Vdn3c4+WSQ9c54tCFXqDImGsFIyIqhN+iOdqBzcG9FC1pI9+qi8b4UPaJGI4RiGxImSDbK47xB39M+oVtetz5DO6x2REy+bhSLApyoZGdMKennisPzY33BqxBmiE6g9LPs5DlqgAAA==","w":1600,"h":2000,"alt_en":"Mother's Day jasmine garlands on pleated paper pedestals, some in presentation boxes","alt_th":"พวงมาลัยมะลิวันแม่บนแท่นกระดาษพลีท บางแบบอยู่ในกล่อง","src":"/Little-House-Flower/img/hr_p01a_mothersday_2026__1200.webp","srcset":"/Little-House-Flower/img/hr_p01a_mothersday_2026__1200-640w.webp 640w, img/hr_p01a_mothersday_2026__1200.webp 960w, img/hr_p01a_mothersday_2026__2000.webp 1600w"},"mothers_blue":{"file":"hr_p01b_mothersday_2026_b__1200.jpg","lqip":"data:image/webp;base64,UklGRsIAAABXRUJQVlA4ILYAAAAQBQCdASoUABkAPu1qr1CppaQiqAqpMB2JZQDKAA93IWqZn7s+5A+Aotgn2sulwyQwAP7Vv+rjq8giA9qXp9GSocdeGRM8ozvVw4T4mmuqRt5BMOLNpelHOdFyJ03FG/LwGo3Gz6en/xO7qU0ee1PqzEbvlS8dDTBEm6bqOH2cHfDnOTDj7lCjb1NNCVAL1BBrH4AbAmdb8880KZG0CII8U/v7GcRKXMHzkMuE1M7GMWKMY4AAAA==","w":1600,"h":2000,"alt_en":"Mother's Day collection in blue and white: hydrangea bouquet, lily bouquet, flower bag with garland, boxed garland","alt_th":"คอลเลกชันวันแม่โทนฟ้าขาว ช่อไฮเดรนเยีย ช่อลิลลี่ กระเป๋าดอกไม้พร้อมมาลัย และมาลัยในกล่อง","src":"/Little-House-Flower/img/hr_p01b_mothersday_2026_b__1200.webp","srcset":"/Little-House-Flower/img/hr_p01b_mothersday_2026_b__1200-640w.webp 640w, img/hr_p01b_mothersday_2026_b__1200.webp 960w, img/hr_p01b_mothersday_2026_b__2000.webp 1600w"},"promo_bouquets":{"file":"hr_p02a_june_promo__1200.jpg","lqip":"data:image/webp;base64,UklGRs4AAABXRUJQVlA4IMIAAACwBQCdASoUABUAPu1oqU+ppiOiKA1RMB2JZACdMt1zG0h0uGTbjFDVvXE+oHJeUR9wf3AASgAA/rg8CS9CXi8x8X1YHi20uxwU7wkt8SPrRCI3393XXjvp2md6fhpgA22sJJlgbFAo70EbhOfo8nIF3+sTWvYl3/aZTHDtEpS6bktOX++RVJJzUV2lr47amQOUlED8MGMWrMzt+JQsJPMMcteN2r5saI2Pkd7CKb/8/Fen8SL0tpwnp0uksytciwAAAA==","w":1122,"h":1200,"alt_en":"A pastel bouquet of gerbera, carnation and chamomile in white and mint wrap with a Congratulations pick","alt_th":"ช่อเยอบีร่า คาร์เนชั่น และคาโมมายล์โทนพาสเทล ห่อขาวกับเขียวมิ้นต์ พร้อมป้าย Congratulations","src":"/Little-House-Flower/img/hr_p02a_june_promo__1200-crop.webp","srcset":"/Little-House-Flower/img/hr_p02a_june_promo__1200-crop-640w.webp 640w, img/hr_p02a_june_promo__1200-crop.webp 1122w"},"bouquet_890":{"file":"hr_p02b_june_promo_b__1200.jpg","lqip":"data:image/webp;base64,UklGRtgAAABXRUJQVlA4IMwAAACQBQCdASoUABcAPu1srFEppaQiqAqpMB2JZQC+wYx2ZlgErv/piUELguMYi7E64uG0AHQ3gAD99zba4KkHvlaMa8xgOYmCgBQWZRLlzDB1vnuPjpZ/9DkoticUswyUFWNfyU+6CoAnU1LT5F532vSr+b9VvHH+KPiqy8ZBhqrYy8Xj+bi8T36mhJ6vnncMilrM+8YwGgcP+bHuQcyTWr8VneQk/hM8KxgHXIaB23YWi5yiQhoYkqdfbdM8ntuwAQn4foiPQ0MyLiUtAAA=","w":1745,"h":2000,"alt_en":"Four 50 × 50 cm bouquets of gerbera and carnation in pastel and iridescent wraps","alt_th":"ช่อดอกไม้ขนาด 50 × 50 ซม. สี่แบบ เยอบีร่าและคาร์เนชั่น ห่อพาสเทลและกระดาษรุ้ง","src":"/Little-House-Flower/img/hr_p02b_june_promo_b__1200-crop.webp","srcset":"/Little-House-Flower/img/hr_p02b_june_promo_b__1200-crop-640w.webp 640w, img/hr_p02b_june_promo_b__1200-crop.webp 1047w, img/hr_p02b_june_promo_b__2000-crop.webp 1745w"},"basket_boxset":{"file":"hr_p03a_vase_basket_2025__1200.jpg","lqip":"data:image/webp;base64,UklGRswAAABXRUJQVlA4IMAAAAAwBQCdASoUABIAPu1qrlCppaQiqAqpMB2JagC0+f/2SyRHwUqN8Ouz/llOYCO3XaMkwAD+2nWcQ2vAjSf+7WI5NjaG13FNrFewWsyB3F/YP1Z853W/eSvtiPRvq+8o9BXL7KoRt1Jl6ZFiPrVrobZavPLy2yG2Pvmq/nosK8oy9+W3+gH9YwY2YN72VZffiqSpHLE52RYEUOn/wHR3boRdqZhk2STZ5MUPg+kzVWyPUwxdKWM7HS+/4PSYM5EQAAA=","w":2000,"h":1770,"alt_en":"A white hat box of sunflowers, chamomile, baby's breath and eucalyptus, with a second box behind","alt_th":"กล่องดอกไม้สีขาว ทานตะวัน คาโมมายล์ ยิปโซ และยูคาลิปตัส มีอีกกล่องวางอยู่ด้านหลัง","src":"/Little-House-Flower/img/hr_p03a_vase_basket_2025__1200-crop.webp","srcset":"/Little-House-Flower/img/hr_p03a_vase_basket_2025__1200-crop-640w.webp 640w, img/hr_p03a_vase_basket_2025__1200-crop.webp 1200w, img/hr_p03a_vase_basket_2025__2000-crop.webp 2000w"},"flowers_basket":{"file":"hr_p03b_vase_basket_2025_b__1200.jpg","lqip":"data:image/webp;base64,UklGRtIAAABXRUJQVlA4IMYAAABQBQCdASoUABcAPu1qrFEppaQiqAqpMB2JQBl0u4FwskpgN//a5cLeFVkx5Sd69pS2NAAA/tOGQIosUdv/bbuD1LY/XyyQ0CFXURhuq7FE+6DLETuyH3WqU+b6QElPGCUm0tjnBf6Z60si8itbjv4S0w+juG4EQB4diZX40NDRWkM8ialdcbLuKEJeUPvmbuRyI99BxN5yPv+mAnppu6+0zVxL0LA53BoaZalR7FvcZQXsnAl3FRu6oSz47raokYScu0AAAAA=","w":1706,"h":2000,"alt_en":"A wicker basket of white roses, lisianthus, green carnations and baby's breath with a burlap Flowers tag","alt_th":"กระเช้าสานกุหลาบขาว ลิเซียนทัส คาร์เนชั่นเขียว และยิปโซ ป้ายผ้า Flowers","src":"/Little-House-Flower/img/hr_p03b_vase_basket_2025_b__1200-crop.webp","srcset":"/Little-House-Flower/img/hr_p03b_vase_basket_2025_b__1200-crop-640w.webp 640w, img/hr_p03b_vase_basket_2025_b__1200-crop.webp 1024w, img/hr_p03b_vase_basket_2025_b__2000-crop.webp 1706w"},"wreath":{"file":"fb_post_wreath_541__640.jpg","lqip":"data:image/webp;base64,UklGRugAAABXRUJQVlA4INwAAAAQBgCdASoUACMAPulgqk2pJaQiKq35IB0JYgC2NQzBE2/dHzPbH78S35TiMX5kB5AUCScBfaXFHYAAyo+P8BFD2Cnd0TPwQUOpa3R8bvkzqShL5yA79xGNXaO5ZzhcAgjrO93XdgUHUjoyaFxv5n4d0VVCtmxxGAEHAA4ISFHoRAjn8hX5VRmbeObD9Gry8OR8t8elKlMW4BbG75MprYvJDoN+ZS0s+ClrKx09QJBqIXHphNi4BBrImaTrULEaniabHEqTTvtfxcBPpXZ2Wt9QdWqSD6Vwd4PVAAAA","w":1083,"h":1920,"alt_en":"Fresh-flower funeral wreath in pink, peach and lilac with a white ribbon banner","alt_th":"พวงหรีดดอกไม้สดโทนชมพู พีช ม่วงอ่อน พร้อมป้ายผ้าขาว","src":"/Little-House-Flower/img/fb_post_wreath_541__640.webp","srcset":"/Little-House-Flower/img/fb_post_wreath_541__640.webp 640w, img/fb_post_wreath_541__1080.webp 1083w"},"reel_wreath":{"file":"p04_reel_DcyEtTyTQek_20260902__640.jpg","lqip":"data:image/webp;base64,UklGRvgAAABXRUJQVlA4IOwAAACQBgCdASoUACMAPu1sqVAppiOiqrgMATAdiUAYAajUGWJ84uqmMHfXh+pC3rcNNHmhMUE60kl4fmZEpUyAAM0Onv5G06hfINsIPcaqyuZE8f076eK32gpUpgXPlI8DmjFOTI+X8xHpmz1ZEywlonxucKH7Aq6ntaXAQgvsbMMCKmqkFL1EaD7CZf9tNaLJWD06CuakeLaWf/CX6gtVH44mI7W098q+fwhzg1BLLyruXmLx1kX17iWt6Y5HwqNpbWLhaNjnl+DtL+4BMXT0LsNidkqR9rHQc55DTZGclQCn4KSdoAhwFOoaAFqAAA==","w":1083,"h":1920,"alt_en":"Reel cover: fresh-flower wreath","alt_th":"ปกรีล พวงหรีดดอกไม้สด","src":"/Little-House-Flower/img/p04_reel_DcyEtTyTQek_20260902__640.webp","srcset":"/Little-House-Flower/img/p04_reel_DcyEtTyTQek_20260902__640.webp 640w, img/p04_reel_DcyEtTyTQek_20260902__1080.webp 1083w"},"reel_distance":{"file":"p12_reel_DcuWiZ_zFiV_20260831__640.jpg","lqip":"data:image/webp;base64,UklGRhgBAABXRUJQVlA4IAwBAADQBgCdASoUACQAPu1srVCppaQiqqgBMB2JYwC91bLcYAUau/TC/3825Uxj25bHsEGp1KmFtM8m5n/bCvdH4kAA+OTVHBSskEfgoJ2b0kFGWiAv1lJ2ySiWlqcrH11H65ug5T1NfTnrINxZ/JFgsz1Qk2LNWyPw0zjIFSxGhDFx3wiF7AzWqVAMu2bJ/p1IZfGVjmZG90/dfFVqVGJxhrXASACKtrDWFLj471tRq9Owmhjl2OS8jquWIdhY9SeEQH6DntfZpxvu16VNcvbm7JQg+K0ZS4vgnEJc0+QkwDgR0N/gl9ig9TdXEg6OOcKKRjlNaaClvxNMLg4/Ij30wf46VjZT+eRjbB8FwzAA","w":1080,"h":1920,"alt_en":"Reel cover: a surprise bouquet delivery at the door","alt_th":"ปกรีล เซอร์ไพรส์ช่อดอกไม้หน้าประตู","src":"/Little-House-Flower/img/p12_reel_DcuWiZ_zFiV_20260831__640.webp","srcset":"/Little-House-Flower/img/p12_reel_DcuWiZ_zFiV_20260831__640.webp 640w, img/p12_reel_DcuWiZ_zFiV_20260831__1080.webp 1080w"},"reel_love":{"file":"reel_DOsFPMCE7up_208k_love__640.jpg","lqip":"data:image/webp;base64,UklGRs4AAABXRUJQVlA4IMIAAADQBQCdASoUACQAPu1qqlCppiOipW5hMB2JYgDJTETbNWKAQaD62QF/J5SCEof60B5pczqBT1PQAP74SP+wIKo6nYMtzb5jWSsuvu2ZgX2BTMEMFwpkZJ/PQRFtKnTg+Du2NQYNKOToJcJGFbvT8Q6tp6ypoVnXSmyQzjnkiHryNiuQK4AKwDT5JEbdwh+B26zPJ1L0+08n/Jv82J/5BcFq6GEK0T84Eokx2BagdeN3pq7KxddlXz2Tq8hDiQAJxsfAAA==","w":1080,"h":1920,"alt_en":"Reel cover: red roses in a car at night with a love note","alt_th":"ปกรีล กุหลาบแดงในรถยามค่ำพร้อมข้อความความรัก","src":"/Little-House-Flower/img/reel_DOsFPMCE7up_208k_love__640.webp","srcset":"/Little-House-Flower/img/reel_DOsFPMCE7up_208k_love__640.webp 640w, img/reel_DOsFPMCE7up_208k_love__1080.webp 1080w"},"reel_grad":{"file":"reel_DcdzhZETI9S_61k_grad__640.jpg","lqip":"data:image/webp;base64,UklGRvgAAABXRUJQVlA4IOwAAAAQBgCdASoUABoAPu1qrVCppaQiqAqpMB2JYwCsAYwId/W8uU3DK/zGOA5nPjRzpwX5A0E88+h7rQAA/vGBrqlObIeAMUvLCYcnc+TJ/52V6fk4HP2M2ZOGhNTZSZ/E9rLeTEpgxMsyXZljBMrpt7tPL86IUUxUD+diqK6+bS3UUxcOa4xAnnzifkLJSL5T4UPIwi3nGdiVECJC/VTLqi8R1TOJROrY+A/7C+m4uZVsaSpHfe4gg4ziRPFmO2ur0cEJr2Jdh/flENmeq2m08MlQlCmqqwc1BSBo3ikmXx8wYlozozey2PmH6IgAAA==","w":910,"h":1200,"alt_en":"Reel cover: red roses and baby's breath close-up","alt_th":"ปกรีล กุหลาบแดงและยิปโซระยะใกล้","src":"/Little-House-Flower/img/reel_DcdzhZETI9S_61k_grad__640.webp","srcset":"/Little-House-Flower/img/reel_DcdzhZETI9S_61k_grad__640.webp 640w, img/reel_DcdzhZETI9S_61k_grad__1080.webp 910w"},"reel_51k":{"file":"reel_DcqRhU5TT4h_51k__640.jpg","lqip":"data:image/webp;base64,UklGRtAAAABXRUJQVlA4IMQAAADwBQCdASoUACMAPu1urVCppqQiqqgBMB2JYwC7AdwAfBbMY3g3cYhdsERa+5vLEYzLvAr7cSUUQAD+qkP1OZRUc1OYnBN6F8AxdYugZdh/Cq3ZLYHC3BI8ll7zLYCX75eY7YL8ur6LuXdFgBB2YODQsaDDLnOb67ELDFnFe9R5W4Ecly+VbxfA2bHVzBpDnSWBmRSd46768XsnELjg+/4xP7g0g2SzpuY3M+BPNNFxPUUT76Cz4Han9h71oKAtz0Zk8gAA","w":1083,"h":1920,"alt_en":"Reel cover: white lilies in a vase by the door","alt_th":"ปกรีล ลิลลี่ขาวในแจกัน วางริมประตู","src":"/Little-House-Flower/img/reel_DcqRhU5TT4h_51k__640.webp","srcset":"/Little-House-Flower/img/reel_DcqRhU5TT4h_51k__640.webp 640w, img/reel_DcqRhU5TT4h_51k__1080.webp 1083w"},"reel_200roses":{"file":"reel_DSbPkOPkxA3_200roses__640.jpg","lqip":"data:image/webp;base64,UklGRqAAAABXRUJQVlA4IJQAAABQBQCdASoUABMAPu1oqVAppaOiqA1RMB2JZQDNhdwLf6LyfgCIDEbadasOhXm7+QBuxgAA/t3/RdK/dj19GeAzpMldaNi3Mg/FsjDIIUdANV1CczAjEyzwiYFPLmuucHdLRj6d0lRK2QvpyT9Ra93oX/iOmIjYlUceoLvJw9UlHHPw3GmddQlLEIC3kQ0HoCiAAAAA","w":960,"h":900,"alt_en":"A 200-rose bouquet in white wrap with red ribbons, delivered to the door","alt_th":"ช่อกุหลาบแดง 200 ดอก ห่อกระดาษขาว ผูกริบบิ้นแดง ส่งถึงหน้าประตู","src":"/Little-House-Flower/img/reel_DSbPkOPkxA3_200roses__640-crop.webp","srcset":"/Little-House-Flower/img/reel_DSbPkOPkxA3_200roses__640-crop.webp 640w, img/reel_DSbPkOPkxA3_200roses__1080-crop.webp 960w"},"reel_19k":{"file":"reel_DcnY8owzYaa_19k__640.jpg","lqip":"data:image/webp;base64,UklGRgYBAABXRUJQVlA4IPoAAABwBgCdASoUACMAPu1wr1MppiQipWmZMB2JYgCsM8GAo/8PJuwgNHrgyqtAvAKEZvpZLibwv8qNHAKJ4eAAzHzT8q51U2skF+v5/oMVS9SYiOucExuBebeVwisLLLQPcmnT53tLO8rsjZiYLOM9/TczybsT2LoxiE+D9G0trhx4L3sVNSULcJHUwVwlWGNDz+0cjbVQfqwkTYZXVT4vr0Orpww3Jwr774WTHas6CvCwT6fXTyB4w84px0eAoFfpIVecpMCrflZkXHMrXZINs8eIMEHLURoNMlxwOVApbMd+ag1IAj+uLpq7HcogZCSwwUABd4ct4mgssAAA","w":1083,"h":1920,"alt_en":"Reel cover: a couple on a riverside terrace, one holding a bouquet","alt_th":"ปกรีล คู่รักบนระเบียงริมแม่น้ำ ถือช่อดอกไม้","src":"/Little-House-Flower/img/reel_DcnY8owzYaa_19k__640.webp","srcset":"/Little-House-Flower/img/reel_DcnY8owzYaa_19k__640.webp 640w, img/reel_DcnY8owzYaa_19k__1080.webp 1083w"},"reel_10k":{"file":"reel_Dch0UGrTIbN_10k__640.jpg","lqip":"data:image/webp;base64,UklGRg4BAABXRUJQVlA4IAIBAADQBgCdASoUACMAPu10rlGppyQiqrgIATAdiWMAygQIDlwoBefet4cTyUFywusswpuD5Y4P4yQni+TSN9c7dgAA/t9gBh/MpDcR0YLnUQbY7tyQ3Lgw+kKFvgaWJNIt+Fs9r8g8jPs+gyZr91LUIZejg3sMGjVjK2qCw4g4ch/KNBv9+hvvy2+yQwJ4iOpgoatRBoePWU8knihTpoH9JtnYib+kxsl9XgkKyPdvBGbTMG7053d8eAlW/AtIZVk6wTLxv4XFgSIhNJE7L4MSC5urFjwARacwHRt0e1pF3M0PxU6wR6qeNUA5vL2BiT0iR8mQFn3GLi5DNLb95ikikPAAAAA=","w":1083,"h":1920,"alt_en":"Reel cover: a pink rose and chamomile bouquet on a car seat, with a handwritten card","alt_th":"ปกรีล ช่อกุหลาบชมพูแซมคาโมมายล์ วางบนเบาะรถ พร้อมการ์ดเขียนมือ","src":"/Little-House-Flower/img/reel_Dch0UGrTIbN_10k__640.webp","srcset":"/Little-House-Flower/img/reel_Dch0UGrTIbN_10k__640.webp 640w, img/reel_Dch0UGrTIbN_10k__1080.webp 1083w"},"reel_3k":{"file":"reel_DcsGtHXTHIl_3k__640.jpg","lqip":"data:image/webp;base64,UklGRvYAAABXRUJQVlA4IOoAAADwBQCdASoUACMAPu1ur1IppiQiqrgIATAdiUAVxDaIKf7kawbNoU1z2/+x7RpUSl6Zpn7kiu+nEAD2+jzO7CZWnyCl4GUq15crNxlhCDqSBh6mRczqrXZ7UsCJOzSnKdHcphRuvhdrcpcv9LE7LVdG5KelczrdOxNuB1mTFGg1xLdzQMhfXpO1dxz5jVYVEjXM1y2SyZ4ccMjZ0iU62jiOYWIqnf59ybjoLk1SOJFLxZYN98HkcT4nuBmwsqXWwkTHbXBmZsDsVgaxJB6OqZbNrmN6Nn1v7IYd/8ZCqsev+K87ZkCGyFKzsAA=","w":1083,"h":1920,"alt_en":"Reel cover: a graduate and a friend by the river with a sunflower bouquet","alt_th":"ปกรีล บัณฑิตกับเพื่อนริมแม่น้ำ พร้อมช่อทานตะวัน","src":"/Little-House-Flower/img/reel_DcsGtHXTHIl_3k__640.webp","srcset":"/Little-House-Flower/img/reel_DcsGtHXTHIl_3k__640.webp 640w, img/reel_DcsGtHXTHIl_3k__1080.webp 1083w"},"reel_safe":{"file":"reel_DckdCAFT44J_safe__640.jpg","lqip":"data:image/webp;base64,UklGRvIAAABXRUJQVlA4IOYAAACwBQCdASoUABoAPu1krE+ppSQiMBgIATAdiWMAvVsuk5+DQRH4jCL4X8ETE7oxlhegYjjZivAA/uTmKH0rcBIsKz/WfWcbTEqWbrqyVvsOE4efIt89Xgue6J1aKQJaoyBvmeMHfvCeOUCPicHS61jujTjKQdPIJjJKPhyyUfhtDmz6cHoo9ztZtY/RWpmnvZ/TotB8LyhxFmxxMN7qLlIBw5jgeWOggdyJT0+YvTE4M4gX4dNS654pDZRGVd8ofmL7pIKv+LqwO/NGMyV4gPFmmPAzWl5QW1eCPati0rkOP1ryPKCAAA==","w":910,"h":1200,"alt_en":"Reel cover: a bouquet shaped like a white dog's face, made of baby's breath with white roses","alt_th":"ปกรีล ช่อดอกไม้รูปหน้าน้องหมาสีขาว ทำจากยิปโซ แซมกุหลาบขาว","src":"/Little-House-Flower/img/reel_DckdCAFT44J_safe__640.webp","srcset":"/Little-House-Flower/img/reel_DckdCAFT44J_safe__640.webp 640w, img/reel_DckdCAFT44J_safe__1080.webp 910w"},"reel_couple":{"file":"reel_DcNK6PDTe9G_couple__640.jpg","lqip":"data:image/webp;base64,UklGRhwBAABXRUJQVlA4IBABAADwBQCdASoUACMAPu1mqFAppSOiqqoBMB2JQBdgZgAN80cHGMrLqV83jr8qcazh0OPHB9IpTPDCCAD+6TGzIJBuLfJPIVe8QUbRPfJHQKPLv6UH/x2S0NGx/ju+RNI1y4N6V4lmrbwOyTCCZEFT/DE9Y56lBLvHeR+7QDVZoqIt+L+QYv2sBmFZAG5Dk3y0JSzNyMn3cDZi6t8f1/AVPO/cuMFF01PTqQ+nzhlG9WMe4IXqF0re8p3e59KbazjLVawwCd/P14jCnQFJMVN08L6fVu7OmGgGC8a+4pcZO9kLRkuT8wai8of3X5F/u1lqfZ4eHb3HSN+6D2dqxQVLgS6czJ1YIB8zZI3cv4I5yYJUAA==","w":1083,"h":1920,"alt_en":"Reel cover: a pink and white rose bouquet with pearl strands, in a car","alt_th":"ปกรีล ช่อกุหลาบชมพูและขาว ประดับสายมุก วางในรถ","src":"/Little-House-Flower/img/reel_DcNK6PDTe9G_couple__640.webp","srcset":"/Little-House-Flower/img/reel_DcNK6PDTe9G_couple__640.webp 640w, img/reel_DcNK6PDTe9G_couple__1080.webp 1083w"},"hl_basket_vase":{"file":"hl01_basket_vase__150.jpg","w":450,"h":450,"alt_en":"Highlight cover: baskets and vases","alt_th":"ปกไฮไลต์ กระเช้าและแจกัน","src":"/Little-House-Flower/img/hl01_basket_vase__150.webp"},"hl_money":{"file":"hl02_money__150.jpg","w":450,"h":450,"alt_en":"Highlight cover: banknotes fanned behind a bouquet of peach roses","alt_th":"ปกไฮไลต์ ธนบัตรคลี่เป็นพัดหลังช่อกุหลาบสีพีช","src":"/Little-House-Flower/img/hl02_money__150.webp"},"hl_wedding":{"file":"hl03_wedding__150.jpg","w":450,"h":450,"alt_en":"Highlight cover: wedding bouquets","alt_th":"ปกไฮไลต์ ช่อดอกไม้งานแต่ง","src":"/Little-House-Flower/img/hl03_wedding__150.webp"},"hl_meaning":{"file":"hl04_meaning__150.jpg","w":450,"h":450,"alt_en":"Highlight cover: flower meanings","alt_th":"ปกไฮไลต์ ความหมายดอกไม้","src":"/Little-House-Flower/img/hl04_meaning__150.webp"},"hl_moneybouquet":{"file":"hl05_moneybouquet__150.jpg","w":450,"h":450,"alt_en":"Highlight cover: a large banknote bouquet with red roses","alt_th":"ปกไฮไลต์ ช่อธนบัตรช่อใหญ่กับกุหลาบแดง","src":"/Little-House-Flower/img/hl05_moneybouquet__150.webp"},"hl_pro_october":{"file":"hl06_pro_october__150.jpg","w":450,"h":450,"alt_en":"Highlight cover: October promotion","alt_th":"ปกไฮไลต์ โปรตุลาคม","src":"/Little-House-Flower/img/hl06_pro_october__150.webp"},"hl_pro_august":{"file":"hl09_pro_august__150.jpg","w":450,"h":450,"alt_en":"Highlight cover: August promotion","alt_th":"ปกไฮไลต์ โปรสิงหาคม","src":"/Little-House-Flower/img/hl09_pro_august__150.webp"},"hl_mothersday":{"file":"hl10_mothersday__150.jpg","w":450,"h":450,"alt_en":"Highlight cover: Mother's Day promotion","alt_th":"ปกไฮไลต์ โปรวันแม่","src":"/Little-House-Flower/img/hl10_mothersday__150.webp"}};
+window.__LHF_IMAGES={"logo_sm":{"file":"fb_profile_logo_720__160.jpg","w":160,"h":160,"alt_en":"Little House Flower monogram","alt_th":"โลโก้ Little House Flower","src":"/Little-House-Flower/img/fb_profile_logo_720__160.webp"},"cover_collage":{"file":"fb_cover_collage_960__960.jpg","lqip":"data:image/webp;base64,UklGRpgAAABXRUJQVlA4IIwAAAAwBACdASoUAA0APu1iqU2ppaOiMAgBMB2JQBOgBC2UwIWQ1XYyEaGCtAAA/usnIR0VnbPL4cOBxLViT0JNG7By6mouh9xArOlaVAXI4HYpe+RRr7wMGda0Dnnvhhk7DrntqbLtEbx7wplOB2IaCxyh/Wn1NdS4TNx+Ug/aGlqk6mnsiWwuG/8lGQPAAA==","w":1200,"h":809,"alt_en":"Customers holding Little House Flower bouquets: sunflowers, white roses, red roses, a proposal set-up","alt_th":"ลูกค้าถือช่อดอกไม้จาก Little House Flower ทานตะวัน กุหลาบขาว กุหลาบแดง และเซ็ตขอแต่งงาน","src":"/Little-House-Flower/img/fb_cover_collage_960__960.webp","srcset":"/Little-House-Flower/img/fb_cover_collage_960__960-640w.webp 640w, img/fb_cover_collage_960__960.webp 1200w"},"white_rose":{"file":"hr_p05_whiterose_1090__1200.jpg","lqip":"data:image/webp;base64,UklGRqwAAABXRUJQVlA4IKAAAABwBQCdASoUABsAPu1kqk2ppaQiMAgBMB2JYwC84Bmj/6a85n6D/+uMaZL8++Zlm756Pt8AAP0QT6sw8X6avV7Tk1lF7OZzFzX4fcrtLv8qc2W3u9daZZg38IlLRuhdNtnYg+RmIwzxviPj/uWga8bPEFt/VpW2dL0bpDBfU8Aal4Ymjlqx7Nw8CDBmv0H2qwyw4me1q6UPLMUk78C1AAAA","w":1500,"h":2000,"alt_en":"Florist holding a large white rose bouquet with eucalyptus in a white layered foam wrap","alt_th":"ช่อกุหลาบขาวช่อใหญ่แซมยูคาลิปตัส ห่อโฟมชั้นสีขาว ถือโดยช่างจัดดอกไม้","src":"/Little-House-Flower/img/hr_p05_whiterose_1090__1200.webp","srcset":"/Little-House-Flower/img/hr_p05_whiterose_1090__1200-640w.webp 640w, img/hr_p05_whiterose_1090__1200.webp 900w, img/hr_p05_whiterose_1090__2000.webp 1500w"},"red_crown":{"file":"hr_p06_redrose_basket_2290__1200.jpg","lqip":"data:image/webp;base64,UklGRqoAAABXRUJQVlA4IJ4AAAAwBQCdASoUABQAPu1qq1EppaOiqAqpMB2JaAC/avZ7KBT4NFAI92EFZyv2FE/E1TqgAAD+sGF7YgsqN4OTXeNdKW/qOB9sQhBHtAvKIl0vnuaiAfiylWFvBUZxkt2J4COAyCdVFMqOsttYmVOZTK3WTkZ//GTcZZ1IDHFUFuFHNH/WRYy3+RnCk9RvkWZuO52s+tV+PkJ2TAZkUqQUAA==","w":2000,"h":2000,"alt_en":"Dozens of red roses in a glossy black wrap with a LOVE IS ETERNAL ribbon and a small crystal crown","alt_th":"กุหลาบแดงหลายสิบดอกห่อกระดาษดำเงา ริบบิ้น LOVE IS ETERNAL และมงกุฎเล็ก","src":"/Little-House-Flower/img/hr_p06_redrose_basket_2290__1200.webp","srcset":"/Little-House-Flower/img/hr_p06_redrose_basket_2290__1200-640w.webp 640w, img/hr_p06_redrose_basket_2290__1200.webp 1200w, img/hr_p06_redrose_basket_2290__2000.webp 2000w"},"lily_lisianthus":{"file":"hr_p07_lily_lisianthus_1790__1200.jpg","lqip":"data:image/webp;base64,UklGRqwAAABXRUJQVlA4IKAAAABwBQCdASoUABsAPu1eqk2ppKQiMBgMATAdiWQAuwALGrTH5gAqFJ8XYQ/Mj1s14CTVpk3AAP2WhRYUaXE0FcxA3pfZpf9WKMOcMFdyK4Jdd6eB481CHh/gKFTMUmjDUD2KP7w7f+q92cvlibZyQdK54JjKvtsfkssmhlZMyXcIWH58UDuLZc+gYbi64RRk33rZOdoGXkeezk/c6+vqweAA","w":1500,"h":2000,"alt_en":"Florist holding an oversized white lily and lisianthus bouquet with a handwritten card","alt_th":"ช่อลิลลี่และลิเซียนทัสสีขาวช่อใหญ่ พร้อมการ์ดเขียนมือ","src":"/Little-House-Flower/img/hr_p07_lily_lisianthus_1790__1200.webp","srcset":"/Little-House-Flower/img/hr_p07_lily_lisianthus_1790__1200-640w.webp 640w, img/hr_p07_lily_lisianthus_1790__1200.webp 900w, img/hr_p07_lily_lisianthus_1790__2000.webp 1500w"},"single_rose":{"file":"hr_p08_single_rose_250__1200.jpg","lqip":"data:image/webp;base64,UklGRsoAAABXRUJQVlA4IL4AAAAwBQCdASoUABcAPu1qrVEppaQiqAqpMB2JZQDLpYzuUmbVGdZtYAc39VJR/4ZqjE/DgAD+rs00hu0uWnwdGExd1XyloTi5k9Xy0h4lN5b05+LdjlzOO87B2sZCHqsBzqh8uMOtZdeW1raAy/hEm7mkMjq0G6iVeEkHl6KKhoCRgxqmCQBB+2Tc5i/7jMz/WWx2Mf4kUEkYIYaYh6L4QdKzbWzV2Or31BSkPY8vZ0O6RZ9ttJIgoayZeqYWgAAA","w":1735,"h":2000,"alt_en":"Three single red rose bouquets in clear wrap with Congrats handwritten and burgundy ribbon","alt_th":"ช่อกุหลาบดอกเดียวสามช่อ ห่อใสเขียนคำว่า Congrats ผูกริบบิ้นแดงเข้ม","src":"/Little-House-Flower/img/hr_p08_single_rose_250__1200.webp","srcset":"/Little-House-Flower/img/hr_p08_single_rose_250__1200-640w.webp 640w, img/hr_p08_single_rose_250__1200.webp 1041w, img/hr_p08_single_rose_250__2000.webp 1735w"},"kitty":{"file":"hr_p09_kitty_2690__1200.jpg","lqip":"data:image/webp;base64,UklGRsgAAABXRUJQVlA4ILwAAAAQBQCdASoUABkAPu1grFAppKQisBgIATAdiWUAzFmMvD82DL+NP92rN1fQWOqajPgAAP6MfLyKLSOTdvX8WNOx8r0t+DkLdbP+OCl+6fCtwRHi5c51KbcJriYvIMduJsDS/FCtWjc7Wfb00wX/7FKJ9qtmy/Y06pdCJteOIqabu9Q+FSS2xCHD8mJcrRThnlv/nm4vxS7SKgJHGJjXpGnMY9sfPrxjUAzpcm/cPuzLpRSp2x4yFrT/nWgAAA==","w":1600,"h":2000,"alt_en":"Mirror selfie holding a handmade Kitty-shaped bouquet of white carnations with a pink rose bow","alt_th":"ช่อคิตตี้แฮนด์เมด คาร์เนชั่นขาว โบว์กุหลาบชมพู ถ่ายหน้ากระจก","src":"/Little-House-Flower/img/hr_p09_kitty_2690__1200.webp","srcset":"/Little-House-Flower/img/hr_p09_kitty_2690__1200-640w.webp 640w, img/hr_p09_kitty_2690__1200.webp 960w, img/hr_p09_kitty_2690__2000.webp 1600w"},"red_black":{"file":"hr_p10_redblack_990__1200.jpg","lqip":"data:image/webp;base64,UklGRrQAAABXRUJQVlA4IKgAAACQBQCdASoUABQAPu1ur1IppiQiqAgBMB2JYwDIXYyUd/+4NnzhMkSbXWw5GKwh3mr/X/1UAAD5BrAGdsOBsfgpvNdfiH7gIhYAAFg86c6zxZVr/zmQ4LZ6KVJG+3QvcoAwUbqpoG+Iz9ZUTFTsQ63jLu9PK4Hlfa8uPE3OUxnwRLPvrbI0lXRynIBBDJu+OF+q1IPIiW+9vR+Qu7E7W4l7uzZ+LvznTAA=","w":2000,"h":2000,"alt_en":"Nine red roses with wax flower in a matte black wrap and burgundy ribbon, in the studio","alt_th":"กุหลาบแดงเก้าดอกแซมดอกแว็กซ์ ห่อดำด้าน ริบบิ้นแดงเข้ม ถ่ายในสตูดิโอ","src":"/Little-House-Flower/img/hr_p10_redblack_990__1200.webp","srcset":"/Little-House-Flower/img/hr_p10_redblack_990__1200-640w.webp 640w, img/hr_p10_redblack_990__1200.webp 1200w, img/hr_p10_redblack_990__2000.webp 2000w"},"box_congrats":{"file":"hr_p11_box_congrats_1490__1200.jpg","lqip":"data:image/webp;base64,UklGRpYAAABXRUJQVlA4IIoAAACQBACdASoUABsAPuVipk2pJaOiMAwBIByJZQDBzBdRJJDZGTCosWs40HcgJwAA/hP+0IzTuSeR015T5omsXrkB5FnaBWAYGipc1Vm/KJ0j2p+YZINg9E6AmwWUODCXqGazLgDnguw53FXp24DSPhHchM4EoOD35qdALIpTWCZcwNj8slPjVwewAAA=","w":1500,"h":2000,"alt_en":"Florist holding a hat-box arrangement of white lily, gerbera, blue carnation and baby's breath with a Congratulations pick","alt_th":"กล่องดอกไม้ ลิลลี่ขาว เยอบีร่า คาร์เนชั่นฟ้า ยิปโซ พร้อมป้าย Congratulations","src":"/Little-House-Flower/img/hr_p11_box_congrats_1490__1200.webp","srcset":"/Little-House-Flower/img/hr_p11_box_congrats_1490__1200-640w.webp 640w, img/hr_p11_box_congrats_1490__1200.webp 900w, img/hr_p11_box_congrats_1490__2000.webp 1500w"},"mothers_garlands":{"file":"hr_p01a_mothersday_2026__1200.jpg","lqip":"data:image/webp;base64,UklGRrwAAABXRUJQVlA4ILAAAAAwBQCdASoUABkAPu1qrVCppaQiqAqpMB2JZwAD5njyPiuyYCKwt/v1WkpFS7oO8N57gAD+jhglHXbJ4UjklKodBHXGrFTyTES2Vdn3c4+WSQ9c54tCFXqDImGsFIyIqhN+iOdqBzcG9FC1pI9+qi8b4UPaJGI4RiGxImSDbK47xB39M+oVtetz5DO6x2REy+bhSLApyoZGdMKennisPzY33BqxBmiE6g9LPs5DlqgAAA==","w":1600,"h":2000,"alt_en":"Mother's Day jasmine garlands on pleated paper pedestals, some in presentation boxes","alt_th":"พวงมาลัยมะลิวันแม่บนแท่นกระดาษพลีท บางแบบอยู่ในกล่อง","src":"/Little-House-Flower/img/hr_p01a_mothersday_2026__1200.webp","srcset":"/Little-House-Flower/img/hr_p01a_mothersday_2026__1200-640w.webp 640w, img/hr_p01a_mothersday_2026__1200.webp 960w, img/hr_p01a_mothersday_2026__2000.webp 1600w"},"mothers_blue":{"file":"hr_p01b_mothersday_2026_b__1200.jpg","lqip":"data:image/webp;base64,UklGRsIAAABXRUJQVlA4ILYAAAAQBQCdASoUABkAPu1qr1CppaQiqAqpMB2JZQDKAA93IWqZn7s+5A+Aotgn2sulwyQwAP7Vv+rjq8giA9qXp9GSocdeGRM8ozvVw4T4mmuqRt5BMOLNpelHOdFyJ03FG/LwGo3Gz6en/xO7qU0ee1PqzEbvlS8dDTBEm6bqOH2cHfDnOTDj7lCjb1NNCVAL1BBrH4AbAmdb8880KZG0CII8U/v7GcRKXMHzkMuE1M7GMWKMY4AAAA==","w":1600,"h":2000,"alt_en":"Mother's Day collection in blue and white: hydrangea bouquet, lily bouquet, flower bag with garland, boxed garland","alt_th":"คอลเลกชันวันแม่โทนฟ้าขาว ช่อไฮเดรนเยีย ช่อลิลลี่ กระเป๋าดอกไม้พร้อมมาลัย และมาลัยในกล่อง","src":"/Little-House-Flower/img/hr_p01b_mothersday_2026_b__1200.webp","srcset":"/Little-House-Flower/img/hr_p01b_mothersday_2026_b__1200-640w.webp 640w, img/hr_p01b_mothersday_2026_b__1200.webp 960w, img/hr_p01b_mothersday_2026_b__2000.webp 1600w"},"promo_bouquets":{"file":"hr_p02a_june_promo__1200.jpg","lqip":"data:image/webp;base64,UklGRs4AAABXRUJQVlA4IMIAAACwBQCdASoUABUAPu1oqU+ppiOiKA1RMB2JZACdMt1zG0h0uGTbjFDVvXE+oHJeUR9wf3AASgAA/rg8CS9CXi8x8X1YHi20uxwU7wkt8SPrRCI3393XXjvp2md6fhpgA22sJJlgbFAo70EbhOfo8nIF3+sTWvYl3/aZTHDtEpS6bktOX++RVJJzUV2lr47amQOUlED8MGMWrMzt+JQsJPMMcteN2r5saI2Pkd7CKb/8/Fen8SL0tpwnp0uksytciwAAAA==","w":1122,"h":1200,"alt_en":"A pastel bouquet of gerbera, carnation and chamomile in white and mint wrap with a Congratulations pick","alt_th":"ช่อเยอบีร่า คาร์เนชั่น และคาโมมายล์โทนพาสเทล ห่อขาวกับเขียวมิ้นต์ พร้อมป้าย Congratulations","src":"/Little-House-Flower/img/hr_p02a_june_promo__1200-crop.webp","srcset":"/Little-House-Flower/img/hr_p02a_june_promo__1200-crop-640w.webp 640w, img/hr_p02a_june_promo__1200-crop.webp 1122w"},"bouquet_890":{"file":"hr_p02b_june_promo_b__1200.jpg","lqip":"data:image/webp;base64,UklGRtgAAABXRUJQVlA4IMwAAACQBQCdASoUABcAPu1srFEppaQiqAqpMB2JZQC+wYx2ZlgErv/piUELguMYi7E64uG0AHQ3gAD99zba4KkHvlaMa8xgOYmCgBQWZRLlzDB1vnuPjpZ/9DkoticUswyUFWNfyU+6CoAnU1LT5F532vSr+b9VvHH+KPiqy8ZBhqrYy8Xj+bi8T36mhJ6vnncMilrM+8YwGgcP+bHuQcyTWr8VneQk/hM8KxgHXIaB23YWi5yiQhoYkqdfbdM8ntuwAQn4foiPQ0MyLiUtAAA=","w":1745,"h":2000,"alt_en":"Four 50 × 50 cm bouquets of gerbera and carnation in pastel and iridescent wraps","alt_th":"ช่อดอกไม้ขนาด 50 × 50 ซม. สี่แบบ เยอบีร่าและคาร์เนชั่น ห่อพาสเทลและกระดาษรุ้ง","src":"/Little-House-Flower/img/hr_p02b_june_promo_b__1200-crop.webp","srcset":"/Little-House-Flower/img/hr_p02b_june_promo_b__1200-crop-640w.webp 640w, img/hr_p02b_june_promo_b__1200-crop.webp 1047w, img/hr_p02b_june_promo_b__2000-crop.webp 1745w"},"basket_boxset":{"file":"hr_p03a_vase_basket_2025__1200.jpg","lqip":"data:image/webp;base64,UklGRswAAABXRUJQVlA4IMAAAAAwBQCdASoUABIAPu1qrlCppaQiqAqpMB2JagC0+f/2SyRHwUqN8Ouz/llOYCO3XaMkwAD+2nWcQ2vAjSf+7WI5NjaG13FNrFewWsyB3F/YP1Z853W/eSvtiPRvq+8o9BXL7KoRt1Jl6ZFiPrVrobZavPLy2yG2Pvmq/nosK8oy9+W3+gH9YwY2YN72VZffiqSpHLE52RYEUOn/wHR3boRdqZhk2STZ5MUPg+kzVWyPUwxdKWM7HS+/4PSYM5EQAAA=","w":2000,"h":1770,"alt_en":"A white hat box of sunflowers, chamomile, baby's breath and eucalyptus, with a second box behind","alt_th":"กล่องดอกไม้สีขาว ทานตะวัน คาโมมายล์ ยิปโซ และยูคาลิปตัส มีอีกกล่องวางอยู่ด้านหลัง","src":"/Little-House-Flower/img/hr_p03a_vase_basket_2025__1200-crop.webp","srcset":"/Little-House-Flower/img/hr_p03a_vase_basket_2025__1200-crop-640w.webp 640w, img/hr_p03a_vase_basket_2025__1200-crop.webp 1200w, img/hr_p03a_vase_basket_2025__2000-crop.webp 2000w"},"flowers_basket":{"file":"hr_p03b_vase_basket_2025_b__1200.jpg","lqip":"data:image/webp;base64,UklGRtIAAABXRUJQVlA4IMYAAABQBQCdASoUABcAPu1qrFEppaQiqAqpMB2JQBl0u4FwskpgN//a5cLeFVkx5Sd69pS2NAAA/tOGQIosUdv/bbuD1LY/XyyQ0CFXURhuq7FE+6DLETuyH3WqU+b6QElPGCUm0tjnBf6Z60si8itbjv4S0w+juG4EQB4diZX40NDRWkM8ialdcbLuKEJeUPvmbuRyI99BxN5yPv+mAnppu6+0zVxL0LA53BoaZalR7FvcZQXsnAl3FRu6oSz47raokYScu0AAAAA=","w":1706,"h":2000,"alt_en":"A wicker basket of white roses, lisianthus, green carnations and baby's breath with a burlap Flowers tag","alt_th":"กระเช้าสานกุหลาบขาว ลิเซียนทัส คาร์เนชั่นเขียว และยิปโซ ป้ายผ้า Flowers","src":"/Little-House-Flower/img/hr_p03b_vase_basket_2025_b__1200-crop.webp","srcset":"/Little-House-Flower/img/hr_p03b_vase_basket_2025_b__1200-crop-640w.webp 640w, img/hr_p03b_vase_basket_2025_b__1200-crop.webp 1024w, img/hr_p03b_vase_basket_2025_b__2000-crop.webp 1706w"},"wreath":{"file":"fb_post_wreath_541__640.jpg","lqip":"data:image/webp;base64,UklGRugAAABXRUJQVlA4INwAAAAQBgCdASoUACMAPulgqk2pJaQiKq35IB0JYgC2NQzBE2/dHzPbH78S35TiMX5kB5AUCScBfaXFHYAAyo+P8BFD2Cnd0TPwQUOpa3R8bvkzqShL5yA79xGNXaO5ZzhcAgjrO93XdgUHUjoyaFxv5n4d0VVCtmxxGAEHAA4ISFHoRAjn8hX5VRmbeObD9Gry8OR8t8elKlMW4BbG75MprYvJDoN+ZS0s+ClrKx09QJBqIXHphNi4BBrImaTrULEaniabHEqTTvtfxcBPpXZ2Wt9QdWqSD6Vwd4PVAAAA","w":1083,"h":1920,"alt_en":"Fresh-flower funeral wreath in pink, peach and lilac with a white ribbon banner","alt_th":"พวงหรีดดอกไม้สดโทนชมพู พีช ม่วงอ่อน พร้อมป้ายผ้าขาว","src":"/Little-House-Flower/img/fb_post_wreath_541__640.webp","srcset":"/Little-House-Flower/img/fb_post_wreath_541__640.webp 640w, img/fb_post_wreath_541__1080.webp 1083w"},"reel_wreath":{"file":"p04_reel_DcyEtTyTQek_20260902__640.jpg","lqip":"data:image/webp;base64,UklGRvgAAABXRUJQVlA4IOwAAACQBgCdASoUACMAPu1sqVAppiOiqrgMATAdiUAYAajUGWJ84uqmMHfXh+pC3rcNNHmhMUE60kl4fmZEpUyAAM0Onv5G06hfINsIPcaqyuZE8f076eK32gpUpgXPlI8DmjFOTI+X8xHpmz1ZEywlonxucKH7Aq6ntaXAQgvsbMMCKmqkFL1EaD7CZf9tNaLJWD06CuakeLaWf/CX6gtVH44mI7W098q+fwhzg1BLLyruXmLx1kX17iWt6Y5HwqNpbWLhaNjnl+DtL+4BMXT0LsNidkqR9rHQc55DTZGclQCn4KSdoAhwFOoaAFqAAA==","w":1083,"h":1920,"alt_en":"Reel cover: fresh-flower wreath","alt_th":"ปกรีล พวงหรีดดอกไม้สด","src":"/Little-House-Flower/img/p04_reel_DcyEtTyTQek_20260902__640.webp","srcset":"/Little-House-Flower/img/p04_reel_DcyEtTyTQek_20260902__640.webp 640w, img/p04_reel_DcyEtTyTQek_20260902__1080.webp 1083w"},"reel_distance":{"file":"p12_reel_DcuWiZ_zFiV_20260831__640.jpg","lqip":"data:image/webp;base64,UklGRhgBAABXRUJQVlA4IAwBAADQBgCdASoUACQAPu1srVCppaQiqqgBMB2JYwC91bLcYAUau/TC/3825Uxj25bHsEGp1KmFtM8m5n/bCvdH4kAA+OTVHBSskEfgoJ2b0kFGWiAv1lJ2ySiWlqcrH11H65ug5T1NfTnrINxZ/JFgsz1Qk2LNWyPw0zjIFSxGhDFx3wiF7AzWqVAMu2bJ/p1IZfGVjmZG90/dfFVqVGJxhrXASACKtrDWFLj471tRq9Owmhjl2OS8jquWIdhY9SeEQH6DntfZpxvu16VNcvbm7JQg+K0ZS4vgnEJc0+QkwDgR0N/gl9ig9TdXEg6OOcKKRjlNaaClvxNMLg4/Ij30wf46VjZT+eRjbB8FwzAA","w":1080,"h":1920,"alt_en":"Reel cover: a surprise bouquet delivery at the door","alt_th":"ปกรีล เซอร์ไพรส์ช่อดอกไม้หน้าประตู","src":"/Little-House-Flower/img/p12_reel_DcuWiZ_zFiV_20260831__640.webp","srcset":"/Little-House-Flower/img/p12_reel_DcuWiZ_zFiV_20260831__640.webp 640w, img/p12_reel_DcuWiZ_zFiV_20260831__1080.webp 1080w"},"reel_love":{"file":"reel_DOsFPMCE7up_208k_love__640.jpg","lqip":"data:image/webp;base64,UklGRs4AAABXRUJQVlA4IMIAAADQBQCdASoUACQAPu1qqlCppiOipW5hMB2JYgDJTETbNWKAQaD62QF/J5SCEof60B5pczqBT1PQAP74SP+wIKo6nYMtzb5jWSsuvu2ZgX2BTMEMFwpkZJ/PQRFtKnTg+Du2NQYNKOToJcJGFbvT8Q6tp6ypoVnXSmyQzjnkiHryNiuQK4AKwDT5JEbdwh+B26zPJ1L0+08n/Jv82J/5BcFq6GEK0T84Eokx2BagdeN3pq7KxddlXz2Tq8hDiQAJxsfAAA==","w":1080,"h":1920,"alt_en":"Reel cover: red roses in a car at night with a love note","alt_th":"ปกรีล กุหลาบแดงในรถยามค่ำพร้อมข้อความความรัก","src":"/Little-House-Flower/img/reel_DOsFPMCE7up_208k_love__640.webp","srcset":"/Little-House-Flower/img/reel_DOsFPMCE7up_208k_love__640.webp 640w, img/reel_DOsFPMCE7up_208k_love__1080.webp 1080w"},"reel_grad":{"file":"reel_DcdzhZETI9S_61k_grad__640.jpg","lqip":"data:image/webp;base64,UklGRvgAAABXRUJQVlA4IOwAAAAQBgCdASoUABoAPu1qrVCppaQiqAqpMB2JYwCsAYwId/W8uU3DK/zGOA5nPjRzpwX5A0E88+h7rQAA/vGBrqlObIeAMUvLCYcnc+TJ/52V6fk4HP2M2ZOGhNTZSZ/E9rLeTEpgxMsyXZljBMrpt7tPL86IUUxUD+diqK6+bS3UUxcOa4xAnnzifkLJSL5T4UPIwi3nGdiVECJC/VTLqi8R1TOJROrY+A/7C+m4uZVsaSpHfe4gg4ziRPFmO2ur0cEJr2Jdh/flENmeq2m08MlQlCmqqwc1BSBo3ikmXx8wYlozozey2PmH6IgAAA==","w":910,"h":1200,"alt_en":"Reel cover: red roses and baby's breath close-up","alt_th":"ปกรีล กุหลาบแดงและยิปโซระยะใกล้","src":"/Little-House-Flower/img/reel_DcdzhZETI9S_61k_grad__640.webp","srcset":"/Little-House-Flower/img/reel_DcdzhZETI9S_61k_grad__640.webp 640w, img/reel_DcdzhZETI9S_61k_grad__1080.webp 910w"},"reel_51k":{"file":"reel_DcqRhU5TT4h_51k__640.jpg","lqip":"data:image/webp;base64,UklGRtAAAABXRUJQVlA4IMQAAADwBQCdASoUACMAPu1urVCppqQiqqgBMB2JYwC7AdwAfBbMY3g3cYhdsERa+5vLEYzLvAr7cSUUQAD+qkP1OZRUc1OYnBN6F8AxdYugZdh/Cq3ZLYHC3BI8ll7zLYCX75eY7YL8ur6LuXdFgBB2YODQsaDDLnOb67ELDFnFe9R5W4Ecly+VbxfA2bHVzBpDnSWBmRSd46768XsnELjg+/4xP7g0g2SzpuY3M+BPNNFxPUUT76Cz4Han9h71oKAtz0Zk8gAA","w":1083,"h":1920,"alt_en":"Reel cover: white lilies in a vase by the door","alt_th":"ปกรีล ลิลลี่ขาวในแจกัน วางริมประตู","src":"/Little-House-Flower/img/reel_DcqRhU5TT4h_51k__640.webp","srcset":"/Little-House-Flower/img/reel_DcqRhU5TT4h_51k__640.webp 640w, img/reel_DcqRhU5TT4h_51k__1080.webp 1083w"},"reel_200roses":{"file":"reel_DSbPkOPkxA3_200roses__640.jpg","lqip":"data:image/webp;base64,UklGRqAAAABXRUJQVlA4IJQAAABQBQCdASoUABMAPu1oqVAppaOiqA1RMB2JZQDNhdwLf6LyfgCIDEbadasOhXm7+QBuxgAA/t3/RdK/dj19GeAzpMldaNi3Mg/FsjDIIUdANV1CczAjEyzwiYFPLmuucHdLRj6d0lRK2QvpyT9Ra93oX/iOmIjYlUceoLvJw9UlHHPw3GmddQlLEIC3kQ0HoCiAAAAA","w":960,"h":900,"alt_en":"A 200-rose bouquet in white wrap with red ribbons, delivered to the door","alt_th":"ช่อกุหลาบแดง 200 ดอก ห่อกระดาษขาว ผูกริบบิ้นแดง ส่งถึงหน้าประตู","src":"/Little-House-Flower/img/reel_DSbPkOPkxA3_200roses__640-crop.webp","srcset":"/Little-House-Flower/img/reel_DSbPkOPkxA3_200roses__640-crop.webp 640w, img/reel_DSbPkOPkxA3_200roses__1080-crop.webp 960w"},"reel_19k":{"file":"reel_DcnY8owzYaa_19k__640.jpg","lqip":"data:image/webp;base64,UklGRgYBAABXRUJQVlA4IPoAAABwBgCdASoUACMAPu1wr1MppiQipWmZMB2JYgCsM8GAo/8PJuwgNHrgyqtAvAKEZvpZLibwv8qNHAKJ4eAAzHzT8q51U2skF+v5/oMVS9SYiOucExuBebeVwisLLLQPcmnT53tLO8rsjZiYLOM9/TczybsT2LoxiE+D9G0trhx4L3sVNSULcJHUwVwlWGNDz+0cjbVQfqwkTYZXVT4vr0Orpww3Jwr774WTHas6CvCwT6fXTyB4w84px0eAoFfpIVecpMCrflZkXHMrXZINs8eIMEHLURoNMlxwOVApbMd+ag1IAj+uLpq7HcogZCSwwUABd4ct4mgssAAA","w":1083,"h":1920,"alt_en":"Reel cover: a couple on a riverside terrace, one holding a bouquet","alt_th":"ปกรีล คู่รักบนระเบียงริมแม่น้ำ ถือช่อดอกไม้","src":"/Little-House-Flower/img/reel_DcnY8owzYaa_19k__640.webp","srcset":"/Little-House-Flower/img/reel_DcnY8owzYaa_19k__640.webp 640w, img/reel_DcnY8owzYaa_19k__1080.webp 1083w"},"reel_10k":{"file":"reel_Dch0UGrTIbN_10k__640.jpg","lqip":"data:image/webp;base64,UklGRg4BAABXRUJQVlA4IAIBAADQBgCdASoUACMAPu10rlGppyQiqrgIATAdiWMAygQIDlwoBefet4cTyUFywusswpuD5Y4P4yQni+TSN9c7dgAA/t9gBh/MpDcR0YLnUQbY7tyQ3Lgw+kKFvgaWJNIt+Fs9r8g8jPs+gyZr91LUIZejg3sMGjVjK2qCw4g4ch/KNBv9+hvvy2+yQwJ4iOpgoatRBoePWU8knihTpoH9JtnYib+kxsl9XgkKyPdvBGbTMG7053d8eAlW/AtIZVk6wTLxv4XFgSIhNJE7L4MSC5urFjwARacwHRt0e1pF3M0PxU6wR6qeNUA5vL2BiT0iR8mQFn3GLi5DNLb95ikikPAAAAA=","w":1083,"h":1920,"alt_en":"Reel cover: a pink rose and chamomile bouquet on a car seat, with a handwritten card","alt_th":"ปกรีล ช่อกุหลาบชมพูแซมคาโมมายล์ วางบนเบาะรถ พร้อมการ์ดเขียนมือ","src":"/Little-House-Flower/img/reel_Dch0UGrTIbN_10k__640.webp","srcset":"/Little-House-Flower/img/reel_Dch0UGrTIbN_10k__640.webp 640w, img/reel_Dch0UGrTIbN_10k__1080.webp 1083w"},"reel_3k":{"file":"reel_DcsGtHXTHIl_3k__640.jpg","lqip":"data:image/webp;base64,UklGRvYAAABXRUJQVlA4IOoAAADwBQCdASoUACMAPu1ur1IppiQiqrgIATAdiUAVxDaIKf7kawbNoU1z2/+x7RpUSl6Zpn7kiu+nEAD2+jzO7CZWnyCl4GUq15crNxlhCDqSBh6mRczqrXZ7UsCJOzSnKdHcphRuvhdrcpcv9LE7LVdG5KelczrdOxNuB1mTFGg1xLdzQMhfXpO1dxz5jVYVEjXM1y2SyZ4ccMjZ0iU62jiOYWIqnf59ybjoLk1SOJFLxZYN98HkcT4nuBmwsqXWwkTHbXBmZsDsVgaxJB6OqZbNrmN6Nn1v7IYd/8ZCqsev+K87ZkCGyFKzsAA=","w":1083,"h":1920,"alt_en":"Reel cover: a graduate and a friend by the river with a sunflower bouquet","alt_th":"ปกรีล บัณฑิตกับเพื่อนริมแม่น้ำ พร้อมช่อทานตะวัน","src":"/Little-House-Flower/img/reel_DcsGtHXTHIl_3k__640.webp","srcset":"/Little-House-Flower/img/reel_DcsGtHXTHIl_3k__640.webp 640w, img/reel_DcsGtHXTHIl_3k__1080.webp 1083w"},"reel_safe":{"file":"reel_DckdCAFT44J_safe__640.jpg","lqip":"data:image/webp;base64,UklGRvIAAABXRUJQVlA4IOYAAACwBQCdASoUABoAPu1krE+ppSQiMBgIATAdiWMAvVsuk5+DQRH4jCL4X8ETE7oxlhegYjjZivAA/uTmKH0rcBIsKz/WfWcbTEqWbrqyVvsOE4efIt89Xgue6J1aKQJaoyBvmeMHfvCeOUCPicHS61jujTjKQdPIJjJKPhyyUfhtDmz6cHoo9ztZtY/RWpmnvZ/TotB8LyhxFmxxMN7qLlIBw5jgeWOggdyJT0+YvTE4M4gX4dNS654pDZRGVd8ofmL7pIKv+LqwO/NGMyV4gPFmmPAzWl5QW1eCPati0rkOP1ryPKCAAA==","w":910,"h":1200,"alt_en":"Reel cover: a bouquet shaped like a white dog's face, made of baby's breath with white roses","alt_th":"ปกรีล ช่อดอกไม้รูปหน้าน้องหมาสีขาว ทำจากยิปโซ แซมกุหลาบขาว","src":"/Little-House-Flower/img/reel_DckdCAFT44J_safe__640.webp","srcset":"/Little-House-Flower/img/reel_DckdCAFT44J_safe__640.webp 640w, img/reel_DckdCAFT44J_safe__1080.webp 910w"},"reel_couple":{"file":"reel_DcNK6PDTe9G_couple__640.jpg","lqip":"data:image/webp;base64,UklGRhwBAABXRUJQVlA4IBABAADwBQCdASoUACMAPu1mqFAppSOiqqoBMB2JQBdgZgAN80cHGMrLqV83jr8qcazh0OPHB9IpTPDCCAD+6TGzIJBuLfJPIVe8QUbRPfJHQKPLv6UH/x2S0NGx/ju+RNI1y4N6V4lmrbwOyTCCZEFT/DE9Y56lBLvHeR+7QDVZoqIt+L+QYv2sBmFZAG5Dk3y0JSzNyMn3cDZi6t8f1/AVPO/cuMFF01PTqQ+nzhlG9WMe4IXqF0re8p3e59KbazjLVawwCd/P14jCnQFJMVN08L6fVu7OmGgGC8a+4pcZO9kLRkuT8wai8of3X5F/u1lqfZ4eHb3HSN+6D2dqxQVLgS6czJ1YIB8zZI3cv4I5yYJUAA==","w":1083,"h":1920,"alt_en":"Reel cover: a pink and white rose bouquet with pearl strands, in a car","alt_th":"ปกรีล ช่อกุหลาบชมพูและขาว ประดับสายมุก วางในรถ","src":"/Little-House-Flower/img/reel_DcNK6PDTe9G_couple__640.webp","srcset":"/Little-House-Flower/img/reel_DcNK6PDTe9G_couple__640.webp 640w, img/reel_DcNK6PDTe9G_couple__1080.webp 1083w"},"hl_basket_vase":{"file":"hl01_basket_vase__150.jpg","w":450,"h":450,"alt_en":"Highlight cover: baskets and vases","alt_th":"ปกไฮไลต์ กระเช้าและแจกัน","src":"/Little-House-Flower/img/hl01_basket_vase__150.webp"},"hl_money":{"file":"hl02_money__150.jpg","w":450,"h":450,"alt_en":"Highlight cover: banknotes fanned behind a bouquet of peach roses","alt_th":"ปกไฮไลต์ ธนบัตรคลี่เป็นพัดหลังช่อกุหลาบสีพีช","src":"/Little-House-Flower/img/hl02_money__150.webp"},"hl_wedding":{"file":"hl03_wedding__150.jpg","w":450,"h":450,"alt_en":"Highlight cover: wedding bouquets","alt_th":"ปกไฮไลต์ ช่อดอกไม้งานแต่ง","src":"/Little-House-Flower/img/hl03_wedding__150.webp"},"hl_meaning":{"file":"hl04_meaning__150.jpg","w":450,"h":450,"alt_en":"Highlight cover: flower meanings","alt_th":"ปกไฮไลต์ ความหมายดอกไม้","src":"/Little-House-Flower/img/hl04_meaning__150.webp"},"hl_moneybouquet":{"file":"hl05_moneybouquet__150.jpg","w":450,"h":450,"alt_en":"Highlight cover: a large banknote bouquet with red roses","alt_th":"ปกไฮไลต์ ช่อธนบัตรช่อใหญ่กับกุหลาบแดง","src":"/Little-House-Flower/img/hl05_moneybouquet__150.webp"},"hl_pro_october":{"file":"hl06_pro_october__150.jpg","w":450,"h":450,"alt_en":"Highlight cover: October promotion","alt_th":"ปกไฮไลต์ โปรตุลาคม","src":"/Little-House-Flower/img/hl06_pro_october__150.webp"},"hl_pro_august":{"file":"hl09_pro_august__150.jpg","w":450,"h":450,"alt_en":"Highlight cover: August promotion","alt_th":"ปกไฮไลต์ โปรสิงหาคม","src":"/Little-House-Flower/img/hl09_pro_august__150.webp"},"hl_mothersday":{"file":"hl10_mothersday__150.jpg","w":450,"h":450,"alt_en":"Highlight cover: Mother's Day promotion","alt_th":"ปกไฮไลต์ โปรวันแม่","src":"/Little-House-Flower/img/hl10_mothersday__150.webp"},"d_mixflowers":{"file":"fb_1846063346917975.jpg","lqip":"data:image/webp;base64,UklGRogAAABXRUJQVlA4IHwAAABwBACdASoQABMAPwFqrE8rJiQiMAgBYCAJZQC06YvWzgWAWJiG/fsajoIoAADiW2CYsB0K4jPzbmpQ+6PHqxCmWLkVqbs05lAVSi+iXz8b3gK3KM9FGpiRbI3dvyBaj4u9IrH+aQjzVM5uZvXDrheoIueJt3oN+l3+KAAA","w":1200,"h":1452,"alt_en":"Mixflowers, by Little House Flower","alt_th":"Mixflowers คละสี จากร้าน Little House Flower","src":"/Little-House-Flower/img/p/mixflowers-640.webp","srcset":"/Little-House-Flower/img/p/mixflowers-640.webp 640w, img/p/mixflowers-1200.webp 1200w"},"d_mixflowers_2":{"file":"fb_1821133336077643.jpg","lqip":"data:image/webp;base64,UklGRlIAAABXRUJQVlA4IEYAAAAQAgCdASoQABAAA8BgJYwC7ADJ96QRbvDIAP7IKHmT8ryzhFr6XP4jUNRL5yO9NDdh1V3j/YE4F2A7NO7VLR+eOksb+AAA","w":1200,"h":1200,"alt_en":"Mixflowers, by Little House Flower","alt_th":"Mixflowers คละสี จากร้าน Little House Flower","src":"/Little-House-Flower/img/p/mixflowers-2-640.webp","srcset":"/Little-House-Flower/img/p/mixflowers-2-640.webp 640w, img/p/mixflowers-2-1200.webp 1200w"},"d_mixflowers_3":{"file":"fb_1744910790366565.jpg","lqip":"data:image/webp;base64,UklGRngAAABXRUJQVlA4IGwAAABQAgCdASoQABAAA8BgJYwC7AYtpneEtQSUdEAAziJs7oYLsoqSuNhuy/NoF0g8/3uWyZY45h1Po5ubxG2a65lb6gyi3sHvecNMAEmU+eE24TTu2ydEsmGybg+87ZMxGHPau8G0DWfoczy8JAA=","w":1200,"h":1200,"alt_en":"Mixflowers, by Little House Flower","alt_th":"Mixflowers คละสี จากร้าน Little House Flower","src":"/Little-House-Flower/img/p/mixflowers-3-640.webp","srcset":"/Little-House-Flower/img/p/mixflowers-3-640.webp 640w, img/p/mixflowers-3-1200.webp 1200w"},"d_white_roses_20":{"file":"fb_1833746334816343.jpg","lqip":"data:image/webp;base64,UklGRoQAAABXRUJQVlA4IHgAAAAQBACdASoQABMAPwForE6rJaQiMAgBYCAJQBdgBDueELemHzd+GqpSwAD+w4Jia/5x8kcccSHonMtSOvzitGow9t3B54W2yiZPN5w83pMmTWgCunIXZ5ERpn++aT077zHEELfqdclFGgcI1zCfcewYXh9BPIOZgAA=","w":1200,"h":1428,"alt_en":"20 white roses, pink wrap, by Little House Flower","alt_th":"กุหลาบขาว 20 ดอก ห่อชมพู จากร้าน Little House Flower","src":"/Little-House-Flower/img/p/white-roses-20-640.webp","srcset":"/Little-House-Flower/img/p/white-roses-20-640.webp 640w, img/p/white-roses-20-1200.webp 1200w"},"d_white_roses_sky":{"file":"fb_1830068311850812.jpg","lqip":"data:image/webp;base64,UklGRmwAAABXRUJQVlA4IGAAAADQAwCdASoQABEAPwForE6rJaQiMAgBYCAJYwCdAB9OfMC6xUXUCjgA/hV8M5v25PeULFHroaT4opjGAMnSoM0JsKZFV3nVu/k9ZhHl0nm7vcY68V8zohXFbcTZ10CjyAA=","w":1200,"h":1256,"alt_en":"White roses with sky-blue baby’s breath, by Little House Flower","alt_th":"กุหลาบขาวกับยิปโซฟ้า จากร้าน Little House Flower","src":"/Little-House-Flower/img/p/white-roses-sky-640.webp","srcset":"/Little-House-Flower/img/p/white-roses-sky-640.webp 640w, img/p/white-roses-sky-1200.webp 1200w"},"d_graduation_pink_roses":{"file":"fb_1744060933784884.jpg","lqip":"data:image/webp;base64,UklGRmAAAABXRUJQVlA4IFQAAAAQAgCdASoQABAAA8BgJZQCsAD0mjG+nGoAAP5OXeKWfVGl1SlF276zHcTnh1HN1dh1OQt2dncLzYM2qBptu/EkMoVVOHRrZbjw2k/w8LMhrS4AAAA=","w":1200,"h":1200,"alt_en":"Pink roses for graduation, by Little House Flower","alt_th":"กุหลาบชมพูรับปริญญา จากร้าน Little House Flower","src":"/Little-House-Flower/img/p/graduation-pink-roses-640.webp","srcset":"/Little-House-Flower/img/p/graduation-pink-roses-640.webp 640w, img/p/graduation-pink-roses-1200.webp 1200w"},"d_pink_roses_black_wrap":{"file":"fb_1823680565822920.jpg","lqip":"data:image/webp;base64,UklGRngAAABXRUJQVlA4IGwAAAAwAgCdASoQABAAA8BgJYgCdAYu5Qys1kQiwAD+68Dp+132qUZabeT3UHGqGal9whJTXZNOVZdj4++kqr51mT5c2ELecjR5LLvy5j4czubcMrY65aRVVb0usSg0tCNk8IqGqulLdqWEkt7AAAA=","w":1200,"h":1200,"alt_en":"Pink roses, black wrap, by Little House Flower","alt_th":"กุหลาบชมพูช่อใหญ่ ห่อดำ จากร้าน Little House Flower","src":"/Little-House-Flower/img/p/pink-roses-black-wrap-640.webp","srcset":"/Little-House-Flower/img/p/pink-roses-black-wrap-640.webp 640w, img/p/pink-roses-black-wrap-1200.webp 1200w"},"d_pastel_roses_20":{"file":"fb_1817173123140331.jpg","lqip":"data:image/webp;base64,UklGRmYAAABXRUJQVlA4IFoAAACwAQCdASoQABAAA8BgJYwAAY7iPfwAAPdPJBvHyWAhlZNxGrV6fsisGaRwK//iERrgOW0k+QLTl812aStoOmH/wzy/g3+t2xgkmPyvLd9Ey9GX1YKbNZspAAA=","w":1200,"h":1200,"alt_en":"20 pink and white roses, pale blue foam wrap, by Little House Flower","alt_th":"กุหลาบชมพูขาว 20 ดอก ห่อโฟมฟ้า จากร้าน Little House Flower","src":"/Little-House-Flower/img/p/pastel-roses-20-640.webp","srcset":"/Little-House-Flower/img/p/pastel-roses-20-640.webp 640w, img/p/pastel-roses-20-1200.webp 1200w"},"d_white_roses_15_foam":{"file":"fb_1824900269034283.jpg","lqip":"data:image/webp;base64,UklGRmgAAABXRUJQVlA4IFwAAADwAwCdASoQABEAPwFqrU8rJaQiMAgBYCAJZwC+Wf/gNpptwT/hZDjoAP7Tm9Zh9/QIgGLjnvxvO7Xw+6G2tFnSV8foJieimaVQeVvEYCBvGAPc0PtFrZoC0BeAAA==","w":1200,"h":1304,"alt_en":"15 white roses, round foam wrap, by Little House Flower","alt_th":"กุหลาบขาว 15 ดอก ห่อโฟมกลม จากร้าน Little House Flower","src":"/Little-House-Flower/img/p/white-roses-15-foam-640.webp","srcset":"/Little-House-Flower/img/p/white-roses-15-foam-640.webp 640w, img/p/white-roses-15-foam-1200.webp 1200w"},"d_three_sunflowers":{"file":"fb_1822051029319207.jpg","lqip":"data:image/webp;base64,UklGRl4AAABXRUJQVlA4IFIAAAAQAgCdASoQABAAA8BgJbACdADz8CHrp0kAAP7nSEYk/FxeitANDtWCUBgNGOtVPRItCoCFmONLaOD8Z6Pu0No622olDUCRqx6zWAHcwD118AAA","w":1200,"h":1200,"alt_en":"Three sunflowers, by Little House Flower","alt_th":"ทานตะวัน 3 ดอก จากร้าน Little House Flower","src":"/Little-House-Flower/img/p/three-sunflowers-640.webp","srcset":"/Little-House-Flower/img/p/three-sunflowers-640.webp 640w, img/p/three-sunflowers-1200.webp 1200w"},"d_birthday_mix":{"file":"fb_1752649809592663.jpg","lqip":"data:image/webp;base64,UklGRooAAABXRUJQVlA4IH4AAADQAwCdASoQABUAPwFqrE6rJiQiMAgBYCAJYwAAUcTsfT+FJr0drcAA/pQ2RL2BlCQ+CID6HS6I7cFzZEZ+VSGTYEWMxTDsgQUX14fOlTMZgrOjqqcGL37pFNU5hf2si/nNaXJvs86Oe8Fij0Sjvg2UH2ZH/itFt9lqEwI0AAA=","w":1200,"h":1600,"alt_en":"Bright mix, “Happy Birthday”, by Little House Flower","alt_th":"ช่อสีสดใส Happy Birthday จากร้าน Little House Flower","src":"/Little-House-Flower/img/p/birthday-mix-640.webp","srcset":"/Little-House-Flower/img/p/birthday-mix-640.webp 640w, img/p/birthday-mix-1200.webp 1200w"},"d_sunflower_orange_mix":{"file":"fb_1823336932523950.jpg","lqip":"data:image/webp;base64,UklGRnIAAABXRUJQVlA4IGYAAADwAwCdASoQABIAPwFqrU8rJiQiMAgBYCAJZQC7IMgCzTBXOyT2pKhoAP7TnVpo7risKmGobaBu0Mvia15wvUZROJqoCgJVpt94UA8n41TwU0hU/rBt/apHeUJRfaUEjU2sXvGQAAA=","w":1200,"h":1341,"alt_en":"Sunflower and orange mix, by Little House Flower","alt_th":"ทานตะวันโทนส้ม จากร้าน Little House Flower","src":"/Little-House-Flower/img/p/sunflower-orange-mix-640.webp","srcset":"/Little-House-Flower/img/p/sunflower-orange-mix-640.webp 640w, img/p/sunflower-orange-mix-1200.webp 1200w"},"d_white_green_wrap":{"file":"fb_1768064988051145.jpg","lqip":"data:image/webp;base64,UklGRmQAAABXRUJQVlA4IFgAAABwAgCdASoQABAAA8BgJZQAD5CRaiPcOxEN6kwAAP64B9SubRai5HgQ/HrqL1qbCxKvkKraGTW+dzkoa7jfGFhwatlOD6pAwyTS0IX22WD++0OSuUX4IgAA","w":1200,"h":1200,"alt_en":"White bouquet, sage-green wrap, by Little House Flower","alt_th":"ช่อโทนขาว ห่อเขียว จากร้าน Little House Flower","src":"/Little-House-Flower/img/p/white-green-wrap-640.webp","srcset":"/Little-House-Flower/img/p/white-green-wrap-640.webp 640w, img/p/white-green-wrap-1200.webp 1200w"},"d_white_bouquet":{"file":"fb_1864050328452610.jpg","lqip":"data:image/webp;base64,UklGRmQAAABXRUJQVlA4IFgAAADwAQCdASoQABAAA8BgJZQC7ADz5q0oE2wA/rWRNnRzZtSXk3tVVhgdQpgoXre4oBPYEj8KW+7kTsnbHrQPvq6RnS6AJnsHGm60N0c73jynx0dXwRIKDAAA","w":1200,"h":1200,"alt_en":"All-white bouquet, by Little House Flower","alt_th":"ช่อโทนขาว จากร้าน Little House Flower","src":"/Little-House-Flower/img/p/white-bouquet-640.webp","srcset":"/Little-House-Flower/img/p/white-bouquet-640.webp 640w, img/p/white-bouquet-1200.webp 1200w"},"d_puppy_bouquet":{"file":"fb_1837777281079915.jpg","lqip":"data:image/webp;base64,UklGRoYAAABXRUJQVlA4IHoAAABwBACdASoQABQAPwFqrE8rJaQiMAgBYCAJYwAu/8B5vvxhUQXDbBDEwwDRAAD+0y5lQOd0xA1tJh/ntVPGsRX7IHMRCiWSNsEPyXOmYh9xCoKMndtSFUy2gk2s/TNMBGDuSF09YivlzHLIYPm0YYOsHbHSnQMg+EAAAA==","w":1200,"h":1526,"alt_en":"Puppy bouquet, by Little House Flower","alt_th":"ช่อน้องหมา จากร้าน Little House Flower","src":"/Little-House-Flower/img/p/puppy-bouquet-640.webp","srcset":"/Little-House-Flower/img/p/puppy-bouquet-640.webp 640w, img/p/puppy-bouquet-1200.webp 1200w"},"d_pastel_vase_sunflower":{"file":"fb_1820648142792829.jpg","lqip":"data:image/webp;base64,UklGRmoAAABXRUJQVlA4IF4AAADQAwCdASoQABIAPwFqrU8rJiQiMAgBYCAJQAALfZq/wmcTkFHlCDAA/shJ1N34K2UrpJ4J/fyfgl48POjTUjpsQPiOMPsni1JT+HcXxDWmG7rWyoYQLXqSfAYYkAAA","w":1200,"h":1366,"alt_en":"Congratulations vase, pastel, by Little House Flower","alt_th":"แจกันแสดงความยินดี โทนพาสเทล จากร้าน Little House Flower","src":"/Little-House-Flower/img/p/pastel-vase-sunflower-640.webp","srcset":"/Little-House-Flower/img/p/pastel-vase-sunflower-640.webp 640w, img/p/pastel-vase-sunflower-1200.webp 1200w"},"d_pink_vase":{"file":"fb_1830193565171620.jpg","lqip":"data:image/webp;base64,UklGRloAAABXRUJQVlA4IE4AAABQAgCdASoQABAAA8BgJZQCdAE2V2nxWvDMBAAA/gtdxokqoT/c2IL+3RHN0pnLdQeg2zGF1l9kTab6ovOt55QLt4tV2xXRlP3PXEjIAAA=","w":1200,"h":1200,"alt_en":"Pink flowers in a vase, by Little House Flower","alt_th":"แจกันโทนชมพู จากร้าน Little House Flower","src":"/Little-House-Flower/img/p/pink-vase-640.webp","srcset":"/Little-House-Flower/img/p/pink-vase-640.webp 640w, img/p/pink-vase-1200.webp 1200w"},"d_sunflower_pastel_vase":{"file":"fb_1750993396424971.jpg","lqip":"data:image/webp;base64,UklGRn4AAABXRUJQVlA4IHIAAACQAwCdASoQABUAPwFqrE6rJiQiMAgBYCAJYwC7ABsT3qn9pPvgAOsvTsf4c+MwNWlfNgKEP9z7hQ9fU82bosx8lKju5LosRl+AL+7ma9rbEPnTb5mJKnlWhClqCZNDGvOGh6+DT9P4NOI3WX4rQwKAAAA=","w":1200,"h":1555,"alt_en":"Sunflower and pastel vase, by Little House Flower","alt_th":"แจกันทานตะวันโทนพาสเทล จากร้าน Little House Flower","src":"/Little-House-Flower/img/p/sunflower-pastel-vase-640.webp","srcset":"/Little-House-Flower/img/p/sunflower-pastel-vase-640.webp 640w, img/p/sunflower-pastel-vase-1200.webp 1200w"},"d_white_sunflower_vase":{"file":"fb_1819377219586588.jpg","lqip":"data:image/webp;base64,UklGRmQAAABXRUJQVlA4IFgAAADQAwCdASoQABIAPwFqrE6rJiQiMAgBYCAJYwAAW+vpaPfz7t4BPE4A/shJmDVC1g4pk/ZgLYvbKqSBBscmhur3Pl4cCb6mlWcceJaZ3Gf3al1J7ojBDAAA","w":1200,"h":1315,"alt_en":"Congratulations vase, sunflower and white, by Little House Flower","alt_th":"แจกันแสดงความยินดี ทานตะวันโทนขาว จากร้าน Little House Flower","src":"/Little-House-Flower/img/p/white-sunflower-vase-640.webp","srcset":"/Little-House-Flower/img/p/white-sunflower-vase-640.webp 640w, img/p/white-sunflower-vase-1200.webp 1200w"},"d_pink_carnations_yellow_wrap":{"file":"fb_1828875468636763.jpg","lqip":"data:image/webp;base64,UklGRm4AAABXRUJQVlA4IGIAAADQAwCdASoQABEAPwFqrE6rJiQiMAgBYCAJYwC7MoAC94yCHR1AnuwA/Y1XFeDtspF984aoOLPK8uk4EJUiptNYYTSJRuXxlJ6ypm6Uwts0e5v49gjeA3MgBa2etp9V/VAAAA==","w":1200,"h":1264,"alt_en":"Pink carnations, cream-yellow wrap, by Little House Flower","alt_th":"คาร์เนชั่นชมพู ห่อเหลืองครีม จากร้าน Little House Flower","src":"/Little-House-Flower/img/p/pink-carnations-yellow-wrap-640.webp","srcset":"/Little-House-Flower/img/p/pink-carnations-yellow-wrap-640.webp 640w, img/p/pink-carnations-yellow-wrap-1200.webp 1200w"},"d_red_roses_birthday":{"file":"fb_1825412462316397.jpg","lqip":"data:image/webp;base64,UklGRnIAAABXRUJQVlA4IGYAAAAQBACdASoQABMAPwFqrE6rJiQiMAgBYCAJZQCw7CHgClpkojUM3Ta/KAD+tyB+UdHZU34PY3WggCIJuvDOTbGsd5m0uEN05Qs8Wk7FUEfKxFBTCMA+sUxSLCMOe+GOmg3WqBNAAAA=","w":1200,"h":1392,"alt_en":"Red roses, “Happy Birthday”, by Little House Flower","alt_th":"กุหลาบแดง Happy Birthday จากร้าน Little House Flower","src":"/Little-House-Flower/img/p/red-roses-birthday-640.webp","srcset":"/Little-House-Flower/img/p/red-roses-birthday-640.webp 640w, img/p/red-roses-birthday-1200.webp 1200w"},"d_sunflower_gypso":{"file":"fb_1817077993149844.jpg","lqip":"data:image/webp;base64,UklGRmAAAABXRUJQVlA4IFQAAADQAQCdASoQABAAA8BgJQBOgB4/TIs8AAD+tVsSWzqAEqOuizggldnPL1maz2Do/1jUiavgNbshhu3Zfb/RD/E9Fo5B1kut2sVXfAi7T5oskn6zgAA=","w":1200,"h":1200,"alt_en":"Sunflower with baby’s breath, by Little House Flower","alt_th":"ทานตะวันกับยิปโซ จากร้าน Little House Flower","src":"/Little-House-Flower/img/p/sunflower-gypso-640.webp","srcset":"/Little-House-Flower/img/p/sunflower-gypso-640.webp 640w, img/p/sunflower-gypso-1200.webp 1200w"},"d_one_rose_gypso":{"file":"fb_1750886393102338.jpg","lqip":"data:image/webp;base64,UklGRmwAAABXRUJQVlA4IGAAAACQAwCdASoQABIAPwFqrU8rJiQiMAgBYCAJZwAAW9uzdem6/7EoAP60q0P8TAMkCFsBDG2/Xl6Qoo5442IWus1kBAj8Bi0n+i8RBUZZgoOMQ15LPfc3irRWyg61cFnbgAA=","w":1200,"h":1337,"alt_en":"One rose in baby’s breath, by Little House Flower","alt_th":"กุหลาบดอกเดียวล้อมยิปโซ จากร้าน Little House Flower","src":"/Little-House-Flower/img/p/one-rose-gypso-640.webp","srcset":"/Little-House-Flower/img/p/one-rose-gypso-640.webp 640w, img/p/one-rose-gypso-1200.webp 1200w"},"d_one_rose_gypso_2":{"file":"fb_1740446520812992.jpg","lqip":"data:image/webp;base64,UklGRmoAAABXRUJQVlA4IF4AAACQAwCdASoQABEAPwFqrE8rJiQiMAgBYCAJZwAAUbnlXwbqlsVgAP6ogiEqQzmwElJP3SXRuNADgHneqpxfrPH3+jVJkoeqin6EMfDYmfEBXcyIll79FZMUrKK5kAAA","w":1200,"h":1243,"alt_en":"One rose in baby’s breath, by Little House Flower","alt_th":"กุหลาบดอกเดียวล้อมยิปโซ จากร้าน Little House Flower","src":"/Little-House-Flower/img/p/one-rose-gypso-2-640.webp","srcset":"/Little-House-Flower/img/p/one-rose-gypso-2-640.webp 640w, img/p/one-rose-gypso-2-1200.webp 1200w"},"d_pink_carnations_gypso":{"file":"fb_1757783622412615.jpg","lqip":"data:image/webp;base64,UklGRnIAAABXRUJQVlA4IGYAAACwAwCdASoQABIAPwFqrE8rJiQiMAgBYCAJZQAASrOLHqbrWAR+AAD+qM+LZQN1rcTLpi4QQ2Wve0nnQoM07cA4WI6mPxUipgjbQ9SClxRM96exI4HnsIHhJwKCG63KP61B21lgAAA=","w":1200,"h":1314,"alt_en":"Pink carnations with baby’s breath, by Little House Flower","alt_th":"คาร์เนชั่นชมพูกับยิปโซ จากร้าน Little House Flower","src":"/Little-House-Flower/img/p/pink-carnations-gypso-640.webp","srcset":"/Little-House-Flower/img/p/pink-carnations-gypso-640.webp 640w, img/p/pink-carnations-gypso-1200.webp 1200w"},"d_pink_gerberas":{"file":"fb_1835084411349202.jpg","lqip":"data:image/webp;base64,UklGRnAAAABXRUJQVlA4IGQAAADQAwCdASoQABIAPwFqrU8rJiQiMAgBYCAJZQC26P8DA1BU9V6UPoAA/tNDx8bThCqynsTkamPpG3LEplP2yyU9eucYjNm7dsjNt9wsviiLG8RMCuPlIitLEOLq2t2dPIrYvAAA","w":1200,"h":1343,"alt_en":"Three pink gerberas, by Little House Flower","alt_th":"เยอบีร่าชมพู 3 ดอก จากร้าน Little House Flower","src":"/Little-House-Flower/img/p/pink-gerberas-640.webp","srcset":"/Little-House-Flower/img/p/pink-gerberas-640.webp 640w, img/p/pink-gerberas-1200.webp 1200w"},"d_grand_red_roses":{"file":"fb_1840953720762271.jpg","lqip":"data:image/webp;base64,UklGRpAAAABXRUJQVlA4IIQAAABQBACdASoQABEAPwForE8rJaQiMAgBYCAJQBUesYTcm0BeLJOgaWubZZEoAP7DZ19dETEx5e6KVIelgG/w3xXHjMmqwNoG0SlcHZ941NCQ8k+rZcyxWFmfZuwaogv3ncYqHPZkl70NAdNblM6x7XccRsDzRgcm7jk85YXSIkLLy2LgAAA=","w":1200,"h":1289,"alt_en":"Grand red roses, black and cream, by Little House Flower","alt_th":"กุหลาบแดงช่อใหญ่ ห่อดำครีม จากร้าน Little House Flower","src":"/Little-House-Flower/img/p/grand-red-roses-640.webp","srcset":"/Little-House-Flower/img/p/grand-red-roses-640.webp 640w, img/p/grand-red-roses-1200.webp 1200w"},"d_red_roses_pearls":{"file":"fb_1758832072307770.jpg","lqip":"data:image/webp;base64,UklGRngAAABXRUJQVlA4IGwAAAAwAgCdASoQABAAA8BgJZwAD46wgCxoTog2wAD+sLOGax8yxbhdxaBDeIH9M2vmDepCH4/HTXcetHVB0ck0eWa7nvcJ/WJLb8LedBsNK0oIvNv5YJu+5phjWXDgwNc/cNCDhJEyJioMFegMMAA=","w":1200,"h":1199,"alt_en":"Red roses with pearls, white wrap, by Little House Flower","alt_th":"กุหลาบแดงคาดมุก ห่อขาว จากร้าน Little House Flower","src":"/Little-House-Flower/img/p/red-roses-pearls-640.webp","srcset":"/Little-House-Flower/img/p/red-roses-pearls-640.webp 640w, img/p/red-roses-pearls-1200.webp 1200w"},"d_red_roses_white_wrap":{"file":"fb_1816994216491555.jpg","lqip":"data:image/webp;base64,UklGRl4AAABXRUJQVlA4IFIAAAAQAgCdASoQABAAA8BgJZQAAmgn4+PPJf8AAPHfOFIQrvbe98ZaFnfQdz1vCTiwCZL+2q7YEfYv69Y9dFS5PLudzujwpfT7E6yip20k8vS4UAAA","w":1200,"h":1200,"alt_en":"Red roses, white wrap, by Little House Flower","alt_th":"กุหลาบแดงห่อขาว จากร้าน Little House Flower","src":"/Little-House-Flower/img/p/red-roses-white-wrap-640.webp","srcset":"/Little-House-Flower/img/p/red-roses-white-wrap-640.webp 640w, img/p/red-roses-white-wrap-1200.webp 1200w"},"d_red_roses_blue_wrap":{"file":"fb_1764968695027441.jpg","lqip":"data:image/webp;base64,UklGRnIAAABXRUJQVlA4IGYAAACwAwCdASoQABEAPwFqrE6rJiQiMAgBYCAJZwAAUpYTFmFcorcJcAD+yUTv9xWZdz/UG+Abjy1ueST1WXVUIV4j5WJkrb2nDzVq/e17j6bxZVTbQo3ACd/pQUaHCIRj+VWY/tMAAAA=","w":1200,"h":1260,"alt_en":"Red roses, sky-blue wrap, by Little House Flower","alt_th":"กุหลาบแดงห่อฟ้า จากร้าน Little House Flower","src":"/Little-House-Flower/img/p/red-roses-blue-wrap-640.webp","srcset":"/Little-House-Flower/img/p/red-roses-blue-wrap-640.webp 640w, img/p/red-roses-blue-wrap-1200.webp 1200w"},"d_open_red_roses":{"file":"fb_1771391294385181.jpg","lqip":"data:image/webp;base64,UklGRoAAAABXRUJQVlA4IHQAAAAQBACdASoQABIAPwFqrE6rJiQiMAgBYCAJZQBTAAeeGR6BQeHlhvlEYAD+5xrkOYA55FOVZFY3crD056N9il3EK9uQpC9eUdzL52cKNlNK/yyhFsFtUaZTn8SakP8++b/f6nNzjG6JWOqFQbPbEB7PJvYWAA==","w":1200,"h":1380,"alt_en":"Open red roses, by Little House Flower","alt_th":"กุหลาบแดงกลีบบาน จากร้าน Little House Flower","src":"/Little-House-Flower/img/p/open-red-roses-640.webp","srcset":"/Little-House-Flower/img/p/open-red-roses-640.webp 640w, img/p/open-red-roses-1200.webp 1200w"},"d_three_red_roses":{"file":"fb_1725391672318477.jpg","lqip":"data:image/webp;base64,UklGRngAAABXRUJQVlA4IGwAAAAwBACdASoQABIAPwForE6rJiQiMAgBYCAJZwAD43nacO9jY48xbI9xsqgA/tfRsD1mZ0P0uYR8N3ep7cHcaptyElrFu6qPWvQuSYL4yJu914+5dbviJHje0dv/UCXJdCVBI789EEDY8uzwAAA=","w":1200,"h":1384,"alt_en":"Three red roses, black wrap, by Little House Flower","alt_th":"กุหลาบแดง 3 ดอก ห่อดำ จากร้าน Little House Flower","src":"/Little-House-Flower/img/p/three-red-roses-640.webp","srcset":"/Little-House-Flower/img/p/three-red-roses-640.webp 640w, img/p/three-red-roses-1200.webp 1200w"},"d_five_red_roses":{"file":"fb_1716799626511015.jpg","lqip":"data:image/webp;base64,UklGRnIAAABXRUJQVlA4IGYAAAAQAgCdASoQABAAA8BgJZwAAp2WWJ8+N+cAAP6iupYJwVnjA2c1XcfVzf6xTl9+ynXySRv+gxVx5FhSz26DV/m1Sc+KbZ+P/KXpdshF9g0XYfPFN75EO5mflwcFPqlRQO+JL+H4CAA=","w":1200,"h":1200,"alt_en":"Five red roses, white wrap, by Little House Flower","alt_th":"กุหลาบแดง 5 ดอก ห่อขาว จากร้าน Little House Flower","src":"/Little-House-Flower/img/p/five-red-roses-640.webp","srcset":"/Little-House-Flower/img/p/five-red-roses-640.webp 640w, img/p/five-red-roses-1200.webp 1200w"},"d_red_roses_white_lilies":{"file":"fb_1791096819081295.jpg","lqip":"data:image/webp;base64,UklGRn4AAABXRUJQVlA4IHIAAAAwBACdASoQABQAPwFqrE6rJiQiMAgBYCAJYwCAAAk1YPbfXFTk3tnaCHAA/H3qx58l56D14v4Sbgtm5eJqDgewsdU1pLKJup/jkfR2gk2eDh2v1z5hthmTtOCqk1AAI0XOtz8s3IP1mwltfbCxAypGgAA=","w":1200,"h":1500,"alt_en":"Red roses and white lilies, by Little House Flower","alt_th":"กุหลาบแดงกับลิลลี่ขาว จากร้าน Little House Flower","src":"/Little-House-Flower/img/p/red-roses-white-lilies-640.webp","srcset":"/Little-House-Flower/img/p/red-roses-white-lilies-640.webp 640w, img/p/red-roses-white-lilies-1200.webp 1200w"},"d_pink_roses_white_ruffle":{"file":"fb_1737178071139837.jpg","lqip":"data:image/webp;base64,UklGRngAAABXRUJQVlA4IGwAAAAwBACdASoQABMAPwFqrE6rJiQiMAgBYCAJZQC/U1/APKU0BwOmLOlX6gAA/hCCQFJe/EhDvJY6hhZOmBhCqXwgdzWCPWjvp8QR+lJrJt/mtm4LVNLdXyKIQh1ciLSHgqysAFRLKUS06ykLAAA=","w":1200,"h":1413,"alt_en":"Large pink roses, white ruffle, by Little House Flower","alt_th":"กุหลาบชมพูช่อใหญ่ ห่อระบายขาว จากร้าน Little House Flower","src":"/Little-House-Flower/img/p/pink-roses-white-ruffle-640.webp","srcset":"/Little-House-Flower/img/p/pink-roses-white-ruffle-640.webp 640w, img/p/pink-roses-white-ruffle-1200.webp 1200w"},"d_ombre_roses":{"file":"fb_1737009234490054.jpg","lqip":"data:image/webp;base64,UklGRnAAAABXRUJQVlA4IGQAAABQBACdASoQABEAPwFqrE8rJiQiMAgBYCAJYwCsIMDwAAQurxZpU1pI9+DAAPnN35CTKZauBwUafUDm9kuGX1YfNHRhlwucEE9FZ0BkXqDviaW0FkekOb5Cq16ZNk4/jN2lQAAA","w":1200,"h":1238,"alt_en":"Ombre roses, white to pink, by Little House Flower","alt_th":"กุหลาบไล่สีขาวถึงชมพู จากร้าน Little House Flower","src":"/Little-House-Flower/img/p/ombre-roses-640.webp","srcset":"/Little-House-Flower/img/p/ombre-roses-640.webp 640w, img/p/ombre-roses-1200.webp 1200w"},"d_two_tone_pink_roses":{"file":"fb_1811076107083366.jpg","lqip":"data:image/webp;base64,UklGRnoAAABXRUJQVlA4IG4AAADwAwCdASoQABQAPwFqrE6rJiQiMAgBYCAJZwAAW+vfybkVXATKqPYAAP7TR8vQmz195lPWI2Tgma2Kz9Rmap61brGGJ0AADz9AitrXeTaDyycJY9Qtdh/IhPjjciQLK8m2W3kcgSlIttqpdQAAAA==","w":1200,"h":1500,"alt_en":"Two-tone pink roses, by Little House Flower","alt_th":"กุหลาบชมพูสองโทน จากร้าน Little House Flower","src":"/Little-House-Flower/img/p/two-tone-pink-roses-640.webp","srcset":"/Little-House-Flower/img/p/two-tone-pink-roses-640.webp 640w, img/p/two-tone-pink-roses-1200.webp 1200w"},"d_lilac_pink_roses":{"file":"fb_1723659565825021.jpg","lqip":"data:image/webp;base64,UklGRmgAAABXRUJQVlA4IFwAAABwAwCdASoQABQAPwForE6rJaQiMAgBYCAJZwAAWo8up8u0HAAA/maAg+22V7iNXTUaIglew6Hi4eftKy3Opf5W697qTN4pBauO60AygSO0zxRbUepfM71R5UAAAA==","w":1200,"h":1500,"alt_en":"Lilac-pink roses, pleated wrap, by Little House Flower","alt_th":"กุหลาบชมพูอมม่วง ห่อจับจีบ จากร้าน Little House Flower","src":"/Little-House-Flower/img/p/lilac-pink-roses-640.webp","srcset":"/Little-House-Flower/img/p/lilac-pink-roses-640.webp 640w, img/p/lilac-pink-roses-1200.webp 1200w"},"d_pink_white_roses_gypso":{"file":"fb_1814259613431682.jpg","lqip":"data:image/webp;base64,UklGRmYAAABXRUJQVlA4IFoAAADwAQCdASoQABAAA8BgJZQAAtuGs1shwwAA/IUXXTdsaR8x0bt4MQjIv7V9JMVbrUDG9VrCTXXeSOK3xZwIkfXkRUtHIpRBrmOk5hem6FGJT8/Q1m62ABZAAAA=","w":1200,"h":1200,"alt_en":"Pink and white roses with baby’s breath, by Little House Flower","alt_th":"กุหลาบชมพูขาวกับยิปโซ จากร้าน Little House Flower","src":"/Little-House-Flower/img/p/pink-white-roses-gypso-640.webp","srcset":"/Little-House-Flower/img/p/pink-white-roses-gypso-640.webp 640w, img/p/pink-white-roses-gypso-1200.webp 1200w"},"d_pink_roses_touch_of_blue":{"file":"fb_1819239976266979.jpg","lqip":"data:image/webp;base64,UklGRnwAAABXRUJQVlA4IHAAAADwAwCdASoQABIAPwFqrE6rJiQiMAgBYCAJYwCdAB4+7ksbw67ixzMAANrYtqrMRuTxO7QLj7Sw3J8MS2lfboINfARnL1eeUcfjt1tM4/qOx3UO9DXjQ+eIU/pTcBggZ51WVa6LTkq3sPSOGvnGeAAA","w":1200,"h":1383,"alt_en":"Pink roses with a touch of blue, by Little House Flower","alt_th":"กุหลาบชมพูแซมฟ้า จากร้าน Little House Flower","src":"/Little-House-Flower/img/p/pink-roses-touch-of-blue-640.webp","srcset":"/Little-House-Flower/img/p/pink-roses-touch-of-blue-640.webp 640w, img/p/pink-roses-touch-of-blue-1200.webp 1200w"},"d_pink_roses_blue_hydrangea":{"file":"fb_1817955583062085.jpg","lqip":"data:image/webp;base64,UklGRnQAAABXRUJQVlA4IGgAAACQAgCdASoQABAAA8BgJYgCdAYv17i3bL5LdstcCAD8OkWe8TXq9a7x+sgL9LqEPffrzxm5aTMJUKPdQRLLPeExyrbn0nbGwnbMHiP0m/sm35vk2cSUA1ytyL/mq3kqKNgShU+vooVAAA==","w":1200,"h":1221,"alt_en":"Pink roses around blue hydrangea, by Little House Flower","alt_th":"กุหลาบชมพูล้อมไฮเดรนเยียน้ำเงิน จากร้าน Little House Flower","src":"/Little-House-Flower/img/p/pink-roses-blue-hydrangea-640.webp","srcset":"/Little-House-Flower/img/p/pink-roses-blue-hydrangea-640.webp 640w, img/p/pink-roses-blue-hydrangea-1200.webp 1200w"},"d_pink_roses_lace":{"file":"fb_1720558872801757.jpg","lqip":"data:image/webp;base64,UklGRngAAABXRUJQVlA4IGwAAAAQBACdASoQABEAPwForE6rJiQiMAgBYCAJZwDG9B6XKhsh7XVM/S6QAAD+hlOltAUgRu9OIssHNOWZrAD4Ci5ZUtp5/P8K0KTbsQlSxM7Wp51S9vm4NyEkPEomZU173E/idFg0wIPtOAAtwAA=","w":1200,"h":1272,"alt_en":"Pink roses, lace wrap, by Little House Flower","alt_th":"กุหลาบชมพูห่อลูกไม้ จากร้าน Little House Flower","src":"/Little-House-Flower/img/p/pink-roses-lace-640.webp","srcset":"/Little-House-Flower/img/p/pink-roses-lace-640.webp 640w, img/p/pink-roses-lace-1200.webp 1200w"},"d_five_pink_roses":{"file":"fb_1831291538395156.jpg","lqip":"data:image/webp;base64,UklGRoAAAABXRUJQVlA4IHQAAADQAwCdASoQABIAPwFqrE8rJiQiMAgBYCAJZwDImB6IThLUfDffJTgA+Tb8V7tFpp4aVqEbqJ4pxewESz2IzmY/D5i8jBXSIUluLKoalUciCFY6Hs+nK3xOk0RP+eCf3XX4oP5/g1WY6Nu30+hRmfAelAAAAA==","w":1200,"h":1379,"alt_en":"Five pink roses, white wrap, by Little House Flower","alt_th":"กุหลาบชมพู 5 ดอก ห่อขาว จากร้าน Little House Flower","src":"/Little-House-Flower/img/p/five-pink-roses-640.webp","srcset":"/Little-House-Flower/img/p/five-pink-roses-640.webp 640w, img/p/five-pink-roses-1200.webp 1200w"},"d_spray_roses":{"file":"fb_1735426201315024.jpg","lqip":"data:image/webp;base64,UklGRmgAAABXRUJQVlA4IFwAAAAQAgCdASoQABAAA8BgJZQCdAYubak+5d4AAP7aIA2urxU3vW7OUWE408Z7NhoXB4zvQw+cvHFTdCnl21h/AL/L3/o6gjJmr9/gZlwaNfHF2bREAhyClo/RWx6AAA==","w":1200,"h":1200,"alt_en":"Spray roses, by Little House Flower","alt_th":"ช่อกุหลาบพวง (มินิโรส) จากร้าน Little House Flower","src":"/Little-House-Flower/img/p/spray-roses-640.webp","srcset":"/Little-House-Flower/img/p/spray-roses-640.webp 640w, img/p/spray-roses-1200.webp 1200w"},"d_hot_pink_bouquet":{"file":"fb_1763733535150957.jpg","lqip":"data:image/webp;base64,UklGRogAAABXRUJQVlA4IHwAAACQAwCdASoQABQAPwFqrU8rJaQiMAgBYCAJbACdABN2sCNZhOZYAMNAcDaW0Qz9fBrBZWL2uhKbNGJ1fQZu0xi8/JBvgFp2JW4IM3Q/C0YR790yDIm/cI4d0sFzw3qociWTG+w3yYIGZvo6ypdLHkY4MrGMUWrIE4fTAEgA","w":1200,"h":1500,"alt_en":"Large hot-pink bouquet, by Little House Flower","alt_th":"ช่อใหญ่โทนชมพูเข้ม จากร้าน Little House Flower","src":"/Little-House-Flower/img/p/hot-pink-bouquet-640.webp","srcset":"/Little-House-Flower/img/p/hot-pink-bouquet-640.webp 640w, img/p/hot-pink-bouquet-1200.webp 1200w"},"d_cream_roses_round":{"file":"fb_1869856424538667.jpg","lqip":"data:image/webp;base64,UklGRngAAABXRUJQVlA4IGwAAACwAwCdASoQABEAPwForE6rJaQiMAgBYCAJRuAAYAAP0IaCDsHRAAD+wEp7dJtPUfbHsf4X5hy3eunHmQI8g2kzhXqDjhQg8YDsUlfQdQ3d158tjxpvZaSV1XQvwDgpdsZ2gzWb7ZeaSaq+AAA=","w":1200,"h":1285,"alt_en":"Large round cream roses, by Little House Flower","alt_th":"กุหลาบครีมช่อใหญ่ จากร้าน Little House Flower","src":"/Little-House-Flower/img/p/cream-roses-round-640.webp","srcset":"/Little-House-Flower/img/p/cream-roses-round-640.webp 640w, img/p/cream-roses-round-1200.webp 1200w"},"d_cream_rose_heart":{"file":"fb_1758520135672297.jpg","lqip":"data:image/webp;base64,UklGRnIAAABXRUJQVlA4IGYAAADQAwCdASoQABQAPwFqrU8rJiQiMAgBYCAJZQDG9BQn7J3QVxXENwAA/RDM5s8UnEGxR5U2dcfg/PMhZ2hADA64erVj8L/g5EFjaFwZv4JFTKhF/gZhrkOStRGpOQmCqEP+Qaor4AA=","w":1200,"h":1474,"alt_en":"Heart of cream roses, by Little House Flower","alt_th":"กุหลาบครีมรูปหัวใจ จากร้าน Little House Flower","src":"/Little-House-Flower/img/p/cream-rose-heart-640.webp","srcset":"/Little-House-Flower/img/p/cream-rose-heart-640.webp 640w, img/p/cream-rose-heart-1200.webp 1200w"},"d_coral_roses":{"file":"fb_1842386727285637.jpg","lqip":"data:image/webp;base64,UklGRoYAAABXRUJQVlA4IHoAAAAQBACdASoQABUAPwFqrE6rJiQiMAgBYCAJQBYdgmXCpf3hXuwyAp93gAD3BspBYRvM6iWlamma0RKMxhmCqIl+xBFCJ/gYOWiQKddmj31CE0/TgVhUf39weiiEH27u3QnJ6RLybaBeU2aoLpWSf2+iy66XjoOGnqgAAA==","w":1200,"h":1575,"alt_en":"Coral roses with baby’s breath, by Little House Flower","alt_th":"กุหลาบส้มคอรัลกับยิปโซ จากร้าน Little House Flower","src":"/Little-House-Flower/img/p/coral-roses-640.webp","srcset":"/Little-House-Flower/img/p/coral-roses-640.webp 640w, img/p/coral-roses-1200.webp 1200w"},"d_blue_roses":{"file":"fb_1844862233704753.jpg","lqip":"data:image/webp;base64,UklGRqAAAABXRUJQVlA4IJQAAAAwBACdASoQABUAPwForE6rJiQiMAgBYCAJQBOgMX6cii0ecnJsiK8oKWAA/oxZ2nOVjX2JIiXzqjA6j9ukxgCrUXMwQPw9iGNSfKY6mZLnHKqx+/K6Pyi7eSxxj4Etr+ACOJ+SCp0eqMAZSQk7feNf/GkYhi1gFTxkI0G/IBNtpjLAOqYWYayIZsrLj9BTIbyzgAAA","w":1200,"h":1601,"alt_en":"Blue roses, by Little House Flower","alt_th":"ช่อกุหลาบน้ำเงิน จากร้าน Little House Flower","src":"/Little-House-Flower/img/p/blue-roses-640.webp","srcset":"/Little-House-Flower/img/p/blue-roses-640.webp 640w, img/p/blue-roses-1200.webp 1200w"},"d_lavender_roses":{"file":"fb_1771895971001380.jpg","lqip":"data:image/webp;base64,UklGRnQAAABXRUJQVlA4IGgAAAAwAgCdASoQABAAA8BgJZwAD4wO1KUk/4BTgAD+ypxJq7Np/Cij5DX3GzESqcNiiLGIkggLkub7bjAKJKM7peQCJQbkFSZqZug+kJsKLTf5HryUVfHU5L9lyzIcvjmXrRiCWPPNzgQAAA==","w":1200,"h":1200,"alt_en":"Lavender roses, black wrap, by Little House Flower","alt_th":"กุหลาบม่วงห่อดำ จากร้าน Little House Flower","src":"/Little-House-Flower/img/p/lavender-roses-640.webp","srcset":"/Little-House-Flower/img/p/lavender-roses-640.webp 640w, img/p/lavender-roses-1200.webp 1200w"},"d_orange_spray_roses":{"file":"fb_1810850993772544.jpg","lqip":"data:image/webp;base64,UklGRoAAAABXRUJQVlA4IHQAAADwAwCdASoQABQAPwFqrE8rJiQiMAgBYCAJYgBeswCGZHPrFcZmLo0AAPpdO8TSGLi1pNc0E/wwiNQKb5CnES4WazkIJY0XvJDMjvwcfmJa/+Hf64P7YrpDu1byPaLae1ALZcMzLDdLzybfhOFOWnATmIXAAA==","w":1200,"h":1500,"alt_en":"Orange spray roses, by Little House Flower","alt_th":"กุหลาบพวงสีส้ม จากร้าน Little House Flower","src":"/Little-House-Flower/img/p/orange-spray-roses-640.webp","srcset":"/Little-House-Flower/img/p/orange-spray-roses-640.webp 640w, img/p/orange-spray-roses-1200.webp 1200w"},"d_white_carnations_birthday":{"file":"fb_1821046272753016.jpg","lqip":"data:image/webp;base64,UklGRnYAAABXRUJQVlA4IGoAAAAwBACdASoQABEAPwFqrE8rJiQiMAgBYCAJZQCzq78A06elK6C4CBt8iAAA9r53pgEIM0MOwDZZvG4NGgKQTdzL6jpqYqbowbjrIuEhqqhH9q01eGzp5Dq0qe3N+2m/dFkGQ1ibBGWCCAAA","w":1200,"h":1248,"alt_en":"White carnations, “Happy Birthday”, by Little House Flower","alt_th":"คาร์เนชั่นขาว Happy Birthday จากร้าน Little House Flower","src":"/Little-House-Flower/img/p/white-carnations-birthday-640.webp","srcset":"/Little-House-Flower/img/p/white-carnations-birthday-640.webp 640w, img/p/white-carnations-birthday-1200.webp 1200w"},"d_white_lisianthus_large":{"file":"fb_1769084567949187.jpg","lqip":"data:image/webp;base64,UklGRoYAAABXRUJQVlA4IHoAAADQAwCdASoQABUAPwFqrE8rJaQiMAgBYCAJQBfnA8HH/8QEwPGfwAAA+gDtQp+8hcYNIqW8owvqlTnhay3JgwO+AZnE1I/dMsZN6baJaAG63epef5EIO9fqJse+9HuwzJAEFDnfMBePBfL80ce3yamoxCTe+3/4JZuAAA==","w":1200,"h":1600,"alt_en":"Large natural white bouquet, by Little House Flower","alt_th":"ช่อใหญ่โทนขาวทรงธรรมชาติ จากร้าน Little House Flower","src":"/Little-House-Flower/img/p/white-lisianthus-large-640.webp","srcset":"/Little-House-Flower/img/p/white-lisianthus-large-640.webp 640w, img/p/white-lisianthus-large-1200.webp 1200w"},"d_white_lilies":{"file":"fb_1813440640180246.jpg","lqip":"data:image/webp;base64,UklGRn4AAABXRUJQVlA4IHIAAADQAwCdASoQABIAPwFqrE6rJiQiMAgBYCAJZQAAWyREv/Lb3G7HfoAA/pcJ/1zdyxH/wFzd4TxwW53KWpE48gzy5ziI+uH8vklm77zGJx2mucqz1AmVBEo6jZ1DbWrzm/eDe0QUGtC/h+vEraTFycIMAAA=","w":1200,"h":1363,"alt_en":"White lilies, by Little House Flower","alt_th":"ช่อลิลลี่ขาว จากร้าน Little House Flower","src":"/Little-House-Flower/img/p/white-lilies-640.webp","srcset":"/Little-House-Flower/img/p/white-lilies-640.webp 640w, img/p/white-lilies-1200.webp 1200w"},"d_pink_lilies":{"file":"fb_1845233623667614.jpg","lqip":"data:image/webp;base64,UklGRnoAAABXRUJQVlA4IG4AAAAQBACdASoQABUAPwFqrU8rJiQiMAgBYCAJZQC2yB6Oy/7m03vpW78VgAD+ZGZmBVPdUMqU1oDFFFWKBDNLgFfq96IClK4FxeoN/5gXeDdh9b++UK80xCAByIEDucWADhEV0XUm3JTrpNBc9yxcAA==","w":1200,"h":1600,"alt_en":"Pink lilies with baby’s breath, by Little House Flower","alt_th":"ลิลลี่ชมพูกับยิปโซ จากร้าน Little House Flower","src":"/Little-House-Flower/img/p/pink-lilies-640.webp","srcset":"/Little-House-Flower/img/p/pink-lilies-640.webp 640w, img/p/pink-lilies-1200.webp 1200w"},"d_small_pink_lily":{"file":"fb_1841086037415706.jpg","lqip":"data:image/webp;base64,UklGRowAAABXRUJQVlA4IIAAAAAwBACdASoQABUAPwFqrE6rJiQiMAgBYCAJQBdgA9Gaju+IJxFCWiRu6sAA/NUxkBiYg8AP8qM50OiVPgdVZkYB+5mmjOeWUGpLhM4y6WZ9dGM474Ayz+WI/GrvvL4G42tRxv+BXPP4zOliOw5Rz46d7X+zXfWuYUHSB5KzIAAAAA==","w":1200,"h":1600,"alt_en":"Small pink lily bouquet, by Little House Flower","alt_th":"ลิลลี่ชมพูช่อเล็ก จากร้าน Little House Flower","src":"/Little-House-Flower/img/p/small-pink-lily-640.webp","srcset":"/Little-House-Flower/img/p/small-pink-lily-640.webp 640w, img/p/small-pink-lily-1200.webp 1200w"},"d_blue_lily_love":{"file":"fb_1871060457751597.jpg","lqip":"data:image/webp;base64,UklGRmwAAABXRUJQVlA4IGAAAABQAgCdASoQABAAA8BgJQBYdsX67Yf2diH2QwAA/opAKjH1pQDah7sXYYQL08MMHQ4hjyNlua8f5Gk7N5R6hLe3amiMu0yCwF5qcEqd+vjb62ZbwGxPts3ZgeaV7ZSEQAA=","w":1200,"h":1200,"alt_en":"Blue lily, “You are my LOVE”, by Little House Flower","alt_th":"ลิลลี่ฟ้า You are my LOVE จากร้าน Little House Flower","src":"/Little-House-Flower/img/p/blue-lily-love-640.webp","srcset":"/Little-House-Flower/img/p/blue-lily-love-640.webp 640w, img/p/blue-lily-love-1200.webp 1200w"},"d_red_tulips":{"file":"fb_1857422172448759.jpg","lqip":"data:image/webp;base64,UklGRoAAAABXRUJQVlA4IHQAAADQAwCdASoQABEAPwForE8rJaQiMAgBYCAJYwC7ACHvbICsz96V5UQA/rpxJKlvsdpRKco1VZqLpwMRJgrMJBdfR1inAvKvCVPhzhmDyGoNjDxHcsRDZ6LCZZx7HCEphMx/t/dzgODga+aBVwG8n3L7pBZwAA==","w":1200,"h":1269,"alt_en":"Red tulips, by Little House Flower","alt_th":"ช่อทิวลิปแดง จากร้าน Little House Flower","src":"/Little-House-Flower/img/p/red-tulips-640.webp","srcset":"/Little-House-Flower/img/p/red-tulips-640.webp 640w, img/p/red-tulips-1200.webp 1200w"},"d_white_tulips":{"file":"fb_1863724188485224.jpg","lqip":"data:image/webp;base64,UklGRowAAABXRUJQVlA4IIAAAAAwAgCdASoQABAAA8BgJZACdEf/i1qmTOP82AD+T909qAEXS17aqOPZsoFhR0Bzuf6+tojTb5wpLckYBize9zrD/CcAytLRD5+lRFddyIq8ATWwnpP7Qgq4zDhoC0O0Jr569BkI4392fxln3BrjQwZ+OY+GdozEGMjqvHKDVW2AAA==","w":1200,"h":1200,"alt_en":"White tulips, white and blue wrap, by Little House Flower","alt_th":"ทิวลิปขาว ห่อขาวฟ้า จากร้าน Little House Flower","src":"/Little-House-Flower/img/p/white-tulips-640.webp","srcset":"/Little-House-Flower/img/p/white-tulips-640.webp 640w, img/p/white-tulips-1200.webp 1200w"},"d_pastel_tulips":{"file":"fb_1790554892468821.jpg","lqip":"data:image/webp;base64,UklGRnAAAABXRUJQVlA4IGQAAAAwAgCdASoQABAAA8BgJZwAD5MtZuSzwCmRwAD+mFiYgOvJnO/F3p7d5txU7jkzHtAULZvLCm/r4nS/uAxGEJmW52GNIneAdqs9Hq1tFocml2unEFRgSij2yUvRs/Le4KIk+AAA","w":1200,"h":1200,"alt_en":"Small white and pink tulips, by Little House Flower","alt_th":"ทิวลิปขาวชมพูช่อเล็ก จากร้าน Little House Flower","src":"/Little-House-Flower/img/p/pastel-tulips-640.webp","srcset":"/Little-House-Flower/img/p/pastel-tulips-640.webp 640w, img/p/pastel-tulips-1200.webp 1200w"},"d_cream_gerberas":{"file":"fb_1860260552164921.jpg","lqip":"data:image/webp;base64,UklGRowAAABXRUJQVlA4IIAAAABwAwCdASoQABIAPwForE8rJaQiMAgBYCAJYwCw7AkMrU6hMoAA/ohqDOUlZobwKwGthhgsQO9wMRKF4nw07PFRKWRCJ5O5UYEGrS342GR3qa/azONd+uG6ZRjY+Esq1rSi4PI5tGq/o1dPT0ZxpwOGSnrv3slmEToIXFA4QTSgAA==","w":1200,"h":1333,"alt_en":"Three cream gerberas, by Little House Flower","alt_th":"เยอบีร่าสีครีม 3 ดอก จากร้าน Little House Flower","src":"/Little-House-Flower/img/p/cream-gerberas-640.webp","srcset":"/Little-House-Flower/img/p/cream-gerberas-640.webp 640w, img/p/cream-gerberas-1200.webp 1200w"},"d_blue_gerberas":{"file":"fb_1772626667594977.jpg","lqip":"data:image/webp;base64,UklGRoIAAABXRUJQVlA4IHYAAACwAwCdASoQABMAPwForE6rJaQiMAgBYCAJZwAD5CIdpuK7oq1eYAD+uhhqZOsCK/uUOeKaJOh935/jeomXCyOcDML3JmVJZrb3TocNhXXcJ1xKWG9rJtPjD7jIn3cV+c6V/OIm+sBhjLewcuGAxu1fq4FmCQAA","w":1200,"h":1449,"alt_en":"Blue gerberas with baby’s breath, by Little House Flower","alt_th":"เยอบีร่าฟ้ากับยิปโซ จากร้าน Little House Flower","src":"/Little-House-Flower/img/p/blue-gerberas-640.webp","srcset":"/Little-House-Flower/img/p/blue-gerberas-640.webp 640w, img/p/blue-gerberas-1200.webp 1200w"},"d_one_white_gerbera":{"file":"fb_1735256204665357.jpg","lqip":"data:image/webp;base64,UklGRoQAAABXRUJQVlA4IHgAAACwAwCdASoQABMAPwFqrE6rJiQiMAgBYCAJZwAASEJn7zoKoxwOAAD+Pcd4Od2sV7siRsoHqVYNqK+Rr596wPAOJaVW9DI54xmNYz7JjebNYT34hjxZBZX/GWLR4ifIE1E/JLG2l5+UfYudJpooolDNhdsLrfoAAAA=","w":1200,"h":1403,"alt_en":"One white gerbera, by Little House Flower","alt_th":"เยอบีร่าขาวดอกเดียว จากร้าน Little House Flower","src":"/Little-House-Flower/img/p/one-white-gerbera-640.webp","srcset":"/Little-House-Flower/img/p/one-white-gerbera-640.webp 640w, img/p/one-white-gerbera-1200.webp 1200w"},"d_get_well_pink":{"file":"fb_1843547763836200.jpg","lqip":"data:image/webp;base64,UklGRmgAAABXRUJQVlA4IFwAAACQAwCdASoQABEAPwForE6rJaQiMAgBYCAJZQCdAB5fBMKqfwTQAP6vizCxoKHicnQ5HWeFcVU3N1IbKM7Ql+Iezf+OeQs96lBXenHFNQcLZ7VDU8iFa91PpnkAAA==","w":1200,"h":1301,"alt_en":"Pink posy, clear wrap, by Little House Flower","alt_th":"ช่อชมพูห่อใส จากร้าน Little House Flower","src":"/Little-House-Flower/img/p/get-well-pink-640.webp","srcset":"/Little-House-Flower/img/p/get-well-pink-640.webp 640w, img/p/get-well-pink-1200.webp 1200w"},"d_white_gerbera_blue_hydrangea":{"file":"fb_1772543354269975.jpg","lqip":"data:image/webp;base64,UklGRnwAAABXRUJQVlA4IHAAAAAwAgCdASoQABAAA8BgJZwAD5Punlek5LTskAD+7W1APFiYAO8tBRn9rMUE98/PcQjUfLFdquBtvVt5VL035S5aaqO+YzDtYBhKUsiz+2qJ18mwEDURJATUSjl2a3F72HM5MDsgWNv9ZrUu9D2xAAAA","w":1200,"h":1200,"alt_en":"White gerberas and blue hydrangea, black wrap, by Little House Flower","alt_th":"เยอบีร่าขาวกับไฮเดรนเยีย ห่อดำ จากร้าน Little House Flower","src":"/Little-House-Flower/img/p/white-gerbera-blue-hydrangea-640.webp","srcset":"/Little-House-Flower/img/p/white-gerbera-blue-hydrangea-640.webp 640w, img/p/white-gerbera-blue-hydrangea-1200.webp 1200w"},"d_orange_gerbera_brown":{"file":"fb_1795094802014830.jpg","lqip":"data:image/webp;base64,UklGRoQAAABXRUJQVlA4IHgAAADQAwCdASoQABQAPwFqrE8rJiQiMAgBYCAJYwDCgCHaUd0Uib1TnAAA/tMkUQhcIpnzNRDGBkX9PYWlZ2JRq+YgzZGfpXmLlRF/Fglk1cpzMbWZyUUMhOlHgnJs/Cmby0yRKw187xNj3w5LVpiTcp1GngUVQsCsNAA=","w":1200,"h":1501,"alt_en":"Orange gerberas, brown wrap, by Little House Flower","alt_th":"เยอบีร่าส้มห่อน้ำตาล จากร้าน Little House Flower","src":"/Little-House-Flower/img/p/orange-gerbera-brown-640.webp","srcset":"/Little-House-Flower/img/p/orange-gerbera-brown-640.webp 640w, img/p/orange-gerbera-brown-1200.webp 1200w"},"d_sunflowers_carry_bag":{"file":"fb_1844751097049200.jpg","lqip":"data:image/webp;base64,UklGRpoAAABXRUJQVlA4II4AAAAwBACdASoQABIAPwFqrE8rJiQiMAgBYCAJaACdAywBTHu/UGSn/oAm7gAA/aVQGBm7eL4taMEQFTYuaMVMOSuHDAaOL1vfMxbsZTdT7TaZP7TpIb8/pV3su4mNQVL3YaWHzuqvjsLvdhlnKJAwYkXQqNo+TlIleiMwcxyWG7LsS06Zl67fbmj+AZ03AAAA","w":1200,"h":1368,"alt_en":"Sunflowers in a carry bag, by Little House Flower","alt_th":"ทานตะวันในถุงหิ้ว จากร้าน Little House Flower","src":"/Little-House-Flower/img/p/sunflowers-carry-bag-640.webp","srcset":"/Little-House-Flower/img/p/sunflowers-carry-bag-640.webp 640w, img/p/sunflowers-carry-bag-1200.webp 1200w"},"d_sunflowers_pink_roses":{"file":"fb_1864200235104286.jpg","lqip":"data:image/webp;base64,UklGRq4AAABXRUJQVlA4IKIAAAAwBACdASoQABUAPwForE6rJiQiMAgBYCAJbACdAywTnQmuPExJqSwlmoAA/VONukmihYLk3XtR7TRgZJZfYrKp+FydFxE1jm8hL0a6Ca69biJkuLkjXljXb4Pg1/ZlSTfJDKNLJfwhvsfdzkfoKCb1mPRpdDJV7A+vmrtjmLiLCONg7Di0sA61G/izUwJvTgI+q7uzd/KvQEPictdbT5yrAAA=","w":1200,"h":1600,"alt_en":"Sunflowers and pink roses, by Little House Flower","alt_th":"ทานตะวันกับกุหลาบชมพู จากร้าน Little House Flower","src":"/Little-House-Flower/img/p/sunflowers-pink-roses-640.webp","srcset":"/Little-House-Flower/img/p/sunflowers-pink-roses-640.webp 640w, img/p/sunflowers-pink-roses-1200.webp 1200w"},"d_graduation_sunflowers":{"file":"fb_1848476903343286.jpg","lqip":"data:image/webp;base64,UklGRoQAAABXRUJQVlA4IHgAAAAQBACdASoQABMAPwForE8rJaQiMAgBYCAJQBadMXhZM26aiDXggNau0AD9+Y12Jr/n3kUxYFIR4TiLGuEggyMDmzQiEoWztyvRfPVhotEaOGL0+mQg2Y/0PQbvUmfeaTIhoFQN37y0CPWmtEC85DSPAAohvEQLAAA=","w":1200,"h":1388,"alt_en":"Graduation sunflowers, blue wrap, by Little House Flower","alt_th":"ช่อรับปริญญา ทานตะวันห่อฟ้า จากร้าน Little House Flower","src":"/Little-House-Flower/img/p/graduation-sunflowers-640.webp","srcset":"/Little-House-Flower/img/p/graduation-sunflowers-640.webp 640w, img/p/graduation-sunflowers-1200.webp 1200w"},"d_sunflowers_navy_wrap":{"file":"fb_1794056832118627.jpg","lqip":"data:image/webp;base64,UklGRn4AAABXRUJQVlA4IHIAAABwAwCdASoQABQAPwFqrE6rJiQiMAgBYCAJYwAANStKUlXyJNQA/nDYJYoGSRj4oe6meX6v7yx6aRDOPP5dnnl30Xlaj3xe/mwdWD+zAcS9ryR3TeM/rd9d03VpdxZJZHyQbZpr6IDMQI9vQcdN475AAAA=","w":1200,"h":1494,"alt_en":"Sunflowers and hydrangea, navy wrap, by Little House Flower","alt_th":"ทานตะวันกับไฮเดรนเยีย ห่อกรมท่า จากร้าน Little House Flower","src":"/Little-House-Flower/img/p/sunflowers-navy-wrap-640.webp","srcset":"/Little-House-Flower/img/p/sunflowers-navy-wrap-640.webp 640w, img/p/sunflowers-navy-wrap-1200.webp 1200w"},"d_iridescent_mix":{"file":"fb_1731479155043062.jpg","lqip":"data:image/webp;base64,UklGRmAAAABXRUJQVlA4IFQAAAAQAgCdASoQABAAA8BgJZQAAp27DdIuD2gAAP5Pdttc4ZuGKxO9TYglBKe/ROUKKBEXODDwK2miYEfYAiy0dBIPlYnlP2FSwgfNLa13dhf8WJTAAAA=","w":1200,"h":1200,"alt_en":"Colourful mix, iridescent wrap, by Little House Flower","alt_th":"ช่อหลากสี ห่อใสรุ้ง จากร้าน Little House Flower","src":"/Little-House-Flower/img/p/iridescent-mix-640.webp","srcset":"/Little-House-Flower/img/p/iridescent-mix-640.webp 640w, img/p/iridescent-mix-1200.webp 1200w"},"d_pink_carnations":{"file":"fb_1728307102026934.jpg","lqip":"data:image/webp;base64,UklGRn4AAABXRUJQVlA4IHIAAABQBACdASoQABIAPwFqrU8rJiQiMAgBYCAJYwC7MjdKAAD0p44ufk+bWvC8AP4IrRb4OcLXyxIiV5SY27AMuylOGhQhtD58Lsku/Uj0qLxeXVILVIZtp3KCQJLxWVLIQJIh7uRqiLZDvHmiV6QUN6CgAAA=","w":1200,"h":1348,"alt_en":"Pink carnation bouquet, by Little House Flower","alt_th":"ช่อคาร์เนชั่นชมพู จากร้าน Little House Flower","src":"/Little-House-Flower/img/p/pink-carnations-640.webp","srcset":"/Little-House-Flower/img/p/pink-carnations-640.webp 640w, img/p/pink-carnations-1200.webp 1200w"},"d_blue_carnations":{"file":"fb_1724883712369273.jpg","lqip":"data:image/webp;base64,UklGRmQAAABXRUJQVlA4IFgAAAAwAgCdASoQABAAA8BgJQBdgMVunM1z+DHAgAD+xeWgzfSy4Ug2yM+kbSuhKVzU6ZMOiByLUkywCklLWKalcAUmI+jd4OkpnNN0yzisjHxVhqFbBLFc2AAA","w":1200,"h":1200,"alt_en":"Blue carnations, black wrap, by Little House Flower","alt_th":"คาร์เนชั่นฟ้าห่อดำ จากร้าน Little House Flower","src":"/Little-House-Flower/img/p/blue-carnations-640.webp","srcset":"/Little-House-Flower/img/p/blue-carnations-640.webp 640w, img/p/blue-carnations-1200.webp 1200w"},"d_pink_lisianthus":{"file":"fb_1734441254746852.jpg","lqip":"data:image/webp;base64,UklGRl4AAABXRUJQVlA4IFIAAAAQAgCdASoQABAAA8BgJZwAAsf7ibZK/eEgAPZyExSgWu4gYJQx+7qz3GpV+LS+NjLIxpN6i86bhwUDARsK2FxfrQEDPHGLnbVN25LXrQ0gew4A","w":1200,"h":1200,"alt_en":"Pink lisianthus, by Little House Flower","alt_th":"ลิเซียนทัสชมพู จากร้าน Little House Flower","src":"/Little-House-Flower/img/p/pink-lisianthus-640.webp","srcset":"/Little-House-Flower/img/p/pink-lisianthus-640.webp 640w, img/p/pink-lisianthus-1200.webp 1200w"},"d_purple_white_bouquet":{"file":"fb_1839102717614038.jpg","lqip":"data:image/webp;base64,UklGRngAAABXRUJQVlA4IGwAAADwAwCdASoQABEAPwFqrE6rJiQiMAgBYCAJYwCdACHKQqlI3DWrcWoAAP7TR+D2aPO4X8QDB+Av2CV0weFYRIbUvYUcOIp5BCgNNbWFMwQfyeiv7n93Xq3sXA2+xiVJ3QC10tQ3wEv4YKQwgAA=","w":1200,"h":1290,"alt_en":"Purple and white bouquet, by Little House Flower","alt_th":"ช่อโทนม่วงขาว จากร้าน Little House Flower","src":"/Little-House-Flower/img/p/purple-white-bouquet-640.webp","srcset":"/Little-House-Flower/img/p/purple-white-bouquet-640.webp 640w, img/p/purple-white-bouquet-1200.webp 1200w"},"d_purple_pink_garden":{"file":"fb_1758610208996623.jpg","lqip":"data:image/webp;base64,UklGRoAAAABXRUJQVlA4IHQAAAAQBACdASoQABUAPwFqrU8rJaQiMAgBYCAJYwDG9YxEtpVIEXWO/oX39AD+fIOKOxyzQSxow5Umw9UdC+Gppn+cmoRSXKqvvEdL2B0Tw5jcwo2KFBc0bwO5qkirlzeojClJky1EdFVb0xbuZk4rvz/MHMAAAA==","w":1200,"h":1600,"alt_en":"Purple and pink garden bouquet, by Little House Flower","alt_th":"ช่อโทนม่วงชมพู จากร้าน Little House Flower","src":"/Little-House-Flower/img/p/purple-pink-garden-640.webp","srcset":"/Little-House-Flower/img/p/purple-pink-garden-640.webp 640w, img/p/purple-pink-garden-1200.webp 1200w"},"d_pink_white_large":{"file":"fb_1798222361702074.jpg","lqip":"data:image/webp;base64,UklGRnoAAABXRUJQVlA4IG4AAADQAwCdASoQABQAPwFqrU8rJaQiMAgBYCAJZQAAW7jZOv1g0h4AKIAA/up5GHMAUsIoMt5KItmS8kw09xongrpVcIk/uO/3eUcMSXfg/8ZhYnRaXmjR3WJmfpp9D+GbrSCtB+HAYbqtAUgefRAAAA==","w":1200,"h":1501,"alt_en":"Large pink and white bouquet, by Little House Flower","alt_th":"ช่อใหญ่โทนชมพูขาว จากร้าน Little House Flower","src":"/Little-House-Flower/img/p/pink-white-large-640.webp","srcset":"/Little-House-Flower/img/p/pink-white-large-640.webp 640w, img/p/pink-white-large-1200.webp 1200w"},"d_sky_blue_garden":{"file":"fb_1775822163942094.jpg","lqip":"data:image/webp;base64,UklGRnoAAABXRUJQVlA4IG4AAACwAwCdASoQABMAPwFqrE6rJiQiMAgBYCAJZQAASkJJIBIR87keAAD9zaM9L0YTSvnf58HsY3dCXn83sbkU0jYF6iKrFw/ICmKk/KXbrdKOjxAlb+862EnTW33rVbEB9McjRN5MOowxMKRYFkAAAA==","w":1200,"h":1422,"alt_en":"Sky-blue and white bouquet, by Little House Flower","alt_th":"ช่อโทนฟ้าขาว ห่อฟ้า จากร้าน Little House Flower","src":"/Little-House-Flower/img/p/sky-blue-garden-640.webp","srcset":"/Little-House-Flower/img/p/sky-blue-garden-640.webp 640w, img/p/sky-blue-garden-1200.webp 1200w"},"d_blue_hydrangea_white":{"file":"fb_1793785545479089.jpg","lqip":"data:image/webp;base64,UklGRnwAAABXRUJQVlA4IHAAAACQAwCdASoQABQAPwFqrU8rJaQiMAgBYCAJQBllgwRaxVZzJVQAAP7BTZiuZRFktu9YPE3GASYXnDBspNuPSQYJoMB+VNosZyQuWaYRk93qXQcQ3XvR8BU3MPElL1DE4HCAsnssqPJpF4iejTQIySAA","w":1200,"h":1500,"alt_en":"Blue hydrangea with white flowers, by Little House Flower","alt_th":"ไฮเดรนเยียฟ้ากับดอกไม้ขาว จากร้าน Little House Flower","src":"/Little-House-Flower/img/p/blue-hydrangea-white-640.webp","srcset":"/Little-House-Flower/img/p/blue-hydrangea-white-640.webp 640w, img/p/blue-hydrangea-white-1200.webp 1200w"},"d_pink_hydrangea":{"file":"fb_1872285710962405.jpg","lqip":"data:image/webp;base64,UklGRmAAAABXRUJQVlA4IFQAAAAwAgCdASoQABAAA8BgJQBOgMXcyV1aeHQngAD+tR5sMZpqvUfvpCXergde1b8LyYX/NqGLncTjzZCVk2Rs4zTH3ba8ygpG9/wEE8XMhPEN9fmrQAA=","w":1200,"h":1203,"alt_en":"Pink hydrangea, by Little House Flower","alt_th":"ช่อไฮเดรนเยียชมพู จากร้าน Little House Flower","src":"/Little-House-Flower/img/p/pink-hydrangea-640.webp","srcset":"/Little-House-Flower/img/p/pink-hydrangea-640.webp 640w, img/p/pink-hydrangea-1200.webp 1200w"},"d_grand_purple_hydrangea":{"file":"fb_1846143730243270.jpg","lqip":"data:image/webp;base64,UklGRpIAAABXRUJQVlA4IIYAAADwAwCdASoQABUAPwFqrE6rJiQiMAgBYCAJZACdABo9GP3NtRT077dAAP6W0wKx1Y2xSMeUK5DOJyLnoSZYb402O4d9lgQ7dG8ztjTUbs6+bpn898FdBvygbOvPJ99Wdm2httpmv+jM2jHvRKBy6h3BhrbwHwvSg6vXSYGgU1z63NZJgLmAAA==","w":1200,"h":1573,"alt_en":"Grand purple hydrangea and roses, by Little House Flower","alt_th":"ไฮเดรนเยียม่วงช่อใหญ่ จากร้าน Little House Flower","src":"/Little-House-Flower/img/p/grand-purple-hydrangea-640.webp","srcset":"/Little-House-Flower/img/p/grand-purple-hydrangea-640.webp 640w, img/p/grand-purple-hydrangea-1200.webp 1200w"},"d_puppy_roses":{"file":"fb_1739020347622276.jpg","lqip":"data:image/webp;base64,UklGRloAAABXRUJQVlA4IE4AAAAQAgCdASoQABAAA8BgJZQC7AEYEjULoPL4APz6u0yzoyfdng7z8ihffRhF3ZfCrZBgLYFbft3l/78wn55wK99b0PgdvgzKOuoUzABYAAA=","w":1200,"h":1200,"alt_en":"Puppy and roses, by Little House Flower","alt_th":"ช่อน้องหมากับกุหลาบ จากร้าน Little House Flower","src":"/Little-House-Flower/img/p/puppy-roses-640.webp","srcset":"/Little-House-Flower/img/p/puppy-roses-640.webp 640w, img/p/puppy-roses-1200.webp 1200w"},"d_puppy_roses_2":{"file":"fb_1836312931226350.jpg","lqip":"data:image/webp;base64,UklGRm4AAABXRUJQVlA4IGIAAAAQAgCdASoQABAAA8BgJZACdAEQTVOrad5AAP7th0EI4fM5N75vIw8SWwBYF7nHaYLugJ+l6lcZcNF3P2gNSeYT3Mr2TmoE9cBQJZc3i3vLpmRmc91FFq1deJJiabPeOsAAAA==","w":1200,"h":1200,"alt_en":"Puppy and roses, by Little House Flower","alt_th":"ช่อน้องหมากับกุหลาบ จากร้าน Little House Flower","src":"/Little-House-Flower/img/p/puppy-roses-2-640.webp","srcset":"/Little-House-Flower/img/p/puppy-roses-2-640.webp 640w, img/p/puppy-roses-2-1200.webp 1200w"},"d_brown_puppy":{"file":"fb_1841218120735831.jpg","lqip":"data:image/webp;base64,UklGRpIAAABXRUJQVlA4IIYAAABQBACdASoQABIAPwFqrE8rJiQiMAgBYCAJbACdMoR3AB+D5sKIJr5R447AAP7G3MOMqoIsUcqcG6Iw26Agm19HGPEL9Qc3rtPgvBdVoIEt8vPUFZ6PyDXOxL+wzUXjXuVG6Cpx6ba5oYtUkc/fWpomDS2x0wGnJhCinHdSw6fj7rXnxQAAAA==","w":1200,"h":1319,"alt_en":"Brown puppy bouquet, by Little House Flower","alt_th":"ช่อน้องหมาสีน้ำตาล จากร้าน Little House Flower","src":"/Little-House-Flower/img/p/brown-puppy-640.webp","srcset":"/Little-House-Flower/img/p/brown-puppy-640.webp 640w, img/p/brown-puppy-1200.webp 1200w"},"d_vegetable_bouquet":{"file":"fb_1837615457762764.jpg","lqip":"data:image/webp;base64,UklGRnIAAABXRUJQVlA4IGYAAAAQBACdASoQABIAPwFqrE6rJiQiMAgBYCAJQBOmUABlf96CSkw7m4qjYAD8i99P979mCbE2PpDzNgIEpkIhOxTL89ktDdroKX8dE1jgbsjC3RjUYyq22a8uKOYnAkD42bjSCzIh+AA=","w":1200,"h":1318,"alt_en":"Vegetable bouquet, by Little House Flower","alt_th":"ช่อผักผลไม้ จากร้าน Little House Flower","src":"/Little-House-Flower/img/p/vegetable-bouquet-640.webp","srcset":"/Little-House-Flower/img/p/vegetable-bouquet-640.webp 640w, img/p/vegetable-bouquet-1200.webp 1200w"},"d_vegetable_bouquet_2":{"file":"fb_1836577521199891.jpg","lqip":"data:image/webp;base64,UklGRooAAABXRUJQVlA4IH4AAADQAwCdASoQABIAPwForE6rJiQiMAgBYCAJZQDG9B5+HsYe5sFJJgAA/O60okHL7KASc087xLw+Z3BeE7xlw6S8aiVPcxPkyXq6yF2zWkXtYkFjOWCaK7udumXGPJtRVsnZe+Lf5YJIMA+wf7MGgghY/p6P3YL5CJ0jmEWgAAA=","w":1200,"h":1343,"alt_en":"Vegetable bouquet, by Little House Flower","alt_th":"ช่อผักผลไม้ จากร้าน Little House Flower","src":"/Little-House-Flower/img/p/vegetable-bouquet-2-640.webp","srcset":"/Little-House-Flower/img/p/vegetable-bouquet-2-640.webp 640w, img/p/vegetable-bouquet-2-1200.webp 1200w"},"d_birthday_rose_vase":{"file":"fb_1873470770843899.jpg","lqip":"data:image/webp;base64,UklGRlwAAABXRUJQVlA4IFAAAAAQAgCdASoQABAAA8BgJYwCdAEPCBbha2QAAP7TSg7AsCcUNEeqvM/JVaeWkh2Vr5XtwJDCxfiZah+AbmSrRT2oyCTaiW9ny1q/L4egJGAAAA==","w":1200,"h":1200,"alt_en":"Birthday rose vase, by Little House Flower","alt_th":"แจกันกุหลาบวันเกิด จากร้าน Little House Flower","src":"/Little-House-Flower/img/p/birthday-rose-vase-640.webp","srcset":"/Little-House-Flower/img/p/birthday-rose-vase-640.webp 640w, img/p/birthday-rose-vase-1200.webp 1200w"},"d_birthday_rose_vase_2":{"file":"fb_1724546939069617.jpg","lqip":"data:image/webp;base64,UklGRnYAAABXRUJQVlA4IGoAAADQAwCdASoQABIAPwFqrE8rJiQiMAgBYCAJZQAASrKm1Ya/nUUhvCAA9ry5jvlEb43cbXtGnbDvhNF3DasHXjdlqv2+idDmIfh2eZM1yko//eteFE2n1mOKJHZgEnsg4KcoOGBBJsDigAAA","w":1200,"h":1374,"alt_en":"Birthday rose vase, by Little House Flower","alt_th":"แจกันกุหลาบวันเกิด จากร้าน Little House Flower","src":"/Little-House-Flower/img/p/birthday-rose-vase-2-640.webp","srcset":"/Little-House-Flower/img/p/birthday-rose-vase-2-640.webp 640w, img/p/birthday-rose-vase-2-1200.webp 1200w"},"d_white_gerbera_vase":{"file":"fb_1793312572193053.jpg","lqip":"data:image/webp;base64,UklGRpYAAABXRUJQVlA4IIoAAAAQBACdASoQABMAPwFqrU8rJaQiMAgBYCAJQBdgZYAwwQYUET1jrOVssAD90kOKKoEbemOmJl8HHmVwsUfgf1qgpuoNrk0JHKRoJVS0ZjhJI5brG9cCxpc1Kd9B+0OOYvUAHzV5tc1t4V1xbFriHOObkbhzher/wLWhkm52cplNlaotwijd+DbgAAA=","w":1200,"h":1423,"alt_en":"White flowers in a vase, by Little House Flower","alt_th":"แจกันโทนขาว จากร้าน Little House Flower","src":"/Little-House-Flower/img/p/white-gerbera-vase-640.webp","srcset":"/Little-House-Flower/img/p/white-gerbera-vase-640.webp 640w, img/p/white-gerbera-vase-1200.webp 1200w"},"d_white_lily_rose_vase":{"file":"fb_1791096809081296.jpg","lqip":"data:image/webp;base64,UklGRnwAAABXRUJQVlA4IHAAAABQBACdASoQABQAPwFqrE6rJiQiMAgBYCAJZQC7AYvWyZkBekx0Kmh5Jj4AAOJWEiuZ/HvHnERzF49P+0E8Tp5Uv7hX9iGy7OD+2Y8U+Yx4Ju6LTiZrGUYXHZbuz0UDS6xzdwFIm49B7pl2L5eAwAAA","w":1200,"h":1500,"alt_en":"White lilies and roses in a vase, by Little House Flower","alt_th":"แจกันลิลลี่และกุหลาบขาว จากร้าน Little House Flower","src":"/Little-House-Flower/img/p/white-lily-rose-vase-640.webp","srcset":"/Little-House-Flower/img/p/white-lily-rose-vase-640.webp 640w, img/p/white-lily-rose-vase-1200.webp 1200w"},"d_lily_orange_vase":{"file":"fb_1733475148176796.jpg","lqip":"data:image/webp;base64,UklGRmAAAABXRUJQVlA4IFQAAAAQAgCdASoQABAAA8BgJZQAD5CQZPV5RIVAAP7W5HUnpkgnWqZZvN8jEDYBZV88dbkkTScSfOEGgJRipeuXq9FgqnhP2mESCup7LONIwmu5y/SzoAA=","w":1200,"h":1200,"alt_en":"White lily and orange vase, by Little House Flower","alt_th":"แจกันลิลลี่ขาวโทนส้ม จากร้าน Little House Flower","src":"/Little-House-Flower/img/p/lily-orange-vase-640.webp","srcset":"/Little-House-Flower/img/p/lily-orange-vase-640.webp 640w, img/p/lily-orange-vase-1200.webp 1200w"},"d_blue_yellow_basket":{"file":"fb_1824647492392894.jpg","lqip":"data:image/webp;base64,UklGRlwAAABXRUJQVlA4IFAAAAAQAgCdASoQABAAA8BgJZAC7ADxB3Vcw7K8AP63ooCaSYVE15YExSmkFWINAgxddTPG0ZGoBHhKDPxO0e3MgxAKWI9b7JiM4xIesve59rgAAA==","w":1200,"h":1200,"alt_en":"Blue and yellow flower basket, by Little House Flower","alt_th":"กระเช้าดอกไม้โทนฟ้าเหลือง จากร้าน Little House Flower","src":"/Little-House-Flower/img/p/blue-yellow-basket-640.webp","srcset":"/Little-House-Flower/img/p/blue-yellow-basket-640.webp 640w, img/p/blue-yellow-basket-1200.webp 1200w"},"d_white_orchid":{"file":"fb_1838082537716056.jpg","lqip":"data:image/webp;base64,UklGRnQAAABXRUJQVlA4IGgAAACwAwCdASoQABIAPwFqrU8rJiQiMAgBYCAJQBUegkI3xrzjtr/ggADa1dlutQUzfF4a6opW65+M72MaDo1AEsAFu/ScggvwfympU6hGXTTpjl61tAYWBCfPhck+rieTAL/sPdOqbYAAAA==","w":1200,"h":1375,"alt_en":"White phalaenopsis orchid, by Little House Flower","alt_th":"กล้วยไม้ฟาแลนอปซิสขาว จากร้าน Little House Flower","src":"/Little-House-Flower/img/p/white-orchid-640.webp","srcset":"/Little-House-Flower/img/p/white-orchid-640.webp 640w, img/p/white-orchid-1200.webp 1200w"},"d_just_for_you_carrier":{"file":"fb_1732447844946193.jpg","lqip":"data:image/webp;base64,UklGRlgAAABXRUJQVlA4IEwAAAAwAgCdASoQABAAA8BgJYwBTAA3GhmXMWGEAAD9AklJFeGm3Xv/I8KX4JGVlZyTfdxtssf3TmV1HK9xQzVe1j+MD+Vgb4yZtrR7EAAA","w":1200,"h":1200,"alt_en":"JUST FOR YOU flower carrier, by Little House Flower","alt_th":"กล่องหิ้ว JUST FOR YOU จากร้าน Little House Flower","src":"/Little-House-Flower/img/p/just-for-you-carrier-640.webp","srcset":"/Little-House-Flower/img/p/just-for-you-carrier-640.webp 640w, img/p/just-for-you-carrier-1200.webp 1200w"},"d_lucky_red_box":{"file":"fb_1732268098297501.jpg","lqip":"data:image/webp;base64,UklGRoYAAABXRUJQVlA4IHoAAACwAwCdASoQABUAPwFqrE6rJiQiMAgBYCAJQAAJVxsBmnj/26SrAAD+TrW6WPgK5vpBdjMa2lISV6ps1EqMKjegB6VJNoRKutPynply2KRf784WUE858Orzt4CTqRy1uj6b2bnJxxAPYug6CRwRKjZ/bfnR7RdnFFQAAA==","w":1200,"h":1561,"alt_en":"Lucky red box, by Little House Flower","alt_th":"กล่องแดงมงคล จากร้าน Little House Flower","src":"/Little-House-Flower/img/p/lucky-red-box-640.webp","srcset":"/Little-House-Flower/img/p/lucky-red-box-640.webp 640w, img/p/lucky-red-box-1200.webp 1200w"},"d_birthday_clear_box":{"file":"fb_1870910661099910.jpg","lqip":"data:image/webp;base64,UklGRnIAAABXRUJQVlA4IGYAAAAQBACdASoQABIAPwForE6rJaQiMAgBYCAJZQC90CGrLGnazGT+MADlQAD+xcV7NsBtfpyEGiH+SEFEAygminxAGXUBZOxFuxkU85gTZRtChdNG3LcEX6I3GcXrdXSfWKBghJqZnAA=","w":1200,"h":1369,"alt_en":"Birthday flowers in a clear box, by Little House Flower","alt_th":"กล่องใสดอกไม้วันเกิด จากร้าน Little House Flower","src":"/Little-House-Flower/img/p/birthday-clear-box-640.webp","srcset":"/Little-House-Flower/img/p/birthday-clear-box-640.webp 640w, img/p/birthday-clear-box-1200.webp 1200w"},"d_fathers_garland":{"file":"fb_1841397627384547.jpg","lqip":"data:image/webp;base64,UklGRooAAABXRUJQVlA4IH4AAAAwBACdASoQABQAPwFqrE6rJiQiMAgBYCAJYgCo9CB/jkJqFJFl9TAbkwAA/sP8IsRCFnYQh0NT24NUdRvcAiV/xUbZSbE0+wC7gOy288ie7wiQiPEez1VzhRKn6JB1/Bt3/BuIz8ofh5ZP5SK8lM3u7u9PvjIXcxOEGM0AAAA=","w":1200,"h":1500,"alt_en":"Father’s Day garland, by Little House Flower","alt_th":"พวงมาลัยวันพ่อ จากร้าน Little House Flower","src":"/Little-House-Flower/img/p/fathers-garland-640.webp","srcset":"/Little-House-Flower/img/p/fathers-garland-640.webp 640w, img/p/fathers-garland-1200.webp 1200w"},"d_fathers_bouquet":{"file":"fb_1841403024050674.jpg","lqip":"data:image/webp;base64,UklGRo4AAABXRUJQVlA4IIIAAADQAwCdASoQABQAPwFqrE6rJiQiMAgBYCAJQAAKVueu8j5YBu4yfwAA/q02b86CsR1ojog3Yl3hig1sUdHChzoIKuBOnxvw5mT3P35Sy7iaU/ukl1uQVquTdDhGfoPkNBhHIKUDICpUTT8X/AgBM3RwGBX0SWDenuUTFky/GaxkDMAA","w":1200,"h":1500,"alt_en":"Father’s Day, yellow bouquet, by Little House Flower","alt_th":"ช่อวันพ่อ โทนเหลือง จากร้าน Little House Flower","src":"/Little-House-Flower/img/p/fathers-bouquet-640.webp","srcset":"/Little-House-Flower/img/p/fathers-bouquet-640.webp 640w, img/p/fathers-bouquet-1200.webp 1200w"},"d_christmas_tree":{"file":"fb_1868527614671548.jpg","lqip":"data:image/webp;base64,UklGRpYAAABXRUJQVlA4IIoAAADwAwCdASoQABQAPwFqrE8rJaQiMAgBYCAJQBOgMYnQlOfOYFwLBR6AAPsh/QrXsMTyjPB6yHyNCT1h87qSNkNsS391Rw5ynXOt5zy990iB/7drlgf5OHz4LD7FvGOJetkm/dxFWT/9K0X2JDITIPyxnBt/j4z02ezN1iMDYzpoFANTsPBzQTFAAAA=","w":1200,"h":1500,"alt_en":"Fresh Christmas tree, by Little House Flower","alt_th":"ต้นคริสต์มาสสด จากร้าน Little House Flower","src":"/Little-House-Flower/img/p/christmas-tree-640.webp","srcset":"/Little-House-Flower/img/p/christmas-tree-640.webp 640w, img/p/christmas-tree-1200.webp 1200w"},"d_christmas_roses":{"file":"fb_1868527631338213.jpg","lqip":"data:image/webp;base64,UklGRo4AAABXRUJQVlA4IIIAAADwAwCdASoQABQAPwFqrE8rJaQiMAgBYCAJQBXDhH1GJ8YTmh38P3EAAP7EKE++mREPZWpRQ3R+wnUoxw52FCxGUT0A5HAZTdfCzpWXUhzaHzpc0BVnXe4+wOaLJFV42TyDMErUycqg9CiaV++50+w5x2posIQHOVkod4IHVXJkKkAA","w":1200,"h":1500,"alt_en":"Red roses with Christmas pine, by Little House Flower","alt_th":"กุหลาบแดงกับสนคริสต์มาส จากร้าน Little House Flower","src":"/Little-House-Flower/img/p/christmas-roses-640.webp","srcset":"/Little-House-Flower/img/p/christmas-roses-640.webp 640w, img/p/christmas-roses-1200.webp 1200w"},"d_money_bouquet":{"file":"fb_1734360028088308.jpg","lqip":"data:image/webp;base64,UklGRpQAAABXRUJQVlA4IIgAAABQBACdASoQABMAPwFqrE8rJiQiMAgBYCAJbACdMoADTtzCVCRFM88Bg7cAAP3+wpe/TqWGOMrjb86mYzfQFgzTtrODfnL565CJApGTjgtzEMKnTvTr/gBRDD+3zrLQAWtWN2nPmYnV06EmQ9vs4A82JU5T+oYMZxPRZ6V02SZPC7MGsHmxnGAA","w":1200,"h":1448,"alt_en":"Money bouquet, by Little House Flower","alt_th":"ช่อธนบัตร จากร้าน Little House Flower","src":"/Little-House-Flower/img/p/money-bouquet-640.webp","srcset":"/Little-House-Flower/img/p/money-bouquet-640.webp 640w, img/p/money-bouquet-1200.webp 1200w"},"d_money_bouquet_2":{"file":"fb_1872143220976654.jpg","lqip":"data:image/webp;base64,UklGRoYAAABXRUJQVlA4IHoAAAAQBACdASoQABUAPwFqrU8rJiQiMAgBYCAJYwC06CHhKdO2m83A8S62AAD+jCXVR7+e82KPbJTqzSxtRW5880MSXM3glnEdezQiZOyLf49hbjvvJpeSdj30S7GqdaBX6M3Zc8rnL+tSytULcE7z9mxZe5OVsA0ylgAAAA==","w":1200,"h":1600,"alt_en":"Money bouquet, by Little House Flower","alt_th":"ช่อธนบัตร จากร้าน Little House Flower","src":"/Little-House-Flower/img/p/money-bouquet-2-640.webp","srcset":"/Little-House-Flower/img/p/money-bouquet-2-640.webp 640w, img/p/money-bouquet-2-1200.webp 1200w"},"d_kitty_2":{"file":"fb_1810981623759481.jpg","lqip":"data:image/webp;base64,UklGRngAAABXRUJQVlA4IGwAAADQAwCdASoQABIAPwFqrE8rJiQiMAgBYCAJQBdgA2lh2K12hfPvTuwA93E80pLKw+9SVtRmftvHI4hf1Vv2WJqY23N6d75BN4D5IUt6sJXophPM54npjEGo3+W61evjHvvp1Lc7finqXrgAAAA=","w":1200,"h":1371,"alt_en":"Kitty bouquet, handmade, by Little House Flower","alt_th":"ช่อคิตตี้ handmade จากร้าน Little House Flower","src":"/Little-House-Flower/img/p/kitty-2-640.webp","srcset":"/Little-House-Flower/img/p/kitty-2-640.webp 640w, img/p/kitty-2-1200.webp 1200w"}};
 window.__LHF_SHEET={enabled:false,endpoint:"",secret:""};
 
 ;
@@ -1672,6 +1672,16 @@ LHF.catalog = (function () {
     soap_rose:      { th: 'ดอกไม้สบู่', en: 'Soap Flower' },
     forget_me_not:  { th: 'ฟอร์เก็ตมีน็อต', en: 'Forget-me-not' },
     banknotes:      { th: 'ธนบัตร', en: 'Banknotes' },
+    tulip:          { th: 'ทิวลิป', en: 'Tulip' },
+    /* named on the shop's own designs, not offered as a choice in the builder */
+    rose_cream:     { th: 'กุหลาบครีม', en: 'Cream Rose', more: true },
+    rose_coral:     { th: 'กุหลาบส้มคอรัล', en: 'Coral Rose', more: true },
+    rose_blue:      { th: 'กุหลาบน้ำเงิน', en: 'Blue Rose', more: true },
+    rose_lavender:  { th: 'กุหลาบม่วง', en: 'Lavender Rose', more: true },
+    mini_rose:      { th: 'กุหลาบพวง', en: 'Spray Rose', more: true },
+    orchid:         { th: 'กล้วยไม้ฟาแลนอปซิส', en: 'Phalaenopsis Orchid', more: true },
+    vegetables:     { th: 'ผักและผลไม้', en: 'Vegetables and fruit', more: true },
+    pine:           { th: 'สนคริสต์มาส', en: 'Christmas Pine', more: true },
   };
 
   const colors = [
@@ -1680,6 +1690,8 @@ LHF.catalog = (function () {
     { id: 'pink', th: 'ชมพู', en: 'Pink', hex: '#f2a7b6' },
     { id: 'blue', th: 'ฟ้า', en: 'Blue', hex: '#8fb5e0' },
     { id: 'yellow', th: 'เหลือง', en: 'Yellow', hex: '#f2c230' },
+    { id: 'purple', th: 'ม่วง', en: 'Purple', hex: '#a58bc9' },
+    { id: 'orange', th: 'ส้ม', en: 'Orange', hex: '#ee8a45' },
     { id: 'pastel', th: 'พาสเทล', en: 'Pastel', hex: '#e8d9ea' },
     { id: 'green', th: 'เขียว', en: 'Green', hex: '#7f9a7a' },
     { id: 'black', th: 'ห่อดำ', en: 'Black wrap', hex: '#1c1a19' },
@@ -1692,6 +1704,7 @@ LHF.catalog = (function () {
     { id: 'box', th: 'กล่องดอกไม้', en: 'Flower boxes' },
     { id: 'garland', th: 'พวงมาลัย', en: 'Garlands' },
     { id: 'money', th: 'ช่อธนบัตร', en: 'Money bouquets' },
+    { id: 'veg', th: 'ช่อผักผลไม้', en: 'Vegetable bouquets' },
     { id: 'wedding', th: 'ช่อเจ้าสาว', en: 'Wedding' },
     { id: 'wreath', th: 'พวงหรีด', en: 'Wreaths' },
   ];
@@ -1706,6 +1719,8 @@ LHF.catalog = (function () {
     { id: 'getwell', th: 'เยี่ยมไข้', en: 'Get well', tag: '#กระเช้าเยี่ยมไข้', image: 'flowers_basket', blurb: { th: 'กระเช้าดอกไม้สด ปรับสีได้ตามชอบ ส่งในนนทบุรีและกรุงเทพฯ', en: 'Fresh-flower baskets, colours to your liking, delivered across Nonthaburi and Bangkok.' } },
     { id: 'valentine', th: 'วาเลนไทน์', en: "Valentine's", tag: '#ของขวัญวาเลนไทน์', image: 'red_crown', blurb: { th: 'สำรองคิวล่วงหน้าให้ทันวันที่ 14 นะคะ', en: 'Book early so it arrives on the 14th.' } },
     { id: 'mothers', th: 'วันแม่', en: "Mother's Day", tag: '#ดอกไม้วันแม่', image: 'mothers_garlands', seasonal: '08-12', blurb: { th: 'พวงมาลัยมะลิ ช่อ และกระเช้า ทุกแบบเป็นดอกไม้สด', en: 'Jasmine garlands, bouquets and baskets, all fresh flowers.' } },
+    { id: 'fathers', th: 'วันพ่อ', en: 'Father’s Day', tag: '#ดอกไม้วันพ่อ', image: 'd_fathers_garland', seasonal: '12-05', blurb: { th: 'พวงมาลัยและช่อโทนเหลืองสำหรับวันพ่อ', en: 'Garlands and yellow bouquets for Father’s Day.' } },
+    { id: 'christmas', th: 'คริสต์มาส', en: 'Christmas', tag: 'Merry Christmas', image: 'd_christmas_tree', seasonal: '12-25', blurb: { th: 'ต้นคริสต์มาสและช่อที่จัดกับสนแท้ กลิ่นหอมอ่อนๆ มีเฉพาะเทศกาล', en: 'Small trees and bouquets with real, lightly scented pine. Only for the season.' } },
     { id: 'wedding', th: 'ขอแต่งงาน / งานแต่ง', en: 'Proposal & wedding', tag: 'Wedding Bouquet', image: 'cover_collage', blurb: { th: 'ช่อเจ้าสาวและดอกไม้สำหรับวันขอแต่งงาน ปรึกษาทาง LINE ได้เลยค่ะ', en: 'Bridal bouquets and proposal flowers. Consult us on LINE.' } },
     { id: 'sympathy', th: 'แสดงความเสียใจ', en: 'Sympathy', tag: '#พวงหรีดดอกไม้สด', image: 'wreath', listTitle: { th: 'พวงหรีดดอกไม้สด', en: 'Fresh-flower wreaths' }, blurb: { th: 'พวงหรีดดอกไม้สด พร้อมป้ายข้อความ', en: 'Fresh-flower wreaths with a ribbon banner.' } },
   ];
@@ -1716,6 +1731,7 @@ LHF.catalog = (function () {
       id: 'white-rose', slug: 'white-rose', category: 'bouquet', featured: true, order: 1,
       name: { th: 'ช่อกุหลาบขาว Rose LayerFoam', en: 'White Rose, layered wrap' },
       price: 1090, pricing: 'fixed', size: { w: 60, h: 60 }, image: 'white_rose', images: ['white_rose'],
+      list: { head: { th: 'ขนาดของช่อนี้', en: 'Sizes of this design' }, rows: [{ th: '50 × 50 ซม.', en: '50 × 50 cm', price: 790 }, { th: '60 × 60 ซม.', en: '60 × 60 cm', price: 1090 }] },
       flowers: ['rose_white', 'eucalyptus'], colors: ['white', 'green'], occasions: ['congratulations', 'graduation', 'anniversary'],
       wrap: { th: 'ห่อโฟมชั้นสีขาว (Rose LayerFoam) ริบบิ้นครีม', en: 'White layered foam wrap with cream ribbon' },
       meaning: { th: 'กุหลาบขาว สื่อถึง ความซื่อสัตย์ ความเคารพ การให้เกียรติ และการเริ่มต้นใหม่ที่สง่างาม', en: 'White roses stand for honesty, respect, honour and a graceful new beginning.' }, meaningTranslated: true,
@@ -1747,7 +1763,9 @@ LHF.catalog = (function () {
     {
       id: 'kitty', slug: 'kitty-handmade', category: 'bouquet', featured: true, order: 4,
       name: { th: 'ช่อคิตตี้ handmade', en: 'Kitty bouquet, handmade' },
-      price: 2690, pricing: 'fixed', size: { w: 70, h: 60 }, image: 'kitty', images: ['kitty'],
+      /* the shop's own size list of 14 November 2026; its September post said 2,690 for this size */
+      price: 1990, pricing: 'fixed', size: { w: 70, h: 60 }, image: 'kitty', images: ['kitty', 'd_kitty_2'],
+      list: { head: { th: 'ขนาดของช่อคิตตี้', en: 'Kitty sizes' }, rows: [{ th: 'S 50 × 50 ซม.', en: 'S, 50 × 50 cm', price: 990 }, { th: 'M 60 × 60 ซม.', en: 'M, 60 × 60 cm', price: 1490 }, { th: 'L 70 × 60 ซม.', en: 'L, 70 × 60 cm', price: 1990 }, { th: 'XL 80 × 80 ซม.', en: 'XL, 80 × 80 cm', price: 2790 }, { th: '2XL 100 × 80 ซม.', en: '2XL, 100 × 80 cm', price: 3690 }] },
       flowers: ['carnation', 'soap_rose'], colors: ['pink', 'white'], occasions: ['birthday', 'love', 'graduation'],
       wrap: { th: 'กระดาษชมพู-ขาวจับจีบ โบว์ชมพูเข้ม', en: 'Pleated pink and white paper, hot-pink bow' },
       leadNote: true,
@@ -1784,17 +1802,6 @@ LHF.catalog = (function () {
       meaning: { th: 'Lily: ความเคารพ ให้เกียรติ ความบริสุทธิ์ ไร้เดียงสา ความรักที่อ่อนโยน · Lisianthus: มิตรภาพที่ยั่งยืน ความซาบซึ้งใจ การให้เกียรติ และการถนุถนอม ดูแลเอาใจใส่', en: 'Lily: respect, honour, purity, innocence and gentle love · Lisianthus: lasting friendship, gratitude, honour and tender care.' }, meaningTranslated: true,
       priceValidUntil: P.priceValidUntil, availability: 'available', leadDays: P.leadTimeDays,
       source: { url: 'https://www.instagram.com/littlehouseflower/p/DcxJbNNT79F/', date: '2026-09-01' },
-    },
-    {
-      id: 'bouquet-890', slug: 'flower-bouquet-50', category: 'bouquet', featured: true, order: 8,
-      name: { th: 'ช่อดอกไม้ 50 × 50 ซม.', en: 'Flower bouquet, 50 × 50 cm' },
-      /* the 890.- price ran only to 31 Aug 2026 — ask, never quote a stale figure */
-      price: null, pricing: 'quote', size: { w: 50, h: 50 }, image: 'bouquet_890', images: ['bouquet_890', 'promo_bouquets'],
-      flowers: ['gerbera', 'carnation', 'chamomile', 'rose_pink'], colors: ['pastel', 'mixed'], occasions: ['birthday', 'graduation', 'congratulations'],
-      wrap: { th: 'เปลี่ยนสีกระดาษ/โบว์ได้ทุกช่อ', en: 'Paper and ribbon colour changeable on every bouquet' },
-      notes: { th: 'ราคาในโพสต์เดือน มิ.ย.–ส.ค. 69 หมดช่วงแล้ว รบกวนสอบถามราคาปัจจุบันทาง LINE และเช็กสีกับแบบอีกครั้งตามวันที่ต้องการใช้นะคะ', en: 'The June–August 2026 price has ended. Ask us on LINE for today’s price, and check colours and design again for your date.' },
-      availability: 'quote', leadDays: P.leadTimeDays,
-      source: { url: 'https://www.instagram.com/littlehouseflower/p/DaMqifIE86D/', date: '2026-06-29' },
     },
     {
       id: 'basket-boxset', slug: 'basket-boxset', category: 'box', featured: true, order: 9,
@@ -1854,9 +1861,9 @@ LHF.catalog = (function () {
     {
       id: 'money-bouquet', slug: 'money-bouquet', category: 'money', featured: false, order: 15,
       name: { th: 'ช่อธนบัตร', en: 'Money bouquet' },
-      price: null, pricing: 'quote', image: null, thumb: 'hl_moneybouquet',
+      price: null, pricing: 'quote', image: 'd_money_bouquet', images: ['d_money_bouquet', 'd_money_bouquet_2'],
       flowers: ['banknotes', 'rose_red'], colors: ['mixed'], occasions: ['graduation', 'birthday'],
-      notes: { th: 'ดูตัวอย่างในไฮไลต์ “ช่อธนบัตร” บนอินสตาแกรม แจ้งจำนวนเงินและโทนสีที่ต้องการ', en: 'See the “ช่อธนบัตร” highlight on Instagram. Tell us the amount and colour you want.' },
+      notes: { th: 'ทุกช่อเป็นดอกไม้สด แจ้งจำนวนธนบัตรและโทนสีที่ต้องการ ร้านคิดค่าดอกไม้และค่าจัดธนบัตรให้ แนะนำสั่งล่วงหน้า 2–3 วัน', en: 'Always with fresh flowers. Tell us how many banknotes and which colours; we price the flowers and the folding. Best ordered 2–3 days ahead.' },
       availability: 'quote', leadDays: 2,   // operating default (see 200 roses)
       source: { url: 'https://www.instagram.com/littlehouseflower/', date: '' },
     },
@@ -1869,6 +1876,775 @@ LHF.catalog = (function () {
       availability: 'quote', leadDays: 7,   // operating default (see 200 roses)
       source: { url: 'https://www.instagram.com/littlehouseflower/', date: '' },
     },
+    /* ---- from the shop's own Facebook photos, 2 August to 26 December 2026. A price is here only where the post gives one
+       that holds until 31 December; the others are priced on request. ---- */
+    {
+      id: 'mixflowers', slug: 'mixflowers', category: 'bouquet', featured: false, order: 20,
+      name: { th: 'Mixflowers ไซซ์ M', en: 'Mixflowers, size M' },
+      price: 890, pricing: 'fixed', image: 'd_mixflowers', images: ['d_mixflowers', 'd_mixflowers_2', 'd_mixflowers_3'],
+      flowers: ['gerbera', 'carnation', 'lisianthus', 'chamomile'], colors: ['mixed', 'pastel'], occasions: ['birthday', 'graduation', 'congratulations'],
+      notes: { th: 'คละสี คละชนิดดอกไม้ตามฤดูกาล ราคานี้คือไซซ์ M ตามภาพแรก', en: 'Mixed colours and flowers of the season. This price is for size M, the first picture.' },
+      list: { head: { th: 'ขนาดของ Mixflowers', en: 'Mixflowers sizes' }, rows: [{ th: 'mini 4–5 ดอก', en: 'Mini, 4–5 flowers', price: 490 }, { th: 'XS 6–7 ดอก', en: 'XS, 6–7 flowers', price: 590 }, { th: 'S 8–9 ดอก', en: 'S, 8–9 flowers', price: 690 }, { th: 'M 10–13 ดอก', en: 'M, 10–13 flowers', price: 890 }, { th: 'L 16–18 ดอก', en: 'L, 16–18 flowers', price: 1190 }, { th: 'XL 20–24 ดอก', en: 'XL, 20–24 flowers', price: 1490 }, { th: '2XL 25–28 ดอก', en: '2XL, 25–28 flowers', price: 1690 }, { th: '3XL 30–35 ดอก', en: '3XL, 30–35 flowers', price: 1990 }] },
+      priceValidUntil: P.priceValidUntil, availability: 'available', leadDays: P.leadTimeDays,
+      source: { url: 'https://www.facebook.com/photo/?fbid=1846063346917975', date: '2026-12-04' },
+    },
+    {
+      id: 'white-roses-20', slug: 'white-roses-20', category: 'bouquet', featured: false, order: 21,
+      name: { th: 'กุหลาบขาว 20 ดอก ห่อชมพู', en: '20 white roses, pink wrap' },
+      price: 1690, pricing: 'fixed', image: 'd_white_roses_20', images: ['d_white_roses_20'],
+      flowers: ['rose_white', 'babys_breath'], colors: ['white', 'pink'], occasions: ['love', 'anniversary', 'birthday'],
+      list: { head: { th: 'ราคาตามจำนวนกุหลาบ', en: 'Price by number of roses' }, rows: [{ th: '1 ดอก', en: '1 rose', price: 390 }, { th: '3 ดอก', en: '3 roses', price: 590 }, { th: '5 ดอก', en: '5 roses', price: 790 }, { th: '7 ดอก', en: '7 roses', price: 890 }, { th: '9 ดอก', en: '9 roses', price: 990 }, { th: '10 ดอก', en: '10 roses', price: 1090 }, { th: '12 ดอก', en: '12 roses', price: 1290 }, { th: '15 ดอก', en: '15 roses', price: 1490 }, { th: '20 ดอก', en: '20 roses', price: 1690 }, { th: '30 ดอก', en: '30 roses', price: 2290 }, { th: '50 ดอก', en: '50 roses', price: 3490 }, { th: '99 ดอก', en: '99 roses', price: 5990 }] },
+      priceValidUntil: P.priceValidUntil, availability: 'available', leadDays: P.leadTimeDays,
+      source: { url: 'https://www.facebook.com/photo/?fbid=1833746334816343', date: '2026-11-24' },
+    },
+    {
+      id: 'white-roses-sky', slug: 'white-roses-sky', category: 'bouquet', featured: false, order: 22,
+      name: { th: 'กุหลาบขาวกับยิปโซฟ้า', en: 'White roses with sky-blue baby’s breath' },
+      price: 1090, pricing: 'fixed', size: { w: 55, h: 60 }, image: 'd_white_roses_sky', images: ['d_white_roses_sky'],
+      flowers: ['rose_white', 'babys_breath'], colors: ['white', 'blue'], occasions: ['graduation', 'getwell', 'anniversary'],
+      meaning: { th: 'ดอกไม้โทนสีฟ้า สื่อถึง ความสงบ ความจริงใจ ความไว้วางใจ และความรักที่มั่นคง และยังเป็นตัวแทนของความหวังกับการเริ่มต้นสิ่งใหม่ๆ ที่สดใส', en: 'Blue flowers stand for calm, sincerity, trust and steady love, and for hope at the start of something new.' }, meaningTranslated: true,
+      priceValidUntil: P.priceValidUntil, availability: 'available', leadDays: P.leadTimeDays,
+      source: { url: 'https://www.facebook.com/photo/?fbid=1830068311850812', date: '2026-11-21' },
+    },
+    {
+      id: 'graduation-pink-roses', slug: 'graduation-pink-roses', category: 'bouquet', featured: false, order: 23,
+      name: { th: 'กุหลาบชมพูรับปริญญา', en: 'Pink roses for graduation' },
+      price: 1190, pricing: 'fixed', size: { w: 55, h: 55 }, image: 'd_graduation_pink_roses', images: ['d_graduation_pink_roses'],
+      flowers: ['rose_pink', 'eucalyptus'], colors: ['pink'], occasions: ['graduation', 'congratulations'],
+      priceValidUntil: P.priceValidUntil, availability: 'available', leadDays: P.leadTimeDays,
+      source: { url: 'https://www.facebook.com/photo/?fbid=1744060933784884', date: '2026-09-04' },
+    },
+    {
+      id: 'pink-roses-black-wrap', slug: 'pink-roses-black-wrap', category: 'bouquet', featured: false, order: 24,
+      name: { th: 'กุหลาบชมพูช่อใหญ่ ห่อดำ', en: 'Pink roses, black wrap' },
+      price: 1690, pricing: 'fixed', size: { w: 70, h: 70 }, image: 'd_pink_roses_black_wrap', images: ['d_pink_roses_black_wrap'],
+      flowers: ['rose_pink', 'babys_breath'], colors: ['pink', 'black'], occasions: ['love', 'anniversary', 'birthday'],
+      priceValidUntil: P.priceValidUntil, availability: 'available', leadDays: P.leadTimeDays,
+      source: { url: 'https://www.facebook.com/photo/?fbid=1823680565822920', date: '2026-11-16' },
+    },
+    {
+      id: 'pastel-roses-20', slug: 'pastel-roses-20', category: 'bouquet', featured: false, order: 25,
+      name: { th: 'กุหลาบชมพูขาว 20 ดอก ห่อโฟมฟ้า', en: '20 pink and white roses, pale blue foam wrap' },
+      price: 1690, pricing: 'fixed', image: 'd_pastel_roses_20', images: ['d_pastel_roses_20'],
+      flowers: ['rose_pink', 'rose_white'], colors: ['pink', 'white', 'blue'], occasions: ['love', 'anniversary', 'birthday'],
+      list: { head: { th: 'ราคาตามจำนวนกุหลาบ', en: 'Price by number of roses' }, rows: [{ th: '1 ดอก', en: '1 rose', price: 390 }, { th: '3 ดอก', en: '3 roses', price: 590 }, { th: '5 ดอก', en: '5 roses', price: 790 }, { th: '7 ดอก', en: '7 roses', price: 890 }, { th: '9 ดอก', en: '9 roses', price: 990 }, { th: '10 ดอก', en: '10 roses', price: 1090 }, { th: '12 ดอก', en: '12 roses', price: 1290 }, { th: '15 ดอก', en: '15 roses', price: 1490 }, { th: '20 ดอก', en: '20 roses', price: 1690 }, { th: '30 ดอก', en: '30 roses', price: 2290 }, { th: '50 ดอก', en: '50 roses', price: 3490 }, { th: '99 ดอก', en: '99 roses', price: 5990 }] },
+      priceValidUntil: P.priceValidUntil, availability: 'available', leadDays: P.leadTimeDays,
+      source: { url: 'https://www.facebook.com/photo/?fbid=1817173123140331', date: '2026-11-11' },
+    },
+    {
+      id: 'white-roses-15-foam', slug: 'white-roses-15-foam', category: 'bouquet', featured: false, order: 26,
+      name: { th: 'กุหลาบขาว 15 ดอก ห่อโฟมกลม', en: '15 white roses, round foam wrap' },
+      price: 1490, pricing: 'fixed', image: 'd_white_roses_15_foam', images: ['d_white_roses_15_foam'],
+      flowers: ['rose_white'], colors: ['white'], occasions: ['love', 'anniversary', 'wedding'],
+      list: { head: { th: 'ราคาตามจำนวนกุหลาบ', en: 'Price by number of roses' }, rows: [{ th: '1 ดอก', en: '1 rose', price: 390 }, { th: '3 ดอก', en: '3 roses', price: 590 }, { th: '5 ดอก', en: '5 roses', price: 790 }, { th: '7 ดอก', en: '7 roses', price: 890 }, { th: '9 ดอก', en: '9 roses', price: 990 }, { th: '10 ดอก', en: '10 roses', price: 1090 }, { th: '12 ดอก', en: '12 roses', price: 1290 }, { th: '15 ดอก', en: '15 roses', price: 1490 }, { th: '20 ดอก', en: '20 roses', price: 1690 }, { th: '30 ดอก', en: '30 roses', price: 2290 }, { th: '50 ดอก', en: '50 roses', price: 3490 }, { th: '99 ดอก', en: '99 roses', price: 5990 }] },
+      priceValidUntil: P.priceValidUntil, availability: 'available', leadDays: P.leadTimeDays,
+      source: { url: 'https://www.facebook.com/photo/?fbid=1824900269034283', date: '2026-11-17' },
+    },
+    {
+      id: 'three-sunflowers', slug: 'three-sunflowers', category: 'bouquet', featured: false, order: 27,
+      name: { th: 'ทานตะวัน 3 ดอก', en: 'Three sunflowers' },
+      price: 590, pricing: 'fixed', size: { w: 40, h: 50 }, image: 'd_three_sunflowers', images: ['d_three_sunflowers'],
+      flowers: ['sunflower', 'babys_breath', 'eucalyptus'], colors: ['yellow'], occasions: ['graduation', 'congratulations'],
+      priceValidUntil: P.priceValidUntil, availability: 'available', leadDays: P.leadTimeDays,
+      source: { url: 'https://www.facebook.com/photo/?fbid=1822051029319207', date: '2026-11-15' },
+    },
+    {
+      id: 'birthday-mix', slug: 'birthday-mix', category: 'bouquet', featured: false, order: 28,
+      name: { th: 'ช่อสีสดใส Happy Birthday', en: 'Bright mix, “Happy Birthday”' },
+      price: 1290, pricing: 'fixed', size: { w: 60, h: 60 }, image: 'd_birthday_mix', images: ['d_birthday_mix'],
+      flowers: ['sunflower', 'gerbera', 'carnation', 'chamomile'], colors: ['mixed'], occasions: ['birthday'],
+      priceValidUntil: P.priceValidUntil, availability: 'available', leadDays: P.leadTimeDays,
+      source: { url: 'https://www.facebook.com/photo/?fbid=1752649809592663', date: '2026-09-13' },
+    },
+    {
+      id: 'sunflower-orange-mix', slug: 'sunflower-orange-mix', category: 'bouquet', featured: false, order: 29,
+      name: { th: 'ทานตะวันโทนส้ม', en: 'Sunflower and orange mix' },
+      price: 1290, pricing: 'fixed', image: 'd_sunflower_orange_mix', images: ['d_sunflower_orange_mix'],
+      flowers: ['sunflower', 'gerbera', 'carnation'], colors: ['orange', 'mixed'], occasions: ['birthday', 'congratulations', 'graduation'],
+      priceValidUntil: P.priceValidUntil, availability: 'available', leadDays: P.leadTimeDays,
+      source: { url: 'https://www.facebook.com/photo/?fbid=1823336932523950', date: '2026-11-16' },
+    },
+    {
+      id: 'white-green-wrap', slug: 'white-green-wrap', category: 'bouquet', featured: false, order: 30,
+      name: { th: 'ช่อโทนขาว ห่อเขียว', en: 'White bouquet, sage-green wrap' },
+      price: 990, pricing: 'fixed', size: { w: 50, h: 50 }, image: 'd_white_green_wrap', images: ['d_white_green_wrap'],
+      flowers: ['rose_white', 'lisianthus', 'babys_breath'], colors: ['white', 'green'], occasions: ['graduation', 'congratulations'],
+      priceValidUntil: P.priceValidUntil, availability: 'available', leadDays: P.leadTimeDays,
+      source: { url: 'https://www.facebook.com/photo/?fbid=1768064988051145', date: '2026-09-28' },
+    },
+    {
+      id: 'white-bouquet', slug: 'white-bouquet', category: 'bouquet', featured: false, order: 31,
+      name: { th: 'ช่อโทนขาว', en: 'All-white bouquet' },
+      price: 890, pricing: 'fixed', size: { w: 40, h: 50 }, image: 'd_white_bouquet', images: ['d_white_bouquet'],
+      flowers: ['rose_white', 'lisianthus', 'eucalyptus'], colors: ['white'], occasions: ['anniversary', 'congratulations', 'graduation'],
+      priceValidUntil: P.priceValidUntil, availability: 'available', leadDays: P.leadTimeDays,
+      source: { url: 'https://www.facebook.com/photo/?fbid=1864050328452610', date: '2026-12-18' },
+    },
+    {
+      id: 'puppy-bouquet', slug: 'puppy-bouquet', category: 'bouquet', featured: false, order: 32,
+      name: { th: 'ช่อน้องหมา', en: 'Puppy bouquet' },
+      price: 690, pricing: 'fixed', size: { w: 50, h: 50 }, image: 'd_puppy_bouquet', images: ['d_puppy_bouquet'],
+      flowers: ['babys_breath'], colors: ['white', 'blue', 'pastel'], occasions: ['birthday', 'graduation', 'love'],
+      notes: { th: 'หน้าน้องหมาทำจากดอกไม้สด แนะนำสั่งล่วงหน้า 2–3 วัน', en: 'The puppy’s face is made of fresh flowers. Best ordered 2–3 days ahead.' },
+      priceValidUntil: P.priceValidUntil, availability: 'available', leadDays: 2,
+      source: { url: 'https://www.facebook.com/photo/?fbid=1837777281079915', date: '2026-11-27' },
+    },
+    {
+      id: 'pastel-vase-sunflower', slug: 'pastel-vase-sunflower', category: 'basket', featured: false, order: 33,
+      name: { th: 'แจกันแสดงความยินดี โทนพาสเทล', en: 'Congratulations vase, pastel' },
+      price: 1490, pricing: 'fixed', size: { w: 40, h: 40 }, image: 'd_pastel_vase_sunflower', images: ['d_pastel_vase_sunflower'],
+      flowers: ['sunflower', 'stock', 'carnation', 'hydrangea'], colors: ['pastel', 'mixed'], occasions: ['congratulations', 'birthday'],
+      priceValidUntil: P.priceValidUntil, availability: 'available', leadDays: P.leadTimeDays,
+      source: { url: 'https://www.facebook.com/photo/?fbid=1820648142792829', date: '2026-11-14' },
+    },
+    {
+      id: 'pink-vase', slug: 'pink-vase', category: 'basket', featured: false, order: 34,
+      name: { th: 'แจกันโทนชมพู', en: 'Pink flowers in a vase' },
+      price: 1190, pricing: 'fixed', size: { w: 40, h: 40 }, image: 'd_pink_vase', images: ['d_pink_vase'],
+      flowers: ['rose_pink', 'carnation', 'stock'], colors: ['pink'], occasions: ['birthday', 'congratulations', 'getwell'],
+      priceValidUntil: P.priceValidUntil, availability: 'available', leadDays: P.leadTimeDays,
+      source: { url: 'https://www.facebook.com/photo/?fbid=1830193565171620', date: '2026-11-21' },
+    },
+    {
+      id: 'sunflower-pastel-vase', slug: 'sunflower-pastel-vase', category: 'basket', featured: false, order: 35,
+      name: { th: 'แจกันทานตะวันโทนพาสเทล', en: 'Sunflower and pastel vase' },
+      price: 1290, pricing: 'fixed', size: { w: 40, h: 40 }, image: 'd_sunflower_pastel_vase', images: ['d_sunflower_pastel_vase'],
+      flowers: ['sunflower', 'gerbera', 'carnation', 'eucalyptus'], colors: ['pastel', 'yellow'], occasions: ['congratulations', 'birthday', 'getwell'],
+      priceValidUntil: P.priceValidUntil, availability: 'available', leadDays: P.leadTimeDays,
+      source: { url: 'https://www.facebook.com/photo/?fbid=1750993396424971', date: '2026-09-11' },
+    },
+    {
+      id: 'white-sunflower-vase', slug: 'white-sunflower-vase', category: 'basket', featured: false, order: 36,
+      name: { th: 'แจกันแสดงความยินดี ทานตะวันโทนขาว', en: 'Congratulations vase, sunflower and white' },
+      price: 1190, pricing: 'fixed', size: { w: 40, h: 40 }, image: 'd_white_sunflower_vase', images: ['d_white_sunflower_vase'],
+      flowers: ['sunflower', 'gerbera', 'lisianthus', 'eucalyptus'], colors: ['white', 'yellow'], occasions: ['congratulations', 'getwell'],
+      priceValidUntil: P.priceValidUntil, availability: 'available', leadDays: P.leadTimeDays,
+      source: { url: 'https://www.facebook.com/photo/?fbid=1819377219586588', date: '2026-11-13' },
+    },
+    {
+      id: 'pink-carnations-yellow-wrap', slug: 'pink-carnations-yellow-wrap', category: 'bouquet', featured: false, order: 37,
+      name: { th: 'คาร์เนชั่นชมพู ห่อเหลืองครีม', en: 'Pink carnations, cream-yellow wrap' },
+      price: 490, pricing: 'fixed', size: { w: 45, h: 50 }, image: 'd_pink_carnations_yellow_wrap', images: ['d_pink_carnations_yellow_wrap'],
+      flowers: ['carnation', 'chamomile'], colors: ['pink', 'yellow'], occasions: ['birthday', 'graduation', 'getwell'],
+      priceValidUntil: P.priceValidUntil, availability: 'available', leadDays: P.leadTimeDays,
+      source: { url: 'https://www.facebook.com/photo/?fbid=1828875468636763', date: '2026-11-20' },
+    },
+    {
+      id: 'red-roses-birthday', slug: 'red-roses-birthday', category: 'bouquet', featured: false, order: 38,
+      name: { th: 'กุหลาบแดง Happy Birthday', en: 'Red roses, “Happy Birthday”' },
+      price: 490, pricing: 'fixed', size: { w: 35, h: 40 }, image: 'd_red_roses_birthday', images: ['d_red_roses_birthday'],
+      flowers: ['rose_red'], colors: ['red', 'white'], occasions: ['birthday', 'love'],
+      priceValidUntil: P.priceValidUntil, availability: 'available', leadDays: P.leadTimeDays,
+      source: { url: 'https://www.facebook.com/photo/?fbid=1825412462316397', date: '2026-11-17' },
+    },
+    {
+      id: 'sunflower-gypso', slug: 'sunflower-gypso', category: 'bouquet', featured: false, order: 39,
+      name: { th: 'ทานตะวันกับยิปโซ', en: 'Sunflower with baby’s breath' },
+      price: 390, pricing: 'fixed', size: { w: 35, h: 40 }, image: 'd_sunflower_gypso', images: ['d_sunflower_gypso'],
+      flowers: ['sunflower', 'babys_breath'], colors: ['yellow', 'white'], occasions: ['graduation', 'congratulations'],
+      priceValidUntil: P.priceValidUntil, availability: 'available', leadDays: P.leadTimeDays,
+      source: { url: 'https://www.facebook.com/photo/?fbid=1817077993149844', date: '2026-11-11' },
+    },
+    {
+      id: 'one-rose-gypso', slug: 'one-rose-gypso', category: 'bouquet', featured: false, order: 40,
+      name: { th: 'กุหลาบดอกเดียวล้อมยิปโซ', en: 'One rose in baby’s breath' },
+      price: 390, pricing: 'fixed', size: { w: 35, h: 40 }, image: 'd_one_rose_gypso', images: ['d_one_rose_gypso', 'd_one_rose_gypso_2'],
+      flowers: ['rose_white', 'babys_breath'], colors: ['white', 'pink'], occasions: ['love', 'graduation', 'birthday'],
+      priceValidUntil: P.priceValidUntil, availability: 'available', leadDays: P.leadTimeDays,
+      source: { url: 'https://www.facebook.com/photo/?fbid=1750886393102338', date: '2026-09-11' },
+    },
+    {
+      id: 'pink-carnations-gypso', slug: 'pink-carnations-gypso', category: 'bouquet', featured: false, order: 41,
+      name: { th: 'คาร์เนชั่นชมพูกับยิปโซ', en: 'Pink carnations with baby’s breath' },
+      price: 390, pricing: 'fixed', size: { w: 35, h: 40 }, image: 'd_pink_carnations_gypso', images: ['d_pink_carnations_gypso'],
+      flowers: ['carnation', 'babys_breath'], colors: ['pink'], occasions: ['graduation', 'congratulations', 'birthday'],
+      priceValidUntil: P.priceValidUntil, availability: 'available', leadDays: P.leadTimeDays,
+      source: { url: 'https://www.facebook.com/photo/?fbid=1757783622412615', date: '2026-09-18' },
+    },
+    {
+      id: 'pink-gerberas', slug: 'pink-gerberas', category: 'bouquet', featured: false, order: 42,
+      name: { th: 'เยอบีร่าชมพู 3 ดอก', en: 'Three pink gerberas' },
+      price: 390, pricing: 'fixed', size: { w: 35, h: 40 }, image: 'd_pink_gerberas', images: ['d_pink_gerberas'],
+      flowers: ['gerbera', 'eucalyptus'], colors: ['pink'], occasions: ['graduation', 'congratulations'],
+      priceValidUntil: P.priceValidUntil, availability: 'available', leadDays: P.leadTimeDays,
+      source: { url: 'https://www.facebook.com/photo/?fbid=1835084411349202', date: '2026-11-25' },
+    },
+    {
+      id: 'grand-red-roses', slug: 'grand-red-roses', category: 'bouquet', featured: false, order: 43,
+      name: { th: 'กุหลาบแดงช่อใหญ่ ห่อดำครีม', en: 'Grand red roses, black and cream' },
+      price: null, pricing: 'quote', image: 'd_grand_red_roses', images: ['d_grand_red_roses'],
+      flowers: ['rose_red'], colors: ['red', 'black'], occasions: ['love', 'anniversary', 'valentine', 'wedding'],
+      availability: 'quote', leadDays: 3,
+      source: { url: 'https://www.facebook.com/photo/?fbid=1840953720762271', date: '2026-11-30' },
+    },
+    {
+      id: 'red-roses-pearls', slug: 'red-roses-pearls', category: 'bouquet', featured: false, order: 44,
+      name: { th: 'กุหลาบแดงคาดมุก ห่อขาว', en: 'Red roses with pearls, white wrap' },
+      price: null, pricing: 'quote', image: 'd_red_roses_pearls', images: ['d_red_roses_pearls'],
+      flowers: ['rose_red'], colors: ['red', 'white'], occasions: ['love', 'anniversary', 'valentine'],
+      availability: 'quote', leadDays: P.leadTimeDays,
+      source: { url: 'https://www.facebook.com/photo/?fbid=1758832072307770', date: '2026-09-19' },
+    },
+    {
+      id: 'red-roses-white-wrap', slug: 'red-roses-white-wrap', category: 'bouquet', featured: false, order: 45,
+      name: { th: 'กุหลาบแดงห่อขาว', en: 'Red roses, white wrap' },
+      price: null, pricing: 'quote', image: 'd_red_roses_white_wrap', images: ['d_red_roses_white_wrap'],
+      flowers: ['rose_red'], colors: ['red', 'white'], occasions: ['love', 'anniversary', 'valentine'],
+      availability: 'quote', leadDays: P.leadTimeDays,
+      source: { url: 'https://www.facebook.com/photo/?fbid=1816994216491555', date: '2026-11-11' },
+    },
+    {
+      id: 'red-roses-blue-wrap', slug: 'red-roses-blue-wrap', category: 'bouquet', featured: false, order: 46,
+      name: { th: 'กุหลาบแดงห่อฟ้า', en: 'Red roses, sky-blue wrap' },
+      price: null, pricing: 'quote', image: 'd_red_roses_blue_wrap', images: ['d_red_roses_blue_wrap'],
+      flowers: ['rose_red', 'babys_breath'], colors: ['red', 'blue'], occasions: ['love', 'anniversary', 'birthday'],
+      availability: 'quote', leadDays: P.leadTimeDays,
+      source: { url: 'https://www.facebook.com/photo/?fbid=1764968695027441', date: '2026-09-25' },
+    },
+    {
+      id: 'open-red-roses', slug: 'open-red-roses', category: 'bouquet', featured: false, order: 47,
+      name: { th: 'กุหลาบแดงกลีบบาน', en: 'Open red roses' },
+      price: null, pricing: 'quote', image: 'd_open_red_roses', images: ['d_open_red_roses'],
+      flowers: ['rose_red'], colors: ['red', 'white'], occasions: ['love', 'anniversary'],
+      availability: 'quote', leadDays: P.leadTimeDays,
+      source: { url: 'https://www.facebook.com/photo/?fbid=1771391294385181', date: '2026-10-01' },
+    },
+    {
+      id: 'three-red-roses', slug: 'three-red-roses', category: 'bouquet', featured: false, order: 48,
+      name: { th: 'กุหลาบแดง 3 ดอก ห่อดำ', en: 'Three red roses, black wrap' },
+      price: null, pricing: 'quote', image: 'd_three_red_roses', images: ['d_three_red_roses'],
+      flowers: ['rose_red', 'babys_breath'], colors: ['red', 'black'], occasions: ['love', 'anniversary', 'valentine'],
+      availability: 'quote', leadDays: P.leadTimeDays,
+      source: { url: 'https://www.facebook.com/photo/?fbid=1725391672318477', date: '2026-08-16' },
+    },
+    {
+      id: 'five-red-roses', slug: 'five-red-roses', category: 'bouquet', featured: false, order: 49,
+      name: { th: 'กุหลาบแดง 5 ดอก ห่อขาว', en: 'Five red roses, white wrap' },
+      price: null, pricing: 'quote', image: 'd_five_red_roses', images: ['d_five_red_roses'],
+      flowers: ['rose_red', 'eucalyptus'], colors: ['red', 'white'], occasions: ['love', 'anniversary', 'valentine'],
+      availability: 'quote', leadDays: P.leadTimeDays,
+      source: { url: 'https://www.facebook.com/photo/?fbid=1716799626511015', date: '2026-08-07' },
+    },
+    {
+      id: 'red-roses-white-lilies', slug: 'red-roses-white-lilies', category: 'bouquet', featured: false, order: 50,
+      name: { th: 'กุหลาบแดงกับลิลลี่ขาว', en: 'Red roses and white lilies' },
+      price: null, pricing: 'quote', image: 'd_red_roses_white_lilies', images: ['d_red_roses_white_lilies'],
+      flowers: ['rose_red', 'lily', 'babys_breath'], colors: ['red', 'white'], occasions: ['anniversary', 'congratulations', 'wedding'],
+      availability: 'quote', leadDays: P.leadTimeDays,
+      source: { url: 'https://www.facebook.com/photo/?fbid=1791096819081295', date: '2026-10-19' },
+    },
+    {
+      id: 'pink-roses-white-ruffle', slug: 'pink-roses-white-ruffle', category: 'bouquet', featured: false, order: 51,
+      name: { th: 'กุหลาบชมพูช่อใหญ่ ห่อระบายขาว', en: 'Large pink roses, white ruffle' },
+      price: null, pricing: 'quote', image: 'd_pink_roses_white_ruffle', images: ['d_pink_roses_white_ruffle'],
+      flowers: ['rose_pink'], colors: ['pink', 'white'], occasions: ['love', 'anniversary', 'wedding'],
+      availability: 'quote', leadDays: 3,
+      source: { url: 'https://www.facebook.com/photo/?fbid=1737178071139837', date: '2026-08-28' },
+    },
+    {
+      id: 'ombre-roses', slug: 'ombre-roses', category: 'bouquet', featured: false, order: 52,
+      name: { th: 'กุหลาบไล่สีขาวถึงชมพู', en: 'Ombre roses, white to pink' },
+      price: null, pricing: 'quote', image: 'd_ombre_roses', images: ['d_ombre_roses'],
+      flowers: ['rose_white', 'rose_pink'], colors: ['pink', 'white'], occasions: ['love', 'anniversary', 'wedding'],
+      availability: 'quote', leadDays: 3,
+      source: { url: 'https://www.facebook.com/photo/?fbid=1737009234490054', date: '2026-08-28' },
+    },
+    {
+      id: 'two-tone-pink-roses', slug: 'two-tone-pink-roses', category: 'bouquet', featured: false, order: 53,
+      name: { th: 'กุหลาบชมพูสองโทน', en: 'Two-tone pink roses' },
+      price: null, pricing: 'quote', image: 'd_two_tone_pink_roses', images: ['d_two_tone_pink_roses'],
+      flowers: ['rose_pink'], colors: ['pink', 'white'], occasions: ['love', 'anniversary', 'birthday'],
+      availability: 'quote', leadDays: P.leadTimeDays,
+      source: { url: 'https://www.facebook.com/photo/?fbid=1811076107083366', date: '2026-11-06' },
+    },
+    {
+      id: 'lilac-pink-roses', slug: 'lilac-pink-roses', category: 'bouquet', featured: false, order: 54,
+      name: { th: 'กุหลาบชมพูอมม่วง ห่อจับจีบ', en: 'Lilac-pink roses, pleated wrap' },
+      price: null, pricing: 'quote', image: 'd_lilac_pink_roses', images: ['d_lilac_pink_roses'],
+      flowers: ['rose_pink', 'lisianthus'], colors: ['pink', 'purple', 'white'], occasions: ['love', 'anniversary', 'birthday'],
+      availability: 'quote', leadDays: P.leadTimeDays,
+      source: { url: 'https://www.facebook.com/photo/?fbid=1723659565825021', date: '2026-08-14' },
+    },
+    {
+      id: 'pink-white-roses-gypso', slug: 'pink-white-roses-gypso', category: 'bouquet', featured: false, order: 55,
+      name: { th: 'กุหลาบชมพูขาวกับยิปโซ', en: 'Pink and white roses with baby’s breath' },
+      price: null, pricing: 'quote', image: 'd_pink_white_roses_gypso', images: ['d_pink_white_roses_gypso'],
+      flowers: ['rose_pink', 'rose_white', 'babys_breath'], colors: ['pink', 'white'], occasions: ['love', 'anniversary', 'birthday'],
+      availability: 'quote', leadDays: P.leadTimeDays,
+      source: { url: 'https://www.facebook.com/photo/?fbid=1814259613431682', date: '2026-11-09' },
+    },
+    {
+      id: 'pink-roses-touch-of-blue', slug: 'pink-roses-touch-of-blue', category: 'bouquet', featured: false, order: 56,
+      name: { th: 'กุหลาบชมพูแซมฟ้า', en: 'Pink roses with a touch of blue' },
+      price: null, pricing: 'quote', image: 'd_pink_roses_touch_of_blue', images: ['d_pink_roses_touch_of_blue'],
+      flowers: ['rose_pink', 'forget_me_not'], colors: ['pink', 'blue'], occasions: ['love', 'anniversary', 'birthday'],
+      availability: 'quote', leadDays: P.leadTimeDays,
+      source: { url: 'https://www.facebook.com/photo/?fbid=1819239976266979', date: '2026-11-13' },
+    },
+    {
+      id: 'pink-roses-blue-hydrangea', slug: 'pink-roses-blue-hydrangea', category: 'bouquet', featured: false, order: 57,
+      name: { th: 'กุหลาบชมพูล้อมไฮเดรนเยียน้ำเงิน', en: 'Pink roses around blue hydrangea' },
+      price: null, pricing: 'quote', image: 'd_pink_roses_blue_hydrangea', images: ['d_pink_roses_blue_hydrangea'],
+      flowers: ['rose_pink', 'hydrangea', 'chamomile'], colors: ['pink', 'blue'], occasions: ['love', 'anniversary', 'birthday'],
+      availability: 'quote', leadDays: P.leadTimeDays,
+      source: { url: 'https://www.facebook.com/photo/?fbid=1817955583062085', date: '2026-11-12' },
+    },
+    {
+      id: 'pink-roses-lace', slug: 'pink-roses-lace', category: 'bouquet', featured: false, order: 58,
+      name: { th: 'กุหลาบชมพูห่อลูกไม้', en: 'Pink roses, lace wrap' },
+      price: null, pricing: 'quote', image: 'd_pink_roses_lace', images: ['d_pink_roses_lace'],
+      flowers: ['rose_pink'], colors: ['pink', 'white'], occasions: ['love', 'anniversary', 'birthday'],
+      availability: 'quote', leadDays: P.leadTimeDays,
+      source: { url: 'https://www.facebook.com/photo/?fbid=1720558872801757', date: '2026-08-11' },
+    },
+    {
+      id: 'five-pink-roses', slug: 'five-pink-roses', category: 'bouquet', featured: false, order: 59,
+      name: { th: 'กุหลาบชมพู 5 ดอก ห่อขาว', en: 'Five pink roses, white wrap' },
+      price: null, pricing: 'quote', image: 'd_five_pink_roses', images: ['d_five_pink_roses'],
+      flowers: ['rose_pink', 'eucalyptus'], colors: ['pink', 'white'], occasions: ['love', 'anniversary', 'birthday'],
+      availability: 'quote', leadDays: P.leadTimeDays,
+      source: { url: 'https://www.facebook.com/photo/?fbid=1831291538395156', date: '2026-11-22' },
+    },
+    {
+      id: 'spray-roses', slug: 'spray-roses', category: 'bouquet', featured: false, order: 60,
+      name: { th: 'ช่อกุหลาบพวง (มินิโรส)', en: 'Spray roses' },
+      price: null, pricing: 'quote', size: { w: 50, h: 50 }, image: 'd_spray_roses', images: ['d_spray_roses'],
+      flowers: ['mini_rose'], colors: ['pink'], occasions: ['birthday', 'congratulations', 'love'],
+      meaning: { th: 'กุหลาบพวง: ความรักที่เรียบง่ายแต่ไร้ขีดจำกัด ความสดใส ความน่ารัก และความสุขเล็กๆ ในชีวิตประจำวัน', en: 'Spray roses: a simple love without limits, brightness, charm and the small joys of every day.' }, meaningTranslated: true,
+      availability: 'quote', leadDays: P.leadTimeDays,
+      source: { url: 'https://www.facebook.com/photo/?fbid=1735426201315024', date: '2026-08-26' },
+    },
+    {
+      id: 'hot-pink-bouquet', slug: 'hot-pink-bouquet', category: 'bouquet', featured: false, order: 61,
+      name: { th: 'ช่อใหญ่โทนชมพูเข้ม', en: 'Large hot-pink bouquet' },
+      price: null, pricing: 'quote', image: 'd_hot_pink_bouquet', images: ['d_hot_pink_bouquet'],
+      flowers: ['rose_pink', 'carnation', 'pompon'], colors: ['pink'], occasions: ['birthday', 'anniversary', 'congratulations'],
+      availability: 'quote', leadDays: 3,
+      source: { url: 'https://www.facebook.com/photo/?fbid=1763733535150957', date: '2026-09-24' },
+    },
+    {
+      id: 'cream-roses-round', slug: 'cream-roses-round', category: 'bouquet', featured: false, order: 62,
+      name: { th: 'กุหลาบครีมช่อใหญ่', en: 'Large round cream roses' },
+      price: null, pricing: 'quote', image: 'd_cream_roses_round', images: ['d_cream_roses_round'],
+      flowers: ['rose_cream'], colors: ['white'], occasions: ['love', 'anniversary', 'wedding'],
+      availability: 'quote', leadDays: 3,
+      source: { url: 'https://www.facebook.com/photo/?fbid=1869856424538667', date: '2026-12-23' },
+    },
+    {
+      id: 'cream-rose-heart', slug: 'cream-rose-heart', category: 'bouquet', featured: false, order: 63,
+      name: { th: 'กุหลาบครีมรูปหัวใจ', en: 'Heart of cream roses' },
+      price: null, pricing: 'quote', image: 'd_cream_rose_heart', images: ['d_cream_rose_heart'],
+      flowers: ['rose_cream'], colors: ['white'], occasions: ['love', 'anniversary', 'wedding'],
+      availability: 'quote', leadDays: 3,
+      source: { url: 'https://www.facebook.com/photo/?fbid=1758520135672297', date: '2026-09-19' },
+    },
+    {
+      id: 'coral-roses', slug: 'coral-roses', category: 'bouquet', featured: false, order: 64,
+      name: { th: 'กุหลาบส้มคอรัลกับยิปโซ', en: 'Coral roses with baby’s breath' },
+      price: null, pricing: 'quote', image: 'd_coral_roses', images: ['d_coral_roses'],
+      flowers: ['rose_coral', 'babys_breath'], colors: ['orange', 'white'], occasions: ['love', 'anniversary', 'birthday'],
+      availability: 'quote', leadDays: P.leadTimeDays,
+      source: { url: 'https://www.facebook.com/photo/?fbid=1842386727285637', date: '2026-12-01' },
+    },
+    {
+      id: 'blue-roses', slug: 'blue-roses', category: 'bouquet', featured: false, order: 65,
+      name: { th: 'ช่อกุหลาบน้ำเงิน', en: 'Blue roses' },
+      price: null, pricing: 'quote', image: 'd_blue_roses', images: ['d_blue_roses'],
+      flowers: ['rose_blue'], colors: ['blue', 'white'], occasions: ['love', 'anniversary', 'birthday'],
+      availability: 'quote', leadDays: P.leadTimeDays,
+      source: { url: 'https://www.facebook.com/photo/?fbid=1844862233704753', date: '2026-12-03' },
+    },
+    {
+      id: 'lavender-roses', slug: 'lavender-roses', category: 'bouquet', featured: false, order: 66,
+      name: { th: 'กุหลาบม่วงห่อดำ', en: 'Lavender roses, black wrap' },
+      price: null, pricing: 'quote', image: 'd_lavender_roses', images: ['d_lavender_roses'],
+      flowers: ['rose_lavender', 'babys_breath'], colors: ['purple', 'black'], occasions: ['love', 'anniversary', 'birthday'],
+      availability: 'quote', leadDays: P.leadTimeDays,
+      source: { url: 'https://www.facebook.com/photo/?fbid=1771895971001380', date: '2026-10-01' },
+    },
+    {
+      id: 'orange-spray-roses', slug: 'orange-spray-roses', category: 'bouquet', featured: false, order: 67,
+      name: { th: 'กุหลาบพวงสีส้ม', en: 'Orange spray roses' },
+      price: null, pricing: 'quote', image: 'd_orange_spray_roses', images: ['d_orange_spray_roses'],
+      flowers: ['mini_rose'], colors: ['orange'], occasions: ['birthday', 'congratulations'],
+      availability: 'quote', leadDays: P.leadTimeDays,
+      source: { url: 'https://www.facebook.com/photo/?fbid=1810850993772544', date: '2026-11-06' },
+    },
+    {
+      id: 'white-carnations-birthday', slug: 'white-carnations-birthday', category: 'bouquet', featured: false, order: 68,
+      name: { th: 'คาร์เนชั่นขาว Happy Birthday', en: 'White carnations, “Happy Birthday”' },
+      price: null, pricing: 'quote', image: 'd_white_carnations_birthday', images: ['d_white_carnations_birthday'],
+      flowers: ['carnation', 'babys_breath'], colors: ['white'], occasions: ['birthday'],
+      availability: 'quote', leadDays: P.leadTimeDays,
+      source: { url: 'https://www.facebook.com/photo/?fbid=1821046272753016', date: '2026-11-14' },
+    },
+    {
+      id: 'white-lisianthus-large', slug: 'white-lisianthus-large', category: 'bouquet', featured: false, order: 69,
+      name: { th: 'ช่อใหญ่โทนขาวทรงธรรมชาติ', en: 'Large natural white bouquet' },
+      price: null, pricing: 'quote', image: 'd_white_lisianthus_large', images: ['d_white_lisianthus_large'],
+      flowers: ['lisianthus'], colors: ['white', 'green'], occasions: ['congratulations', 'wedding', 'anniversary'],
+      availability: 'quote', leadDays: 3,
+      source: { url: 'https://www.facebook.com/photo/?fbid=1769084567949187', date: '2026-09-29' },
+    },
+    {
+      id: 'white-lilies', slug: 'white-lilies', category: 'bouquet', featured: false, order: 70,
+      name: { th: 'ช่อลิลลี่ขาว', en: 'White lilies' },
+      price: null, pricing: 'quote', image: 'd_white_lilies', images: ['d_white_lilies'],
+      flowers: ['lily', 'chamomile'], colors: ['white'], occasions: ['congratulations', 'anniversary', 'getwell'],
+      availability: 'quote', leadDays: P.leadTimeDays,
+      source: { url: 'https://www.facebook.com/photo/?fbid=1813440640180246', date: '2026-11-08' },
+    },
+    {
+      id: 'pink-lilies', slug: 'pink-lilies', category: 'bouquet', featured: false, order: 71,
+      name: { th: 'ลิลลี่ชมพูกับยิปโซ', en: 'Pink lilies with baby’s breath' },
+      price: null, pricing: 'quote', image: 'd_pink_lilies', images: ['d_pink_lilies'],
+      flowers: ['lily', 'babys_breath'], colors: ['pink', 'white'], occasions: ['birthday', 'congratulations'],
+      availability: 'quote', leadDays: P.leadTimeDays,
+      source: { url: 'https://www.facebook.com/photo/?fbid=1845233623667614', date: '2026-12-03' },
+    },
+    {
+      id: 'small-pink-lily', slug: 'small-pink-lily', category: 'bouquet', featured: false, order: 72,
+      name: { th: 'ลิลลี่ชมพูช่อเล็ก', en: 'Small pink lily bouquet' },
+      price: null, pricing: 'quote', image: 'd_small_pink_lily', images: ['d_small_pink_lily'],
+      flowers: ['lily', 'babys_breath'], colors: ['pink', 'white'], occasions: ['birthday', 'graduation', 'getwell'],
+      availability: 'quote', leadDays: P.leadTimeDays,
+      source: { url: 'https://www.facebook.com/photo/?fbid=1841086037415706', date: '2026-11-30' },
+    },
+    {
+      id: 'blue-lily-love', slug: 'blue-lily-love', category: 'bouquet', featured: false, order: 73,
+      name: { th: 'ลิลลี่ฟ้า You are my LOVE', en: 'Blue lily, “You are my LOVE”' },
+      price: null, pricing: 'quote', image: 'd_blue_lily_love', images: ['d_blue_lily_love'],
+      flowers: ['lily', 'lisianthus', 'chamomile'], colors: ['blue', 'white'], occasions: ['love', 'anniversary', 'birthday'],
+      availability: 'quote', leadDays: P.leadTimeDays,
+      source: { url: 'https://www.facebook.com/photo/?fbid=1871060457751597', date: '2026-12-24' },
+    },
+    {
+      id: 'red-tulips', slug: 'red-tulips', category: 'bouquet', featured: false, order: 74,
+      name: { th: 'ช่อทิวลิปแดง', en: 'Red tulips' },
+      price: null, pricing: 'quote', image: 'd_red_tulips', images: ['d_red_tulips'],
+      flowers: ['tulip'], colors: ['red', 'white'], occasions: ['love', 'anniversary', 'valentine'],
+      availability: 'quote', leadDays: P.leadTimeDays,
+      source: { url: 'https://www.facebook.com/photo/?fbid=1857422172448759', date: '2026-12-13' },
+    },
+    {
+      id: 'white-tulips', slug: 'white-tulips', category: 'bouquet', featured: false, order: 75,
+      name: { th: 'ทิวลิปขาว ห่อขาวฟ้า', en: 'White tulips, white and blue wrap' },
+      price: null, pricing: 'quote', image: 'd_white_tulips', images: ['d_white_tulips'],
+      flowers: ['tulip', 'chamomile'], colors: ['white', 'blue'], occasions: ['birthday', 'congratulations'],
+      availability: 'quote', leadDays: P.leadTimeDays,
+      source: { url: 'https://www.facebook.com/photo/?fbid=1863724188485224', date: '2026-12-18' },
+    },
+    {
+      id: 'pastel-tulips', slug: 'pastel-tulips', category: 'bouquet', featured: false, order: 76,
+      name: { th: 'ทิวลิปขาวชมพูช่อเล็ก', en: 'Small white and pink tulips' },
+      price: null, pricing: 'quote', image: 'd_pastel_tulips', images: ['d_pastel_tulips'],
+      flowers: ['tulip', 'eucalyptus'], colors: ['white', 'pink'], occasions: ['graduation', 'congratulations'],
+      availability: 'quote', leadDays: P.leadTimeDays,
+      source: { url: 'https://www.facebook.com/photo/?fbid=1790554892468821', date: '2026-10-19' },
+    },
+    {
+      id: 'cream-gerberas', slug: 'cream-gerberas', category: 'bouquet', featured: false, order: 77,
+      name: { th: 'เยอบีร่าสีครีม 3 ดอก', en: 'Three cream gerberas' },
+      price: null, pricing: 'quote', image: 'd_cream_gerberas', images: ['d_cream_gerberas'],
+      flowers: ['gerbera'], colors: ['yellow', 'white'], occasions: ['anniversary', 'birthday'],
+      availability: 'quote', leadDays: P.leadTimeDays,
+      source: { url: 'https://www.facebook.com/photo/?fbid=1860260552164921', date: '2026-12-15' },
+    },
+    {
+      id: 'blue-gerberas', slug: 'blue-gerberas', category: 'bouquet', featured: false, order: 78,
+      name: { th: 'เยอบีร่าฟ้ากับยิปโซ', en: 'Blue gerberas with baby’s breath' },
+      price: null, pricing: 'quote', image: 'd_blue_gerberas', images: ['d_blue_gerberas'],
+      flowers: ['gerbera', 'babys_breath'], colors: ['blue', 'white'], occasions: ['graduation', 'congratulations'],
+      availability: 'quote', leadDays: P.leadTimeDays,
+      source: { url: 'https://www.facebook.com/photo/?fbid=1772626667594977', date: '2026-10-02' },
+    },
+    {
+      id: 'one-white-gerbera', slug: 'one-white-gerbera', category: 'bouquet', featured: false, order: 79,
+      name: { th: 'เยอบีร่าขาวดอกเดียว', en: 'One white gerbera' },
+      price: null, pricing: 'quote', size: { w: 30, h: 40 }, image: 'd_one_white_gerbera', images: ['d_one_white_gerbera'],
+      flowers: ['gerbera', 'eucalyptus'], colors: ['white', 'yellow'], occasions: ['graduation', 'congratulations'],
+      availability: 'quote', leadDays: P.leadTimeDays,
+      source: { url: 'https://www.facebook.com/photo/?fbid=1735256204665357', date: '2026-08-26' },
+    },
+    {
+      id: 'get-well-pink', slug: 'get-well-pink', category: 'bouquet', featured: false, order: 80,
+      name: { th: 'ช่อชมพูห่อใส', en: 'Pink posy, clear wrap' },
+      price: null, pricing: 'quote', image: 'd_get_well_pink', images: ['d_get_well_pink'],
+      flowers: ['gerbera', 'carnation', 'chamomile'], colors: ['pink'], occasions: ['getwell', 'birthday'],
+      availability: 'quote', leadDays: P.leadTimeDays,
+      source: { url: 'https://www.facebook.com/photo/?fbid=1843547763836200', date: '2026-12-02' },
+    },
+    {
+      id: 'white-gerbera-blue-hydrangea', slug: 'white-gerbera-blue-hydrangea', category: 'bouquet', featured: false, order: 81,
+      name: { th: 'เยอบีร่าขาวกับไฮเดรนเยีย ห่อดำ', en: 'White gerberas and blue hydrangea, black wrap' },
+      price: null, pricing: 'quote', image: 'd_white_gerbera_blue_hydrangea', images: ['d_white_gerbera_blue_hydrangea'],
+      flowers: ['gerbera', 'hydrangea', 'lisianthus'], colors: ['white', 'blue', 'black'], occasions: ['graduation', 'congratulations'],
+      availability: 'quote', leadDays: P.leadTimeDays,
+      source: { url: 'https://www.facebook.com/photo/?fbid=1772543354269975', date: '2026-10-02' },
+    },
+    {
+      id: 'orange-gerbera-brown', slug: 'orange-gerbera-brown', category: 'bouquet', featured: false, order: 82,
+      name: { th: 'เยอบีร่าส้มห่อน้ำตาล', en: 'Orange gerberas, brown wrap' },
+      price: null, pricing: 'quote', image: 'd_orange_gerbera_brown', images: ['d_orange_gerbera_brown'],
+      flowers: ['gerbera', 'carnation'], colors: ['orange'], occasions: ['birthday', 'graduation'],
+      availability: 'quote', leadDays: P.leadTimeDays,
+      source: { url: 'https://www.facebook.com/photo/?fbid=1795094802014830', date: '2026-10-23' },
+    },
+    {
+      id: 'sunflowers-carry-bag', slug: 'sunflowers-carry-bag', category: 'bouquet', featured: false, order: 83,
+      name: { th: 'ทานตะวันในถุงหิ้ว', en: 'Sunflowers in a carry bag' },
+      price: null, pricing: 'quote', image: 'd_sunflowers_carry_bag', images: ['d_sunflowers_carry_bag'],
+      flowers: ['sunflower', 'babys_breath'], colors: ['yellow', 'pink'], occasions: ['birthday', 'congratulations'],
+      availability: 'quote', leadDays: P.leadTimeDays,
+      source: { url: 'https://www.facebook.com/photo/?fbid=1844751097049200', date: '2026-12-03' },
+    },
+    {
+      id: 'sunflowers-pink-roses', slug: 'sunflowers-pink-roses', category: 'bouquet', featured: false, order: 84,
+      name: { th: 'ทานตะวันกับกุหลาบชมพู', en: 'Sunflowers and pink roses' },
+      price: null, pricing: 'quote', image: 'd_sunflowers_pink_roses', images: ['d_sunflowers_pink_roses'],
+      flowers: ['sunflower', 'rose_pink'], colors: ['yellow', 'pink'], occasions: ['birthday', 'graduation', 'congratulations'],
+      availability: 'quote', leadDays: P.leadTimeDays,
+      source: { url: 'https://www.facebook.com/photo/?fbid=1864200235104286', date: '2026-12-18' },
+    },
+    {
+      id: 'graduation-sunflowers', slug: 'graduation-sunflowers', category: 'bouquet', featured: false, order: 85,
+      name: { th: 'ช่อรับปริญญา ทานตะวันห่อฟ้า', en: 'Graduation sunflowers, blue wrap' },
+      price: null, pricing: 'quote', image: 'd_graduation_sunflowers', images: ['d_graduation_sunflowers'],
+      flowers: ['sunflower', 'chamomile'], colors: ['yellow', 'blue'], occasions: ['graduation'],
+      availability: 'quote', leadDays: P.leadTimeDays,
+      source: { url: 'https://www.facebook.com/photo/?fbid=1848476903343286', date: '2026-12-06' },
+    },
+    {
+      id: 'sunflowers-navy-wrap', slug: 'sunflowers-navy-wrap', category: 'bouquet', featured: false, order: 86,
+      name: { th: 'ทานตะวันกับไฮเดรนเยีย ห่อกรมท่า', en: 'Sunflowers and hydrangea, navy wrap' },
+      price: null, pricing: 'quote', image: 'd_sunflowers_navy_wrap', images: ['d_sunflowers_navy_wrap'],
+      flowers: ['sunflower', 'hydrangea', 'stock'], colors: ['mixed', 'blue'], occasions: ['graduation', 'congratulations'],
+      availability: 'quote', leadDays: P.leadTimeDays,
+      source: { url: 'https://www.facebook.com/photo/?fbid=1794056832118627', date: '2026-10-22' },
+    },
+    {
+      id: 'iridescent-mix', slug: 'iridescent-mix', category: 'bouquet', featured: false, order: 87,
+      name: { th: 'ช่อหลากสี ห่อใสรุ้ง', en: 'Colourful mix, iridescent wrap' },
+      price: null, pricing: 'quote', image: 'd_iridescent_mix', images: ['d_iridescent_mix'],
+      flowers: ['gerbera', 'carnation', 'chamomile'], colors: ['mixed'], occasions: ['birthday', 'congratulations'],
+      availability: 'quote', leadDays: P.leadTimeDays,
+      source: { url: 'https://www.facebook.com/photo/?fbid=1731479155043062', date: '2026-08-22' },
+    },
+    {
+      id: 'pink-carnations', slug: 'pink-carnations', category: 'bouquet', featured: false, order: 88,
+      name: { th: 'ช่อคาร์เนชั่นชมพู', en: 'Pink carnation bouquet' },
+      price: null, pricing: 'quote', size: { w: 50, h: 50 }, image: 'd_pink_carnations', images: ['d_pink_carnations'],
+      flowers: ['carnation'], colors: ['pink', 'white'], occasions: ['birthday', 'congratulations', 'getwell'],
+      meaning: { th: 'คาร์เนชั่น: ความชื่นชม การเฉลิมฉลอง และความรัก แทนคำขอบคุณที่คอยเป็นกำลังใจให้เสมอ', en: 'Carnations: admiration, celebration and love, and thanks for always being there.' }, meaningTranslated: true,
+      availability: 'quote', leadDays: P.leadTimeDays,
+      source: { url: 'https://www.facebook.com/photo/?fbid=1728307102026934', date: '2026-08-19' },
+    },
+    {
+      id: 'blue-carnations', slug: 'blue-carnations', category: 'bouquet', featured: false, order: 89,
+      name: { th: 'คาร์เนชั่นฟ้าห่อดำ', en: 'Blue carnations, black wrap' },
+      price: null, pricing: 'quote', size: { w: 40, h: 45 }, image: 'd_blue_carnations', images: ['d_blue_carnations'],
+      flowers: ['carnation', 'babys_breath'], colors: ['blue', 'black'], occasions: ['birthday', 'graduation'],
+      meaning: { th: 'คาร์เนชั่น: ความชื่นชม การเฉลิมฉลอง และความรัก แทนคำขอบคุณที่คอยเป็นกำลังใจให้เสมอ', en: 'Carnations: admiration, celebration and love, and thanks for always being there.' }, meaningTranslated: true,
+      availability: 'quote', leadDays: P.leadTimeDays,
+      source: { url: 'https://www.facebook.com/photo/?fbid=1724883712369273', date: '2026-08-15' },
+    },
+    {
+      id: 'pink-lisianthus', slug: 'pink-lisianthus', category: 'bouquet', featured: false, order: 90,
+      name: { th: 'ลิเซียนทัสชมพู', en: 'Pink lisianthus' },
+      price: null, pricing: 'quote', size: { w: 40, h: 40 }, image: 'd_pink_lisianthus', images: ['d_pink_lisianthus'],
+      flowers: ['lisianthus', 'babys_breath'], colors: ['pink', 'white'], occasions: ['graduation', 'congratulations'],
+      meaning: { th: 'ลิเซียนทัส: ความใส่ใจ ความตั้งใจ ภาษาดอกไม้คือ ขอบคุณที่คอยดูแลกันและกันเสมอมา', en: 'Lisianthus: care and good intentions. It says “thank you for always looking after each other”.' }, meaningTranslated: true,
+      availability: 'quote', leadDays: P.leadTimeDays,
+      source: { url: 'https://www.facebook.com/photo/?fbid=1734441254746852', date: '2026-08-25' },
+    },
+    {
+      id: 'purple-white-bouquet', slug: 'purple-white-bouquet', category: 'bouquet', featured: false, order: 91,
+      name: { th: 'ช่อโทนม่วงขาว', en: 'Purple and white bouquet' },
+      price: null, pricing: 'quote', image: 'd_purple_white_bouquet', images: ['d_purple_white_bouquet'],
+      flowers: ['lisianthus', 'stock'], colors: ['purple', 'white'], occasions: ['birthday', 'congratulations'],
+      availability: 'quote', leadDays: P.leadTimeDays,
+      source: { url: 'https://www.facebook.com/photo/?fbid=1839102717614038', date: '2026-11-28' },
+    },
+    {
+      id: 'purple-pink-garden', slug: 'purple-pink-garden', category: 'bouquet', featured: false, order: 92,
+      name: { th: 'ช่อโทนม่วงชมพู', en: 'Purple and pink garden bouquet' },
+      price: null, pricing: 'quote', image: 'd_purple_pink_garden', images: ['d_purple_pink_garden'],
+      flowers: ['carnation', 'rose_pink', 'gerbera', 'chamomile'], colors: ['purple', 'pink'], occasions: ['birthday', 'congratulations'],
+      availability: 'quote', leadDays: P.leadTimeDays,
+      source: { url: 'https://www.facebook.com/photo/?fbid=1758610208996623', date: '2026-09-19' },
+    },
+    {
+      id: 'pink-white-large', slug: 'pink-white-large', category: 'bouquet', featured: false, order: 93,
+      name: { th: 'ช่อใหญ่โทนชมพูขาว', en: 'Large pink and white bouquet' },
+      price: null, pricing: 'quote', image: 'd_pink_white_large', images: ['d_pink_white_large'],
+      flowers: ['lisianthus', 'carnation'], colors: ['pink', 'white'], occasions: ['birthday', 'congratulations', 'anniversary'],
+      availability: 'quote', leadDays: P.leadTimeDays,
+      source: { url: 'https://www.facebook.com/photo/?fbid=1798222361702074', date: '2026-10-26' },
+    },
+    {
+      id: 'sky-blue-garden', slug: 'sky-blue-garden', category: 'bouquet', featured: false, order: 94,
+      name: { th: 'ช่อโทนฟ้าขาว ห่อฟ้า', en: 'Sky-blue and white bouquet' },
+      price: null, pricing: 'quote', image: 'd_sky_blue_garden', images: ['d_sky_blue_garden'],
+      flowers: ['hydrangea', 'lisianthus', 'carnation', 'chamomile'], colors: ['blue', 'white'], occasions: ['graduation', 'congratulations'],
+      availability: 'quote', leadDays: P.leadTimeDays,
+      source: { url: 'https://www.facebook.com/photo/?fbid=1775822163942094', date: '2026-10-05' },
+    },
+    {
+      id: 'blue-hydrangea-white', slug: 'blue-hydrangea-white', category: 'bouquet', featured: false, order: 95,
+      name: { th: 'ไฮเดรนเยียฟ้ากับดอกไม้ขาว', en: 'Blue hydrangea with white flowers' },
+      price: null, pricing: 'quote', image: 'd_blue_hydrangea_white', images: ['d_blue_hydrangea_white'],
+      flowers: ['hydrangea', 'lisianthus'], colors: ['blue', 'white'], occasions: ['congratulations', 'wedding', 'anniversary'],
+      availability: 'quote', leadDays: P.leadTimeDays,
+      source: { url: 'https://www.facebook.com/photo/?fbid=1793785545479089', date: '2026-10-22' },
+    },
+    {
+      id: 'pink-hydrangea', slug: 'pink-hydrangea', category: 'bouquet', featured: false, order: 96,
+      name: { th: 'ช่อไฮเดรนเยียชมพู', en: 'Pink hydrangea' },
+      price: null, pricing: 'quote', image: 'd_pink_hydrangea', images: ['d_pink_hydrangea'],
+      flowers: ['hydrangea', 'babys_breath'], colors: ['pink', 'white'], occasions: ['love', 'birthday', 'anniversary'],
+      meaning: { th: 'ไฮเดรนเยียสีชมพู: ความรักที่อ่อนหวาน ความจริงใจ และความอุ่นไอรัก', en: 'Pink hydrangea: tender love, sincerity and warmth.' }, meaningTranslated: true,
+      availability: 'quote', leadDays: P.leadTimeDays,
+      source: { url: 'https://www.facebook.com/photo/?fbid=1872285710962405', date: '2026-12-25' },
+    },
+    {
+      id: 'grand-purple-hydrangea', slug: 'grand-purple-hydrangea', category: 'bouquet', featured: false, order: 97,
+      name: { th: 'ไฮเดรนเยียม่วงช่อใหญ่', en: 'Grand purple hydrangea and roses' },
+      price: null, pricing: 'quote', image: 'd_grand_purple_hydrangea', images: ['d_grand_purple_hydrangea'],
+      flowers: ['hydrangea', 'rose_pink', 'rose_white'], colors: ['purple', 'pink'], occasions: ['anniversary', 'congratulations', 'wedding'],
+      availability: 'quote', leadDays: 3,
+      source: { url: 'https://www.facebook.com/photo/?fbid=1846143730243270', date: '2026-12-04' },
+    },
+    {
+      id: 'puppy-roses', slug: 'puppy-roses', category: 'bouquet', featured: false, order: 98,
+      name: { th: 'ช่อน้องหมากับกุหลาบ', en: 'Puppy and roses' },
+      price: null, pricing: 'quote', size: { w: 60, h: 60 }, image: 'd_puppy_roses', images: ['d_puppy_roses', 'd_puppy_roses_2'],
+      flowers: ['rose_white', 'babys_breath'], colors: ['white', 'pink'], occasions: ['birthday', 'love'],
+      availability: 'quote', leadDays: 2,
+      source: { url: 'https://www.facebook.com/photo/?fbid=1739020347622276', date: '2026-08-30' },
+    },
+    {
+      id: 'brown-puppy', slug: 'brown-puppy', category: 'bouquet', featured: false, order: 99,
+      name: { th: 'ช่อน้องหมาสีน้ำตาล', en: 'Brown puppy bouquet' },
+      price: null, pricing: 'quote', image: 'd_brown_puppy', images: ['d_brown_puppy'],
+      flowers: ['carnation', 'chamomile'], colors: ['mixed'], occasions: ['birthday', 'love'],
+      availability: 'quote', leadDays: 2,
+      source: { url: 'https://www.facebook.com/photo/?fbid=1841218120735831', date: '2026-11-30' },
+    },
+    {
+      id: 'vegetable-bouquet', slug: 'vegetable-bouquet', category: 'veg', featured: false, order: 100,
+      name: { th: 'ช่อผักผลไม้', en: 'Vegetable bouquet' },
+      price: null, pricing: 'quote', image: 'd_vegetable_bouquet', images: ['d_vegetable_bouquet', 'd_vegetable_bouquet_2'],
+      flowers: ['vegetables', 'gerbera'], colors: ['green', 'mixed'], occasions: ['getwell', 'birthday', 'congratulations'],
+      notes: { th: 'ออกแบบตามฤดูกาล เลือกโทนสีได้ ตกแต่งดอกไม้ให้ 2–3 ชนิด สั่งล่วงหน้า 2–3 วัน', en: 'Designed with the season, in the colours you like, with 2–3 kinds of flowers. Order 2–3 days ahead.' },
+      list: { head: { th: 'ค่าจัดทำ ไม่รวมค่าผักและผลไม้', en: 'Making fee, vegetables and fruit not included' }, rows: [{ th: 'mini 1–2 ชิ้น', en: 'Mini, 1–2 pieces', price: 390 }, { th: 'XS 4–6 ชิ้น', en: 'XS, 4–6 pieces', price: 590 }, { th: 'S 5–7 ชิ้น', en: 'S, 5–7 pieces', price: 790 }, { th: 'M 8–10 ชิ้น', en: 'M, 8–10 pieces', price: 1190 }, { th: 'L 11–13 ชิ้น', en: 'L, 11–13 pieces', price: 1490 }, { th: 'XL 14–16 ชิ้น', en: 'XL, 14–16 pieces', price: 1690 }] },
+      availability: 'quote', leadDays: 2,
+      source: { url: 'https://www.facebook.com/photo/?fbid=1837615457762764', date: '2026-11-27' },
+    },
+    {
+      id: 'birthday-rose-vase', slug: 'birthday-rose-vase', category: 'basket', featured: false, order: 101,
+      name: { th: 'แจกันกุหลาบวันเกิด', en: 'Birthday rose vase' },
+      price: null, pricing: 'quote', image: 'd_birthday_rose_vase', images: ['d_birthday_rose_vase', 'd_birthday_rose_vase_2'],
+      flowers: ['rose_pink', 'babys_breath', 'eucalyptus'], colors: ['pink', 'white'], occasions: ['birthday'],
+      availability: 'quote', leadDays: P.leadTimeDays,
+      source: { url: 'https://www.facebook.com/photo/?fbid=1873470770843899', date: '2026-12-26' },
+    },
+    {
+      id: 'white-gerbera-vase', slug: 'white-gerbera-vase', category: 'basket', featured: false, order: 102,
+      name: { th: 'แจกันโทนขาว', en: 'White flowers in a vase' },
+      price: null, pricing: 'quote', image: 'd_white_gerbera_vase', images: ['d_white_gerbera_vase'],
+      flowers: ['gerbera', 'lisianthus', 'carnation'], colors: ['white'], occasions: ['congratulations', 'getwell'],
+      availability: 'quote', leadDays: P.leadTimeDays,
+      source: { url: 'https://www.facebook.com/photo/?fbid=1793312572193053', date: '2026-10-21' },
+    },
+    {
+      id: 'white-lily-rose-vase', slug: 'white-lily-rose-vase', category: 'basket', featured: false, order: 103,
+      name: { th: 'แจกันลิลลี่และกุหลาบขาว', en: 'White lilies and roses in a vase' },
+      price: null, pricing: 'quote', image: 'd_white_lily_rose_vase', images: ['d_white_lily_rose_vase'],
+      flowers: ['lily', 'rose_white', 'babys_breath'], colors: ['white', 'green'], occasions: ['congratulations', 'getwell', 'anniversary'],
+      availability: 'quote', leadDays: P.leadTimeDays,
+      source: { url: 'https://www.facebook.com/photo/?fbid=1791096809081296', date: '2026-10-19' },
+    },
+    {
+      id: 'lily-orange-vase', slug: 'lily-orange-vase', category: 'basket', featured: false, order: 104,
+      name: { th: 'แจกันลิลลี่ขาวโทนส้ม', en: 'White lily and orange vase' },
+      price: null, pricing: 'quote', size: { w: 50, h: 50 }, image: 'd_lily_orange_vase', images: ['d_lily_orange_vase'],
+      flowers: ['lily', 'carnation', 'gerbera'], colors: ['orange', 'white'], occasions: ['congratulations', 'birthday'],
+      availability: 'quote', leadDays: P.leadTimeDays,
+      source: { url: 'https://www.facebook.com/photo/?fbid=1733475148176796', date: '2026-08-24' },
+    },
+    {
+      id: 'blue-yellow-basket', slug: 'blue-yellow-basket', category: 'basket', featured: false, order: 105,
+      name: { th: 'กระเช้าดอกไม้โทนฟ้าเหลือง', en: 'Blue and yellow flower basket' },
+      price: null, pricing: 'quote', image: 'd_blue_yellow_basket', images: ['d_blue_yellow_basket'],
+      flowers: [], colors: ['blue', 'yellow', 'pastel'], occasions: ['birthday', 'getwell'],
+      availability: 'quote', leadDays: P.leadTimeDays,
+      source: { url: 'https://www.facebook.com/photo/?fbid=1824647492392894', date: '2026-11-17' },
+    },
+    {
+      id: 'white-orchid', slug: 'white-orchid', category: 'basket', featured: false, order: 106,
+      name: { th: 'กล้วยไม้ฟาแลนอปซิสขาว', en: 'White phalaenopsis orchid' },
+      price: null, pricing: 'quote', image: 'd_white_orchid', images: ['d_white_orchid'],
+      flowers: ['orchid'], colors: ['white'], occasions: ['congratulations'],
+      meaning: { th: 'ฟาแลนอปซิส: ความรักที่บริสุทธิ์ สง่างาม ความเจริญรุ่งเรือง และความมั่นคง เพราะดอกบานทนได้นาน เหมาะเป็นของขวัญขึ้นบ้านใหม่หรือเปิดร้านใหม่', en: 'Phalaenopsis: pure and graceful love, prosperity and steadiness, because the flowers last so long. A good gift for a new home or a new shop.' }, meaningTranslated: true,
+      availability: 'quote', leadDays: 2,
+      source: { url: 'https://www.facebook.com/photo/?fbid=1838082537716056', date: '2026-11-27' },
+    },
+    {
+      id: 'just-for-you-carrier', slug: 'just-for-you-carrier', category: 'box', featured: false, order: 107,
+      name: { th: 'กล่องหิ้ว JUST FOR YOU', en: 'JUST FOR YOU flower carrier' },
+      price: null, pricing: 'quote', image: 'd_just_for_you_carrier', images: ['d_just_for_you_carrier'],
+      flowers: ['gerbera', 'rose_white', 'carnation'], colors: ['orange', 'white'], occasions: ['birthday', 'congratulations'],
+      availability: 'quote', leadDays: P.leadTimeDays,
+      source: { url: 'https://www.facebook.com/photo/?fbid=1732447844946193', date: '2026-08-23' },
+    },
+    {
+      id: 'lucky-red-box', slug: 'lucky-red-box', category: 'box', featured: false, order: 108,
+      name: { th: 'กล่องแดงมงคล', en: 'Lucky red box' },
+      price: null, pricing: 'quote', image: 'd_lucky_red_box', images: ['d_lucky_red_box'],
+      flowers: ['gerbera', 'rose_red', 'lisianthus'], colors: ['red', 'white'], occasions: ['congratulations'],
+      availability: 'quote', leadDays: P.leadTimeDays,
+      source: { url: 'https://www.facebook.com/photo/?fbid=1732268098297501', date: '2026-08-23' },
+    },
+    {
+      id: 'birthday-clear-box', slug: 'birthday-clear-box', category: 'box', featured: false, order: 109,
+      name: { th: 'กล่องใสดอกไม้วันเกิด', en: 'Birthday flowers in a clear box' },
+      price: null, pricing: 'quote', image: 'd_birthday_clear_box', images: ['d_birthday_clear_box'],
+      flowers: ['gerbera', 'carnation', 'lisianthus', 'chamomile'], colors: ['pink'], occasions: ['birthday'],
+      availability: 'quote', leadDays: P.leadTimeDays,
+      source: { url: 'https://www.facebook.com/photo/?fbid=1870910661099910', date: '2026-12-24' },
+    },
+    {
+      id: 'fathers-garland', slug: 'fathers-garland', category: 'garland', featured: false, order: 110,
+      name: { th: 'พวงมาลัยวันพ่อ', en: 'Father’s Day garland' },
+      price: null, pricing: 'quote', image: 'd_fathers_garland', images: ['d_fathers_garland'],
+      flowers: ['jasmine'], colors: ['white', 'yellow'], occasions: ['fathers'],
+      availability: 'seasonal', season: 'fathers', leadDays: P.leadTimeDays,
+      source: { url: 'https://www.facebook.com/photo/?fbid=1841397627384547', date: '2026-11-30' },
+    },
+    {
+      id: 'fathers-bouquet', slug: 'fathers-bouquet', category: 'bouquet', featured: false, order: 111,
+      name: { th: 'ช่อวันพ่อ โทนเหลือง', en: 'Father’s Day, yellow bouquet' },
+      price: null, pricing: 'quote', image: 'd_fathers_bouquet', images: ['d_fathers_bouquet'],
+      flowers: ['sunflower', 'gerbera', 'carnation'], colors: ['yellow'], occasions: ['fathers'],
+      availability: 'seasonal', season: 'fathers', leadDays: P.leadTimeDays,
+      source: { url: 'https://www.facebook.com/photo/?fbid=1841403024050674', date: '2026-11-30' },
+    },
+    {
+      id: 'christmas-tree', slug: 'christmas-tree', category: 'basket', featured: false, order: 112,
+      name: { th: 'ต้นคริสต์มาสสด', en: 'Fresh Christmas tree' },
+      price: null, pricing: 'quote', size: { w: 45, h: 55 }, image: 'd_christmas_tree', images: ['d_christmas_tree'],
+      flowers: ['pine'], colors: ['green', 'mixed'], occasions: ['christmas'],
+      availability: 'seasonal', season: 'christmas', leadDays: P.leadTimeDays,
+      source: { url: 'https://www.facebook.com/photo/?fbid=1868527614671548', date: '2026-12-22' },
+    },
+    {
+      id: 'christmas-roses', slug: 'christmas-roses', category: 'bouquet', featured: false, order: 113,
+      name: { th: 'กุหลาบแดงกับสนคริสต์มาส', en: 'Red roses with Christmas pine' },
+      price: null, pricing: 'quote', size: { w: 60, h: 60 }, image: 'd_christmas_roses', images: ['d_christmas_roses'],
+      flowers: ['rose_red', 'pine'], colors: ['red', 'black'], occasions: ['christmas'],
+      availability: 'seasonal', season: 'christmas', leadDays: P.leadTimeDays,
+      source: { url: 'https://www.facebook.com/photo/?fbid=1868527631338213', date: '2026-12-22' },
+    },
   ];
 
   /* After the price-validity date (Bangkok calendar) every priced design becomes
@@ -1876,6 +2652,7 @@ LHF.catalog = (function () {
      expired figure must never be shown, quoted or summed into a total. */
   if (!LHF.data.pricesCurrent) {
     products.forEach((p) => {
+      delete p.list;
       if (p.pricing === 'quote') return;
       Object.assign(p, { pricing: 'quote', price: null, priceMax: null, tiers: null });
       delete p.priceValidUntil;
@@ -1883,8 +2660,10 @@ LHF.catalog = (function () {
     });
   }
 
-  const byId = (id) => products.find((p) => p.id === id);
-  const bySlug = (slug) => products.find((p) => p.slug === slug || p.id === slug);
+  /* the June–August mixed bouquet became Mixflowers: its old links and saved bags still arrive */
+  const MOVED = { 'bouquet-890': 'mixflowers', 'flower-bouquet-50': 'mixflowers' };
+  const byId = (id) => products.find((p) => p.id === (MOVED[id] || id));
+  const bySlug = (slug) => products.find((p) => [p.slug, p.id].includes(MOVED[slug] || slug));
   const occasion = (id) => occasions.find((o) => o.id === id);
   const color = (id) => colors.find((c) => c.id === id);
   const category = (id) => categories.find((c) => c.id === id);
@@ -1903,7 +2682,9 @@ LHF.catalog = (function () {
   /* "change the colours · free card" is bouquet talk; on a funeral wreath or a jasmine garland it reads wrong */
   const customisable = (p) => !['wreath', 'garland'].includes(p.category);
   const featured = () => products.filter((p) => p.featured).sort((a, b) => a.order - b.order);
-  const related = (p, n) => products.filter((q) => q.id !== p.id && q.image && q.availability !== 'seasonal' && (q.category === p.category || q.occasions.some((o) => p.occasions.includes(o)))).slice(0, n || 3);
+  /* the most alike first: the same flowers and colours, then the same occasions */
+  const alike = (p, q) => { const n = (k) => (q[k] || []).filter((x) => (p[k] || []).includes(x)).length; return n('flowers') * 3 + n('colors') * 2 + n('occasions') + (q.category === p.category ? 2 : 0); };
+  const related = (p, n) => products.filter((q) => q.id !== p.id && q.image && q.availability !== 'seasonal').map((q) => [alike(p, q), q]).filter((x) => x[0] > 3).sort((a, b) => b[0] - a[0] || a[1].order - b[1].order).slice(0, n || 3).map((x) => x[1]);
 
   return { flowers, colors, categories, occasions, products, byId, bySlug, occasion, color, category, flower, filter, featured, related, customisable };
 })();
@@ -1953,7 +2734,7 @@ LHF.catalog = (function () {
     { id: 'white-rose', shape: 'bouquet', image: 'white_rose', real: true, product: 'white-rose', th: 'กุหลาบขาว', en: 'White roses', swatch: ['#F8F7F2', '#7C8C74'], tone: 'white' },
     { id: 'white-lily', shape: 'bouquet', image: 'lily_lisianthus', real: true, product: 'lily-lisianthus', th: 'ลิลลี่ขาว', en: 'White lilies', swatch: ['#FBFAF4', '#A9B88B'], tone: 'white' },
     { id: 'pink', shape: 'bouquet', image: 'look_pink', real: false, th: 'ชมพูขาว', en: 'Pink and white', swatch: ['#E9A3AE', '#FBF6F0'], tone: 'pink' },
-    { id: 'pastel', shape: 'bouquet', image: 'promo_bouquets', real: true, product: 'bouquet-890', th: 'พาสเทลรวม', en: 'Mixed pastels', swatch: ['#F3B7C2', '#C9B6E4'], tone: 'pastel' },
+    { id: 'pastel', shape: 'bouquet', image: 'promo_bouquets', real: true, product: null, th: 'พาสเทลรวม', en: 'Mixed pastels', swatch: ['#F3B7C2', '#C9B6E4'], tone: 'pastel' },
     { id: 'kitty', shape: 'bouquet', image: 'kitty', real: true, product: 'kitty', th: 'ช่อตัวการ์ตูน', en: 'Character bouquet', swatch: ['#F6C6D0', '#D81E6A'], tone: 'pink' },
     { id: 'box-blue', shape: 'box', image: 'box_congrats', real: true, product: 'box-congratulations', th: 'ฟ้าขาว', en: 'Blue and white', swatch: ['#8FB4DB', '#FBFAF6'], tone: 'blue' },
     { id: 'box-sun', shape: 'box', image: 'basket_boxset', real: true, product: 'basket-boxset', th: 'ทานตะวัน', en: 'Sunflowers', swatch: ['#F0B21C', '#FBFAF6'], tone: 'yellow' },
@@ -2122,7 +2903,7 @@ LHF.posts = (function () {
       caption: 'เปิดพรีออเดอร์วันแม่ 2569 💙✨️\nพวงมาลัย ช่อดอกไม้ กระเช้า ทุกแบบเป็นดอกไม้สด\n\nจองวันนี้ - 5สค. 69\n🫶🏻ลค.ใหม่ รับส่วนลดทันที 120 บาท (20ท่านแรก)\n🫶🏻ลค.เก่า รับส่วนลดทันที 12%\n\nจอง 6สค.- 9สค. 69\n🫶🏻ลค.ใหม่ รับส่วนลดทันที 10%\n🫶🏻ลค.เก่า รับส่วนลดทันที 5%\n\n' + FOOTER + '\n\n#พวงมาลัย #มาลัยวันแม่ #ดอกไม้วันแม่ #วันแม่ #มาลัย', tags: ['promo', 'mothers', 'basket'], productId: 'mothers-garland',
       label: { th: 'พรีออเดอร์วันแม่ 2569', en: "Mother's Day 2026 pre-order" } },
     { id: 'DaMqifIE86D', type: 'carousel', date: '2026-06-29', url: IG + 'p/DaMqifIE86D/', images: ['promo_bouquets', 'bouquet_890'], promoUntil: '2026-08-31',
-      caption: '📍ราคาวันนี้ - 31 สิงหาคม 69\n\n✨️สั่งครบ1000บาทขึ้นไปลดทันที 50.-\nหรือ มีโปรรีวิว รับส่วนลด5% สนใจสั่งได้เลยค่า\n\n' + FOOTER + '\n\n' + TAGS_LOCAL, tags: ['promo', 'bouquet'], productId: 'bouquet-890',
+      caption: '📍ราคาวันนี้ - 31 สิงหาคม 69\n\n✨️สั่งครบ1000บาทขึ้นไปลดทันที 50.-\nหรือ มีโปรรีวิว รับส่วนลด5% สนใจสั่งได้เลยค่า\n\n' + FOOTER + '\n\n' + TAGS_LOCAL, tags: ['promo', 'bouquet'], productId: 'mixflowers',
       label: { th: 'ช่อดอกไม้ 50 × 50 ซม.', en: 'Bouquets, 50 × 50 cm' } },
     { id: 'DSbPkOPkxA3', type: 'reel', date: '2025-12-18', url: IG + 'reel/DSbPkOPkxA3/', images: ['reel_200roses'],
       caption: '#ช่อกุหลาบ200ดอก #ของขวัญวันครบรอบแต่งงาน\n#ของขวัญให้แฟน #ดอกไม้ช่อใหญ่ #ร้านดอกไม้รัตนาธิเบศร์', tags: ['reel', 'love', 'bouquet'], productId: 'roses-200',
@@ -3886,13 +4667,13 @@ LHF.pages.home = function () {
 
   /* ---- flowers that can be ordered now ---- */
   const ready = C.products.filter((p) => LHF.cards.mode(p) === 'buy').sort((a, b) => a.order - b.order);
-  const shown = ready.length ? ready : C.featured();
-  const rest = C.filter({}).length - ready.length;
+  const shown = (ready.length ? ready : C.featured()).slice(0, 7);
+  const rest = C.filter({}).length - shown.length;
   const products = LHF.cards.grid(shown);
-  if (ready.length && rest > 0) products.appendChild(h('a.fc-more', { href: R.href('/flowers') }, h('b', '+' + rest), h('span', tr('แบบที่ร้านคิดราคาให้ เช่น กระเช้า พวงหรีด ช่อเจ้าสาว', 'more designs priced for you: baskets, wreaths, bridal bouquets')), h('span.tlink', tr('ดูทั้งหมด', 'See them all'), ui.icon('arrow', 16))));
+  if (ready.length && rest > 0) products.appendChild(h('a.fc-more', { href: R.href('/flowers') }, h('b', '+' + rest), h('span', tr('แบบอื่นๆ ทั้งช่อดอกไม้ แจกัน กระเช้า และพวงหรีด', 'more designs: bouquets, vases, baskets and wreaths')), h('span.tlink', tr('ดูทั้งหมด', 'See them all'), ui.icon('arrow', 16))));
 
   /* ---- occasions: the name you point at brings its photograph ---- */
-  const occ = F.search ? C.occasions.filter((o) => !['valentine', 'mothers'].includes(o.id)) : [];
+  const occ = F.search ? C.occasions.filter((o) => !o.seasonal && o.id !== 'valentine') : [];
   const stage = h('div.occ-stage', { 'aria-hidden': 'true' }, occ.map((o, i) => { const key = LHF.cards.occasionPic(o); const p = LHF.img.pic(key, { decorative: true, pos: LHF.cards.crop(key) }); p.classList.toggle('is-on', i === 0); return p; }));
   const list = h('ul.occ-names', occ.map((o, i) => { const key = LHF.cards.occasionPic(o); const show = () => { Array.from(stage.children).forEach((x, k) => x.classList.toggle('is-on', k === i)); Array.from(list.children).forEach((x, k) => x.classList.toggle('is-on', k === i)); }; return h('li', { class: i === 0 ? 'is-on' : '' }, h('a', { href: R.href('/occasions/' + o.id), onPointerenter: show, onFocus: show }, h('span.occ-thumb', LHF.img.pic(key, { decorative: true, pos: LHF.cards.crop(key) })), h('span.occ-n', pick(o)), ui.icon('arrow', 22))); }));
 
@@ -3971,6 +4752,7 @@ LHF.pages.flowers = function (params, query) {
     ui.sheet({ title: tr('ตัวกรอง', 'Filters'), trigger, content: h('div.stack', box, h('div.sheet-acts', ui.btn(tr('ล้างทั้งหมด', 'Clear all'), { onClick: () => { reset(); redraw(0); } }), done)) });
   }
 
+  const PART = 24, open = {};
   let wide = null;
   function draw(still) {
     const inTypes = types.contains(document.activeElement);
@@ -3992,8 +4774,11 @@ LHF.pages.flowers = function (params, query) {
     ui.reveal(results);
   }
   function group(id, title, sub, items, eager) {
-    const g = LHF.cards.grid(items, eager ? {} : { eager: false });
-    return h('section.shop-group', { 'aria-labelledby': 'g-' + id }, h('div.shop-group-h', h('h2', { id: 'g-' + id }, title), h('p', sub)), g);
+    /* a long list opens in parts, so the page stays quick; the part already open stays open while filters change */
+    const n = open[id] || PART, g = LHF.cards.grid(items.slice(0, n), eager ? {} : { eager: false });
+    const more = items.length > n ? h('div.shop-more', h('button.btn.btn-lg', { type: 'button', onClick: () => { open[id] = n + PART * 2; const at = g.children.length; const fresh = group(id, title, sub, items, eager); sec.replaceWith(fresh); ui.reveal(fresh); const c = fresh.querySelectorAll('.fc .cover')[at]; if (c) c.focus({ preventScroll: true }); } }, tr('ดูเพิ่ม ', 'Show more '), h('span.num', '(' + (items.length - n) + ')'))) : null;
+    const sec = h('section.shop-group', { 'aria-labelledby': 'g-' + id }, h('div.shop-group-h', h('h2', { id: 'g-' + id }, title), h('p', sub)), g, more);
+    return sec;
   }
   /* nothing matches: say which choice to loosen, and offer to make it */
   function none() {
@@ -4069,7 +4854,10 @@ LHF.pages.product = function (params) {
 
   function details() {
     const row = (k, v) => (v ? [h('dt', k), h('dd', v)] : null), more = (title, open, ...body) => h('details', { open: open || null }, h('summary', title, ui.icon('down', 20)), h('div', body));
+    /* the shop's own price list for this kind of piece; the one in the picture is marked */
+    const sizes = () => h('div.pd-list', h('h3', pick(p.list.head)), h('ul', p.list.rows.map((r) => h('li', { class: r.price === p.price ? 'is-this' : '' }, h('span', pick(r), r.price === p.price ? h('em', tr('ในภาพ', 'pictured')) : null), h('b.num', fmt(r.price))))), h('p.small.muted', tr('อยากได้ขนาดอื่น กดขอราคาแล้วบอกขนาดที่ต้องการได้เลย', 'For another size, ask for a quote and tell us which one.')));
     return h('div.pd-more',
+      p.list ? more(tr('ขนาดและราคา', 'Sizes and prices'), true, sizes()) : null,
       more(tr('ขนาดและดอกไม้', 'Size and flowers'), true, p.size ? scale(p.size) : null, h('dl.kv', row(t('product.flowers'), (p.flowers || []).map((f) => pick(C.flower(f) || {})).join(', ')), row(t('product.wrap'), p.wrap && pick(p.wrap)), row(t('product.variants'), p.variants && pick(p.variants)), row(t('product.colors'), (p.colors || []).map((c) => pick(C.color(c))).join(', ')), row(t('product.notes'), p.notes && !p.notesArePrices && pick(p.notes))), h('p.small.muted', tr('ดอกไม้สดแต่ละช่อต่างกันเล็กน้อยตามฤดูกาล ถ้าต้องเปลี่ยนชนิด ร้านถามคุณก่อน', 'Fresh flowers vary a little with the season. If a flower has to change, we ask you first.'))),
       p.meaning ? more(tr('ความหมายของดอกไม้', 'What the flowers say'), false, h('p', pick(p.meaning))) : null,
       more(tr('โอกาสที่เหมาะ', 'Good for'), false, h('div.row-acts', (p.occasions || []).map((o) => h('a.tlink', { href: R.href('/occasions/' + o) }, pick(C.occasion(o) || {}))))),
@@ -4359,7 +5147,7 @@ LHF.pages.custom = function (params, query) {
   }
   function tile(l, on) { return h('button.ds-look', { type: 'button', 'aria-pressed': on, onClick: (e) => { if (l.id) { keep({ look: l.id, fromProduct: '' }); } drawLooks(); showPic(); const b = U.qs('.ds-look[aria-pressed="true"]', tones); if (b) b.focus({ preventScroll: true }); } }, LHF.img.el(l.image, { alt: '' }), h('span', pick(l))); }
 
-  const flowers = Object.entries(C.flowers).filter(([id]) => !['banknotes', 'soap_rose'].includes(id));
+  const flowers = Object.entries(C.flowers).filter(([id, f]) => !f.more && !['banknotes', 'soap_rose'].includes(id));
   const chips = h('div.ds-chips', { role: 'group', 'aria-label': tr('ดอกไม้ที่อยากได้', 'Flowers you would like') });
   function drawChips() { U.empty(chips).append(...flowers.map(([id, f]) => { const on = c.flowers.includes(id); return h('button.chip2', { type: 'button', 'aria-pressed': on, disabled: !on && c.flowers.length >= 4, onClick: (e) => { keep({ flowers: on ? c.flowers.filter((x) => x !== id) : c.flowers.concat(id) }); const i = Array.from(chips.children).indexOf(e.currentTarget); drawChips(); chips.children[i].focus({ preventScroll: true }); } }, pick(f)); })); }
 

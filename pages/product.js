@@ -59,7 +59,10 @@ LHF.pages.product = function (params) {
 
   function details() {
     const row = (k, v) => (v ? [h('dt', k), h('dd', v)] : null), more = (title, open, ...body) => h('details', { open: open || null }, h('summary', title, ui.icon('down', 20)), h('div', body));
+    /* the shop's own price list for this kind of piece; the one in the picture is marked */
+    const sizes = () => h('div.pd-list', h('h3', pick(p.list.head)), h('ul', p.list.rows.map((r) => h('li', { class: r.price === p.price ? 'is-this' : '' }, h('span', pick(r), r.price === p.price ? h('em', tr('ในภาพ', 'pictured')) : null), h('b.num', fmt(r.price))))), h('p.small.muted', tr('อยากได้ขนาดอื่น กดขอราคาแล้วบอกขนาดที่ต้องการได้เลย', 'For another size, ask for a quote and tell us which one.')));
     return h('div.pd-more',
+      p.list ? more(tr('ขนาดและราคา', 'Sizes and prices'), true, sizes()) : null,
       more(tr('ขนาดและดอกไม้', 'Size and flowers'), true, p.size ? scale(p.size) : null, h('dl.kv', row(t('product.flowers'), (p.flowers || []).map((f) => pick(C.flower(f) || {})).join(', ')), row(t('product.wrap'), p.wrap && pick(p.wrap)), row(t('product.variants'), p.variants && pick(p.variants)), row(t('product.colors'), (p.colors || []).map((c) => pick(C.color(c))).join(', ')), row(t('product.notes'), p.notes && !p.notesArePrices && pick(p.notes))), h('p.small.muted', tr('ดอกไม้สดแต่ละช่อต่างกันเล็กน้อยตามฤดูกาล ถ้าต้องเปลี่ยนชนิด ร้านถามคุณก่อน', 'Fresh flowers vary a little with the season. If a flower has to change, we ask you first.'))),
       p.meaning ? more(tr('ความหมายของดอกไม้', 'What the flowers say'), false, h('p', pick(p.meaning))) : null,
       more(tr('โอกาสที่เหมาะ', 'Good for'), false, h('div.row-acts', (p.occasions || []).map((o) => h('a.tlink', { href: R.href('/occasions/' + o) }, pick(C.occasion(o) || {}))))),

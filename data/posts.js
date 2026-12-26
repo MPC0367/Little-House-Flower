@@ -65,7 +65,7 @@ LHF.posts = (function () {
       caption: 'เปิดพรีออเดอร์วันแม่ 2569 💙✨️\nพวงมาลัย ช่อดอกไม้ กระเช้า ทุกแบบเป็นดอกไม้สด\n\nจองวันนี้ - 5สค. 69\n🫶🏻ลค.ใหม่ รับส่วนลดทันที 120 บาท (20ท่านแรก)\n🫶🏻ลค.เก่า รับส่วนลดทันที 12%\n\nจอง 6สค.- 9สค. 69\n🫶🏻ลค.ใหม่ รับส่วนลดทันที 10%\n🫶🏻ลค.เก่า รับส่วนลดทันที 5%\n\n' + FOOTER + '\n\n#พวงมาลัย #มาลัยวันแม่ #ดอกไม้วันแม่ #วันแม่ #มาลัย', tags: ['promo', 'mothers', 'basket'], productId: 'mothers-garland',
       label: { th: 'พรีออเดอร์วันแม่ 2569', en: "Mother's Day 2026 pre-order" } },
     { id: 'DaMqifIE86D', type: 'carousel', date: '2026-06-29', url: IG + 'p/DaMqifIE86D/', images: ['promo_bouquets', 'bouquet_890'], promoUntil: '2026-08-31',
-      caption: '📍ราคาวันนี้ - 31 สิงหาคม 69\n\n✨️สั่งครบ1000บาทขึ้นไปลดทันที 50.-\nหรือ มีโปรรีวิว รับส่วนลด5% สนใจสั่งได้เลยค่า\n\n' + FOOTER + '\n\n' + TAGS_LOCAL, tags: ['promo', 'bouquet'], productId: 'bouquet-890',
+      caption: '📍ราคาวันนี้ - 31 สิงหาคม 69\n\n✨️สั่งครบ1000บาทขึ้นไปลดทันที 50.-\nหรือ มีโปรรีวิว รับส่วนลด5% สนใจสั่งได้เลยค่า\n\n' + FOOTER + '\n\n' + TAGS_LOCAL, tags: ['promo', 'bouquet'], productId: 'mixflowers',
       label: { th: 'ช่อดอกไม้ 50 × 50 ซม.', en: 'Bouquets, 50 × 50 cm' } },
     { id: 'DSbPkOPkxA3', type: 'reel', date: '2025-12-18', url: IG + 'reel/DSbPkOPkxA3/', images: ['reel_200roses'],
       caption: '#ช่อกุหลาบ200ดอก #ของขวัญวันครบรอบแต่งงาน\n#ของขวัญให้แฟน #ดอกไม้ช่อใหญ่ #ร้านดอกไม้รัตนาธิเบศร์', tags: ['reel', 'love', 'bouquet'], productId: 'roses-200',
