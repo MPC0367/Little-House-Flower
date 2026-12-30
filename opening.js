@@ -35,6 +35,7 @@ function route(keys){
  return t=>{t=clamp(t,keys[0][0],keys[n-1][0]);let i=0;while(i<n-2&&t>=keys[i+1][0])i++;const h=keys[i+1][0]-keys[i][0],s=(t-keys[i][0])/h,s2=s*s,s3=s2*s;
   return [1,2].map(c=>(2*s3-3*s2+1)*keys[i][c]+(s3-2*s2+s)*h*v[i][c-1]+(3*s2-2*s3)*keys[i+1][c]+(s3-s2)*h*v[i+1][c-1]);};
 }
+const SHARP=3;                                         // screen pixels drawn per CSS pixel, at most
 const PERCH=[490.5,130];                               // where the wings meet the body, in the logo
 function plan(view){
  const {left,right,bottom}=view,low=Math.min(bottom+150,900),far=Math.max(left-140,-330),east=Math.min(664,right-104);
@@ -85,7 +86,7 @@ void main(){
  vec2 u=q+n;vec4 g=texture(grow,u);float wob=(noise(P*.11)-.5)*.03;
  float front=mix(-.03,1.06,1.-pow(1.-clamp((t-.06)/2.05,0.,1.),1.35));
  float age=front-g.r-wob;
- float line=texture(ink,u).g*smoothstep(0.,.022,age);
+ float line=texture(ink,u,-1.).g*smoothstep(0.,.022,age);
  vec3 lineC=mix(rose,brown,max(smoothstep(.03,.34,age),ease(2.3,3.1,t)));
  // a wash of colour floods each petal just behind the line, then dries away
  float dry=1.-ease(2.55,3.3,t);vec4 soft=texture(grow,u,1.2);
@@ -101,11 +102,11 @@ void main(){
  else if(P.x>371.&&P.x<453.&&P.y>170.&&P.y<260.){o_=.52+(P.x-371.)/82.*.2;start=.92;len=.9;}   // the bar of the H runs out of the left stem to meet the right one
  else{float s=P.x<410.?353.:473.,e=clamp((P.x-s)/15.,-1.,1.);o_=(322.-P.y)/205.-.018*e*e;start=P.x<410.?.92:1.08;len=.9;}
  float rise=mix(-.06,1.4,ease(0.,1.,(t-start)/(len*1.18))),lead=rise-o_-(noise(P*.045)-.5)*.05;
- float letter=texture(ink,q).r*smoothstep(0.,.022,lead);
+ float letter=texture(ink,q,-1.).r*smoothstep(0.,.022,lead);
  vec3 letterC=mix(rose,brown,smoothstep(.0,.24,lead));
  // name: each letter settles into place, left to right
  float w=clamp((t-1.72-P.x/700.*.62)/.62,0.,1.);w=1.-pow(1.-w,3.);
- float name=P.y>425.?texture(ink,q-vec2(0.,(1.-w)*11./500.)).b*w:0.;
+ float name=P.y>425.?texture(ink,q-vec2(0.,(1.-w)*11./500.),-1.).b*w:0.;
  c=mix(c,vec4(lineC,1.),line);c=mix(c,vec4(letterC,1.),letter);c=mix(c,vec4(brown,1.),name);
  o=c*fade;
 }`;
@@ -132,7 +133,7 @@ void main(){
 const FLY_F=HEAD+`in vec2 uv;in vec3 lit;in float span;out vec4 o;uniform sampler2D art;uniform float colour,kind,flat_,near,fade;uniform vec3 paper;
 void main(){
  // a wing seen almost side-on: keep its picture sharp, or a blurred copy smears a line past its edge, and let the last sliver go
- vec2 gx=dFdx(uv),gy=dFdy(uv);float thin=kind<.5?abs(gx.x*gy.y-gx.y*gy.x)/max(max(dot(gx,gx),dot(gy,gy)),1e-12):1.,keep=min(1.,4.5*thin);
+ vec2 gx=dFdx(uv)*.5,gy=dFdy(uv)*.5;float thin=kind<.5?abs(gx.x*gy.y-gx.y*gy.x)/max(max(dot(gx,gx),dot(gy,gy)),1e-12):1.,keep=min(1.,4.5*thin);
  vec4 a=textureGrad(art,uv,gx*keep,gy*keep)*smoothstep(.04,.16,thin);float ink=a.r,fill=a.g,edge=a.b;
  if(flat_>.5){o=vec4(0.,0.,0.,max(fill,ink));return;}
  vec3 brown=vec3(.169,.082,.055),c;
@@ -170,10 +171,10 @@ function painter(canvas,art){
  const SH=256,cast=gl.createTexture(),frame=gl.createFramebuffer();gl.bindTexture(gl.TEXTURE_2D,cast);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,SH,SH,0,gl.RGBA,gl.UNSIGNED_BYTE,null);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
  gl.bindFramebuffer(gl.FRAMEBUFFER,frame);gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,cast,0);gl.bindFramebuffer(gl.FRAMEBUFFER,null);
  gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);
- let vw=1,vh=1,scale=1,ox=0,oy=0,flight=null;
+ let vw=1,vh=1,scale=1,ox=0,oy=0,flight=null,most=SHARP;
  const bind=(unit,t)=>{gl.activeTexture(gl.TEXTURE0+unit);gl.bindTexture(gl.TEXTURE_2D,t);};
- function measure(){
-  const dpr=Math.min(devicePixelRatio||1,2);vw=canvas.clientWidth||innerWidth;vh=canvas.clientHeight||innerHeight;
+ function measure(limit){
+  if(limit)most=limit;const dpr=Math.min(devicePixelRatio||1,most);vw=canvas.clientWidth||innerWidth;vh=canvas.clientHeight||innerHeight;
   const w=Math.round(vw*dpr),h=Math.round(vh*dpr);if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h;}
   const wide=Math.min(vw*.8,vh*.86,600);scale=wide/W;ox=(vw-wide)/2-wide*.012;oy=(vh-H*scale)/2-vh*.015;
   flight=plan({left:-ox/scale,right:(vw-ox)/scale,top:-oy/scale,bottom:(vh-oy)/scale});
@@ -229,8 +230,8 @@ function start({mode}={}){
  cover.className='lhf-cover';cover.setAttribute('role','dialog');cover.setAttribute('aria-modal','true');cover.setAttribute('aria-label','Little House Flower');cover.tabIndex=-1;
  canvas.setAttribute('aria-hidden','true');skip.type='button';skip.className='lhf-cover-skip';skip.textContent=tr('ข้าม','Skip');cover.append(canvas,skip);
  const others=[...document.body.children].map(el=>[el,el.inert]);others.forEach(([el])=>{el.inert=true;});document.body.append(cover);cover.focus({preventScroll:true});uncover();
- const state=running={mode,reason:null,startDelay:null,frames:0,worst:0};
- let brush=null,over=false,leaving=null,begun=null,raf=0,last=0,wait=0,lag=0;
+ const state=running={mode,reason:null,startDelay:null,frames:0,worst:0,sharp:SHARP};
+ let brush=null,over=false,leaving=null,begun=null,raf=0,last=0,wait=0,lag=0,heavy=0;
  const from=mode==='short'?STILL:0,t0=performance.now();
  function release(){others.forEach(([el,was])=>{if(el.isConnected)el.inert=was;});cover.classList.add('is-leaving');cover.removeAttribute('aria-modal');cover.removeAttribute('role');cover.setAttribute('aria-hidden','true');skip.remove();events(false);}
  function done(){if(over)return;over=true;cancelAnimationFrame(raf);clearTimeout(wait);clearTimeout(limit);if(leaving===null)release();cover.remove();brush?.free();running=null;state.elapsed=performance.now()-t0;lastReport=state;document.dispatchEvent(new CustomEvent('lhf:intro-dismissed',{detail:state}));}
@@ -244,7 +245,9 @@ function start({mode}={}){
   if(over)return;
   if(document.hidden){last=0;raf=requestAnimationFrame(tick);return;}
   if(begun===null){begun=0;state.startDelay=now-t0;last=now;}
-  const real=last?now-last:0,step=Math.min(real,50);last=now;begun+=step/1000;lag+=real-step;if(lag>LAG_MS&&leaving===null)return leave('slow');state.frames++;state.worst=Math.max(state.worst,step);   // a slow frame delays the flight, it never makes it jump
+  const real=last?now-last:0,step=Math.min(real,50);last=now;begun+=step/1000;lag+=real-step;if(lag>LAG_MS&&leaving===null)return leave('slow');state.frames++;state.worst=Math.max(state.worst,step);
+  // a chip that finds it heavy draws fewer pixels, long before anybody would have to go without the opening
+  if(real>40&&state.frames>2&&state.sharp>2&&++heavy>=4){state.sharp=2;brush.measure(2);}   // a slow frame delays the flight, it never makes it jump
   const t=from+begun;
   if(t>=LEAVE&&leaving===null)leave('finished');
   if(brush.lost()){leave('context-lost');return done();}
