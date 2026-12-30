@@ -34,6 +34,8 @@ LHF.ui = (function () {
     menu: '<path d="M4 8h16M4 16h16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>',
     down: '<path d="M6 9.500l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>',
     trash: '<path d="M5 7h14M9.500 7V4.500h5V7M7 7l.8 12.500h8.400L17 7M10.500 10.500v5.500M13.500 10.500v5.500" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>',
+    sound: '<path d="M4.500 9.500v5h3.300l4.700 3.800V5.700L7.800 9.500zM15.500 9.300a4 4 0 0 1 0 5.400M17.900 6.800a7.500 7.500 0 0 1 0 10.400" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>',
+    mute: '<path d="M4.500 9.500v5h3.300l4.700 3.800V5.700L7.800 9.500zM16 9.800l4.400 4.400M20.400 9.800 16 14.200" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>',
     pause: '<path d="M8 5h3v14H8zM13 5h3v14h-3z" fill="currentColor"/>',
   };
   function icon(name, size) {

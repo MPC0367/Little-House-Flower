@@ -108,11 +108,9 @@ LHF.posts = (function () {
     { id: 'promo', th: 'โปรโมชัน', en: 'Promotions' },
   ];
 
-  /* How a clip plays. 'file': the shop's own video in this site (add video: '/Little-House-Flower/media/clips/<id>.mp4' to the post). 'embed':
-     Instagram's own player, inside this page. 'link': Instagram lets no other page play it, because of its music (checked
-     27 December 2026), so it can only be opened there until the shop sends the file. */
-  const LINK_ONLY = ['DcuWiZ_zFiV', 'DckdCAFT44J', 'Dch0UGrTIbN', 'DcNK6PDTe9G'];
-  const clip = (p) => (p.type !== 'reel' ? '' : p.video ? 'file' : LINK_ONLY.includes(p.id) ? 'link' : 'embed');
+  /* every reel plays on this website from the shop's own file, /Little-House-Flower/media/clips/<id>.mp4, with its first picture beside it as
+     <id>.webp (Pawin, 30 December 2026: only the video, nothing of Instagram's). A new reel needs both files. */
+  const clip = (p) => (p.type === 'reel' ? { src: '/Little-House-Flower/media/clips/' + p.id + '.mp4', poster: '/Little-House-Flower/media/clips/' + p.id + '.webp' } : null);
   const byId = (id) => posts.find((p) => p.id === id);
   const byTag = (tag) => (tag && tag !== 'all' ? posts.filter((p) => p.tags.includes(tag) || (tag === 'basket' && p.tags.includes('box'))) : posts.slice());
   const filters = FILTERS.filter((f) => f.id === 'all' || byTag(f.id).length);   // no chip that opens an empty gallery

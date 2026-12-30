@@ -372,7 +372,6 @@ LHF.data.strings = {
   'ig.follow': { th: 'ติดตามช่อใหม่ได้ที่ @littlehouseflower', en: 'Follow new bouquets at @littlehouseflower' },
   'ig.open': { th: 'ดูบน Instagram', en: 'View on Instagram' },
   'ig.reel': { th: 'รีล', en: 'Reel' },
-  'ig.reelOpen': { th: 'ดูรีลบน Instagram', en: 'Watch the reel on Instagram' },
   'ig.views': { th: 'ดู {n} ครั้ง', en: '{n} views' },
   'ig.likes': { th: 'ถูกใจ {n} ครั้ง', en: '{n} likes' },
   'ig.order': { th: 'สำรองคิวช่อนี้', en: 'Book this bouquet' },

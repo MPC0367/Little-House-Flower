@@ -887,18 +887,39 @@ p,dd,small,figcaption{text-wrap:pretty}
 @media(min-width:3000px){:root{--z:1.4;--header-h:110px}.fc-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
 
 /* ---------- a clip that plays on the page ---------- */
-.viewer.is-clip .viewer-media{container-type:size;touch-action:auto}
-.ig-clip{--w:min(540px,100cqw - 128px,(100cqh - 214px)*.8);position:relative;width:var(--w);height:calc(var(--w)*1.25 + 206px);border-radius:14px;overflow:hidden;background:#fff}
-.ig-clip iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#fff;opacity:0;transition:opacity .3s ease}
-.ig-clip.is-on iframe{opacity:1}
-.ig-clip .line-spin{position:absolute;left:50%;top:42%;margin:-17px}
-.ig-clip.is-on .line-spin{display:none}
-.clip-file{max-width:100%;max-height:100%;height:100%;background:#000;border-radius:14px}
+.viewer.is-clip .viewer-media{container-type:size}
+.clip-box{position:relative;width:min(100cqw - 128px,56.25cqh);aspect-ratio:9/16;border-radius:16px;overflow:hidden;background:#000;isolation:isolate}
+.clip-box video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.clip-box .line-spin{position:absolute;left:50%;top:50%;margin:-17px;opacity:0;transition:opacity .12s ease}
+.clip-box.is-wait .line-spin{opacity:1;transition:opacity .2s ease .3s}
+.clip-tap{position:absolute;inset:0;display:grid;place-items:center;width:100%;padding:0;border:0;border-radius:inherit;background:none;color:var(--ink);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.clip-tap i{display:grid;place-items:center;width:clamp(64px,19cqw,84px);aspect-ratio:1;border-radius:50%;background:rgba(255,255,255,.95);box-shadow:0 10px 26px -10px rgba(0,0,0,.6);opacity:0;transform:scale(.92);transition:opacity .18s ease,transform .18s ease}
+.clip-tap svg{width:44%;height:44%}
+.clip-box.is-paused:not(.is-wait) .clip-tap i{opacity:1;transform:none}
+.clip-tap:focus-visible{outline:2px solid #fff;outline-offset:-5px;box-shadow:none}
+.clip-bar{position:absolute;inset:auto 0 0;display:flex;align-items:center;gap:6px;padding:30px 6px 4px 16px;background:linear-gradient(to top,rgba(24,14,10,.6),rgba(24,14,10,0));pointer-events:none}
+.clip-bar>*{pointer-events:auto}
+.clip-seek{flex:1;min-width:0;height:44px;margin:0;padding:0;border:0;background:none;appearance:none;-webkit-appearance:none;cursor:pointer;touch-action:none;--track:linear-gradient(90deg,#fff var(--at,0%),rgba(255,255,255,.36) var(--at,0%))}
+.clip-seek::-webkit-slider-runnable-track{height:3px;border-radius:3px;background:var(--track)}
+.clip-seek::-moz-range-track{height:3px;border-radius:3px;background:var(--track)}
+.clip-seek::-webkit-slider-thumb{-webkit-appearance:none;width:14px;height:14px;margin-top:-5.5px;border:0;border-radius:50%;background:#fff}
+.clip-seek::-moz-range-thumb{width:14px;height:14px;border:0;border-radius:50%;background:#fff}
+.clip-seek:focus-visible{outline:2px solid #fff;outline-offset:-8px;border-radius:14px;box-shadow:none}
+.clip-sound{flex:0 0 auto;display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:none;color:#fff;cursor:pointer}
+.clip-sound:focus-visible{outline:2px solid #fff;outline-offset:-4px;box-shadow:none}
+@media(hover:hover){.clip-sound:hover{background:rgba(255,255,255,.16)}}
+@media(prefers-reduced-motion:reduce){.clip-tap i{transition:none;transform:none}}
 @media(max-width:899px){
  .viewer.is-clip .viewer-body{grid-template-rows:minmax(0,1fr) auto}
  .viewer.is-clip .viewer-side{position:static;max-height:none;padding:12px var(--gutter);background:none;gap:10px}
  .viewer.is-clip .viewer-side .cap-box{display:none}
- .ig-clip{--w:min(540px,100cqw - 24px,(100cqh - 214px)*.8)}
+ .clip-box{width:min(100cqw - 24px,56.25cqh)}
+}
+/* a phone held sideways: the clip keeps the whole height, its words stand beside it */
+@media(max-width:899px) and (max-height:520px){
+ .viewer.is-clip .viewer-body{grid-template-rows:minmax(0,1fr);grid-template-columns:minmax(0,1fr) minmax(0,42%)}
+ .viewer.is-clip .viewer-side{align-content:center;padding-left:0}
+ .viewer.is-clip .viewer-top{padding-block:4px}
 }
 @media(min-width:1481px){.hero2-t em{display:block}.lookup{max-width:min(100%,calc(900px*var(--z)))}}
 /* a low window: the headline gives way, so it never slides under the header */

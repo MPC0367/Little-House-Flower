@@ -1413,7 +1413,6 @@ LHF.data.strings = {
   'ig.follow': { th: 'ติดตามช่อใหม่ได้ที่ @littlehouseflower', en: 'Follow new bouquets at @littlehouseflower' },
   'ig.open': { th: 'ดูบน Instagram', en: 'View on Instagram' },
   'ig.reel': { th: 'รีล', en: 'Reel' },
-  'ig.reelOpen': { th: 'ดูรีลบน Instagram', en: 'Watch the reel on Instagram' },
   'ig.views': { th: 'ดู {n} ครั้ง', en: '{n} views' },
   'ig.likes': { th: 'ถูกใจ {n} ครั้ง', en: '{n} likes' },
   'ig.order': { th: 'สำรองคิวช่อนี้', en: 'Book this bouquet' },
@@ -2827,11 +2826,10 @@ Object.assign(LHF.data.strings, {
   'privacy.what.photo': { th: 'เว็บไซต์นี้ไม่รับอัปโหลดรูป ถ้ามีรูปตัวอย่าง ส่งให้ร้านในแชต LINE ได้เลยค่ะ', en: 'This website does not take photo uploads. If you have a reference photo, send it to us in the LINE chat.' },
   'privacy.where.p': { th: 'รายละเอียดออเดอร์เก็บในเบราว์เซอร์ของคุณ และจะถึงร้านเมื่อคุณกดส่งข้อความทาง LINE สำหรับออเดอร์ที่ให้ร้านส่ง ร้านจะให้ชื่อ เบอร์โทร และที่อยู่ของผู้รับแก่ผู้ให้บริการขนส่ง เช่น Lalamove เพื่อนำดอกไม้ไปส่งค่ะ', en: 'Your order details are kept in your browser and reach the shop when you send the message on LINE. For deliveries, the shop gives the recipient’s name, phone number and address to the courier, such as Lalamove.' },
   'privacy.device.p': { th: 'ระหว่างสั่ง เบราว์เซอร์จะเก็บสิ่งที่คุณพิมพ์ไว้ในเครื่องนี้เพื่อไม่ให้ข้อมูลหาย ถ้าทำค้างไว้โดยไม่ได้ส่ง ชื่อ เบอร์โทร ที่อยู่ และข้อความการ์ดจะถูกลบเองหลัง 36 ชั่วโมง ส่วนใบสรุปออเดอร์เก็บไว้ 30 วันเพื่อให้คุณกลับมาดูได้ค่ะ', en: 'While you order, your browser keeps what you type on this device so nothing is lost. If you leave an order unfinished, names, phone numbers, the address and the card message are removed after 36 hours. Order summaries stay for 30 days so you can look them up.' },
-  'privacy.where.clip': { th: 'เมื่อคุณเปิดคลิปวิดีโอของร้าน คลิปจะเล่นจาก Instagram ในหน้านี้ Instagram จะเห็นหมายเลข IP ของคุณ และอาจใช้คุกกี้ตามนโยบายของ Instagram เว็บไซต์จะไม่ติดต่อ Instagram ถ้าคุณไม่ได้เปิดคลิป', en: 'When you open one of the shop’s video clips, it plays from Instagram inside this page. Instagram then sees your IP address and may use cookies under its own policy. This website does not contact Instagram unless you open a clip.' },
   'privacy.where.line': { th: 'ถ้าคุณเลือกล็อกอินด้วย LINE หน้าล็อกอินเป็นของ LINE เอง เว็บไซต์นี้ได้รับชื่อและรูปโปรไฟล์ LINE ของคุณ ไม่ได้รับรหัสผ่าน แชต หรือรายชื่อเพื่อน ชื่อ รูป และเบอร์โทรที่คุณกรอก เก็บในเบราว์เซอร์เครื่องนี้ 90 วันหลังเข้าใช้ครั้งล่าสุด และลบทันทีเมื่อออกจากระบบ', en: 'If you choose to log in with LINE, the login page is LINE’s own. This website receives your LINE name and picture, never your password, chats or friends. Your name, picture and the phone number you type are kept in this browser for 90 days after your last visit, and deleted as soon as you log out.' },
   'privacy.keep.p': { th: 'ข้อมูลในเบราว์เซอร์ลบเองตามเวลาข้างต้น หรือคุณล้างข้อมูลเว็บไซต์เองได้ทุกเมื่อ ส่วนข้อความที่ส่งทาง LINE อยู่ในแชตกับร้าน ถ้าต้องการให้ร้านลบ ทักมาได้เลยค่ะ', en: 'Data in your browser is removed on the schedule above, or whenever you clear this site’s data. Messages you send stay in your LINE chat with the shop; ask us there if you want them deleted.' },
 });
-LHF.data.privacy.updated = '2026-12-27';
+LHF.data.privacy.updated = '2026-12-30';
 
 ;
 
@@ -2946,11 +2944,9 @@ LHF.posts = (function () {
     { id: 'promo', th: 'โปรโมชัน', en: 'Promotions' },
   ];
 
-  /* How a clip plays. 'file': the shop's own video in this site (add video: '/Little-House-Flower/media/clips/<id>.mp4' to the post). 'embed':
-     Instagram's own player, inside this page. 'link': Instagram lets no other page play it, because of its music (checked
-     27 December 2026), so it can only be opened there until the shop sends the file. */
-  const LINK_ONLY = ['DcuWiZ_zFiV', 'DckdCAFT44J', 'Dch0UGrTIbN', 'DcNK6PDTe9G'];
-  const clip = (p) => (p.type !== 'reel' ? '' : p.video ? 'file' : LINK_ONLY.includes(p.id) ? 'link' : 'embed');
+  /* every reel plays on this website from the shop's own file, /Little-House-Flower/media/clips/<id>.mp4, with its first picture beside it as
+     <id>.webp (Pawin, 30 December 2026: only the video, nothing of Instagram's). A new reel needs both files. */
+  const clip = (p) => (p.type === 'reel' ? { src: '/Little-House-Flower/media/clips/' + p.id + '.mp4', poster: '/Little-House-Flower/media/clips/' + p.id + '.webp' } : null);
   const byId = (id) => posts.find((p) => p.id === id);
   const byTag = (tag) => (tag && tag !== 'all' ? posts.filter((p) => p.tags.includes(tag) || (tag === 'basket' && p.tags.includes('box'))) : posts.slice());
   const filters = FILTERS.filter((f) => f.id === 'all' || byTag(f.id).length);   // no chip that opens an empty gallery
@@ -3084,6 +3080,8 @@ LHF.ui = (function () {
     menu: '<path d="M4 8h16M4 16h16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>',
     down: '<path d="M6 9.500l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>',
     trash: '<path d="M5 7h14M9.500 7V4.500h5V7M7 7l.8 12.500h8.400L17 7M10.500 10.500v5.500M13.500 10.500v5.500" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>',
+    sound: '<path d="M4.500 9.500v5h3.300l4.700 3.800V5.700L7.800 9.500zM15.500 9.300a4 4 0 0 1 0 5.400M17.900 6.800a7.500 7.500 0 0 1 0 10.400" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>',
+    mute: '<path d="M4.500 9.500v5h3.300l4.700 3.800V5.700L7.800 9.500zM16 9.800l4.400 4.400M20.400 9.800 16 14.200" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>',
     pause: '<path d="M8 5h3v14H8zM13 5h3v14h-3z" fill="currentColor"/>',
   };
   function icon(name, size) {
@@ -4539,7 +4537,7 @@ LHF.calendar = (function () {
    ===================================================================== */
 LHF.viewer = (function () {
   const U = LHF.util, h = U.h, t = (k, p) => LHF.i18n.t(k, p), ui = LHF.ui, R = LHF.router, pick = (o) => LHF.i18n.pick(o);
-  let state = null;
+  let state = null, silent = false;
 
   function open(posts, index, trigger) {
     close();
@@ -4558,7 +4556,7 @@ LHF.viewer = (function () {
   }
   function close() {
     if (!state) return;
-    document.removeEventListener('keydown', state.onKey); state.untrap(); state.root.remove(); document.body.style.overflow = state.overflow;
+    document.removeEventListener('keydown', state.onKey); if (state.video) { state.video.pause(); state.video.removeAttribute('src'); state.video.load(); } state.untrap(); state.root.remove(); document.body.style.overflow = state.overflow;
     state.background.forEach(([node,inert])=>node.inert=inert);
     if(Math.abs(window.scrollY-state.scrollY)>1){const html=document.documentElement,behavior=html.style.scrollBehavior;html.style.scrollBehavior='auto';window.scrollTo({top:state.scrollY,behavior:'instant'});html.style.scrollBehavior=behavior;}
     if (state.prevFocus?.isConnected && state.prevFocus.focus) state.prevFocus.focus({ preventScroll: true });
@@ -4570,12 +4568,39 @@ LHF.viewer = (function () {
   function next() { if (!state) return; const p = state.posts[state.i]; if (p.images.length > 1 && state.slide < p.images.length - 1) { state.slide++; } else { state.i = (state.i + 1) % state.posts.length; state.slide = 0; } render(); refocus('.viewer-nav.next'); }
   function prev() { if (!state) return; const p = state.posts[state.i]; if (state.slide > 0) { state.slide--; } else { state.i = (state.i - 1 + state.posts.length) % state.posts.length; const q = state.posts[state.i]; state.slide = q.images.length - 1; } render(); refocus('.viewer-nav.prev'); }
 
-  /* the clip itself: the shop's own file, or Instagram's player inside this page */
+  /* the clip itself, from the shop's own file: a tap plays or pauses, one line to move through it, one button for the sound.
+     One <video> serves the whole viewer, so a phone that allowed the first clip to play with sound allows the next ones. */
   function player(p, clip) {
-    const name = (LHF.i18n.lang === 'th' ? 'คลิป: ' : 'Clip: ') + pick(p.label);
-    if (clip === 'file') return h('video.clip-file', { src: p.video, poster: LHF.img.src(p.images[0]), controls: true, autoplay: true, playsinline: true, 'aria-label': name });
-    const f = h('iframe', { src: 'https://www.instagram.com/reel/' + encodeURIComponent(p.id) + '/embed/', title: name, allow: 'autoplay; encrypted-media; fullscreen; picture-in-picture', allowfullscreen: true, scrolling: 'no' }), box = h('div.ig-clip', h('i.line-spin', { 'aria-hidden': 'true' }), f);
-    f.addEventListener('load', () => box.classList.add('is-on'));
+    const th = LHF.i18n.lang === 'th', v = state.video || (state.video = document.createElement('video'));
+    const tap = h('button.clip-tap', { type: 'button' }, h('i', ui.icon('play')));
+    const seek = h('input.clip-seek', { type: 'range', min: 0, max: 1000, step: 1, value: 0, 'aria-label': th ? 'ตำแหน่งในคลิป' : 'Position in the clip' });
+    const sound = h('button.clip-sound', { type: 'button', onClick: () => { silent = v.muted = !v.muted; } });
+    const bar = h('div.clip-bar', seek, sound), box = h('div.clip-box.is-wait', v, h('i.line-spin', { 'aria-hidden': 'true' }), tap, bar);
+    let held = false;
+    const paint = () => {
+      const on = !v.paused, at = v.duration ? v.currentTime / v.duration : 0;
+      box.classList.toggle('is-paused', !on);
+      tap.setAttribute('aria-label', on ? (th ? 'หยุดคลิป' : 'Pause the clip') : (th ? 'เล่นคลิป' : 'Play the clip'));
+      if (!held) seek.value = at * 1000;
+      seek.style.setProperty('--at', seek.value / 10 + '%');
+      seek.setAttribute('aria-valuetext', Math.round(v.currentTime) + ' / ' + Math.round(v.duration || 0) + (th ? ' วินาที' : ' seconds'));
+    };
+    const hear = () => { U.empty(sound); sound.appendChild(ui.icon(v.muted ? 'mute' : 'sound', 22)); sound.setAttribute('aria-label', v.muted ? (th ? 'เปิดเสียง' : 'Turn the sound on') : (th ? 'ปิดเสียง' : 'Turn the sound off')); };
+    const run = () => { if (!box.isConnected) return; paint(); if (!v.paused) requestAnimationFrame(run); };
+    /* a browser that refuses sound without a tap still shows the clip, silent; one that refuses that too waits for the tap */
+    const play = () => v.play().catch((e) => { if (e.name !== 'NotAllowedError' || v.muted) return paint(); v.muted = true; return v.play().catch(paint); });
+    v.onplay = run; v.onpause = paint; v.onvolumechange = hear; v.onloadedmetadata = paint;
+    v.onplaying = v.oncanplay = () => box.classList.remove('is-wait');
+    v.onwaiting = () => box.classList.add('is-wait');
+    v.onerror = () => { if (v.getAttribute('src')) { box.classList.remove('is-wait'); box.classList.add('is-lost'); paint(); } };
+    tap.addEventListener('click', () => { if (box.classList.contains('is-lost')) { box.classList.remove('is-lost'); box.classList.add('is-wait'); v.load(); } v.paused ? play() : v.pause(); });
+    seek.addEventListener('input', () => { held = true; if (v.duration) v.currentTime = seek.value / 1000 * v.duration; paint(); });
+    seek.addEventListener('change', () => { held = false; });
+    seek.addEventListener('keydown', (e) => { const by = { ArrowLeft: -2, ArrowRight: 2 }[e.key]; if (!by) return; e.preventDefault(); e.stopPropagation(); v.currentTime = U.clamp(v.currentTime + by, 0, v.duration || 0); paint(); });
+    for (const n of ['pointerdown', 'pointerup']) bar.addEventListener(n, (e) => e.stopPropagation());   // moving along the line is not a swipe to the next clip
+    v.playsInline = true; v.setAttribute('playsinline', ''); v.loop = true; v.preload = 'auto'; v.muted = silent; v.poster = clip.poster; v.src = clip.src;
+    v.setAttribute('aria-label', (th ? 'คลิป: ' : 'Clip: ') + pick(p.label));
+    hear(); paint(); play();
     return box;
   }
   function render() {
@@ -4583,27 +4608,27 @@ LHF.viewer = (function () {
     const p = posts[i];
     root.setAttribute('aria-label',t('ig.title')+' · '+pick(p.label));
     U.empty(root);
-    const clip = LHF.posts.clip(p), plays = clip === 'file' || clip === 'embed';
-    root.classList.toggle('is-clip', plays);
+    const clip = LHF.posts.clip(p);
+    root.classList.toggle('is-clip', !!clip);
     root.appendChild(h('div.viewer-top', h('div.who', LHF.img.el('logo_sm', { alt: '' }), h('span', '@littlehouseflower · ', LHF.i18n.fmtDate(p.date, 'short'))), h('button.close-x', { type: 'button', 'aria-label': t('ig.close'), onClick: close }, ui.icon('close'))));
 
     const media = h('div.viewer-media');
     const key = p.images[slide] || p.images[0];
-    if (plays) media.appendChild(player(p, clip));
+    if (state.video) state.video.pause();
+    if (clip) media.appendChild(player(p, clip));
     else {
     const photo=ui.mediaStatus(LHF.img.pic(key, { eager: true }));
     media.appendChild(photo);
     photo.querySelector('img.hi')?.addEventListener('error',()=>{
       media.appendChild(h('button.btn.viewer-retry',{type:'button',onClick:()=>{render();refocus('.close-x');}},LHF.i18n.lang==='th'?'ลองโหลดภาพอีกครั้ง':'Retry photograph'));
     },{once:true});
-    if (clip === 'link') media.appendChild(h('a.play', { href: p.url, target: '_blank', rel: 'noopener', 'aria-label': t('ig.reelOpen') }, ui.icon('ig')));
     }
     media.appendChild(h('button.viewer-nav.prev', { type: 'button', 'aria-label': t('ig.prev'), onClick: prev }, ui.icon('chevL')));
     media.appendChild(h('button.viewer-nav.next', { type: 'button', 'aria-label': t('ig.next'), onClick: next }, ui.icon('chevR')));
     /* swipe */
-    let sx = 0, sy = 0, moved = false;
-    media.addEventListener('pointerdown', (e) => { sx = e.clientX; sy = e.clientY; moved = false; });
-    media.addEventListener('pointerup', (e) => { const dx = e.clientX - sx, dy = e.clientY - sy; if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy)) { dx < 0 ? next() : prev(); } });
+    let from = null;
+    media.addEventListener('pointerdown', (e) => { from = [e.clientX, e.clientY]; });
+    media.addEventListener('pointerup', (e) => { if (!from) return; const dx = e.clientX - from[0], dy = e.clientY - from[1]; from = null; if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy)) { dx < 0 ? next() : prev(); } });
 
     const product = p.productId ? LHF.catalog.byId(p.productId) : null;
     const cap = h('div.cap', p.caption);
@@ -4617,7 +4642,7 @@ LHF.viewer = (function () {
         product && product.availability === 'available' ? ui.btn(t('ig.order'), { className: 'btn-primary', href: R.href('/flowers/' + product.slug), onClick: close }) : null,
         product && product.availability !== 'available' ? ui.btn(t('product.request'), { className: 'btn-primary', href: R.href('/flowers/' + product.slug), onClick: close }) : null,
         !product ? ui.btn(t('ig.similar'), { className: 'btn-primary', href: R.href('/custom', { ref: p.id }), onClick: close }) : null,
-        plays ? null : ui.btn(p.type === 'reel' ? t('ig.reelOpen') : t('ig.open'), { href: p.url, target: '_blank', icon: 'external' })));
+        clip ? null : ui.btn(t('ig.open'), { href: p.url, target: '_blank', icon: 'external' })));
     root.appendChild(h('div.viewer-body', media, side));
     root.appendChild(h('div.viewer-bottom',
       h('span.viewer-keyboard-hint','← → · Esc'),
@@ -4700,7 +4725,7 @@ LHF.pages.home = function () {
   ];
 
   /* the shop's own reels, opened in the same viewer as the work page */
-  const reels = LHF.posts.posts.filter((p) => ['file', 'embed'].includes(LHF.posts.clip(p))), work = ['reel_couple', 'reel_10k', 'reel_safe', 'reel_3k', 'reel_51k', 'reel_grad', 'reel_19k', 'reel_love', 'reel_200roses'].map((k) => reels.find((p) => p.images[0] === k)).filter(Boolean).slice(0, 6);
+  const work = ['reel_3k', 'reel_51k', 'reel_grad', 'reel_19k', 'reel_love', 'reel_200roses'].map((k) => LHF.posts.posts.find((p) => p.images[0] === k)).filter(Boolean);
   const page = h('div.home',
     h('div.wrap.hero2-wrap', hero, soonest),
     h('section.wrap.band', head(ready.length ? tr('พร้อมสั่ง ราคาชัดเจน', 'Ready to order, price included') : tr('แบบของร้าน', 'Our designs'), ready.length ? tr('ราคานี้ถึง ', 'Prices valid until ') + LHF.i18n.fmtDate(LHF.data.policies.priceValidUntil) + tr(' ยังไม่รวมค่าส่ง', ', delivery not included') : tr('บอกงบกับวันที่ แล้วร้านคิดราคาให้', 'Tell us your budget and day, and we will price it.')), products),
@@ -4971,7 +4996,7 @@ LHF.pages.instagram = function (params, query) {
       }
       const key = p.images[0];
       const tile = h('button.mtile', { type: 'button', style: { '--ar': LHF.img.ratio(key) }, 'aria-label': pick(p.label), onClick: e => LHF.viewer.open(list, i, e.currentTarget) },
-        ui.mediaStatus(LHF.img.pic(key, { eager: i < 4 }),{nestedControl:true}), h('span.ov'), p.type === 'reel' ? h('span.clip-play', { 'aria-hidden': 'true' }, ui.icon(LHF.posts.clip(p) === 'link' ? 'ig' : 'play')) : (p.images.length > 1 ? h('span.kind', ui.icon('copy')) : null),
+        ui.mediaStatus(LHF.img.pic(key, { eager: i < 4 }),{nestedControl:true}), h('span.ov'), p.type === 'reel' ? h('span.clip-play', { 'aria-hidden': 'true' }, ui.icon('play')) : (p.images.length > 1 ? h('span.kind', ui.icon('copy')) : null),
         h('span.lab', pick(p.label), p.productId ? ' · ' + ui.priceLabel(LHF.catalog.byId(p.productId)) : ''));
       put(tile, 1 / LHF.img.ratio(key)); first = first || tile;
     });
@@ -5955,7 +5980,7 @@ LHF.pages.privacy = function () {
       sec('who', para('privacy.who.p')),
       sec('what', h('ol.dotlist', [1, 2, 3, 4].map((n) => h('li', h('span.n', '0' + n), h('span', t('privacy.what.' + n))))), para('privacy.what.photo')),
       sec('why', para('privacy.why.p')),
-      sec('where', para('privacy.where.p'), LHF.line.on() ? para('privacy.where.line') : null, para('privacy.where.clip'), para('privacy.where.map')),
+      sec('where', para('privacy.where.p'), LHF.line.on() ? para('privacy.where.line') : null, para('privacy.where.map')),
       sec('device', para('privacy.device.p')),
       sec('keep', para('privacy.keep.p')),
       sec('rights', para('privacy.rights.p'), h('div.hero-ctas', ui.btn('LINE ' + S.lineId, { className: 'btn-primary', href: S.lineUrl, target: '_blank', icon: 'line' }), ui.btn(fill.phone, { href: 'tel:' + S.phoneTel, icon: 'phone' }))))));

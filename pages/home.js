@@ -68,7 +68,7 @@ LHF.pages.home = function () {
   ];
 
   /* the shop's own reels, opened in the same viewer as the work page */
-  const reels = LHF.posts.posts.filter((p) => ['file', 'embed'].includes(LHF.posts.clip(p))), work = ['reel_couple', 'reel_10k', 'reel_safe', 'reel_3k', 'reel_51k', 'reel_grad', 'reel_19k', 'reel_love', 'reel_200roses'].map((k) => reels.find((p) => p.images[0] === k)).filter(Boolean).slice(0, 6);
+  const work = ['reel_3k', 'reel_51k', 'reel_grad', 'reel_19k', 'reel_love', 'reel_200roses'].map((k) => LHF.posts.posts.find((p) => p.images[0] === k)).filter(Boolean);
   const page = h('div.home',
     h('div.wrap.hero2-wrap', hero, soonest),
     h('section.wrap.band', head(ready.length ? tr('พร้อมสั่ง ราคาชัดเจน', 'Ready to order, price included') : tr('แบบของร้าน', 'Our designs'), ready.length ? tr('ราคานี้ถึง ', 'Prices valid until ') + LHF.i18n.fmtDate(LHF.data.policies.priceValidUntil) + tr(' ยังไม่รวมค่าส่ง', ', delivery not included') : tr('บอกงบกับวันที่ แล้วร้านคิดราคาให้', 'Tell us your budget and day, and we will price it.')), products),
