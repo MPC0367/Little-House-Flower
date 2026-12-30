@@ -4,14 +4,14 @@
    behind the H exactly where the logo has it, opens and closes its wings and is still. Nothing is drawn twice,
    erased or covered up.
    - Homepage only; a link to any other page opens at once. The first homepage visit of a browser session gets the
-     whole opening (about 3.6 s); later homepage loads get the short one (the logo, the butterfly takes off, under 1 s).
-   - A tap, a key, a scroll or the Skip button ends it at once. Reduced motion: no opening at all.
+     whole opening (about 5 s), and so does every reload, on any page of the shop; never in an order or its tracking.
+   - A tap, a key, a scroll or the Skip button ends it at once (keys and scrolling count after 0.6 s: the reload itself moves them). Reduced motion: no opening at all.
    - No WebGL2, no graphics chip, or artwork that does not arrive in time: the page simply opens.
    - A device that cannot keep up is never made to wait: the page opens as soon as the flight falls behind, and
      always within LIMIT_MS. */
 (function(){
 'use strict';
-const SESSION_KEY='lhf.opening.v1',ART='/Little-House-Flower/media/opening/',WAIT_MS=2500,LIMIT_MS={full:7000,short:3200},LAG_MS=700,W=700,H=500;
+const ART='/Little-House-Flower/media/opening/',WAIT_MS=2500,LIMIT_MS={full:7000,short:3200},LAG_MS=700,W=700,H=500;
 const local=['127.0.0.1','localhost','[::1]'].includes(location.hostname);
 const forced=local&&new URLSearchParams(location.search).get('intro');
 const tr=(th,en)=>LHF.i18n?.lang==='th'?th:en;
@@ -211,8 +211,10 @@ function artwork(){
  const early=window.LHF_OPENING_ART||{},one=name=>{const img=early[name]||new Image();if(!img.src)img.src=ART+name+'.webp';return img.decode().then(()=>img);};
  return Promise.all(['ink','growth','butterfly'].map(one)).then(([ink,growth,butterfly])=>({ink,growth,butterfly}));
 }
-const seen=()=>{try{return sessionStorage.getItem(SESSION_KEY)==='1';}catch{return false;}};
-const markSeen=()=>{try{sessionStorage.setItem(SESSION_KEY,'1');}catch{}};
+/* in full on every load of the home page, and on every reload of any page of the shop (Pawin, 30 December 2026). Never in
+   the middle of an order or its tracking: there a reload is somebody in a hurry. index.html asks the same question. */
+const reloaded=()=>{try{return performance.getEntriesByType('navigation')[0]?.type==='reload';}catch{return false;}};
+const BUSY=/^\/(order|track|account|admin)(\/|$)/;
 const uncover=()=>document.documentElement.classList.remove('lhf-opening');
 let running=null,lastReport=null;
 function safeFallback(){
@@ -223,9 +225,8 @@ function safeFallback(){
 function start({mode}={}){
  if(running)return running;
  setTimeout(safeFallback,8000);
- const home=LHF.router.parse(location.hash).path==='/';
- if(!mode){if(matchMedia('(prefers-reduced-motion: reduce)').matches||!home){uncover();return null;}mode=seen()?'short':'full';}
- markSeen();
+ const path=LHF.router.parse(location.hash).path,plays=path==='/'||(reloaded()&&!BUSY.test(path));
+ if(!mode){if(matchMedia('(prefers-reduced-motion: reduce)').matches||!plays){uncover();return null;}mode='full';}
  const cover=document.createElement('div'),canvas=document.createElement('canvas'),skip=document.createElement('button');
  cover.className='lhf-cover';cover.setAttribute('role','dialog');cover.setAttribute('aria-modal','true');cover.setAttribute('aria-label','Little House Flower');cover.tabIndex=-1;
  canvas.setAttribute('aria-hidden','true');skip.type='button';skip.className='lhf-cover-skip';skip.textContent=tr('ข้าม','Skip');cover.append(canvas,skip);
@@ -236,7 +237,8 @@ function start({mode}={}){
  function release(){others.forEach(([el,was])=>{if(el.isConnected)el.inert=was;});cover.classList.add('is-leaving');cover.removeAttribute('aria-modal');cover.removeAttribute('role');cover.setAttribute('aria-hidden','true');skip.remove();events(false);}
  function done(){if(over)return;over=true;cancelAnimationFrame(raf);clearTimeout(wait);clearTimeout(limit);if(leaving===null)release();cover.remove();brush?.free();running=null;state.elapsed=performance.now()-t0;lastReport=state;document.dispatchEvent(new CustomEvent('lhf:intro-dismissed',{detail:state}));}
  function leave(reason){if(over||leaving!==null)return;state.reason=reason;leaving=performance.now();release();if(!brush||reason!=='finished'){cover.classList.add('is-skipped');setTimeout(done,260);}}
- const quit=e=>{if(e.type==='keydown'&&(e.key==='Tab'||e.key==='Shift'||e.metaKey||e.ctrlKey||e.altKey))return;if(e.type==='keydown')e.preventDefault();leave('skipped');};
+ /* the key, the wheel or the finger that reloaded the page is often still moving: it must not end what it started */
+ const quit=e=>{if(performance.now()-t0<600&&(e.type!=='pointerdown')&&e.key!=='Escape')return;if(e.type==='keydown'&&(e.repeat||/^F\d+$/.test(e.key)||e.key==='Tab'||e.key==='Shift'||e.metaKey||e.ctrlKey||e.altKey))return;if(e.type==='keydown')e.preventDefault();leave('skipped');};
  const resized=()=>brush?.measure();
  function events(on){const f=on?'addEventListener':'removeEventListener';for(const n of ['pointerdown','keydown','wheel','touchmove'])window[f](n,quit,{passive:n!=='keydown'});window[f]('resize',resized);}
  events(true);
