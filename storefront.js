@@ -6086,7 +6086,8 @@ LHF.designSnapshot=function(c){
    Everything on screen is cut from the finished artwork (scripts/logo/trace-logo.mjs), so the last frame IS the logo:
    the flowers grow out from the foot of the stem, the letters rise behind them, and the butterfly flies in, lands
    behind the H exactly where the logo has it, opens and closes its wings and is still. Nothing is drawn twice,
-   erased or covered up.
+   erased or covered up. There it stops: the finished logo, butterfly and all, fades into the page as one picture
+   (Pawin, 30 December 2026: the butterfly never takes off again).
    - Homepage only; a link to any other page opens at once. The first homepage visit of a browser session gets the
      whole opening (about 5 s), and so does every reload, on any page of the shop; never in an order or its tracking.
    - A tap, a key, a scroll or the Skip button ends it at once (keys and scrolling count after 0.6 s: the reload itself moves them). Reduced motion: no opening at all.
@@ -6103,7 +6104,7 @@ const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),mix=(a,b,t)=>a+(b-a)*t,rad=Ma
 const ease=(a,b,x)=>{const t=clamp((x-a)/(b-a));return t*t*(3-2*t);};
 
 /* ---- the flight, worked out once in advance -------------------------------------------------------------------- */
-const LAND=2.62,STILL=3.42,LEAVE=3.6,END=4.75,STEP=1/240;
+const LAND=2.62,STILL=3.42,LEAVE=3.95,END=4.55,STEP=1/240;   // LEAVE to END is the fade in opening.css (520 ms) and a little over
 // a smooth line through [time, value] marks, level where the marks turn round (no overshoot)
 function line(keys){
  const n=keys.length,d=[],m=[];
@@ -6120,36 +6121,33 @@ function route(keys){
 }
 const PERCH=[490.5,130];                               // where the wings meet the body, in the logo
 function plan(view){
- const {left,right,top,bottom}=view,low=Math.min(bottom+150,900),far=Math.max(left-140,-330),east=Math.min(664,right-104);
+ const {left,right,bottom}=view,low=Math.min(bottom+150,900),far=Math.max(left-140,-330),east=Math.min(664,right-104);
  const inbound=route([[0,far,low],[.42,mix(far,60,.52),mix(low,300,.62)],[.86,96,262],[1.22,300,92],[1.6,520,8],[1.94,east,-18],[2.26,east-44,44],[LAND,PERCH[0],PERCH[1]]]);
- const away=route([[LEAVE+.06,PERCH[0],PERCH[1]],[LEAVE+.34,PERCH[0]-34,PERCH[1]-92],[LEAVE+.7,PERCH[0]-190,-150],[END,PERCH[0]-420,Math.min(top-260,-520)]]);
- const size=line([[0,2.1],[.5,1.72],[1.1,1.42],[1.7,1.2],[2.2,1.06],[LAND,1],[LEAVE+.1,1],[END,1.75]]);
- const yaw=line([[0,196],[.6,176],[1.15,164],[1.5,138],[1.78,92],[2.06,40],[2.35,22],[LAND,17],[3.0,11],[STILL-.06,0],[LEAVE,0],[LEAVE+.3,-24],[END,-46]]);
- const pitch=line([[0,30],[.8,22],[1.3,34],[1.75,16],[2.1,14],[2.42,60],[LAND,50],[2.86,42.4],[LEAVE,42.4],[LEAVE+.3,64],[END,40]]);
- const roll=line([[0,-14],[.7,8],[1.2,-6],[1.7,-30],[2.02,-20],[2.3,4],[LAND,0],[LEAVE,0],[LEAVE+.4,14],[END,20]]);
- const above=line([[0,44],[1.1,38],[1.8,44],[2.3,30],[LAND,15],[3.05,9],[STILL-.04,0],[LEAVE,0],[LEAVE+.35,34],[END,40]]);
+ const size=line([[0,2.1],[.5,1.72],[1.1,1.42],[1.7,1.2],[2.2,1.06],[LAND,1]]);
+ const yaw=line([[0,196],[.6,176],[1.15,164],[1.5,138],[1.78,92],[2.06,40],[2.35,22],[LAND,17],[3.0,11],[STILL-.06,0]]);
+ const pitch=line([[0,30],[.8,22],[1.3,34],[1.75,16],[2.1,14],[2.42,60],[LAND,50],[2.86,42.4]]);
+ const roll=line([[0,-14],[.7,8],[1.2,-6],[1.7,-30],[2.02,-20],[2.3,4],[LAND,0]]);
+ const above=line([[0,44],[1.1,38],[1.8,44],[2.3,30],[LAND,15],[3.05,9],[STILL-.04,0]]);
  // wing beats: quick bursts with a glide between, as butterflies fly; a flutter to brake, then slow breathing on the perch
  const beats=line([[0,5.4],[.62,5.2],[.8,3.2],[1.02,3.4],[1.2,5.8],[1.62,5.6],[1.8,3.0],[2.0,3.2],[2.14,7],[2.5,7.4],[LAND,6]]);
  const reach=line([[0,54],[.58,54],[.78,10],[.98,12],[1.16,56],[1.6,54],[1.78,13],[1.98,16],[2.12,46],[2.42,42],[LAND-.02,17],[LAND+.1,0]]);
- const middle=line([[0,60],[.6,60],[.78,66],[1,66],[1.2,60],[1.6,60],[1.8,58],[2,60],[2.2,56],[2.45,48],[LAND,30],[2.8,54],[3.02,8],[3.18,24],[STILL-.02,0],[LEAVE,0],[LEAVE+.1,34]]);
- const out={reach:line([[LEAVE+.04,0],[LEAVE+.16,52],[END,56]]),middle:line([[LEAVE,0],[LEAVE+.12,58],[END,60]])};
- const colour=line([[0,1],[LAND+.2,1],[STILL-.04,0],[LEAVE,0],[LEAVE+.24,1]]);
+ const middle=line([[0,60],[.6,60],[.78,66],[1,66],[1.2,60],[1.6,60],[1.8,58],[2,60],[2.2,56],[2.45,48],[LAND,30],[2.8,54],[3.02,8],[3.18,24],[STILL-.02,0]]);
+ const colour=line([[0,1],[LAND+.2,1],[STILL-.04,0]]);
  const count=Math.ceil((END+.1)/STEP),wing=new Float32Array(count),bob=new Float32Array(count),beat=new Float32Array(count);
  let phase=2.2;
- for(let i=0;i<count;i++){const t=i*STEP,leaving=t>LEAVE,a=leaving?out.reach(t):reach(t);
-  if(leaving&&t-STEP<=LEAVE)phase=0;phase+=(leaving?6.4:beats(t))*2*Math.PI*STEP;
+ for(let i=0;i<count;i++){const t=i*STEP,a=reach(t);phase+=beats(t)*2*Math.PI*STEP;
   // down is quicker than up
-  wing[i]=Math.max(0,(leaving?out.middle(t):middle(t))-a*Math.cos(phase+.34*Math.sin(phase)));beat[i]=a/54;bob[i]=Math.sin(phase-.35)*a/54;}
+  wing[i]=Math.max(0,middle(t)-a*Math.cos(phase+.34*Math.sin(phase)));beat[i]=a/54;bob[i]=Math.sin(phase-.35)*a/54;}
  // the wings are light and soft: they follow the beat rather than jump to it
  for(let r=0;r<2;r++)for(let i=1;i<count;i++)wing[i]=mix(wing[i-1],wing[i],.42);
  const at=(a,t)=>{const i=clamp(t/STEP,0,count-2),j=i|0;return mix(a[j],a[j+1],i-j);};
  const rate=t=>(at(wing,t+.006)-at(wing,t-.006))/.012;
  return t=>{
-  const [x,y]=t<=LEAVE?inbound(t):away(t),k=size(t),strength=at(beat,t),lift=at(bob,t);
-  const flutter=strength*(t<LAND?1:.9);
+  const [x,y]=inbound(t),k=size(t),strength=at(beat,t),lift=at(bob,t);
+  const flutter=strength;
   return {x:x+Math.sin(t*9.1)*3*flutter,y:y+lift*13*k*flutter+Math.sin(t*5.3+1)*5*flutter,k,yaw:yaw(t),pitch:pitch(t)-lift*7*flutter,roll:roll(t)+Math.sin(t*7.7)*5*flutter,above:above(t),
    fore:at(wing,t),hind:at(wing,t-.026)*.94,foreRate:clamp(rate(t),-1500,1500),hindRate:clamp(rate(t-.026),-1500,1500),colour:colour(t),
-   height:t<=LEAVE?clamp((LAND-t)/1.7):clamp((t-LEAVE)/.6),behind:t>2.12&&t<LEAVE+.12,feel:strength};
+   height:clamp((LAND-t)/1.7),behind:t>2.12,feel:strength};
  };
 }
 
@@ -6280,7 +6278,7 @@ function painter(canvas,art){
  function render(t,opt={}){
   if(!flight)measure();
   const f=flight(t),at=[ox+f.x*scale,oy+f.y*scale],k=f.k*scale,logoFade=opt.logoFade??1,flyFade=opt.flyFade??1;
-  const casting=f.height>.01&&t<LAND&&!opt.flat;
+  const casting=f.height>.01&&!opt.flat;
   if(casting){gl.bindFramebuffer(gl.FRAMEBUFFER,frame);gl.viewport(0,0,SH,SH);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);insect(f,[180,180],1,[360,360],true,1);gl.bindFramebuffer(gl.FRAMEBUFFER,null);bind(0,cast);gl.generateMipmap(gl.TEXTURE_2D);}
   gl.viewport(0,0,canvas.width,canvas.height);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);
   const page=()=>{if(logoFade<=0)return;gl.useProgram(logo.p);bind(0,ink);bind(1,grow);gl.uniform1i(logo.u.ink,0);gl.uniform1i(logo.u.grow,1);gl.uniform1f(logo.u.t,t);gl.uniform1f(logo.u.fade,logoFade);gl.uniform4f(logo.u.box,ox/vw*2-1,1-oy/vh*2,W*scale/vw*2,-H*scale/vh*2);draw();
@@ -6334,7 +6332,7 @@ function start({mode}={}){
   const t=from+begun;
   if(t>=LEAVE&&leaving===null)leave('finished');
   if(brush.lost()){leave('context-lost');return done();}
-  brush.render(t,{logoFade:1-ease(LEAVE+.1,LEAVE+.5,t),flyFade:1-ease(END-.3,END,t)});
+  if(leaving===null||state.reason!=='finished')brush.render(t);   // finished: the last picture stays as it is while the cover fades
   if(t>=END)return done();
   raf=requestAnimationFrame(tick);
  }
